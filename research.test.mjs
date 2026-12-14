@@ -3945,6 +3945,20 @@ test('the static site stages only the replay and downloads and refuses existing 
   }
 })
 
+test('hosted evidence downloads match offline bytes without loading them in the tour',()=>{
+  const files = new Map()
+  const page = trialHTML({site:true, writeSource:(name, data)=>files.set(name,data)})
+  const parse = html => JSON.parse(html.split('id="periods">')[1].split('</script>')[0]).visualFiles
+  const hosted = parse(page)
+  const offline = parse(trialHTML())
+  expect(Object.keys(hosted)).toEqual(Object.keys(offline))
+  expect(files.size).toBeGreaterThan(0)
+  for (const [name, {sha256, data}] of Object.entries(offline)) {
+    expect(hosted[name]).toEqual({sha256, href:'/evidence/'+name})
+    expect(files.get(hosted[name].href.slice(1)).equals(Buffer.from(data,'base64'))).toBe(true)
+  }
+})
+
 test('the self-contained viewer embeds the checked comparison and stays in sync with the app',async()=>{
   const html=trialHTML()
   expect(html).toBe(await Bun.file(import.meta.dir+'/docs/trial-links.html').text())

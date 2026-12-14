@@ -188,7 +188,10 @@ export function fullHTML(fonts='') {
         $('moreExamples').append($('entryLinks'),$('allBenchmarks'))
         const secondary = document.createElement('div')
         secondary.className = 'extraDemos'
-        secondary.append(...$('exploreLinks').querySelectorAll('a[href*="#"]'))
+        secondary.append(...$('exploreLinks').querySelectorAll('a:not([data-report-sample])'))
+        $('fullNav').prepend($('startWorkspace'))
+        $('welcome').querySelector('.heroActions').append($('exploreLinks'))
+        $('moreExamples').append($('monitorLink'))
         $('moreExamples').append(secondary)
         $('fullNav').append($('openArchive'))
         $('startWorkspace').onclick = () => openWorkspace()
@@ -312,7 +315,18 @@ export function fullHTML(fonts='') {
       .landing #moreTitle::after {content:"";width:.45rem;height:.45rem;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-20%) rotate(45deg)}
       .landing #moreExamples[open] #moreTitle::after {transform:translateY(20%) rotate(225deg)}
       .landing #moreExamples[open] #entryLinks {margin:var(--sm) auto}
-      .landing #welcome #exploreLinks {margin-top:var(--sm)}
+      .landing #welcome #exploreLinks {margin:0}
+      .landing header #samplesLink {display:none}
+      @media(max-width:36rem) {
+        body.landing header:has(#demoLink) {display:grid;grid-template-columns:auto 1fr;gap:.5rem}
+        body.landing header #demoLink,body.landing header .choice {justify-self:end}
+        body.landing header #theme {justify-self:start}
+      }
+      body.landing #welcome .heroActions a.tryReplay[href] {background:var(--key)!important;color:var(--on-key)}
+      .landing #welcome #exploreLinks a[data-report-sample] {padding:.75rem 1.25rem}
+      @media(max-width:48rem){.landing #welcome #exploreLinks a[data-report-sample] {width:100%}}
+      .landing #fullNav a:is(:hover,:focus-visible) {text-decoration:none}
+      .landing .extraDemos {justify-content:center}
       .landing :is(#welcome .heroActions,#welcome #exploreLinks,#fullNav) :is(a,button,#moreTitle) {
         display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:.55rem;
         color:var(--ink);text-decoration:none;font:var(--meta);text-align:center;

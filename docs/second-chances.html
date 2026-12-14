@@ -2507,6 +2507,10 @@
       .sourceMatrix {max-width:100%;overflow:auto;max-height:45vh;border:var(--rule);border-radius:var(--rad)}
       .sourceMatrix thead th:not(:first-child) {min-width:7rem;max-width:18rem}
       .sourceMatrix thead button {white-space:normal;overflow-wrap:anywhere}
+      .sourceMatrix td button small {display:block;font:var(--meta);color:var(--ink);white-space:normal}
+      .sourceMatrix td.against button small {color:var(--warn)}
+      .sourceBreakdown {scroll-margin-top:9rem}
+      .reportLead .quoteCounts {display:flex;gap:var(--sm);flex-wrap:wrap;margin-block:var(--sm)}
       .sourceMatrix td.for {background:var(--accent-wash)}
       .sourceMatrix td.against {background:color-mix(in srgb,var(--warn) 12%,transparent)}
       .sourceMatrix td:is(.for,.against) button {font-size:1.1rem;background:transparent}
@@ -2514,6 +2518,7 @@
       @media (max-width:44rem) {
         .matrixLegend {display:grid;gap:.35rem;margin-bottom:var(--sm)}
         .matrixLegend small {font:var(--meta);color:var(--muted)}
+        .sourceMatrix td button small {display:none}
         .sourceMatrix thead button span {display:none}
         .sourceMatrix thead th:not(:first-child) {min-width:3rem}
         .sourceMatrix table :is(th,td) button {padding:.35rem;min-width:2.4rem}

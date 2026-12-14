@@ -2,13 +2,19 @@
 
 **Find connections you didn’t know to search for.**
 
-Would you count three papers as three trials? Look for reports from the same trial, check the original registrations and correct a mistaken suggestion. With no starting paper, SubQ Savant read 1,201 masked records in one request. It found three complete groups that two rounds of retrieval left out. Retrieval found two others.
+**Would you count three papers as three trials?** A reviewer who misses a connection between reports could count the same people twice. Serendipity proposes groups to check, shows the original registrations and records corrections. A shared registration is a reason to check for overlap.
 
-[Start the 60-second tour](https://serendipity.modelina.ai/demo#tour) · [Explore a sample report](https://serendipity.modelina.ai/sample.html) · [Watch the 1:53 film](https://serendipity.modelina.ai/film) · [Compare saved responses](https://serendipity.modelina.ai/demo#lab) · [Time a review](https://serendipity.modelina.ai/review-test)
+[Take the 60-second tour](https://serendipity.modelina.ai/demo#tour) · [Watch the recorded walkthrough](https://serendipity.modelina.ai/review-tour.mp4) · [Open a fictional sample report](https://serendipity.modelina.ai/sample.html)
 
-No sign-in, upload or API key is needed for the tour. Move the search cutoff from **610 to 611**, reveal the trial IDs, then correct proposal 05 and download your review. The film follows a real saved literature run with three clearly marked synthetic workflows. [Public records for the three fields](https://serendipity.modelina.ai/film#evidence) give you separate examples to check.
+**What Savant found.** With no starting paper, SubQ Savant 1.4 read 1,201 masked PubMed records in one API request (280,245 input tokens). Three of its five proposals exactly matched groups that two rounds of retrieval missed. Two proposals mixed trials. Retrieval found two different matches. The inputs used words from titles and abstracts, with registration IDs withheld.
 
-![The tour shows which papers reach the model as the search cutoff changes.](docs/review-tour.png)
+**Try it without a key.** Move the TF-IDF cutoff from 610 to 611 and reveal the registration. Switch to **2,073 shortlists** and see what happens to group 04 when you keep group 02. In **Check**, correct proposal 05 and export your decisions. The CSV preserves Savant’s original suggestion. The tour replays saved calls. [Compare the raw results](https://serendipity.modelina.ai/demo#lab) or [explore three other workflows](https://serendipity.modelina.ai/film#evidence).
+
+![The tour compares three selected groups across fixed-size search results.](docs/review-tour.png)
+
+### Can one search keep the same groups together?
+
+Across **2,073 distinct lists of 128 records**, 119 kept all of group 01, two kept group 02 and 766 kept group 04. **None kept two of the three together.** These are input coverage checks on groups chosen after inspecting the full answer. No additional model calls were made for the sweep. See [methods and counterexamples](GUIDE.md#try-the-shortlist-challenge).
 
 ### Why does one more paper matter?
 
@@ -22,13 +28,15 @@ The three papers in proposal 04 ranked 103rd, 104th and 611th under the tested T
 
 ## What did one long read change?
 
-We masked registration IDs in 1,201 PubMed records. Savant 1.4 proposed five groups through the SubQ API. Three matched the withheld registration sets exactly and two mixed trials. The sample had 16 eligible groups. A match is a reason to check participant overlap, never proof of it.
+An exact match requires all and only the records for one registration in the correct publication periods. Each run had five slots. The counts below distinguish incomplete groups from invalid or empty slots.
 
-| Saved method | Exact groups | Mixed | Input tokens | Output tokens | Summed call time |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Full collection | 3 | 2 | 280,245 | 20,621 | 335.7 s |
-| Four parts and a merge | 1 | 1 | 285,408 | 100,827 | 867.6 s |
-| Two rounds of retrieval | 2 | 0 | 35,414 | 7,847 | 50.5 s |
+| Saved method | Exact | Mixed | Partial | Invalid / empty | Input tokens | Output tokens | Summed call time |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Full collection | 3 | 2 | 0 | 0 / 0 | 280,245 | 20,621 | 335.7 s |
+| Four parts and a merge | 1 | 1 | 2 | 0 / 1 | 285,408 | 100,827 | 867.6 s |
+| Two rounds of retrieval | 2 | 0 | 0 | 3 / 0 | 35,414 | 7,847 | 50.5 s |
+
+Full input used **7.9× the input tokens** and **6.6× the summed call time** of two search rounds. A reviewer must decide whether additional leads justify that cost.
 
 The full read matched **3 of 5 proposals** and covered **3 of 16 eligible groups**. The two search matches were different, giving five distinct matches across ten slots. Of the five slots in two-round retrieval, two matched and three failed validation. **Each of eight alternative methods dropped at least one paper from each of those three groups** before the final request. This excludes a 214-record selection made with the answers in hand. [Inspect the counts and costs](GUIDE.md#what-reached-the-last-request).
 
@@ -39,6 +47,10 @@ On [393 new records](docs/holdout-results.md), the full read and TF-IDF top 128 
 [Fresh 393-paper test](docs/holdout-results.md) · [284 MB live run and offline recovery tests](docs/reliability.md) · [Usability protocol](docs/reviewer-study.md) · [Download the film](docs/serendipity-tour.mp4)
 
 Linking reports has a history, including [Aggregator](https://pubmed.ncbi.nlm.nih.gov/25461812/). Try the whole review process here. Start without a seed, reveal withheld IDs, correct a mixed group and keep the original proposal in the export. The CSV records the registration check separately from your decision. Leave the next step undecided until you have reviewed the evidence.
+
+## Can reviewers use it?
+
+[Try a timed review](https://serendipity.modelina.ai/review-test) before looking at the answers. Two randomized tasks measure the work of checking registrations. Human time savings have not been established. See the [pilot protocol](docs/reviewer-study.md) for how to report errors, abandonment and timing together.
 
 ## Run and inspect
 

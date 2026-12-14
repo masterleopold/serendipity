@@ -1,0 +1,25 @@
+0:00  Three papers. How many trials? A reviewer could count the same people twice. Savant linked three reports with trial IDs hidden.
+
+0:05  One shared ID. Reviewers can now check for overlapping participants. The ID alone cannot tell us who took part.
+
+0:11  One request. Savant read 1,201 PubMed records with no starting paper. TF-IDF still misses the third report at 610.
+
+0:16  The missing paper ranks 611th. One more record completes the input. The slider changes search coverage only.
+
+0:21  What about all three groups? We checked 2,073 lists of 128 records after seeing the answer. No list kept two groups intact.
+
+0:28  Keep group 02. One search keeps all three papers in 02. It loses a paper from 04. Each mark represents one paper.
+
+0:34  Savant also made mistakes. Proposal 05 mixes two trials. Compare the registration numbers.
+
+0:39  Remove the outlier. PMID 39225258 cites a different trial. The original proposal stays in the record.
+
+0:44  Add the missing report. PMID 35697255 shares the registration. The check passes.
+
+0:49  Save the review. The next step is to check participant overlap. The CSV keeps the edits and the original proposal.
+
+0:55  Five distinct matches. Full input found three groups. Two search rounds found two others. Together they covered 5 of 16.
+
+1:01  More input has limits. On 393 new records, full input and search tied. Each found the same one of five groups.
+
+1:07  Check the IDs yourself. Correct proposal 05 and export your own review. No API key required.
