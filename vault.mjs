@@ -5839,24 +5839,39 @@ export function exploreFindings(
   }
   sharedQuery.oninput = renderShared
   mixedOnly.onchange = renderShared
+  let headerSize
   function compareFavorites() {
     const selected = visibleFavorites()
     const table = el('table')
     const head = table.createTHead().insertRow()
-    for (const name of [
-      'Hypothesis',
-      ...selected.map(
-        (c) => String(c.index + 1).padStart(2, '0') + ' · ' + c.title,
-      ),
-    ]) {
-      const th = el('th', name)
+    const corner = el('th', 'Hypothesis')
+    corner.scope = 'col'
+    head.append(corner)
+    for (const c of selected) {
+      const th = el('th')
       th.scope = 'col'
+      const name = String(c.index + 1).padStart(2, '0') + ' · ' + c.title
+      const title = sourceText('span', name)
+      th.append(title)
       head.append(th)
     }
+    // Long names must not pin an entire screen above the comparison data.
+    headerSize?.disconnect()
+    headerSize = globalThis.ResizeObserver && new ResizeObserver(() => {
+      if (!table.clientWidth) return
+      const tall = head.offsetHeight > matrix.clientHeight / 3
+      table.classList.toggle('scrollTitles', tall)
+      table.style.setProperty('--row-offset', tall ? '0px' : head.offsetHeight + 'px')
+    })
+    if (headerSize) {
+      headerSize.observe(head)
+      headerSize.observe(matrix)
+    } else table.classList.add('scrollTitles')
     const body = table.createTBody()
     function row(label, value) {
       const tr = body.insertRow()
-      const th = el('th', label)
+      const th = el('th')
+      th.append(el('span', label))
       th.scope = 'row'
       tr.append(th)
       for (const c of selected) tr.append(el('td', value(c) || 'Not provided'))
@@ -5999,6 +6014,7 @@ export function exploreFindings(
     saveCsv.hidden = matrix.hidden
     if (!matrix.hidden) compareFavorites()
     else {
+      headerSize?.disconnect()
       matrix.replaceChildren()
       sharedView.hidden = true
       sharedQuery.value = ''
@@ -9847,6 +9863,16 @@ export function exploreFindings(
     pane.setAttribute('role', 'tabpanel')
     pane.setAttribute('aria-labelledby', id + '-tab')
     pane.tabIndex = 0
+    // Reverse tabbing can stop beneath the sticky navigation even with scroll margins.
+    pane.addEventListener('focusin', ({target}) => {
+      if (!target.matches(':focus-visible')) return
+      requestAnimationFrame(() => {
+        if (document.activeElement !== target) return
+        const rect = target.getBoundingClientRect()
+        if (rect.top < tabs.getBoundingClientRect().bottom || rect.top >= window.innerHeight)
+          target.scrollIntoView({block:'start'})
+      })
+    })
     tab.id = id + '-tab'
     tab.dataset.page = key
     tab.setAttribute('role', 'tab')
@@ -9923,16 +9949,18 @@ export function exploreFindings(
     item.append(term,el('dd',String(value)))
     summaryStats.append(item)
   }
-  const featured = cards.reduce((best,c) => c.sources.length > best.sources.length ? c : best)
+  const savedCard = cards[restoreFavorites?.active]
+  const featured = savedCard ?? cards.reduce((best,c) => c.sources.length > best.sources.length ? c : best)
   const lead = el('div','','reportLead')
   const titleBlock = el('div')
   titleBlock.append(el('small', copy('Hypothesis','仮説', ' ' + String(featured.index+1).padStart(2,'0'))),
     sourceText('h3',featured.title))
   if (featured.claim !== featured.title) titleBlock.append(sourceText('p',featured.claim))
-  if (cards.length > 1 && featured.sources.length) titleBlock.append(el('small',
+  if (savedCard) titleBlock.append(el('small',copy('Selected when you saved this report','保存時に選択していた仮説です')))
+  else if (cards.length > 1 && featured.sources.length) titleBlock.append(el('small',
     copy('Cites the most files (' + featured.sources.length + '). File count alone cannot establish the strength of the evidence.',
       '引用資料数が最多の仮説です（' + featured.sources.length + '件）。資料数だけでは根拠の強さは判断できません。')))
-  const inspect = button(copy('Inspect hypothesis','仮説を確認'),()=>openFinding(featured))
+  const inspect = button(savedCard ? copy('Continue reading','続きを読む') : copy('Inspect hypothesis','仮説を確認'),()=>openFinding(featured))
   inspect.className = 'reportPrimary'
   const startActions = reportRow(inspect)
   if (featured.citations.length) startActions.append(button('Read citations',()=>openFinding(featured,true)))
@@ -9995,7 +10023,7 @@ export function exploreFindings(
     exportPage.append(formats)
   }
   root.append(tabs,notice,impact,...[...pages.values()].map(item=>item.pane))
-  let active = cards[restoreFavorites?.active] ?? cards[0]
+  let active = savedCard ?? cards[0]
   let detailOpen = restoreFavorites?.detailOpen !== false
   function ordered(anchor, ignoreSource = false) {
     const axis = axes[Number(sort.value) - 2]
@@ -10117,6 +10145,15 @@ export function exploreFindings(
       ? 'Next without a note (' + remaining + ')'
       : 'No other hypotheses without notes in this view'
   }
+  // Browsers can leave a partially visible card offscreen when tabbing through a horizontal list.
+  list.addEventListener('focusin', event => {
+    const card = event.target.closest('.candidate')
+    if (!card || !event.target.matches(':focus-visible') || list.scrollWidth <= list.clientWidth) return
+    const outer = list.getBoundingClientRect()
+    const inner = card.getBoundingClientRect()
+    if (inner.left < outer.left || inner.right > outer.right)
+      list.scrollLeft += inner.left - outer.left
+  })
   let syncCitations
   function rank(keepEditor = false) {
     drawSources()
@@ -10244,10 +10281,13 @@ export function exploreFindings(
       const favorite = el('input')
       favorite.type = 'checkbox'
       favorite.checked = favorites.has(c)
-      favorite.setAttribute(
-        'aria-label',
-        'Favorite hypothesis ' + (c.index + 1) + ' · ' + c.title,
-      )
+      const caption = el('span', 'Favorite')
+      caption.id = root.id + '-favorite-' + c.index
+      const number = b.querySelector('small')
+      number.id = root.id + '-number-' + c.index
+      const title = b.querySelector('b')
+      title.id = root.id + '-hypothesis-' + c.index
+      favorite.setAttribute('aria-labelledby', [caption.id, number.id, title.id].join(' '))
       favorite.onchange = () => {
         const wasFiltered = filtered
         setFavorite(c, favorite.checked)
@@ -10262,7 +10302,7 @@ export function exploreFindings(
           next.scrollIntoView({ block: 'nearest' })
         } else updateFavorites()
       }
-      label.append(favorite, 'Favorite')
+      label.append(favorite, caption)
       item.append(b, label)
       list.append(item)
     }
