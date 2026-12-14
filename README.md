@@ -1,10 +1,24 @@
 # Serendipity
 
-**Would you count three papers as three trials?** Look for reports from the same trial, check the original registrations and correct a mistaken suggestion. With no starting paper, SubQ Savant read 1,201 masked records in one request. It found three complete groups that two rounds of retrieval left out. Retrieval found two others.
+**Find connections you didn’t know to search for.**
 
-[Start the 60-second tour](https://serendipity.modelina.ai/demo#tour) · [Watch the 1:53 film](https://serendipity.modelina.ai/film) · [Compare saved responses](https://serendipity.modelina.ai/demo#lab) · [Time a review](https://serendipity.modelina.ai/review-test)
+Would you count three papers as three trials? Look for reports from the same trial, check the original registrations and correct a mistaken suggestion. With no starting paper, SubQ Savant read 1,201 masked records in one request. It found three complete groups that two rounds of retrieval left out. Retrieval found two others.
+
+[Start the 60-second tour](https://serendipity.modelina.ai/demo#tour) · [Explore a sample report](https://serendipity.modelina.ai/sample.html) · [Watch the 1:53 film](https://serendipity.modelina.ai/film) · [Compare saved responses](https://serendipity.modelina.ai/demo#lab) · [Time a review](https://serendipity.modelina.ai/review-test)
 
 No sign-in, upload or API key is needed for the tour. Move the search cutoff from **610 to 611**, reveal the trial IDs, then correct proposal 05 and download your review. The film follows a real saved literature run with three clearly marked synthetic workflows. [Public records for the three fields](https://serendipity.modelina.ai/film#evidence) give you separate examples to check.
+
+![The tour shows which papers reach the model as the search cutoff changes.](docs/review-tour.png)
+
+### Why does one more paper matter?
+
+The three papers in proposal 04 ranked 103rd, 104th and 611th under the tested TF-IDF ordering. The cutoff controls which papers are available. Only the last row below shows a model decision.
+
+| Input | Rank 103 | Rank 104 | Rank 611 | Result |
+| --- | --- | --- | --- | --- |
+| Top 128 or 610 | In | In | Out | Incomplete group |
+| Top 611 | In | In | In | Complete input, no new model call |
+| All 1,201 | In | In | In | Savant grouped all three in the saved run |
 
 ## What did one long read change?
 
@@ -16,7 +30,7 @@ We masked registration IDs in 1,201 PubMed records. Savant 1.4 proposed five gro
 | Four parts and a merge | 1 | 1 | 285,408 | 100,827 | 867.6 s |
 | Two rounds of retrieval | 2 | 0 | 35,414 | 7,847 | 50.5 s |
 
-Of the five slots in two-round retrieval, two matched and three failed validation. **Each of eight alternative methods dropped at least one paper from each of those three groups** before the final request. This excludes a 214-record selection made with the answers in hand. [Inspect the counts and costs](GUIDE.md#what-reached-the-last-request).
+The full read matched **3 of 5 proposals** and covered **3 of 16 eligible groups**. The two search matches were different, giving five distinct matches across ten slots. Of the five slots in two-round retrieval, two matched and three failed validation. **Each of eight alternative methods dropped at least one paper from each of those three groups** before the final request. This excludes a 214-record selection made with the answers in hand. [Inspect the counts and costs](GUIDE.md#what-reached-the-last-request).
 
 The split route had a similar input total but used more output and one part hit its length limit. Each method ran once. Times sum individual calls, including concurrent ones. The comparisons are exploratory. The 214-paper counterexample and the [11,822-paper failure](GUIDE.md#inspect-the-larger-collection) show where a long read alone falls short.
 

@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto'
 import { writeWorkspace, applicationPrompts } from './public-workspace.mjs'
 import { webfontCss } from './app.mjs'
 import {filmPage,reviewPage} from './public-review.mjs'
+import {sampleReport} from './report-sample.mjs'
 import { trialHTML } from './paper-study.mjs'
 import { installLanguage, lexicalSearch, radarArchive, readRadarArchive } from './vault.mjs'
 import { importReferences, searchPairs } from './archive-discovery.mjs'
@@ -1157,6 +1158,9 @@ if (import.meta.main) {
   write('review-test.html',reviewPage(fonts))
   for (const file of ['tour.jpg','serendipity-tour.mp4']) copyFileSync(import.meta.dir+'/docs/'+file,out+'/'+file)
   write('quick.html',workspaceHTML(fonts))
+  const reportStyle = readFileSync(import.meta.dir+'/index.html','utf8').split('<style>')[1].split('</style>')[0]
+  write('sample.html',await sampleReport(reportStyle,'en'))
+  write('sample-ja.html',await sampleReport(reportStyle,'ja'))
   write('demo.html',trialHTML({site:true,fonts,workspacePath:'/'}))
   write('trial-links.html',trialHTML())
   copyFileSync(import.meta.dir+'/docs/search-replay.mp4',out+'/search-replay.mp4')

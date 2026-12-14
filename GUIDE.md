@@ -2,6 +2,12 @@
 
 **Discover what you didn’t know to search for.** Serendipity gives SubQ Savant a collection without a topic, traces each proposed connection to exact passages and lets you challenge its assumptions.
 
+### Review a saved result
+
+[Try the guided tour](https://serendipity.modelina.ai/demo#tour). Select **Top 610**, then **Top 611**. Reveal the IDs. In proposal 05 remove PMID 39225258 and include PMID 35697255. Choose a next step and export the review. **Compare saved runs** shows the original scores even after your correction.
+
+Open the fictional café report in [English](https://serendipity.modelina.ai/sample.html) or [Japanese](https://serendipity.modelina.ai/sample-ja.html). In **Evidence**, switch between the citations and their files. Under **Visualizations**, select **Evidence matrix** to see which files support or challenge each hypothesis.
+
 ### Try the shortlist challenge
 
 Open [Discovery Challenge](docs/trial-links.html#challenge) and switch between **Keep 01**, **Keep 02** and **Keep 04**. Each preset starts with 96 papers. The labelled counts measure whether every paper from a proposal reached the input. Change the search method or the limit to test another set, then select **All 1,201 records**. Only saved model calls have scores. The controls recalculate selection locally.
@@ -60,7 +66,7 @@ Open **Discover without a question** in the local app. To try a recorded respons
 
 For a live run, import Zotero CSL JSON or RIS with at least three dated English records spanning two years. Pick the cutoff, inspect the preview and approve one request. The grouping tool accepts up to 20,000 usable references within the input and character limits. Removal of identifiers does not anonymize text. Review the preview for sensitive content. The separate discovery tool sends the entire selected text on approval.
 
-Explore all five perspectives together or focus on hidden connections, conflicts, shelved ideas, transfer between fields or missing evidence. Inspect the quoted passages. After adding documents, reassess up to five previous findings and inspect which new sources changed the assessment. In Discovery Atlas, filter by search or cited pair, then hide links to one source locally. To ask Savant to reconsider a claim, inspect the source and preview the separate omission request.
+Explore all five perspectives together or focus on hidden connections, conflicts, shelved ideas, transfer between fields or missing evidence. Inspect the quoted passages. After adding documents, reassess up to five previous findings and inspect which new sources changed the assessment. Under **Visualizations → Folders & years**, filter by search or cited pair, then hide links to one source locally. To ask Savant to reconsider a claim, inspect the source and preview the separate omission request.
 
 ### Host the replay
 
@@ -80,7 +86,7 @@ The page uses saved responses. Searches and review notes stay in the browser. Do
 
 From Business Discovery, choose **Find a question across my files** to switch to Missing Questions. It clears the topic after confirmation and keeps your selected files. Check the selection and estimate before sending. The shortcut itself sends nothing.
 
-Open a report, expand **Discovery Atlas** and choose **Find overlooked questions and test the evidence**. Try the local Second Chances sample with `/?demo=chances`. The Atlas works on the citations in the report, including saved interactive reports. It needs no extra model call.
+Open a report, select **Visualizations → Folders & years** and choose **Find overlooked questions and test the evidence**. Try the local Second Chances sample with `/?demo=chances`. This view works on the citations in the report, including saved interactive reports. It needs no extra model call.
 
 1. Start with a suggested question. A ↔ entry connects two hypotheses through a third one, using two different source groups. Select a title to follow it. The link shows shared material. Check the meaning and direction of each citation yourself.
 2. Remaining questions start with the lowest word overlap between supporting passages from different groups. The ranking uses the smallest pairwise Jaccard overlap. Vocabulary difference alone cannot establish novelty.
@@ -117,8 +123,8 @@ The two 128-paper inputs differ. One contains ranks 1 to 128. The other starts w
 | BM25 | 0 | 2 | 0 | 0 |
 | MiniLM | 0 | 0 | 0 | 0 |
 | Reciprocal rank fusion | 0 | 0 | 0 | 0 |
-| Split and merge | 1 | 0 | 0 | 1 |
-| Two search rounds | 0 | 0 | 0 | 0 |
+| Split and merge (local ranking) | 1 | 0 | 0 | 1 |
+| Two search rounds (local ranking) | 0 | 0 | 0 | 0 |
 | Distinct exact groups across completed methods | 6 of 22 | 2 of 13 | 0 of 3 | 8 of 16 |
 
 [Watch the 47-second replay](docs/scope.mp4) · [Check all outcomes](docs/discovery-check.csv) · [Inspect the pinned archive](docs/discovery-check.json)
@@ -1387,7 +1393,7 @@ Run `bun test` and `bun atlas-demo.mjs` offline. The shipped docs/integrity-runs
 
 New business, patent and literature reviews request a confirmation rule, a falsification rule, literal spans and a verdict. Open **Evidence confidence** in a hypothesis to inspect them. The local check compares each span with verified passages on the corresponding side. It flags missing rules and inconsistent directions. It cannot establish that a passage logically entails a condition. Supporting source groups merge shared identifiers, cohorts, language variants and repeated long passages. Group counts do not prove independence. Interactive exports show the analysis-time record, not a fresh source check. Old reports have no such record.
 
-In Discovery Atlas, open **Frozen benchmark**. The GitHub CLI and uv release snapshots use an exact, case-sensitive first-line rule. Nineteen bodies have a qualifying URL and one does not. This is a location test, not a discovery or reasoning score. A deterministic search is sufficient. The two model inputs and expected positions were hashed before submission. The archive includes the lock, selected evidence and scores. Full inputs remain local in .lab/locked-release-inputs.json. Pass those inputs as the third argument to verifyScores to check the digest and recompute every grade. Without them the viewer checks the stored results for consistency only.
+Under **Visualizations → Folders & years**, open **Frozen benchmark**. The GitHub CLI and uv release snapshots use an exact, case-sensitive first-line rule. Nineteen bodies have a qualifying URL and one does not. This is a location test, not a discovery or reasoning score. A deterministic search is sufficient. The two model inputs and expected positions were hashed before submission. The archive includes the lock, selected evidence and scores. Full inputs remain local in .lab/locked-release-inputs.json. Pass those inputs as the third argument to verifyScores to check the digest and recompute every grade. Without them the viewer checks the stored results for consistency only.
 
 For a new snapshot in a fresh copy without previous locks or outputs, run `bun release-benchmark.mjs --freeze` to fetch ten releases per repository, then inspect the inputs. Only `bun release-benchmark.mjs --send` sends this snapshot to Savant and may incur costs. New snapshots may cover different releases.
 

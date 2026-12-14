@@ -350,7 +350,7 @@
       #reset {
         border: none;
         color:var(--control-ink);
-        text-decoration: underline;
+        text-decoration: none;
       }
       #sourceName {
         display: block;
@@ -1077,7 +1077,6 @@
           font-weight: 650;
         }
         & :is(.detailDecision, .storyBody) button[aria-pressed=true]::before {content: '✓ '}
-        & .resultViews {border-top: var(--rule); padding-top: var(--gap)}
         & :is(.resultViews, .branches, .findingControls, .reviewStart, .reviewEntry) {
           scroll-margin-block: var(--gap);
         }
@@ -1147,7 +1146,6 @@
           justify-content: flex-start;
           gap: var(--sm);
         }
-        & .resultViews strong {font: var(--heading)}
         & .row:has(> h3), & .firstReview > .row:first-child {justify-content: space-between}
         & :is(.reportRow, .reportTools, .citationRoute) {margin-block: var(--sm)}
         & .reportTools {
@@ -1286,7 +1284,7 @@
         & .reportTabs button:hover {background: var(--accent-wash)}
         & .reportTabs button[aria-selected=true] {
           color: var(--brand);
-          box-shadow: inset 0 -3px var(--brand);
+          background:var(--accent-wash); border-radius:var(--tiny);
           font-weight: 650;
         }
         & .reportTabs + small {display: block; padding: var(--sm); color: var(--warn)}
@@ -1295,19 +1293,17 @@
         & .reportStats {
           display:flex; flex-wrap:wrap; gap:var(--sm) var(--lg); margin-block:0 var(--gap);
         }
-        & .reportStats > div {display:flex; align-items:baseline; gap:0.45rem; flex-wrap:wrap}
+        & .reportStats > div {display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap}
         & .reportStats dt {font: var(--meta); color: var(--muted)}
-        & .reportStats button {min-height:var(--touch); border:0; background:transparent; padding:0; text-decoration:underline; text-underline-offset:0.22em; color:var(--brand)}
-        & .reportStats:has(button) {margin-block:calc(-1 * var(--tiny)) var(--sm)}
         & .reportStats dd {font: var(--heading); font-size: 1.15rem; order:-1; margin:0; font-variant-numeric: tabular-nums}
         & .reportLead {
           display: grid;
           grid-template-columns: repeat(auto-fit,minmax(min(100%,25rem),1fr));
           gap: var(--lg);
-          padding-block: var(--lg);
+          padding-block: var(--gap);
           border-block: var(--rule);
         }
-        & .reportLead h3 {font-size: clamp(1.35rem,2vw,2rem); line-height: 1.35; text-wrap: pretty}
+        & .reportLead h3 {margin:var(--sm) 0 var(--gap); font-size: clamp(1.35rem,2vw,2rem); line-height: 1.35; text-wrap: pretty}
         & .reportLead h4 {margin: 0 0 var(--tiny); font: var(--meta); font-weight:650; color:var(--ink)}
         & .reportLead p {margin: 0 0 var(--gap); line-height: 1.75; color: var(--ink)}
         & .reportLead :last-child {margin-bottom: 0}
@@ -1379,7 +1375,7 @@
         & .ratingGrid [data-level="3"]::before {background:var(--brand)}
         & .findingRail button[aria-pressed=false] :is(.ratingGrid,.claimPreview) {display:none}
         & .findingDetail article {margin:0; min-width:0; padding:0; border:0; background:transparent}
-        & .findingDetail article > h3 {line-height:1.32; text-wrap:pretty}
+        & .findingDetail article > h3 {line-height:1.32; margin-block:var(--tiny) var(--sm)}
         & .findingDetail article > h4 {margin:var(--lg) 0 var(--tiny)}
         & .findingDetail article > :is(h4,h3) + p {margin-top:0}
         & .findingDetail article > .ratingGrid {
@@ -1389,12 +1385,68 @@
         }
         & strong {font:inherit; font-weight:650}
         & .quoteCounts small:not(.warn), & .decisionMarker:not([data-reviewed=true]) {color:var(--muted)}
-        & .detailLinks {gap:var(--gap); margin:0 0 var(--sm)}
-        & .detailLinks button, & .resultViews button {
-          padding:0; background:transparent; color:var(--brand); border:0;
-          text-decoration:underline; text-underline-offset:0.24em; text-decoration-thickness:1px;
+        & a:any-link, & button {text-decoration:none}
+        & .folderCounts {margin-block:var(--gap)}
+        & .folderCounts > div {
+          display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) 3ch;
+          gap:var(--sm); align-items:center; padding-block:var(--tiny);
         }
-        & .detailLinks button:hover, & .resultViews button:hover {color:var(--ink)}
+        & .folderCounts b {text-align:right; font-variant-numeric:tabular-nums}
+        & :is(.crossMap,.folderCounts) h3 {font:var(--heading); margin-block:var(--gap) var(--sm)}
+        & .portfolioPanel > label {display:grid; gap:var(--tiny); margin-block:var(--sm)}
+        & .portfolioPanel input {min-height:var(--touch); padding:var(--tiny) var(--sm); font:var(--font)}
+        & .portfolioPanel section {padding-block:var(--sm); border-top:var(--rule)}
+        & .portfolioPanel section > .choice {margin-block:var(--tiny)}
+        & .detailLinks {gap:var(--tiny); margin:var(--sm) 0}
+        & .detailLinks button, & .reportStats button {
+          padding:var(--tiny) var(--sm); color:var(--control-ink); font:var(--meta);
+        }
+        & .viewTabs {
+          display:flex; flex-wrap:wrap; gap:var(--tiny);
+          margin:0 0 var(--sm); padding-bottom:var(--sm); border-bottom:var(--rule);
+        }
+        & .viewTabs button {
+          text-align:center; justify-content:center; font:var(--meta);
+          padding:var(--tiny) var(--sm); color:var(--muted); border:1px solid transparent;
+          border-radius:var(--tiny); background:transparent; white-space:normal;
+        }
+        & .viewTabs button:hover {color:var(--ink); background:var(--paper)}
+        & .viewTabs button[aria-selected=true] {
+          background:var(--accent-wash); color:var(--ink); border-color:var(--brand)
+        }
+        & .viewTabs ~ [role=tabpanel] {min-width:0;overflow-wrap:anywhere}
+        & .passageViews .viewTabs {border:0;padding:0;gap:var(--tiny)}
+        & .passageViews .viewTabs button {min-height:2rem; padding:0 var(--tiny)}
+        & .passageViews > [role=tabpanel] {white-space:pre-wrap; line-height:1.7}
+        & .crossMap .sourceIndex {
+          grid-template-columns:minmax(0,1fr); gap:0; border-bottom:var(--rule);
+        }
+        & .crossMap .sourceIndex button {
+          grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;
+          gap:var(--gap); align-items:center; border:0; border-top:var(--rule);
+          border-radius:0; background:transparent; padding:var(--sm); text-align:left;
+        }
+        & .sourceIndex button > span {display:grid; gap:var(--tiny);white-space:pre-line}
+        & .sourceIndex button > span + span {font:var(--meta); color:var(--muted)}
+        & .sourceIndex button > span small {color:var(--muted)}
+        & .sourceEdges > span {
+          padding-inline-start: .85rem;
+          border-inline-start: 2px solid var(--muted);
+          position:relative;
+          &::before {content:"";position:absolute;inset-inline-start:0;top:.75em;width:.55rem;border-top:1px solid var(--muted)}
+          & small {display:block}
+          & [data-against] {color:var(--warn)}
+        }
+        & .crossMap .sourceIndex button:is(:hover,[aria-pressed=true]) {
+          background:var(--accent-wash); outline-offset:-2px;
+        }
+        & .crossMap .sourceIndex button[aria-pressed=true] {box-shadow:inset 3px 0 var(--brand);outline:none}
+        & .crossMap .sourceIndex button:focus-visible {outline:var(--selected)}
+        @media(max-width:48rem) {
+          & .crossMap .sourceIndex button {grid-template-columns:1fr;gap:var(--tiny)}
+          & .viewTabs button {flex:1 1 auto;padding-inline:var(--tiny)}
+          & .viewTabs.resultViews {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+        }
         & .sourceEffect {
           display:flex; flex-wrap:wrap; gap:var(--tiny) var(--sm); align-items:baseline;
           padding-block:var(--sm); margin-bottom:var(--tiny); font:var(--meta);
@@ -1445,7 +1497,6 @@
         & .evidenceOnly article > :not(.detailLinks, h3, .evidenceReader, small:first-child, h3 + label) {display:none}
         & .evidenceOnly .readEvidence {display:none}
         & .evidenceReader {min-width:0; margin-block:var(--gap)}
-        & .evidenceReader > .quoteCounts {margin-bottom:var(--sm)}
         & .citationHead {display:grid; gap:0.15rem; margin-bottom:var(--sm); white-space:normal}
         & .citationHead b {font:var(--meta); color:var(--ink); font-weight:600}
         & .citationHead small:last-child {color:var(--muted)}
@@ -1655,8 +1706,6 @@
       .timeline blockquote {margin:var(--gap) 0;padding:var(--sm);border:var(--rule)}
       .timeline blockquote div {font:var(--meta);margin-block:var(--sm)}
       .portfolioPanel :is(input,select),.crossMap {min-width:0;max-width:100%;box-sizing:border-box}
-      .resultViews {margin-block:var(--gap);gap:var(--sm);flex-wrap:wrap}
-      .resultViews button {font:var(--meta);color:var(--control-ink)}
       :is(#results,#savedResults) details {scroll-margin-top:var(--gap)}
       .crossMap > section:empty {display:none}
       .crossMap:has(.findingSources) h3 {padding:var(--sm);background:var(--panel);border:var(--rule);border-radius:var(--rad);margin-bottom:0;overflow-wrap:anywhere}
@@ -1666,8 +1715,14 @@
       .crossMap .findingSources button[data-role=against]::before {border-color:var(--warn)}
       @media(max-width:44rem){.crossMap .findingSources button {grid-template-columns:1fr}}
       #output:has(.reportTabs) > .row:first-child button {padding:var(--tiny) var(--sm); font:var(--meta); border-radius:var(--sm)}
+      body:has(:is(#results,#savedResults) .reportTabs)::before {display:none}
+      :is(#results,#savedResults) :is(button,.choice select,input[type=search],textarea) {border-radius:.45rem}
+      :is(#results,#savedResults) .reportLead p {text-wrap:pretty}
       #output #retentionStats {color:var(--muted); font:var(--meta); margin-block:var(--sm)}
-      #output #retentionStats:empty {margin:0}
+      #output :is(#retentionStats,#exclusions[data-counts]):not(:empty) {
+        display:inline-block; font:var(--meta); margin:var(--tiny) var(--gap) var(--sm) 0;
+      }
+      #output #retentionStats:empty {display:none}
       #output #exclusions:empty {display:none}
       #results:has(> .firstReview) > :not(.firstReview),
       #output:has(#results > .firstReview) > :not(#results,#retentionStats,#exclusions[data-counts]) {display:none}
@@ -2455,6 +2510,21 @@
       .pairDraft p {overflow-wrap:anywhere}
       .crossMap select {max-width:100%;min-width:0}
       .sourceMatrix {max-width:100%;overflow:auto;max-height:45vh;border:var(--rule);border-radius:var(--rad)}
+      .sourceMatrix thead th:not(:first-child) {min-width:7rem;max-width:18rem}
+      .sourceMatrix thead button {white-space:normal;overflow-wrap:anywhere}
+      .sourceMatrix td.for {background:var(--accent-wash)}
+      .sourceMatrix td.against {background:color-mix(in srgb,var(--warn) 12%,transparent)}
+      .sourceMatrix td:is(.for,.against) button {font-size:1.1rem;background:transparent}
+      .matrixLegend {display:none}
+      @media (max-width:44rem) {
+        .matrixLegend {display:grid;gap:.35rem;margin-bottom:var(--sm)}
+        .matrixLegend small {font:var(--meta);color:var(--muted)}
+        .sourceMatrix thead button span {display:none}
+        .sourceMatrix thead th:not(:first-child) {min-width:3rem}
+        .sourceMatrix table :is(th,td) button {padding:.35rem;min-width:2.4rem}
+        .sourceMatrix table th:first-child {min-width:6rem;width:35%;max-width:8rem}
+        .sourceMatrix table :is(th,td):has(button) {padding:2px}
+      }
       .sourceMatrix table {width:100%;border-spacing:0}
       .sourceMatrix :is(th,td) {border-bottom:var(--rule);padding:var(--tiny);text-align:center}
       .sourceMatrix th {background:var(--panel);position:sticky}
@@ -2645,6 +2715,10 @@
       }
       #welcome h1 {font:var(--hero-font);letter-spacing:var(--tight);margin:0}
       #welcome h1 span {display:block}
+      body.landing #welcome .dotWave {opacity:.14}
+      body.landing #welcome h1 {font-size:clamp(1.85rem,5.6vw,4.6rem);line-height:1.1;text-wrap:balance}
+      body.landing:lang(ja) #welcome h1 {line-height:1.3}
+      body.landing #welcome .composer {border-radius:1rem;box-shadow:none}
       :lang(ja) #welcome h1 {font-size:clamp(2rem,5.6vw,5rem);line-height:1.23;letter-spacing:-.035em}
       .heroActions {display:flex;gap:var(--sm);flex-wrap:wrap;align-items:stretch;justify-content:center;
         width:min(100%,52rem);margin-top:var(--gap)}
@@ -3124,7 +3198,7 @@
     </p>
     <div id="welcome" hidden>
       <div class="dotWave" aria-hidden="true"></div>
-      <h1><span>Find connections</span> <span>you didn’t search for.</span></h1>
+      <h1><span>Find connections</span> <span>you didn’t know to search for.</span></h1>
       <p>Let SubQ Savant read across your files and trace each idea back to its sources.</p>
       <div class="composer">
         <div id="draft">
@@ -14603,7 +14677,7 @@
           // During first review, only show counts, never reasons for individual exclusions.
           $('exclusions').toggleAttribute('data-counts', unverified.length > 0)
           if (unverified.length)
-            $('exclusions').textContent = 'Evidence checks · ' + accepted + ' reviewed · ' + unverified.length + ' need review'
+            $('exclusions').textContent = 'Evidence checks · ' + accepted + ' reviewed · ' + unverified.length + (unverified.length === 1 ? ' needs review' : ' need review')
           if (prepared.coverage)
             $('exclusions').textContent = [
               prepared.coverage,
@@ -14893,10 +14967,13 @@
         const selectedFiles = () => library ? selected().map(n=>n.file) : []
         const explore=installArchive($('archiveFlow'),{node,t:localReview,language:()=>$('language').value,graph:evidenceGraph,selection:selectedFiles})
         const links=$('exploreLinks')
-        const examples=Array.from(links.children,link=>[link,link.textContent])
+        const examples=Array.from(document.querySelectorAll("#exploreLinks > a, .extraDemos > a"),link=>[link,link.textContent])
         function localizeLinks(){
           links.setAttribute('aria-label',localReview('Examples','サンプル'))
-          for(const [link,en] of examples) link.textContent=localReview(en,link.dataset.ja)
+          for(const [link,en] of examples) {
+            link.textContent=localReview(en,link.dataset.ja)
+            if(link.dataset.reportSample)link.href=localReview('/sample.html','/sample-ja.html')
+          }
         }
         localizeLinks()
         $('language').addEventListener('change',localizeLinks)

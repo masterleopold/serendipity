@@ -776,6 +776,8 @@ export function installLanguage(reportLanguage) {
     'Possible counterevidence only': '反証の候補のみ',
     'Clear source filters': '資料の条件を解除',
     'All hypotheses': 'すべての仮説',
+    'All cited files': 'すべての引用資料',
+    'Filter by source': '引用資料で絞り込む',
     'With review notes': 'メモあり',
     'Without review notes': 'メモなし',
     'Search your review notes': '検討メモを検索',
@@ -880,7 +882,7 @@ export function installLanguage(reportLanguage) {
     'Choose at least two nonempty .md or .txt files.': '本文のある.mdか.txtのファイルを2件以上選んでください。',
     'Choose a folder with at least one new note.': '新しいノートを含むフォルダを選んでください。',
     'Find connections': '資料をつなぐと、',
-    'you didn’t search for.': '何が見えてくる？',
+    'you didn’t know to search for.': '何が見えてくる？',
     'Let SubQ Savant read across your files and trace each idea back to its sources.': 'SubQ Savantが資料を横断して仮説を立てます。根拠は原文で確認できます。',
     'Ask a question or just add your files': '問いを入力するか、資料を追加してください',
     'Continue to sources': '資料の選択へ',
@@ -1372,7 +1374,7 @@ export function installLanguage(reportLanguage) {
           (restored ? '・復元した引用 ' + restored + '件' : ''),
       )
       .replace(
-        /Evidence checks · (\d+) reviewed · (\d+) need review$/,
+        /Evidence checks · (\d+) reviewed · (\d+) needs? review$/,
         '根拠の確認結果　比較対象 $1件・要確認 $2件',
       )
       .replace(/^Unverified ideas \((\d+)\)$/, '要確認の仮説（$1件）')
@@ -4427,18 +4429,63 @@ export function exploreFindings(
     body.className = 'planText'
     return body
   }
-  function excerpt(value) {
-    const body = sourceText('div', value)
-    if (!value.includes('**')) return body
-    // Preserve the literal passage for verification. Never interpret source HTML.
-    const parts = value.split(/(\*\*[^*\n]+\*\*)/g)
-    if (parts.length === 1) return body
-    body.replaceChildren()
+  let groupId = 0
+  function tabSet(container, label, entries, cls = '') {
+    const id = (root.id || 'report') + '-group-' + ++groupId
+    const strip = el('div', '', 'viewTabs ' + cls)
+    strip.setAttribute('role', 'tablist')
+    strip.setAttribute('aria-label', label)
+    container.append(strip)
+    function select(index, focus = true) {
+      entries.forEach(([, pane], i) => {
+        const active = i === index
+        const tab = strip.children[i]
+        tab.tabIndex = active ? 0 : -1
+        tab.setAttribute('aria-selected', String(active))
+        pane.hidden = !active
+      })
+      if (!container.hidden) entries[index][1].onShow?.()
+      if (focus) strip.children[index].focus()
+    }
+    entries.forEach(([name, pane], i) => {
+      const tab = button(name, () => select(i))
+      tab.id = id + '-tab-' + i
+      pane.id = id + '-pane-' + i
+      pane.tabIndex = 0
+      pane.setAttribute('role', 'tabpanel')
+      pane.setAttribute('aria-labelledby', tab.id)
+      tab.setAttribute('role', 'tab')
+      tab.setAttribute('aria-controls', pane.id)
+      tab.onkeydown = event => {
+        const n = entries.length
+        const next = {ArrowLeft:(i+n-1)%n, ArrowRight:(i+1)%n, Home:0, End:n-1}[event.key]
+        if (typeof next !== 'number') return
+        event.preventDefault()
+        select(next)
+      }
+      strip.append(tab)
+      container.append(pane)
+    })
+    if (container.hidden) container.onShow = () => {
+      container.onShow = null
+      select(0, false)
+    }
+    else select(0, false)
+    return select
+  }
+  function excerpt(value, contextPane) {
+    const body = sourceText('div', '')
+    const row = /^\s*\|.+\|.+\|\s*$/u.test(value) && !value.includes('\\|') && /[^|:\s-]/u.test(value)
+    const readable = row ? value.trim().slice(1,-1).split('|').map(cell => cell.trim()).join('  ·  ') : value
+    const parts = readable.split(/(\*\*[^*\n]+\*\*)/g)
     parts.forEach((part, i) => body.append(i % 2 ? sourceText('b', part.slice(2, -2)) : part))
-    const raw = el('details')
-    raw.append(el('summary', copy('Original text', '原文を表示')), sourceText('div', value))
-    body.append(raw)
-    return body
+    const entries = [[copy('Excerpt','引用'),body]]
+    if (row || parts.length > 1) entries.push([copy('Original','原文'),sourceText('div', value)])
+    if (contextPane) entries.push([copy('Context','前後の文'),contextPane])
+    if (entries.length === 1) return body
+    const wrap = el('div','','passageViews')
+    tabSet(wrap,local('Passage','引用の表示'),entries)
+    return wrap
   }
   function appendSearch(container, support = [], addActions) {
     const input = el('input'),
@@ -6337,11 +6384,12 @@ export function exploreFindings(
       tellStory()
     }
   }
-  const crossMap = el('details', '', 'crossMap')
+  const crossMap = el('div', '', 'crossMap')
   crossMap.hidden = cards.length < 2
   const mapFilter = el('select')
-  mapFilter.setAttribute('aria-label', 'Filter shared sources')
+  mapFilter.setAttribute('aria-label', 'Filter by source')
   for (const [id, label] of [
+    ['collection', 'All cited files'],
     ['all', 'Shared files'],
     ['same', 'Same passage'],
     ['mixed', 'Opposite roles for the same passage'],
@@ -6349,6 +6397,7 @@ export function exploreFindings(
   ])
     mapFilter.add(new Option(label, id))
   const baseFilters = mapFilter.options.length
+  let collectionFilter = mapFilter.value
   const pairMode = el('input')
   pairMode.type = 'checkbox'
   const pairToggle = el('label')
@@ -6358,7 +6407,7 @@ export function exploreFindings(
     const label = el('label')
     const select = el('select')
     select.translate = false
-    label.append(el('span', text), select)
+    label.append(el('span', text), selectField(select))
     pairFields.append(label)
     select.onchange = drawSources
     return select
@@ -6556,11 +6605,12 @@ export function exploreFindings(
       for (const pick of picks) pick.replaceChildren()
       if (mapFilter.options.length > baseFilters) {
         mapFilter.options.length = baseFilters
-        mapFilter.value = 'all'
+        mapFilter.value = collectionFilter
       }
       return visible
     }
     if (!mapFilter.querySelector('[value="either"]')) {
+      collectionFilter = mapFilter.value
       mapFilter.add(
         new Option('All files cited by either hypothesis', 'either'),
       )
@@ -6586,6 +6636,7 @@ export function exploreFindings(
   const mapTools = el('div', '', 'row')
   const mapStats = el('small')
   mapStats.setAttribute('role', 'status')
+  const legend = el('div','','matrixLegend')
   const mapTable = el('div', '', 'sourceMatrix')
   mapTable.tabIndex = 0
   mapTable.setAttribute('role', 'region')
@@ -6630,9 +6681,8 @@ export function exploreFindings(
       'text/csv;charset=utf-8',
     )
   })
-  mapTools.append(mapFilter, mapStats, exportMap)
+  mapTools.append(selectField(mapFilter), mapStats, exportMap)
   crossMap.append(
-    el('summary', 'Discovery Map · Across hypotheses'),
     el(
       'p',
       'Select a file to inspect its quotations. + supports, − opposes. Different roles do not prove a contradiction.',
@@ -6642,6 +6692,7 @@ export function exploreFindings(
     pairToggle,
     editor,
     mapTools,
+    legend,
     mapTable,
     mapDetail,
     el(
@@ -6672,7 +6723,7 @@ export function exploreFindings(
     selectedFile = file.path
     for (const b of mapTable.querySelectorAll('tbody th button'))
       b.setAttribute('aria-pressed', String(b.dataset.path === file.path))
-    mapDetail.replaceChildren(sourceText('h4', file.path))
+    mapDetail.replaceChildren(sourceText('h3', file.path))
     if (file.pairs.length) {
       const pairs = el('details')
       pairs.open = mapFilter.value === 'pair'
@@ -6702,13 +6753,13 @@ export function exploreFindings(
     }
   }
   function drawSources() {
-    if (!crossMap.open) return
+    if (crossMap.hidden) return
     const available = ordered().filter((c) => !filtered || favorites.has(c))
     const visible = pairScope(available)
     showDraft(visible, available)
     mappedFiles = discoverySources(
       visible,
-      ['either', 'unique'].includes(mapFilter.value),
+      ['collection', 'either', 'unique'].includes(mapFilter.value),
     ).filter((f) => displayedPassages(f).length)
     mapStats.replaceChildren(
       el('span', 'Matching files / cited files'),
@@ -6723,6 +6774,7 @@ export function exploreFindings(
     exportMap.disabled = !mappedFiles.length
     mapTable.hidden = !mappedFiles.length
     mapTable.replaceChildren()
+    legend.replaceChildren()
     mapDetail.replaceChildren()
     if (!mappedFiles.length) {
       mapDetail.append(
@@ -6743,7 +6795,10 @@ export function exploreFindings(
     for (const c of visible) {
       const th = el('th')
       th.scope = 'col'
-      const go = button(String(c.index + 1).padStart(2, '0'), () => openCard(c))
+      const number = String(c.index + 1).padStart(2, '0')
+      const go = button(number, () => openCard(c))
+      if (visible.length <= 4) go.append(sourceText('span',' · ' + c.title))
+      if (visible.length <= 4) legend.append(sourceText('small',number + ' · ' + c.title))
       go.title = name(c.index)
       go.setAttribute('aria-label', go.title)
       th.append(go)
@@ -6754,7 +6809,10 @@ export function exploreFindings(
       const tr = body.insertRow()
       const th = el('th')
       th.scope = 'row'
-      const pick = button(file.path, () => inspectSource(file))
+      const pick = button(file.path, () => {
+        inspectSource(file)
+        moveTo(mapDetail)
+      })
       pick.dataset.path = file.path
       pick.translate = false
       th.append(pick)
@@ -6795,7 +6853,7 @@ export function exploreFindings(
       mappedFiles.find((f) => f.path === selectedFile) || mappedFiles[0],
     )
   }
-  crossMap.ontoggle = mapFilter.onchange = drawSources
+  crossMap.onShow = mapFilter.onchange = drawSources
   const planner = el('details', '', 'actionPlanner')
   const queue = el('div')
   const completed = el('small')
@@ -7161,7 +7219,7 @@ export function exploreFindings(
     area.focus({ preventScroll: true })
   }
   function buildTimeline() {
-    const panel = el('details', '', 'timeline')
+    const panel = el('div', '', 'timeline')
     const file = el('input')
     file.type = 'file'
     file.multiple = true
@@ -7256,7 +7314,6 @@ export function exploreFindings(
     const tools = el('div', '', 'row')
     tools.append(choose, file, clear, saveHistory, historyStatus)
     panel.append(
-      el('summary', 'Discovery Timeline'),
       el(
         'p',
         'Choose one or more earlier interactive HTML reports. Add two or more for trends. A citation change does not imply the source itself changed.',
@@ -9180,10 +9237,9 @@ export function exploreFindings(
     return region
   }
   function atlasPanel() {
-    const panel=el('details','','atlasPanel')
-    panel.append(el('summary',copy('Discovery Atlas · across folders and years','発見マップ・フォルダと年代を横断')))
-    panel.ontoggle=()=>{
-      if(!panel.open || panel.children.length>1)return
+    const panel = el('div','','atlasPanel')
+    panel.onShow = () => {
+      if (panel.childElementCount) return
       const folder=path=>path.includes('/')?path.split('/')[0]:'/'
       const notes=context?.notes || []
       const paths=[...new Set(notes.length?notes.map(n=>n.path):cards.flatMap(c=>c.sources))]
@@ -9204,8 +9260,10 @@ export function exploreFindings(
       order.setAttribute('aria-label',local('Review order','確認順'))
       for(const [key,label] of [['span',local('Widest source gap','資料間の距離順')],['distance',local('Least vocabulary overlap','語彙の重複が少ない順')],['duration',local('Widest date range','年代の隔たり順')],['dependency',local('Fewest groups above minimum','裏付けの余裕が少ない順')],['risk',local('Opposing sources first','反証が多い順')],['pilot',local('Revisit shelved ideas first','保留案件の再検討順')]])order.add(new Option(label,key))
       const output=el('div')
-      panel.append(el('p',!notes.length?local('Saved report. Positions reflect the list of cited sources only.','保存レポートの位置は引用された資料の一覧内での順序です。'):paths.length+' '+local('sources in input order. Dates use explicit metadata on current files. The cutoff excludes undated records. This checks citations locally.','資料。入力順に表示します。年代を指定すると、現在の資料に日付の明記があるものだけで引用を確認します。')),order)
-      if(dates.length)panel.append(cutoff)
+      panel.append(el('p',!notes.length?local('Saved report. Positions reflect the list of cited sources only.','保存レポートの位置は引用された資料の一覧内での順序です。'):paths.length+' '+local('sources in input order. Dates use explicit metadata on current files. The cutoff excludes undated records. This checks citations locally.','資料。入力順に表示します。年代を指定すると、現在の資料に日付の明記があるものだけで引用を確認します。')))
+      const controls = reportRow(selectField(order))
+      if (dates.length) controls.append(selectField(cutoff))
+      panel.append(controls)
       panel.append(output)
       function draw(){
         output.replaceChildren()
@@ -9234,11 +9292,16 @@ export function exploreFindings(
         }).sort((a,b)=>b[order.value]-a[order.value]||b.span-a.span)
         const folders=new Map()
         for(const path of paths)if(allowed(path))folders.set(folder(path),(folders.get(folder(path))||0)+1)
-        const groups=el('details')
-        groups.append(el('summary',local('Folders','フォルダ')+' · '+folders.size))
-        groups.ontoggle=()=>{
-          if(groups.open && groups.children.length===1)
-            for(const [name,n] of folders)groups.append(el('p',name+' · '+n))
+        const groups = el('div','','folderCounts')
+        groups.append(el('h3',copy('Folders','フォルダ',' (' + folders.size + ')')))
+        for (const [name,n] of folders) {
+          const item = el('div')
+          const bar = el('meter')
+          bar.max = paths.length
+          bar.value = n
+          bar.setAttribute('aria-label',name)
+          item.append(name === '/' ? el('span',copy('Top level','直下の資料')) : sourceText('span',name),bar,el('b',String(n)))
+          groups.append(item)
         }
         output.append(groups)
         for(const {card,citations,support,against,span,min} of rows){
@@ -9338,7 +9401,7 @@ export function exploreFindings(
               decide(card,assessment.value)
               if(story.open)tellStory()
             }
-            field.append(assessment)
+            field.append(selectField(assessment))
             row.append(reportRow(field,button(copy('Inspect hypothesis','仮説を確認'),()=>openCard(card))))
           }
           output.append(row)
@@ -9350,10 +9413,9 @@ export function exploreFindings(
     return panel
   }
   function portfolioPanel() {
-    const panel = el('details', '', 'portfolioPanel')
-    panel.append(el('summary', copy('Discovery portfolio · team review', '仮説の一覧・チームレビュー')))
-    panel.ontoggle = () => {
-      if (!panel.open || panel.children.length > 1) return
+    const panel = el('div','','portfolioPanel')
+    panel.onShow = () => {
+      if (panel.childElementCount) return
       const rows = discoveryPortfolio(cards)
       const sort = el('select'), list = el('div'), reviewer = el('input')
       const votes = new Map(), mine = new Map()
@@ -9428,7 +9490,7 @@ export function exploreFindings(
             tally()
           }
           tally()
-          item.append(button((i+1) + ' · ' + r.card.title, () => openCard(r.card)), choice, verdict,
+          item.append(button((i+1) + ' · ' + r.card.title, () => openCard(r.card)), selectField(choice), verdict,
             el('p', local('Group ', 'グループ ') + (r.cluster+1) + local(' · supporting groups ', ' · 支持資料群 ') + r.support.size +
               local(' · shared with ', ' · 共通資料あり ') + r.related.length +
               local(' · opposite roles ', ' · 役割が逆 ') + r.conflicts.length))
@@ -9449,37 +9511,36 @@ export function exploreFindings(
         }
       }
       sort.onchange = draw
+      const importVotes = el('label')
+      importVotes.append(el('span',copy('Import votes','判定を読み込む')), file)
       panel.append(el('p',local(
         'Check thin support, opposing evidence and shared sources first. Similar wording suggests clusters. Repeated passages, identifiers or cohort names suggest possible overlap. Groups do not prove independence or contradiction.',
         '支持資料群が2つ未満、反証あり、または同じ根拠の役割が逆の仮説を優先します。似た表現で仮説を分類し、引用や識別子、研究集団名の一致で資料をまとめます。独立性や矛盾は原文で確認してください。')),
-        sort, el('p',copy('Votes stay in this tab. Share the JSON with reviewers of this same report. Importing the same alias replaces its votes.','判定はこのタブにのみ残ります。同じレポートの利用者と判定JSONを交換できます。同名の判定は読み込み時に更新されます。')),
-        reviewer, save, el('p',copy('Import votes','判定を読み込む')), file, feedback, list)
+        selectField(sort), el('p',copy('Votes stay in this tab. Share the JSON with reviewers of this same report. Importing the same alias replaces its votes.','判定はこのタブにのみ残ります。同じレポートの利用者と判定JSONを交換できます。同名の判定は読み込み時に更新されます。')),
+        reportRow(reviewer, save), importVotes, feedback, list)
       draw()
     }
     return panel
   }
   function discoveryPanel() {
-    const panel = el('details', '', 'crossMap')
+    const panel = el('div', '', 'crossMap')
     const { frontier, sets } = evidenceNetwork(cards)
     const single = cards.length === 1 && frontier.length > 0
     const rows = el('div'),
       info = el('section')
-    panel.append(
-      el('summary', cards.length>1 ? copy('Discovery Network · Trace shared sources','仮説ネットワーク・共有資料をたどる') : 'Discovery Graph · Frontier'),
-      el(
-        'p',
-        single ? copy('Select a source to inspect its quotes and how they relate to this finding.','資料を選ぶと、引用と仮説の関係を確認できます。') :
-          'Ranked by number of affected hypotheses. Opposing uses of the same passage need review. A shared source does not establish a shared cause.',
-      ),
-      rows,
-      info,
-    )
+    const shared = frontier.filter(f => f.links.size > 1).length
+    panel.append(el('p', single
+      ? copy('Select a file to read its citations.','資料を選ぶと引用を確認できます。')
+      : shared
+        ? copy(shared + (shared === 1 ? ' file is' : ' files are') + ' cited by multiple hypotheses. Select a file to compare citations.', '複数の仮説が引用する資料は' + shared + '件です。資料を選ぶと引用の違いを確認できます。')
+        : copy('No files are shared across hypotheses. Select a file to read its citations.', '仮説間で共通する引用資料はありません。資料を選ぶと引用を確認できます。')), rows, info)
     const filters = el('select')
-    filters.setAttribute('aria-label', 'Discovery Graph')
-    filters.add(new Option('Discovery Frontier', 'all'))
+    filters.setAttribute('aria-label',local('Filter by hypothesis','仮説で絞り込む'))
+    filters.add(new Option('All hypotheses', 'all'))
     for (const c of cards)
       filters.add(new Option(c.index + 1 + ' · ' + c.title, String(c.index)))
-    if (!single) panel.insertBefore(filters, rows)
+    if (!single) panel.insertBefore(selectField(filters), rows)
+    let traceRoute
     if (cards.length > 1 && frontier.some(f => f.links.size > 1)) {
       panel.classList.add('discoveryNetwork')
       const trail = el('section','','citationTrail')
@@ -9528,11 +9589,11 @@ export function exploreFindings(
         })
         input.selectedIndex = Math.max(0,Math.min(current,runs.length))
         inputLabel.hidden = !runs.length
-        if (panel.open) trace()
+        if (panel.parentElement && !panel.parentElement.hidden && !panel.hidden) trace()
         return i=>{
           input.selectedIndex = i+1
-          panel.open = true
-          trace()
+          activate('visuals',false)
+          selectVisual(0,false)
           input.focus()
           input.scrollIntoView({block:'center'})
         }
@@ -9636,12 +9697,12 @@ export function exploreFindings(
         }
       }
       input.onchange = from.onchange = to.onchange = support.onchange = trace
-      trail.append(el('h4',copy('Trace a connection','仮説のつながりをたどる')),
+      trail.append(el('h3',copy('Trace a connection','仮説のつながりをたどる')),
         el('p',copy('Each step shares a cited file. Remove files to test for alternate paths across the whole report. This changes only the diagram.',
           '同じ資料を引用した仮説をつなぎます。資料を外すと、レポート全体から別の経路を探します。変更はこの図のみに反映されます。')),
         inputLabel,options,role,message,excluded,restore,impact,result)
-      panel.insertBefore(trail,filters)
-      panel.addEventListener('toggle',()=>{ if (panel.open) trace() })
+      panel.append(trail)
+      traceRoute = trace
     }
 
     const text = (tag, value) => {
@@ -9654,7 +9715,7 @@ export function exploreFindings(
         s = sets[i]
       const part = el('section')
       part.append(
-        text('h4', i + 1 + ' · ' + card.title),
+        text('h3', i + 1 + ' · ' + card.title),
         el('strong', s.status, 'accent'),
       )
       part.append(
@@ -9678,6 +9739,7 @@ export function exploreFindings(
         rows.append(text('h3',cards[0].title))
         grid.classList.add('findingSources')
       }
+      if (!single) grid.classList.add('sourceIndex')
       rows.append(grid)
       const subset = all ? frontier : frontier.filter((f) => f.links.has(index))
       for (const f of subset) {
@@ -9685,10 +9747,10 @@ export function exploreFindings(
           for (const b of grid.children)
             b.setAttribute('aria-pressed', String(b === node))
           info.replaceChildren(
-            text('h4', f.path),
+            text('h3', f.path),
             el(
               'p',
-              f.mixed
+              f.links.size === 1 ? copy('Cited in one hypothesis','この資料を引用した仮説は1件です') : f.mixed
                 ? 'Check why this passage changes roles.'
                 : 'Check whether these uses depend on the same assumption.',
             ),
@@ -9728,7 +9790,8 @@ export function exploreFindings(
               ),
             )
           }
-          info.scrollIntoView({ block: 'nearest' })
+          info.prepend(button(copy('Back to files','資料一覧に戻る'), () => moveTo(node)))
+          moveTo(info)
         })
         if (single) {
           const refs = f.links.get(cards[0].index)
@@ -9739,29 +9802,39 @@ export function exploreFindings(
             support && local('Supporting quotes · ','支持する引用 · ')+support,
             against && local('Opposing quotes · ','反証となる引用 · ')+against,
           ].filter(Boolean).join(' / ')))
-        } else node.append(
-          text('b', f.path),
-          text(
-            'span',
-            ' → ' + [...f.links.keys()].map((i) => '#' + (i + 1)).join(' · '),
-          ),
-          el(
-            'small',
-            f.mixed
-              ? 'Opposite roles for the same passage'
-              : f.links.size > 1
-                ? 'Shared source'
-                : 'Single hypothesis',
-          ),
-        )
+        } else {
+          const path = f.path.split('/')
+          const file = el('span')
+          file.append(text('b',path.pop()))
+          if (path.length) file.append(text('small',path.join('/')))
+          const edges = el('span')
+          edges.className = 'sourceEdges'
+          let n = 0
+          for (const [i, refs] of f.links) {
+            const edge = text('span', String(i+1).padStart(2,'0') + ' · ' + cards[i].title)
+            const supporting = refs.filter(r => r.sign === '+').length
+            const opposing = refs.length - supporting
+            n += refs.length
+            const counts = el('small', [
+              supporting && copy('Supporting · ', '支持 · ') + supporting,
+              opposing && copy('Opposing · ', '反証 · ') + opposing,
+            ].filter(Boolean).join(' / '))
+            if (opposing) counts.dataset.against = ''
+            edge.append(counts)
+            edges.append(edge)
+          }
+          node.append(file, edges, el('small', f.mixed
+            ? copy('Opposing uses','引用の役割が逆')
+            : copy(n + (n === 1 ? ' citation' : ' citations'),'引用 ' + n + '件')))
+        }
         grid.append(node)
       }
     }
     filters.onchange = drawGraph
-    panel.ontoggle = () => {
-      if (panel.open && !rows.childElementCount) drawGraph()
+    panel.onShow = () => {
+      if (!rows.childElementCount) drawGraph()
+      traceRoute?.()
     }
-    panel.open = single && frontier.length <= 6
     return panel
   }
   function moveTo(target) {
@@ -9817,18 +9890,6 @@ export function exploreFindings(
   controls.append(el('h3', 'Compare hypotheses'), choice)
   controls.hidden = cards.length === 1
   const atlas = atlasPanel(), network = discoveryPanel(), portfolio = portfolioPanel()
-  const views = el('nav', '', 'row resultViews')
-  if (cards.some(c=>c.citations.length)) {
-    views.setAttribute('aria-label', 'Visualizations')
-    views.append(el('strong',copy('Visualizations','可視化')))
-    for (const [panel,name] of [[network,copy('Evidence graph','根拠グラフ')],[atlas,copy('Source map','資料マップ')],[portfolio,copy('Compare findings','仮説を比較')]]) {
-      views.append(button(name, () => {
-        panel.open = true
-        panel.querySelector('summary').focus({preventScroll:true})
-        panel.scrollIntoView({block:'start'})
-      }))
-    }
-  } else views.hidden = true
   const backToList = (label = 'Browse hypotheses') => button(label, () => {
     activate('findings',false)
     const selected = list.querySelector('[aria-pressed="true"]')
@@ -9857,6 +9918,7 @@ export function exploreFindings(
   let visitedReview = false
   function page(key, en, ja) {
     const pane = el('div', '', 'reportPage')
+    pane.hidden = true
     const tab = button(copy(en, ja), () => activate(key))
     const id = root.id + '-report-' + key
     pane.id = id
@@ -9897,6 +9959,7 @@ export function exploreFindings(
       item.tab.tabIndex = name === key ? 0 : -1
       item.tab.setAttribute('aria-selected', String(name === key))
     }
+    pane.onShow?.()
     if (key === 'review' && !visitedReview) {
       visitedReview = true
       if (!planner.open && !log.open && !context?.priorQueries?.length) story.open = true
@@ -9934,7 +9997,7 @@ export function exploreFindings(
     [copy('Hypotheses in report','掲載仮説'),cards.length],
     [copy('Cited files','引用資料'),cited.size],
     [copy('Citations','引用箇所'),allQuotes.length],
-    ...(pending.length ? [[copy('Need review','要確認'),pending.length,true]] : []),
+    ...(pending.length ? [[copy('Review pending','要確認'),pending.length,true]] : []),
   ]
   for (const [name, value, pendingLink] of stats) {
     const item = el('div')
@@ -10010,7 +10073,13 @@ export function exploreFindings(
   rail.append(controls,searchPanel,list)
   split.append(rail,detail)
   findingsPage.append(split,toolbar,sharedView,paging,matrix,caution)
-  visualsPage.append(views,network,atlas,portfolio,crossMap,buildTimeline())
+  const visualSections = []
+  if (allQuotes.length) {
+    visualSections.push([copy('Cited files','引用資料'),network], [copy('Folders & years','フォルダと年代'),atlas])
+    if (cards.length > 1) visualSections.push([copy('Evidence matrix','根拠の対応表'),crossMap])
+  }
+  visualSections.push([cards.length > 1 ? copy('Compare hypotheses','仮説の比較') : copy('Team review','チームレビュー'),portfolio], [copy('Timeline','時系列'),buildTimeline()])
+  const selectVisual = tabSet(visualsPage,local('Visualizations','可視化'),visualSections,'resultViews')
   reviewPage.append(reviewStart,story,reviewList,planner,log)
   if (context?.notes?.length && allQuotes.length) reviewPage.append(beyondSearch())
   exportPage.append(el('h3',copy('Keep your review','レビューを保存')),saveGroup)
@@ -10335,7 +10404,10 @@ export function exploreFindings(
     const links = reportRow(backToList(copy('List','一覧へ')))
     links.classList.add('detailLinks')
     if (citations.length) {
-      const read = button(copy('Citations','引用'), () => activate('evidence'))
+      const read = button(copy('Citations','引用'), () => {
+        selectEvidence(0,false)
+        activate('evidence')
+      })
       read.className = 'readEvidence'
       links.append(read)
     }
@@ -10965,7 +11037,13 @@ export function exploreFindings(
       fileChoice.focus({ preventScroll: true })
       sourcePanel.scrollIntoView({ block: 'start' })
     })
-    const matching = button('', () => filter(null))
+    const fileStatus = sourceText('small','')
+    function chooseSource(path) {
+      query.value = quoteRole = ''
+      filter(path)
+      selectEvidence(0)
+    }
+    const matching = button('', () => chooseSource(null))
     tree.append(matching)
     syncCitations = () => {
       if (appliedFile === fileChoice.value && appliedRole === roleChoice.value)
@@ -10988,6 +11066,8 @@ export function exploreFindings(
     function filter(path) {
       currentPath = path
       const selectedFile = path ?? appliedFile
+      fileStatus.hidden = !selectedFile
+      fileStatus.textContent = selectedFile || ''
       const total = selectedFile
         ? cards.filter((card) => card.sources.includes(selectedFile)).length
         : 0
@@ -11029,20 +11109,18 @@ export function exploreFindings(
         const citationHead = el('div', '', 'citationHead')
         citationHead.append(el('small',label),location)
         if (parts.length) citationHead.append(sourceText('small',parts.join('/')))
-        box.append(
-          citationHead,
-          excerpt('“' + c.quote + '”'),
-        )
+        box.append(citationHead)
+        const contextPane = context?.notes?.length ? el('div') : null
+        box.append(excerpt(c.quote, contextPane))
         if (c.concept) {
           const interpretation = el('p','','interpretation')
           interpretation.append(el('small',copy('Model interpretation','モデルの解釈')),sourceText('span',c.concept))
           box.append(interpretation)
         }
-        if (context?.notes?.length) {
-          const detail = el('details')
-          detail.append(el('summary',copy('Read surrounding text','引用の前後を読む')))
-          detail.ontoggle = () => {
-            if (!detail.open || detail.childElementCount > 1) return
+        if (contextPane) {
+          contextPane.onShow = () => {
+            const detail = contextPane
+            if (detail.childElementCount) return
             const span = citationContext(context.notes,c)
             if (!span || (!span.before && !span.after)) {
               detail.append(el('p',copy('No unambiguous surrounding text in this input.',
@@ -11056,7 +11134,6 @@ export function exploreFindings(
             detail.append(el('small',copy('Analysis input · may be an excerpt',
               '分析時の入力です。抜粋の場合があります。')),passage)
           }
-          box.append(detail)
         }
         quotes.append(box)
       }
@@ -11079,7 +11156,7 @@ export function exploreFindings(
             ? path
             : path.split('/').pop()
           : 'All citations · ' + citations.length,
-        () => filter(path),
+        () => chooseSource(path),
       )
       b.dataset.path = path
       b.title = path
@@ -11125,8 +11202,9 @@ export function exploreFindings(
         const refs = citations.filter((c) => c.path === path)
         const plus = refs.filter((c) => c.sign === '+').length
         const card = button('', () => {
-          query.value = ''
+          query.value = quoteRole = ''
           filter(path)
+          selectEvidence(0,false)
           focus.replaceChildren()
           for (const c of refs) {
             const q = el(
@@ -11486,18 +11564,19 @@ export function exploreFindings(
       }
       article.append(impact)
     }
-    const confidence=el('details')
-    confidence.append(el('summary',copy('Evidence confidence','根拠の信頼性')))
+    const confidence = el('div')
     const japaneseConditions = conditionLabels(p,citations,true)
     conditionLabels(p,citations,false).forEach((row,i) => confidence.append(el('p',copy(row,japaneseConditions[i]))))
     const evidence = el('div','','evidenceReader')
-    evidence.append(quoteCounts(active),confidence)
-    const bySource = el('details')
-    bySource.append(el('summary',copy('Filter by cited file','引用元ファイルで絞り込む')),tree)
-    evidence.append(bySource,related)
-    if (citations.length > 1) evidence.append(roleBar, reportRow(query, resetQuotes, count))
-    if (!citations.length) evidence.append(el('p',copy('No citations in this hypothesis.','この仮説には引用がありません。')))
-    evidence.append(quotes)
+    const reader = el('div')
+    reader.append(fileStatus,related)
+    if (citations.length > 1) reader.append(roleBar, reportRow(query, resetQuotes, count))
+    if (!citations.length) reader.append(el('p',copy('No citations in this hypothesis.','この仮説には引用がありません。')))
+    reader.append(quotes)
+    const sections = [[copy('Citations','引用',' (' + citations.length + ')'),reader]]
+    if (sources.length) sections.push([copy('Cited files','引用資料',' (' + sources.length + ')'),tree])
+    if (confidence.childElementCount) sections.push([copy('Evidence confidence','根拠の信頼性'),confidence])
+    const selectEvidence = tabSet(evidence,local('Evidence','根拠'),sections)
     article.append(evidence)
     if (
       !p.sourceNote?.startsWith('Partial evidence') &&
@@ -11709,7 +11788,7 @@ export function exploreFindings(
     const panel = root.querySelector('.discoveryNetwork')
     if (panel) {
       activate('visuals',false)
-      panel.open = true
+      selectVisual(0,false)
       requestAnimationFrame(()=>panel.scrollIntoView({block:'start'}))
     }
   }
