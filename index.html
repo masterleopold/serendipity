@@ -1216,6 +1216,18 @@
           & .atlasPanel > div > details[open] {padding-inline: var(--tiny) 0}
         }
       }
+      :is(main#results,#savedResults):has(.reportTabs) {
+        background:var(--panel);
+        padding:clamp(0.5rem,1.6vw,1.5rem);
+        border-radius:var(--rad);
+      }
+      @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)) {
+        :is(main#results,#savedResults):has(.reportTabs) {
+          background:color-mix(in srgb,var(--panel) 94%,transparent);
+          -webkit-backdrop-filter:blur(var(--haze));
+          backdrop-filter:blur(var(--haze));
+        }
+      }
       :is(#results,#savedResults):has(.reportTabs) {
         --tab-offset: 4.5rem;
         & .reportTabs {
@@ -1232,7 +1244,9 @@
           scrollbar-width: thin;
         }
         & .reportTabs button {
-          flex: 1 0 auto;
+          flex: 1 1 0;
+          text-align: center;
+          justify-content: center;
           border: 0;
           border-radius: 0;
           background: transparent;
@@ -1251,29 +1265,26 @@
         & .reportPage {min-width: 0; padding-block: var(--gap)}
         & .reportPage :is(details,button,textarea,summary,.findingDetail,.findingControls,.comparison,.row) {scroll-margin-block-start: var(--tab-offset)}
         & .reportStats {
-          display: grid;
-          grid-template-columns: repeat(auto-fit,minmax(min(100%,8rem),1fr));
-          gap: var(--sm);
-          margin: 0 0 var(--gap);
+          display:flex; flex-wrap:wrap; gap:var(--sm) var(--lg); margin-block:0 var(--gap);
         }
-        & .reportStats > div {padding-inline: var(--sm); border-inline-start: var(--rule)}
+        & .reportStats > div {display:flex; align-items:baseline; gap:0.45rem; flex-wrap:wrap}
         & .reportStats dt {font: var(--meta); color: var(--muted)}
-        & .reportStats dd {font: var(--heading); font-size: 1.85rem; margin: var(--tiny) 0 0; font-variant-numeric: tabular-nums}
+        & .reportStats button {min-height:var(--touch); border:0; background:transparent; padding:0; text-decoration:underline; text-underline-offset:0.22em; color:var(--brand)}
+        & .reportStats:has(button) {margin-block:calc(-1 * var(--tiny)) var(--sm)}
+        & .reportStats dd {font: var(--heading); font-size: 1.15rem; order:-1; margin:0; font-variant-numeric: tabular-nums}
         & .reportLead {
           display: grid;
           grid-template-columns: repeat(auto-fit,minmax(min(100%,25rem),1fr));
           gap: var(--lg);
-          padding: clamp(1rem,2.5vw,2rem);
-          background: var(--paper);
-          border: var(--rule);
-          border-radius: var(--rad);
+          padding-block: var(--lg);
+          border-block: var(--rule);
         }
         & .reportLead h3 {font-size: clamp(1.35rem,2vw,2rem); line-height: 1.35; text-wrap: pretty}
-        & .reportLead h4 {margin: 0 0 var(--tiny); font: var(--meta); color: var(--brand)}
+        & .reportLead h4 {margin: 0 0 var(--tiny); font: var(--meta); font-weight:650; color:var(--ink)}
         & .reportLead p {margin: 0 0 var(--gap); line-height: 1.75; color: var(--ink)}
         & .reportLead :last-child {margin-bottom: 0}
         & .reportLead p + small {color: var(--muted)}
-        & .reportLead .quoteCounts {margin-block: var(--gap)}
+        & .reportLead .reportRow {margin-top:var(--gap)}
         & .reportLead p, & .findingDetail article > p, & .storyBody details > p {white-space: pre-line}
         & .findingDetail article > p {line-height: 1.75}
         & .reportPage > .reviewStart {margin-block: 0 var(--sm)}
@@ -1283,7 +1294,6 @@
         & .evidenceReader blockquote.warn .citationHead > small:first-child {color: var(--warn)}
         & .evidenceReader blockquote {white-space: normal}
         & .evidenceReader blockquote > div:not(.citationHead) {white-space: pre-wrap}
-        & .findingDetail .mobileRatings {display:none}
         & button.reportPrimary {color: var(--on-key); background: var(--key)}
         & .findingDirectory {margin-block: var(--lg)}
         & .findingDirectory > button {
@@ -1340,12 +1350,71 @@
         & .ratingGrid [data-level="2"]::before {box-shadow:inset 1.1rem 0 var(--brand)}
         & .ratingGrid [data-level="3"]::before {background:var(--brand)}
         & .findingRail button[aria-pressed=false] :is(.ratingGrid,.claimPreview) {display:none}
-        & .findingDetail article {margin:0; min-width:0; padding:var(--gap)}
+        & .findingDetail article {margin:0; min-width:0; padding:0; border:0; background:transparent}
+        & .findingDetail article > h3 {line-height:1.32; text-wrap:pretty}
+        & .findingDetail article > h4 {margin:var(--lg) 0 var(--tiny)}
+        & .findingDetail article > :is(h4,h3) + p {margin-top:0}
+        & .findingDetail article > .ratingGrid {
+          grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));
+          gap:var(--tiny) var(--lg); padding-block:var(--sm); border-block:var(--rule);
+          margin-block:var(--gap); font:var(--meta); color:var(--muted);
+        }
+        & strong {font:inherit; font-weight:650}
+        & .quoteCounts small:not(.warn), & .decisionMarker:not([data-reviewed=true]) {color:var(--muted)}
+        & .detailLinks {gap:var(--gap); margin:0 0 var(--sm)}
+        & .detailLinks button, & .resultViews button {
+          padding:0; background:transparent; color:var(--brand); border:0;
+          text-decoration:underline; text-underline-offset:0.24em; text-decoration-thickness:1px;
+        }
+        & .detailLinks button:hover, & .resultViews button:hover {color:var(--ink)}
+        & .sourceEffect {
+          display:flex; flex-wrap:wrap; gap:var(--tiny) var(--sm); align-items:baseline;
+          padding-block:var(--sm); margin-bottom:var(--tiny); font:var(--meta);
+        }
+        & .sourceEffect small {color:var(--muted)}
+        & .sourceRemoval > .choice, & .sourceRemoval details .choice {margin-block:var(--sm)}
+        & .sourceRemoval .reportRow {gap:var(--sm)}
+        & .sourceLinks {border:none; margin:0; padding:0}
+        & .sourceBranch h4::before {display:none}
+        & .sourceBranch .evidenceMap {grid-template-columns:minmax(0,1fr); gap:0}
+        & .sourceBranch .evidenceMap > button[data-role] {
+          grid-template-rows:auto; grid-template-columns:minmax(0,1fr) auto;
+          align-content:start; align-items:start; gap:0.25rem var(--sm);
+          background:transparent; border:0; border-top:var(--rule); border-radius:0;
+          padding:var(--sm); text-align:start;
+        }
+        & .sourceBranch button > :not(:last-child) {grid-column:1}
+        & .sourceBranch button > small:last-child {grid-column:2; grid-row:1 / span 2; white-space:nowrap}
+        & .sourceBranch button > small:first-child, & .sourceBranch button > span {color:var(--muted); font:var(--meta)}
+        & .sourceBranch button > :empty {display:none}
+        & .sourceBranch button[data-role]:is(:hover,[aria-pressed=true]) {background:var(--accent-wash)}
+        & .reviewPreview {margin-block:var(--gap); overflow-wrap:anywhere}
+        & .reviewPreview dt {font:var(--meta); color:var(--muted); margin-top:var(--sm)}
+        & .reviewPreview dd, & .reviewPreview li {white-space:pre-wrap; line-height:1.65; margin:var(--tiny) 0 var(--sm)}
+        & .reviewPreview ol {padding-inline-start:1.6rem}
+        & .reviewPreview pre {font:0.85rem/1.6 monospace}
+        @media(min-width:55.01rem) {
+          & .findingDetail article > h3 + label, & .detailLinks button:first-child {display:none}
+          & .findingSplit {grid-template-columns:minmax(17rem,28%) minmax(0,1fr);gap:var(--lg)}
+          & .findingSplit:has(.findingDetail[hidden]) {grid-template-columns:minmax(0,1fr)}
+          & .findingRail .candidate {border:0; border-inline-start:3px solid transparent; border-radius:0; background:transparent}
+          & .findingRail .candidate:has([aria-pressed=true]) {background:var(--accent-wash); border-color:var(--brand)}
+          & .findingRail .candidate button {border:0; border-radius:0; background:transparent; padding-bottom:var(--tiny)}
+          & .findingRail .candidate button:hover {background:var(--accent-wash)}
+          & .findingRail .candidate label {padding:0 var(--sm) var(--tiny); min-height:2.25rem; margin:0}
+          & .findingRail .decisionMarker {border:0; padding:0; margin:0}
+          & .findingRail .comparison {gap:var(--sm)}
+        }
         & .findingDetail article > :first-child {margin-top:0}
+        & .findingDetail article > .additionalChecks {margin-block:var(--gap)}
+        & .findingDetail article > .additionalChecks[open] {padding-inline-start:var(--sm);border-inline-start:var(--rule)}
+        & .findingDetail .sourceLinks + div blockquote {color:var(--ink)}
+        & .findingDetail article > h3, & .reportLead h3 {text-wrap:balance}
+        & .reportPage .evidenceMap:empty {display:none}
         & .findingSplit:has(.findingDetail[hidden]) {grid-template-columns:minmax(0,1fr)}
         & .findingSplit:has(.findingDetail[hidden]) .findingRail {position:static; max-height:none}
         & .findingSplit:has(.findingDetail[hidden]) .comparison {grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
-        & .evidenceOnly article > :not(.detailLinks, h3, .evidenceReader, .detailLinks + small, h3 + label) {display:none}
+        & .evidenceOnly article > :not(.detailLinks, h3, .evidenceReader, small:first-child, h3 + label) {display:none}
         & .evidenceOnly .readEvidence {display:none}
         & .evidenceReader {min-width:0; margin-block:var(--gap)}
         & .evidenceReader > .quoteCounts {margin-bottom:var(--sm)}
@@ -1367,7 +1436,6 @@
           & .findingRail .comparison button :is(.ratingGrid,.claimPreview) {display:none}
           & .reportTabs {gap:0}
           & .reportTabs button {padding-inline:0.35rem; font-size:0.8125rem}
-          & .findingDetail .mobileRatings {display:grid; margin-block:var(--sm)}
           & .reportStats {margin-top:0}
           & .findingRail .comparison button {gap:0.2rem}
           & .findingRail .comparison .decisionMarker {margin-top:0}
@@ -1380,11 +1448,20 @@
           & .reportLead {gap:var(--gap)}
           & .findingDirectory > button {grid-template-columns:auto minmax(0,1fr); padding-inline:var(--tiny)}
           & .findingDirectory .quoteCounts {grid-column:2}
-          & .findingDetail article {padding:var(--sm)}
-          & .reportStats {grid-template-columns:repeat(auto-fit,minmax(min(100%,5.25rem),1fr)); gap:var(--tiny)}
-          & .reportStats > div {padding-inline:var(--tiny)}
+          & .reportStats {gap:var(--tiny) var(--sm)}
           & .reportStats dt {font-size:0.8125rem}
-          & .reportStats dd {font-size:1.45rem}
+          & .reportStats dd {font-size:1rem}
+        }
+        @media (max-width: 31rem) {
+          --tab-offset: 7rem;
+          & .reportTabs {display:grid; grid-template-columns:repeat(3,minmax(0,1fr))}
+          & .reportTabs button {
+            min-width:0;
+            min-height:2.75rem;
+            padding:var(--tiny) 0.125rem;
+            white-space:normal;
+            overflow-wrap:anywhere;
+          }
         }
       }
       @media (min-width: 44rem) {
@@ -1560,6 +1637,10 @@
       .crossMap .findingSources button::before {content:"";position:absolute;top:50%;right:100%;width:calc(var(--gap) + 2px);border-top:2px solid var(--brand)}
       .crossMap .findingSources button[data-role=against]::before {border-color:var(--warn)}
       @media(max-width:44rem){.crossMap .findingSources button {grid-template-columns:1fr}}
+      #output:has(.reportTabs) > .row:first-child button {padding:var(--tiny) var(--sm); font:var(--meta); border-radius:var(--sm)}
+      #output #runBreakdown {border:0; padding-block:var(--tiny); margin:0}
+      #output #runBreakdown summary {color:var(--muted)}
+      #output #exclusions:empty {display:none}
       #results:has(> .firstReview) > :not(.firstReview),
       #output:has(#results > .firstReview) > :not(#results) {display:none}
       .firstReview {display:grid;gap:var(--sm);overflow-wrap:anywhere}
@@ -3569,7 +3650,10 @@
           <button id="interactive">Download interactive HTML</button>
         </div>
       </div>
-      <p id="retentionStats" role="status" hidden></p>
+      <details id="runBreakdown" hidden>
+        <summary>Evidence check details</summary>
+        <p id="retentionStats"></p>
+      </details>
       <p id="exclusions" class="warn" role="status"></p>
       <div id="results"></div>
       <details id="parallax" hidden>
@@ -14038,22 +14122,39 @@
         const box=document.createElement('details')
         const joint=kind==='joint'
         box.className=feedback?'feedback':'evolution'
-        const preview=node('pre',JSON.stringify(pair,null,2))
-        preview.translate=false
+        const preview=node('div','')
+        preview.className='reviewPreview'
+        for (const item of Array.isArray(pair) ? pair : [pair]) {
+          const fields=node('dl','')
+          for (const [key,label] of [['claim','Hypothesis'],['rating','Evidence rating'],['observation','Your observation'],['confirm','Confirmation criteria'],['reject','Rejection criteria']]) {
+            if (item[key] == null) continue
+            const value=node('dd',item[key])
+            value.translate=false
+            fields.append(node('dt',label),value)
+          }
+          preview.append(fields)
+          const passages=item.quotes || item.excerpts || []
+          if (passages.length) {
+            const list=node('ol','')
+            list.translate=false
+            for (const passage of passages) {
+              list.append(node('li',typeof passage==='string' ? passage : passage.role+' '+passage.quote))
+            }
+            preview.append(node('h4','Quoted passages'),list)
+          }
+        }
+        const raw=node('details','')
+        const json=node('pre',JSON.stringify(pair,null,2))
+        json.translate=false
+        raw.append(node('summary','View request as JSON'),json)
+        preview.append(raw)
         const send=node('button','Review cost and send')
         const output=document.createElement('div')
         output.setAttribute('role','status')
         box.append(node('summary',feedback?'Review feedback request':'Ask SubQ about these changes'),node('p',feedback?'Only the claim, your observation and saved quotations below are sent. Check for sensitive text.':'Review the two claims, ratings and quotations below. File paths, review notes and drafts are omitted. Full HTML keeps the review. Matches require your confirmation.'),preview,send,output)
         if(kind==='meaning'||joint){
-          const ja=$('language').value==='ja'
-          send.textContent=ja?'費用を確認して送信':'Review cost and send'
-          box.querySelector('summary').textContent=ja?'引用の意味を再検証':'Verify citation meaning'
-          box.querySelector('p').textContent=ja?'仮説、確認条件、反証条件、引用文を別のリクエストでSavantに送信します。元の判定は含みません。':'A separate Savant call receives the claim, both criteria and quotations below without their original ratings.'
-        }
-        if(joint){
-          const ja=$('language').value==='ja'
-          box.querySelector('summary').textContent=ja?'今回の送信内容を確認':'Preview this review'
-          box.querySelector('p').textContent=ja?'仮説、判定条件、以下の引用だけを送信します。過去の判定は含めません。':'Only the claim, criteria and quotations below are sent. Earlier verdicts are withheld.'
+          box.querySelector('summary').textContent=joint?'Preview this review':'Verify citation meaning'
+          box.querySelector('p').textContent='Savant receives only the hypothesis, criteria and quotations below. Previous ratings are excluded.'
         }
         send.onclick=async()=>{
           const language=$('language').value
@@ -14471,7 +14572,8 @@
           const evaluated = accepted + (data.rejected?.length || unverified.length)
           const restored = (data.profiles || []).reduce((n,p)=>n+(p.recoveredQuotes || 0),0)
           const partial = (data.profiles || []).filter(p=>p.sourceNote?.startsWith('Partial evidence')).length
-          $('retentionStats').hidden = !evaluated || demo
+          $('runBreakdown').hidden = !evaluated || demo
+          $('runBreakdown').open = false
           $('retentionStats').textContent = 'Included ' + accepted + ' / ' + evaluated + ' · ' + Math.round(100*accepted/(evaluated||1)) + '% · Partial evidence ' + partial + ' · Recovered quotations ' + restored
           if (unverified.length)
             $('exclusions').textContent = 'Evidence checks · ' + accepted + ' reviewed · ' + unverified.length + ' need review'
@@ -14489,6 +14591,7 @@
           ]
             .filter(Boolean)
             .join(' · ')
+          if (unverified.length && accepted) $('exclusions').textContent = prepared.coverage || ''
           $('interactive').onclick = async () => {
             const view = currentView
             const included = view.pendingForExport()
