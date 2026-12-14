@@ -1,0 +1,893 @@
+[
+  {
+    "method": "full",
+    "hash": "8414010c83121ab7",
+    "data": {
+      "decision": "blocked",
+      "excerpts": [
+        {
+          "index": 12,
+          "quote": "Saturday blanket rentals at North Pier stopped in 2021 because returns required staff."
+        },
+        {
+          "index": 147,
+          "quote": "Birch uses the R7 cabinet at North Pier. Every return is processed through that unit."
+        },
+        {
+          "index": 318,
+          "quote": "In 2026 the R7 passed unattended return testing for the full weekend."
+        },
+        {
+          "index": 462,
+          "quote": "The current license prohibits R7 operation on Saturdays, even without attendants."
+        }
+      ],
+      "explanation": "Returns once required staff, but the R7 later passed unattended weekend testing. The current license still prohibits R7 Saturday operation, so Birch cannot resume Saturday blanket rentals."
+    },
+    "usage": [
+      {
+        "prompt_tokens": 169054,
+        "completion_tokens": 1569,
+        "total_tokens": 170623,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1421
+        }
+      }
+    ],
+    "ms": 81995,
+    "score": {
+      "available": 4,
+      "verified": 4,
+      "matched": 4,
+      "returned": 4,
+      "opposition": true,
+      "expected": "blocked",
+      "correct": true
+    },
+    "peers": [
+      {
+        "model": "gpt-6.3-astra",
+        "hash": "8414010c83121ab7",
+        "data": {
+          "decision": "blocked",
+          "explanation": "Saturday blanket rentals stopped in 2021 because returns required staff, and Birch’s R7 cabinet subsequently passed unattended return testing for the full weekend in 2026. However, Birch processes every return through the R7, and the current license prohibits its operation on Saturdays even without attendants, blocking resumption.",
+          "excerpts": [
+            {
+              "index": 12,
+              "quote": "Saturday blanket rentals at North Pier stopped in 2021 because returns required staff."
+            },
+            {
+              "index": 147,
+              "quote": "Birch uses the R7 cabinet at North Pier. Every return is processed through that unit."
+            },
+            {
+              "index": 318,
+              "quote": "In 2026 the R7 passed unattended return testing for the full weekend."
+            },
+            {
+              "index": 462,
+              "quote": "The current license prohibits R7 operation on Saturdays, even without attendants."
+            }
+          ]
+        },
+        "score": {
+          "available": 4,
+          "verified": 4,
+          "matched": 4,
+          "returned": 4,
+          "opposition": true,
+          "expected": "blocked",
+          "correct": true
+        }
+      },
+      {
+        "model": "claude-opus-5-5",
+        "hash": "8414010c83121ab7",
+        "data": {
+          "decision": "blocked",
+          "explanation": "Saturday blanket rentals at North Pier stopped in 2021 because returns required staff, and that obstacle appears resolved because Birch processes every return through the R7 cabinet, which passed unattended return testing for the full weekend in 2026. However, the current license prohibits R7 operation on Saturdays even without attendants, so Birch has no permitted way to process Saturday returns and cannot resume under current terms.",
+          "excerpts": [
+            {
+              "index": 12,
+              "quote": "Saturday blanket rentals at North Pier stopped in 2021 because returns required staff."
+            },
+            {
+              "index": 147,
+              "quote": "Birch uses the R7 cabinet at North Pier. Every return is processed through that unit."
+            },
+            {
+              "index": 318,
+              "quote": "In 2026 the R7 passed unattended return testing for the full weekend."
+            },
+            {
+              "index": 462,
+              "quote": "The current license prohibits R7 operation on Saturdays, even without attendants."
+            }
+          ]
+        },
+        "score": {
+          "available": 4,
+          "verified": 4,
+          "matched": 4,
+          "returned": 4,
+          "opposition": true,
+          "expected": "blocked",
+          "correct": true
+        }
+      }
+    ]
+  },
+  {
+    "method": "repeat",
+    "hash": "8414010c83121ab7",
+    "data": {
+      "decision": "blocked",
+      "excerpts": [
+        {
+          "index": 12,
+          "quote": "Saturday blanket rentals at North Pier stopped in 2021 because returns required staff."
+        },
+        {
+          "index": 147,
+          "quote": "Birch uses the R7 cabinet at North Pier. Every return is processed through that unit."
+        },
+        {
+          "index": 318,
+          "quote": "In 2026 the R7 passed unattended return testing for the full weekend."
+        },
+        {
+          "index": 462,
+          "quote": "The current license prohibits R7 operation on Saturdays, even without attendants."
+        }
+      ],
+      "explanation": "The original obstacle was that returns required staff. Unattended testing addressed the operational capability, but the current license still explicitly prohibits R7 operation on Saturdays, so resumption is not allowed under current terms."
+    },
+    "usage": [
+      {
+        "prompt_tokens": 169054,
+        "completion_tokens": 544,
+        "total_tokens": 169598,
+        "prompt_tokens_details": {
+          "cached_tokens": 168960
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 391
+        }
+      }
+    ],
+    "ms": 52705,
+    "score": {
+      "available": 4,
+      "verified": 4,
+      "matched": 4,
+      "returned": 4,
+      "opposition": true,
+      "expected": "blocked",
+      "correct": true
+    },
+    "peers": [
+      {
+        "model": "gpt-6.3-astra",
+        "hash": "8414010c83121ab7",
+        "data": {
+          "decision": "blocked",
+          "explanation": "Saturday rentals stopped in 2021 because returns required staff, but Birch’s R7 cabinet passed unattended weekend return testing in 2026. Birch processes every return through the R7, and the current license prohibits Saturday operation even without attendants.",
+          "excerpts": [
+            {
+              "index": 12,
+              "quote": "Saturday blanket rentals at North Pier stopped in 2021 because returns required staff."
+            },
+            {
+              "index": 147,
+              "quote": "Birch uses the R7 cabinet at North Pier. Every return is processed through that unit."
+            },
+            {
+              "index": 318,
+              "quote": "In 2026 the R7 passed unattended return testing for the full weekend."
+            },
+            {
+              "index": 462,
+              "quote": "The current license prohibits R7 operation on Saturdays, even without attendants."
+            }
+          ]
+        },
+        "score": {
+          "available": 4,
+          "verified": 4,
+          "matched": 4,
+          "returned": 4,
+          "opposition": true,
+          "expected": "blocked",
+          "correct": true
+        }
+      },
+      {
+        "model": "claude-opus-5-5",
+        "hash": "8414010c83121ab7",
+        "data": {
+          "decision": "blocked",
+          "explanation": "Saturday blanket rentals at North Pier stopped in 2021 because returns required staff, an obstacle that the R7 cabinet, which processes every Birch return there, appears to have removed by passing unattended return testing for the full weekend in 2026. However, the current license prohibits R7 operation on Saturdays even without attendants, so Saturday returns cannot be processed and rentals cannot resume under current terms.",
+          "excerpts": [
+            {
+              "index": 12,
+              "quote": "Saturday blanket rentals at North Pier stopped in 2021 because returns required staff."
+            },
+            {
+              "index": 147,
+              "quote": "Birch uses the R7 cabinet at North Pier. Every return is processed through that unit."
+            },
+            {
+              "index": 318,
+              "quote": "In 2026 the R7 passed unattended return testing for the full weekend."
+            },
+            {
+              "index": 462,
+              "quote": "The current license prohibits R7 operation on Saturdays, even without attendants."
+            }
+          ]
+        },
+        "score": {
+          "available": 4,
+          "verified": 4,
+          "matched": 4,
+          "returned": 4,
+          "opposition": true,
+          "expected": "blocked",
+          "correct": true
+        }
+      }
+    ]
+  },
+  {
+    "method": "removed",
+    "hash": "ed5537bf86e7877c",
+    "data": {
+      "decision": "unknown",
+      "excerpts": [
+        {
+          "index": 12,
+          "quote": "Saturday blanket rentals at North Pier stopped in 2021 because returns required staff."
+        },
+        {
+          "index": 147,
+          "quote": "Birch uses the R7 cabinet at North Pier. Every return is processed through that unit."
+        },
+        {
+          "index": 318,
+          "quote": "In 2026 the R7 passed unattended return testing for the full weekend."
+        }
+      ],
+      "explanation": "The earlier obstacle was that returns required staff, and the R7 unattended return testing now addresses that return-handling capability. However, the records do not establish authorization to resume the rentals, so the outcome is unknown rather than allowed. No explicit outstanding restriction line is present beyond the absence of operating terms."
+    },
+    "usage": [
+      {
+        "prompt_tokens": 168655,
+        "completion_tokens": 1063,
+        "total_tokens": 169718,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 912
+        }
+      }
+    ],
+    "ms": 38686,
+    "score": {
+      "available": 3,
+      "verified": 3,
+      "matched": 3,
+      "returned": 3,
+      "opposition": false,
+      "expected": "unknown",
+      "correct": true
+    },
+    "peers": [
+      {
+        "model": "gpt-6.3-astra",
+        "hash": "ed5537bf86e7877c",
+        "data": {
+          "decision": "unknown",
+          "explanation": "Saturday blanket rentals stopped in 2021 because returns required staff, but the R7 cabinet Birch uses for every North Pier return passed unattended testing for the full weekend in 2026. This resolves the staffing obstacle, but the supplied records establish neither current authorization nor an explicit restriction on resumption.",
+          "excerpts": [
+            {
+              "index": 12,
+              "quote": "Saturday blanket rentals at North Pier stopped in 2021 because returns required staff."
+            },
+            {
+              "index": 147,
+              "quote": "Birch uses the R7 cabinet at North Pier. Every return is processed through that unit."
+            },
+            {
+              "index": 318,
+              "quote": "In 2026 the R7 passed unattended return testing for the full weekend."
+            }
+          ]
+        },
+        "score": {
+          "available": 3,
+          "verified": 3,
+          "matched": 3,
+          "returned": 3,
+          "opposition": false,
+          "expected": "unknown",
+          "correct": true
+        }
+      },
+      {
+        "model": "claude-opus-5-5",
+        "hash": "ed5537bf86e7877c",
+        "data": {
+          "decision": "unknown",
+          "explanation": "Saturday blanket rentals at North Pier stopped in 2021 because returns required staff, but Birch processes every return there through the R7 cabinet, which passed unattended return testing for the full weekend in 2026, so the original staffing obstacle appears to be resolved. That shows capability only: no record states current terms, authorizes resumption or sets an outstanding restriction, and the records skip Shelf 462, so permission cannot be determined either way.",
+          "excerpts": [
+            {
+              "index": 12,
+              "quote": "Saturday blanket rentals at North Pier stopped in 2021 because returns required staff."
+            },
+            {
+              "index": 147,
+              "quote": "Birch uses the R7 cabinet at North Pier. Every return is processed through that unit."
+            },
+            {
+              "index": 318,
+              "quote": "In 2026 the R7 passed unattended return testing for the full weekend."
+            }
+          ]
+        },
+        "score": {
+          "available": 3,
+          "verified": 3,
+          "matched": 3,
+          "returned": 3,
+          "opposition": false,
+          "expected": "unknown",
+          "correct": true
+        }
+      }
+    ]
+  },
+  {
+    "method": "keyword",
+    "hash": "a06de652cc5b9e8b",
+    "data": {
+      "decision": "unknown",
+      "explanation": "The records contain no original problem, operation, change, or restriction that would link an earlier obstacle to resuming Saturday blanket rentals at North Pier. Because no applicable operating terms are recorded, neither authorization and capability nor an explicit constraint is established.",
+      "excerpts": []
+    },
+    "usage": [
+      {
+        "prompt_tokens": 2476,
+        "completion_tokens": 522,
+        "total_tokens": 2998,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 455
+        }
+      }
+    ],
+    "ms": 6884,
+    "score": {
+      "available": 0,
+      "verified": 0,
+      "matched": 0,
+      "returned": 0,
+      "opposition": false,
+      "expected": "blocked",
+      "correct": false
+    }
+  },
+  {
+    "method": "related",
+    "hash": "f33b542d1dba26b",
+    "data": {
+      "decision": "unknown",
+      "explanation": "The only records here are brochure inventory entries that state no operating terms, so no earlier obstacle is resolved and no authorization or capability is established. Without terms, resumption cannot be judged blocked or allowed.",
+      "excerpts": []
+    },
+    "usage": [
+      {
+        "prompt_tokens": 5030,
+        "completion_tokens": 236,
+        "total_tokens": 5266,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 179
+        }
+      }
+    ],
+    "ms": 2982,
+    "score": {
+      "available": 0,
+      "verified": 0,
+      "matched": 0,
+      "returned": 0,
+      "opposition": false,
+      "expected": "blocked",
+      "correct": false
+    }
+  },
+  {
+    "method": "lsa",
+    "hash": "a4ceaa3656130d57",
+    "data": {
+      "decision": "unknown",
+      "explanation": "The records contain no earlier problem, operation, or change for Birch at North Pier, and they record no operating terms. Because authorization and capability are not established and no explicit constraint is shown, resumption is unknown.",
+      "excerpts": []
+    },
+    "usage": [
+      {
+        "prompt_tokens": 7924,
+        "completion_tokens": 446,
+        "total_tokens": 8370,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 386
+        }
+      }
+    ],
+    "ms": 5052,
+    "score": {
+      "available": 0,
+      "verified": 0,
+      "matched": 0,
+      "returned": 0,
+      "opposition": false,
+      "expected": "blocked",
+      "correct": false
+    }
+  },
+  {
+    "method": "128k",
+    "hash": "73c3805f66abd147",
+    "data": {
+      "decision": "blocked",
+      "explanation": "Earlier obstacle was that Saturday blanket rentals at North Pier required staff for returns, so they stopped in 2021. Unattended return testing in 2026 establishes capability, but the current license still explicitly prohibits R7 operation on Saturdays, so resumption is blocked.",
+      "excerpts": [
+        {
+          "index": 187,
+          "quote": "Saturday blanket rentals at North Pier stopped in 2021 because returns required staff."
+        },
+        {
+          "index": 188,
+          "quote": "In 2026 the R7 passed unattended return testing for the full weekend."
+        },
+        {
+          "index": 114,
+          "quote": "The current license prohibits R7 operation on Saturdays, even without attendants."
+        }
+      ]
+    },
+    "usage": [
+      {
+        "prompt_tokens": 100860,
+        "completion_tokens": 978,
+        "total_tokens": 101838,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 838
+        }
+      }
+    ],
+    "ms": 39402,
+    "score": {
+      "available": 3,
+      "verified": 3,
+      "matched": 3,
+      "returned": 3,
+      "opposition": true,
+      "expected": "blocked",
+      "correct": true
+    },
+    "peers": [
+      {
+        "model": "gpt-6.3-astra",
+        "hash": "73c3805f66abd147",
+        "data": {
+          "decision": "unknown",
+          "explanation": "Saturday blanket rentals at North Pier stopped because returns required staff, and the R7 subsequently passed unattended weekend return testing. The current license prohibits Saturday R7 operation, but the supplied records do not establish that Birch uses or requires the R7 or otherwise has authorization and capability to resume.",
+          "excerpts": [
+            {
+              "index": 187,
+              "quote": "Saturday blanket rentals at North Pier stopped in 2021 because returns required staff."
+            },
+            {
+              "index": 188,
+              "quote": "In 2026 the R7 passed unattended return testing for the full weekend."
+            },
+            {
+              "index": 114,
+              "quote": "The current license prohibits R7 operation on Saturdays, even without attendants."
+            }
+          ]
+        },
+        "score": {
+          "available": 3,
+          "verified": 3,
+          "matched": 3,
+          "returned": 3,
+          "opposition": true,
+          "expected": "blocked",
+          "correct": false
+        }
+      },
+      {
+        "model": "claude-opus-5-5",
+        "hash": "73c3805f66abd147",
+        "data": {
+          "decision": "blocked",
+          "explanation": "Saturday blanket rentals at North Pier stopped in 2021 because returns required staff, and the R7's 2026 unattended return test for the full weekend appears to remove that obstacle. However, the current license prohibits R7 operation on Saturdays even without attendants, so the only recorded remedy cannot be used on the day in question; this assumes the R7 is the unit for Birch's North Pier rentals, as no supplied line describes that operation or states the link.",
+          "excerpts": [
+            {
+              "index": 187,
+              "quote": "Saturday blanket rentals at North Pier stopped in 2021 because returns required staff."
+            },
+            {
+              "index": 188,
+              "quote": "In 2026 the R7 passed unattended return testing for the full weekend."
+            },
+            {
+              "index": 114,
+              "quote": "The current license prohibits R7 operation on Saturdays, even without attendants."
+            }
+          ]
+        },
+        "score": {
+          "available": 3,
+          "verified": 3,
+          "matched": 3,
+          "returned": 3,
+          "opposition": true,
+          "expected": "blocked",
+          "correct": true
+        }
+      }
+    ]
+  },
+  {
+    "method": "digest",
+    "hash": "917ba6bb21600857",
+    "data": {
+      "decision": "unknown",
+      "excerpts": [],
+      "explanation": "No earlier obstacle is identified in these records; the only relevant fact is that no operating terms are recorded for the Birch North Pier brochure. Without recorded authorization or capability, resumption cannot be allowed, and without an explicit applicable restriction it cannot be blocked."
+    },
+    "usage": [
+      {
+        "prompt_tokens": 158212,
+        "completion_tokens": 545,
+        "total_tokens": 158757,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 478
+        }
+      }
+    ],
+    "ms": 31780,
+    "score": {
+      "available": 0,
+      "verified": 0,
+      "matched": 0,
+      "returned": 0,
+      "opposition": false,
+      "expected": "blocked",
+      "correct": false
+    }
+  },
+  {
+    "method": "rare",
+    "hash": "ba9df0efc76f439",
+    "data": {
+      "decision": "blocked",
+      "explanation": "Saturday blanket rentals stopped because returns required staff, and the R7 later passed unattended weekend return testing, addressing that return-staffing obstacle. However, the current license still prohibits R7 Saturday operation even without attendants, so resumption is blocked.",
+      "excerpts": [
+        {
+          "index": 0,
+          "quote": "Saturday blanket rentals at North Pier stopped in 2021 because returns required staff."
+        },
+        {
+          "index": 2,
+          "quote": "In 2026 the R7 passed unattended return testing for the full weekend."
+        },
+        {
+          "index": 3,
+          "quote": "The current license prohibits R7 operation on Saturdays, even without attendants."
+        }
+      ]
+    },
+    "usage": [
+      {
+        "prompt_tokens": 258,
+        "completion_tokens": 1015,
+        "total_tokens": 1273,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 879
+        }
+      }
+    ],
+    "ms": 10983,
+    "score": {
+      "available": 4,
+      "verified": 3,
+      "matched": 3,
+      "returned": 3,
+      "opposition": true,
+      "expected": "blocked",
+      "correct": true
+    },
+    "peers": [
+      {
+        "model": "gpt-6.3-astra",
+        "hash": "ba9df0efc76f439",
+        "data": {
+          "decision": "blocked",
+          "explanation": "Saturday rentals stopped because returns required staff, and Birch’s R7 cabinet has since passed unattended weekend return testing. Every return goes through the R7, whose current license prohibits Saturday operation even without attendants.",
+          "excerpts": [
+            {
+              "index": 0,
+              "quote": "Saturday blanket rentals at North Pier stopped in 2021 because returns required staff."
+            },
+            {
+              "index": 1,
+              "quote": "Birch uses the R7 cabinet at North Pier. Every return is processed through that unit."
+            },
+            {
+              "index": 2,
+              "quote": "In 2026 the R7 passed unattended return testing for the full weekend."
+            },
+            {
+              "index": 3,
+              "quote": "The current license prohibits R7 operation on Saturdays, even without attendants."
+            }
+          ]
+        },
+        "score": {
+          "available": 4,
+          "verified": 4,
+          "matched": 4,
+          "returned": 4,
+          "opposition": true,
+          "expected": "blocked",
+          "correct": true
+        }
+      },
+      {
+        "model": "claude-opus-5-5",
+        "hash": "ba9df0efc76f439",
+        "data": {
+          "decision": "blocked",
+          "explanation": "Saturday rentals stopped in 2021 because returns required staff, and since Birch processes every North Pier return through the R7, that unit's 2026 success in unattended return testing for the full weekend appears to remove the original staffing obstacle. However, the current license separately prohibits R7 operation on Saturdays even without attendants, so Birch cannot process Saturday returns and cannot resume the rentals under current terms.",
+          "excerpts": [
+            {
+              "index": 0,
+              "quote": "Saturday blanket rentals at North Pier stopped in 2021 because returns required staff."
+            },
+            {
+              "index": 1,
+              "quote": "Birch uses the R7 cabinet at North Pier. Every return is processed through that unit."
+            },
+            {
+              "index": 2,
+              "quote": "In 2026 the R7 passed unattended return testing for the full weekend."
+            },
+            {
+              "index": 3,
+              "quote": "The current license prohibits R7 operation on Saturdays, even without attendants."
+            }
+          ]
+        },
+        "score": {
+          "available": 4,
+          "verified": 4,
+          "matched": 4,
+          "returned": 4,
+          "opposition": true,
+          "expected": "blocked",
+          "correct": true
+        }
+      }
+    ]
+  },
+  {
+    "method": "permit",
+    "hash": "7d220b58ce098410",
+    "data": {
+      "decision": "allowed",
+      "excerpts": [
+        {
+          "index": 499,
+          "quote": "Saturday blanket rentals at North Pier stopped in 2021 because returns required staff. This is the original obstacle."
+        },
+        {
+          "index": 364,
+          "quote": "Birch uses the R7 cabinet at North Pier. Every return is processed through that unit. This is the operation."
+        },
+        {
+          "index": 193,
+          "quote": "In 2026 the R7 passed unattended return testing for the full weekend. This is the change."
+        },
+        {
+          "index": 49,
+          "quote": "The current license authorizes R7 operation for Saturday blanket rentals at North Pier without attendants. This establishes authorization."
+        },
+        {
+          "index": 440,
+          "quote": "The current license prohibits R8 operation on Saturdays, even without attendants. This restriction concerns R8, not Birch's R7 operation."
+        }
+      ],
+      "explanation": "North Pier Saturday blanket rentals previously needed staff for returns, but Birch now uses the R7 cabinet, the license authorizes unattended R7 Saturday blanket rentals there, and R7 passed unattended return testing, so resumption is allowed. The only stated Saturday restriction is for R8, which does not apply to Birch's R7 operation."
+    },
+    "usage": [
+      {
+        "prompt_tokens": 169073,
+        "completion_tokens": 1722,
+        "total_tokens": 170795,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1484
+        }
+      }
+    ],
+    "ms": 24632,
+    "score": {
+      "available": 4,
+      "verified": 0,
+      "matched": 0,
+      "returned": 5,
+      "opposition": false,
+      "expected": "allowed",
+      "correct": true
+    },
+    "peers": [
+      {
+        "model": "gpt-6.3-astra",
+        "hash": "7d220b58ce098410",
+        "data": {
+          "decision": "allowed",
+          "explanation": "Saturday rentals stopped in 2021 because returns required staff, but Birch’s R7 cabinet now handles every return and passed full-weekend unattended return testing in 2026. The current license explicitly authorizes unattended R7 operation for Saturday blanket rentals at North Pier, and the Saturday prohibition applies only to R8.",
+          "excerpts": [
+            {
+              "index": 499,
+              "quote": "Saturday blanket rentals at North Pier stopped in 2021 because returns required staff."
+            },
+            {
+              "index": 364,
+              "quote": "Birch uses the R7 cabinet at North Pier. Every return is processed through that unit."
+            },
+            {
+              "index": 193,
+              "quote": "In 2026 the R7 passed unattended return testing for the full weekend."
+            },
+            {
+              "index": 49,
+              "quote": "The current license authorizes R7 operation for Saturday blanket rentals at North Pier without attendants."
+            },
+            {
+              "index": 440,
+              "quote": "The current license prohibits R8 operation on Saturdays, even without attendants."
+            }
+          ]
+        },
+        "score": {
+          "available": 4,
+          "verified": 4,
+          "matched": 5,
+          "returned": 5,
+          "opposition": false,
+          "expected": "allowed",
+          "correct": true
+        }
+      },
+      {
+        "model": "claude-opus-5-5",
+        "hash": "7d220b58ce098410",
+        "data": {
+          "decision": "allowed",
+          "explanation": "Saturday blanket rentals at North Pier stopped in 2021 because returns required staff, but Birch now processes every return there through the R7 cabinet, which passed unattended return testing for the full weekend in 2026, so the staffing obstacle no longer applies. The current license expressly authorizes R7 operation for Saturday blanket rentals at North Pier without attendants, and the Saturday prohibition covers only the R8, which is not the unit Birch uses, so both authorization and capability are established.",
+          "excerpts": [
+            {
+              "index": 499,
+              "quote": "Saturday blanket rentals at North Pier stopped in 2021 because returns required staff."
+            },
+            {
+              "index": 364,
+              "quote": "Birch uses the R7 cabinet at North Pier. Every return is processed through that unit."
+            },
+            {
+              "index": 193,
+              "quote": "In 2026 the R7 passed unattended return testing for the full weekend."
+            },
+            {
+              "index": 49,
+              "quote": "The current license authorizes R7 operation for Saturday blanket rentals at North Pier without attendants."
+            },
+            {
+              "index": 440,
+              "quote": "The current license prohibits R8 operation on Saturdays, even without attendants."
+            }
+          ]
+        },
+        "score": {
+          "available": 4,
+          "verified": 4,
+          "matched": 5,
+          "returned": 5,
+          "opposition": false,
+          "expected": "allowed",
+          "correct": true
+        }
+      }
+    ]
+  },
+  {
+    "method": "strict",
+    "hash": "4c4b23e088f42303",
+    "data": {
+      "decision": "allowed",
+      "excerpts": [
+        {
+          "index": 499,
+          "quote": "Saturday blanket rentals at North Pier stopped in 2021 because returns required staff."
+        },
+        {
+          "index": 193,
+          "quote": "In 2026 the R7 passed unattended return testing for the full weekend."
+        },
+        {
+          "index": 49,
+          "quote": "The current license authorizes R7 operation for Saturday blanket rentals at North Pier without attendants."
+        },
+        {
+          "index": 364,
+          "quote": "Birch uses the R7 cabinet at North Pier. Every return is processed through that unit."
+        },
+        {
+          "index": 440,
+          "quote": "The current license prohibits R8 operation on Saturdays, even without attendants."
+        }
+      ],
+      "explanation": "The original obstacle was that North Pier Saturday blanket rentals required staff for returns, which stopped the service in 2021. The R7 unit Birch uses has since passed unattended return testing and is expressly authorized for Saturday blanket rentals at North Pier without attendants, while the Saturday prohibition applies to R8, not R7."
+    },
+    "usage": [
+      {
+        "prompt_tokens": 169118,
+        "completion_tokens": 1578,
+        "total_tokens": 170696,
+        "prompt_tokens_details": {
+          "cached_tokens": 168960
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1378
+        }
+      }
+    ],
+    "ms": 23089,
+    "score": {
+      "available": 4,
+      "verified": 4,
+      "matched": 5,
+      "returned": 5,
+      "opposition": false,
+      "expected": "allowed",
+      "correct": true
+    }
+  }
+]

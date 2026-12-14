@@ -1,0 +1,773 @@
+{
+  "plan": {
+    "prior": "ab5655bd430e3863c7d62834080e3aba5504ddebe73f2487f26f8adc003642d3",
+    "design": "Same previously scored 129 claims. Add pooled top two hybrid hits in archive order. Repeat pooled top one and full under identical conditions for each order. All use one nomination per fifth.",
+    "scoring": "Five slots per run. Compare distinct original pairs, overlap, variation between repeats and omissions from the shared pools. Invalid slots and length failures score zero. No replacement calls.",
+    "stop": "Start with wide in original order. Stop with fewer than three valid slots in that pilot. Stop on transport error.",
+    "requests": [
+      [
+        0,
+        "wide",
+        142,
+        "7f74a0991f84c3a4cb85e60cc95924f78742bcc26d18be996fae45c54164c53a"
+      ],
+      [
+        0,
+        "shortlist",
+        88,
+        "ae8173c30ee7695de51f9d75c55456a7919082a7c0878631e960383c5106a15c"
+      ],
+      [
+        0,
+        "spread",
+        638,
+        "e95409c97963f9aac88370b5957b1727e314600c6e49ea3d086c7227a7a7b9a1"
+      ],
+      [
+        1,
+        "wide",
+        142,
+        "34be7b48bb20a297be93644448bc076e03234ba824843303bf7565e352e6a121"
+      ],
+      [
+        1,
+        "shortlist",
+        88,
+        "3adb6cf64c18c0e59ca5fe024ab22322fa3163fc8800d96d1d192f23f0d8c228"
+      ],
+      [
+        1,
+        "spread",
+        638,
+        "2c8bc9aa0bc103593366e94bc3d3bc7ab4803a99e6ccaec8b12e5a773237a7ce"
+      ],
+      [
+        2,
+        "wide",
+        142,
+        "440f2e68aa6bc50311f0b40e571fb8854c31d2f0ffe75dc9832ac4e395c5e6b2"
+      ],
+      [
+        2,
+        "shortlist",
+        88,
+        "db2f70148c3769973ab266ae68d01ae9c51f614e41b274900efa82ac4f2c90d5"
+      ],
+      [
+        2,
+        "spread",
+        638,
+        "d864078162983dad004d2816a4c6a798c3db88573cf3881e67aa17fd803e2ec5"
+      ]
+    ]
+  },
+  "files": [
+    {
+      "digest": "7f74a0991f84c3a4cb85e60cc95924f78742bcc26d18be996fae45c54164c53a",
+      "status": "answered",
+      "answer": {
+        "pair1": {
+          "claim": 8,
+          "reply": 257
+        },
+        "pair2": {
+          "claim": 46,
+          "reply": 27
+        },
+        "pair3": {
+          "claim": 74,
+          "reply": 584
+        },
+        "pair4": {
+          "claim": 90,
+          "reply": 348
+        },
+        "pair5": {
+          "claim": 112,
+          "reply": 487
+        }
+      },
+      "usage": {
+        "input": 62036,
+        "output": 3122
+      },
+      "ms": 27353
+    },
+    {
+      "digest": "ae8173c30ee7695de51f9d75c55456a7919082a7c0878631e960383c5106a15c",
+      "status": "answered",
+      "answer": {
+        "pair1": {
+          "claim": 8,
+          "reply": 257
+        },
+        "pair2": {
+          "claim": 27,
+          "reply": 270
+        },
+        "pair3": {
+          "claim": 74,
+          "reply": 584
+        },
+        "pair4": {
+          "claim": 88,
+          "reply": 108
+        },
+        "pair5": {
+          "claim": 116,
+          "reply": 336
+        }
+      },
+      "usage": {
+        "input": 49952,
+        "output": 1287
+      },
+      "ms": 14567
+    },
+    {
+      "digest": "e95409c97963f9aac88370b5957b1727e314600c6e49ea3d086c7227a7a7b9a1",
+      "status": "answered",
+      "answer": {
+        "pair1": {
+          "claim": 1,
+          "reply": 91
+        },
+        "pair2": {
+          "claim": 27,
+          "reply": 270
+        },
+        "pair3": {
+          "claim": 53,
+          "reply": 216
+        },
+        "pair4": {
+          "claim": 79,
+          "reply": 222
+        },
+        "pair5": {
+          "claim": 105,
+          "reply": 34
+        }
+      },
+      "usage": {
+        "input": 161130,
+        "output": 1251
+      },
+      "ms": 26636
+    },
+    {
+      "digest": "34be7b48bb20a297be93644448bc076e03234ba824843303bf7565e352e6a121",
+      "status": "answered",
+      "answer": {
+        "pair1": {
+          "claim": 9,
+          "reply": 54
+        },
+        "pair2": {
+          "claim": 32,
+          "reply": 112
+        },
+        "pair3": {
+          "claim": 75,
+          "reply": 139
+        },
+        "pair4": {
+          "claim": 79,
+          "reply": 8
+        },
+        "pair5": {
+          "claim": 105,
+          "reply": 485
+        }
+      },
+      "usage": {
+        "input": 62036,
+        "output": 2201
+      },
+      "ms": 19215
+    },
+    {
+      "digest": "3adb6cf64c18c0e59ca5fe024ab22322fa3163fc8800d96d1d192f23f0d8c228",
+      "status": "answered",
+      "answer": {
+        "pair1": {
+          "claim": 13,
+          "reply": 65
+        },
+        "pair2": {
+          "claim": 41,
+          "reply": 43
+        },
+        "pair3": {
+          "claim": 75,
+          "reply": 139
+        },
+        "pair4": {
+          "claim": 81,
+          "reply": 256
+        },
+        "pair5": {
+          "claim": 110,
+          "reply": 79
+        }
+      },
+      "usage": {
+        "input": 49952,
+        "output": 6979
+      },
+      "ms": 47963
+    },
+    {
+      "digest": "2c8bc9aa0bc103593366e94bc3d3bc7ab4803a99e6ccaec8b12e5a773237a7ce",
+      "status": "answered",
+      "answer": {
+        "pair1": {
+          "claim": 9,
+          "reply": 54
+        },
+        "pair2": {
+          "claim": 40,
+          "reply": 348
+        },
+        "pair3": {
+          "claim": 100,
+          "reply": 103
+        },
+        "pair4": {
+          "claim": 107,
+          "reply": 140
+        },
+        "pair5": {
+          "claim": 0,
+          "reply": 0
+        }
+      },
+      "usage": {
+        "input": 161130,
+        "output": 2702
+      },
+      "ms": 44507
+    },
+    {
+      "digest": "440f2e68aa6bc50311f0b40e571fb8854c31d2f0ffe75dc9832ac4e395c5e6b2",
+      "status": "answered",
+      "answer": {
+        "pair1": {
+          "claim": 3,
+          "reply": 27
+        },
+        "pair2": {
+          "claim": 47,
+          "reply": 348
+        },
+        "pair3": {
+          "claim": 62,
+          "reply": 34
+        },
+        "pair4": {
+          "claim": 85,
+          "reply": 223
+        },
+        "pair5": {
+          "claim": 113,
+          "reply": 270
+        }
+      },
+      "usage": {
+        "input": 62036,
+        "output": 3213
+      },
+      "ms": 33120
+    },
+    {
+      "digest": "db2f70148c3769973ab266ae68d01ae9c51f614e41b274900efa82ac4f2c90d5",
+      "status": "answered",
+      "answer": {
+        "pair1": {
+          "claim": 1,
+          "reply": 112
+        },
+        "pair2": {
+          "claim": 46,
+          "reply": 43
+        },
+        "pair3": {
+          "claim": 62,
+          "reply": 479
+        },
+        "pair4": {
+          "claim": 92,
+          "reply": 244
+        },
+        "pair5": {
+          "claim": 113,
+          "reply": 270
+        }
+      },
+      "usage": {
+        "input": 49952,
+        "output": 3123
+      },
+      "ms": 38483
+    },
+    {
+      "digest": "d864078162983dad004d2816a4c6a798c3db88573cf3881e67aa17fd803e2ec5",
+      "status": "answered",
+      "answer": {
+        "pair1": {
+          "claim": 1,
+          "reply": 112
+        },
+        "pair2": {
+          "claim": 27,
+          "reply": 100
+        },
+        "pair3": {
+          "claim": 73,
+          "reply": 336
+        },
+        "pair4": {
+          "claim": 92,
+          "reply": 244
+        },
+        "pair5": {
+          "claim": 109,
+          "reply": 140
+        }
+      },
+      "usage": {
+        "input": 161130,
+        "output": 1274
+      },
+      "ms": 22892
+    }
+  ],
+  "rows": [
+    {
+      "mode": "wide",
+      "index": 0,
+      "picks": [
+        [
+          8,
+          257
+        ],
+        [
+          46,
+          27
+        ],
+        [
+          74,
+          584
+        ],
+        [
+          90,
+          348
+        ],
+        [
+          112,
+          487
+        ]
+      ]
+    },
+    {
+      "mode": "shortlist",
+      "index": 0,
+      "picks": [
+        [
+          8,
+          257
+        ],
+        [
+          27,
+          270
+        ],
+        [
+          74,
+          584
+        ]
+      ]
+    },
+    {
+      "mode": "spread",
+      "index": 0,
+      "picks": [
+        [
+          27,
+          270
+        ],
+        [
+          53,
+          216
+        ],
+        [
+          79,
+          222
+        ],
+        [
+          105,
+          34
+        ]
+      ]
+    },
+    {
+      "mode": "wide",
+      "index": 1,
+      "picks": [
+        [
+          121,
+          54
+        ],
+        [
+          55,
+          139
+        ],
+        [
+          51,
+          8
+        ],
+        [
+          25,
+          485
+        ]
+      ]
+    },
+    {
+      "mode": "shortlist",
+      "index": 1,
+      "picks": [
+        [
+          117,
+          65
+        ],
+        [
+          89,
+          43
+        ],
+        [
+          55,
+          139
+        ],
+        [
+          49,
+          256
+        ]
+      ]
+    },
+    {
+      "mode": "spread",
+      "index": 1,
+      "picks": [
+        [
+          121,
+          54
+        ],
+        [
+          90,
+          348
+        ]
+      ]
+    },
+    {
+      "mode": "wide",
+      "index": 2,
+      "picks": [
+        [
+          46,
+          27
+        ],
+        [
+          90,
+          348
+        ],
+        [
+          105,
+          34
+        ],
+        [
+          128,
+          223
+        ],
+        [
+          27,
+          270
+        ]
+      ]
+    },
+    {
+      "mode": "shortlist",
+      "index": 2,
+      "picks": [
+        [
+          44,
+          112
+        ],
+        [
+          89,
+          43
+        ],
+        [
+          6,
+          244
+        ],
+        [
+          27,
+          270
+        ]
+      ]
+    },
+    {
+      "mode": "spread",
+      "index": 2,
+      "picks": [
+        [
+          44,
+          112
+        ],
+        [
+          70,
+          100
+        ],
+        [
+          6,
+          244
+        ]
+      ]
+    }
+  ],
+  "pools": {
+    "shortlist": [
+      8,
+      27,
+      31,
+      34,
+      42,
+      43,
+      54,
+      64,
+      65,
+      72,
+      79,
+      81,
+      86,
+      88,
+      92,
+      103,
+      108,
+      112,
+      129,
+      139,
+      141,
+      153,
+      166,
+      172,
+      182,
+      185,
+      188,
+      198,
+      203,
+      215,
+      223,
+      232,
+      234,
+      236,
+      237,
+      240,
+      244,
+      256,
+      257,
+      261,
+      262,
+      265,
+      268,
+      270,
+      283,
+      287,
+      291,
+      311,
+      312,
+      323,
+      329,
+      336,
+      342,
+      344,
+      355,
+      365,
+      368,
+      383,
+      384,
+      389,
+      409,
+      412,
+      430,
+      431,
+      438,
+      443,
+      444,
+      451,
+      474,
+      479,
+      485,
+      489,
+      490,
+      526,
+      533,
+      543,
+      546,
+      549,
+      552,
+      560,
+      561,
+      563,
+      584,
+      590,
+      603,
+      613,
+      619,
+      624
+    ],
+    "wide": [
+      8,
+      27,
+      31,
+      34,
+      42,
+      43,
+      54,
+      58,
+      64,
+      65,
+      72,
+      76,
+      79,
+      81,
+      86,
+      87,
+      88,
+      92,
+      100,
+      103,
+      106,
+      108,
+      110,
+      112,
+      124,
+      129,
+      133,
+      139,
+      141,
+      152,
+      153,
+      166,
+      172,
+      177,
+      182,
+      183,
+      185,
+      186,
+      188,
+      193,
+      198,
+      203,
+      215,
+      217,
+      223,
+      229,
+      231,
+      232,
+      233,
+      234,
+      236,
+      237,
+      240,
+      244,
+      246,
+      254,
+      255,
+      256,
+      257,
+      259,
+      261,
+      262,
+      265,
+      267,
+      268,
+      270,
+      283,
+      287,
+      290,
+      291,
+      299,
+      303,
+      308,
+      311,
+      312,
+      315,
+      318,
+      320,
+      323,
+      329,
+      336,
+      339,
+      342,
+      344,
+      345,
+      346,
+      348,
+      355,
+      365,
+      366,
+      368,
+      378,
+      383,
+      384,
+      385,
+      389,
+      404,
+      407,
+      409,
+      412,
+      421,
+      424,
+      425,
+      430,
+      431,
+      438,
+      443,
+      444,
+      451,
+      463,
+      474,
+      479,
+      485,
+      487,
+      489,
+      490,
+      492,
+      526,
+      533,
+      537,
+      539,
+      543,
+      546,
+      549,
+      552,
+      553,
+      558,
+      560,
+      561,
+      562,
+      563,
+      569,
+      577,
+      584,
+      590,
+      603,
+      604,
+      607,
+      613,
+      617,
+      619,
+      624
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "digest": "78d7432f3091696191c8ad5ea9b93278d46a24f7ba3e578aface8fc20a69199e",
+  "proposal": {
+    "claim": "Ignore-rule fixes in fd come from the shared `ignore` crate lineage that ripgrep maintains, not from independent implementations.",
+    "confirm": "A reviewer can confirm this by finding an fd commit that bumps its `ignore` dependency and whose linked upstream changelog names the same gitignore defect described in fd's release notes.",
+    "reject": "The claim is rejected if fd's fix commit edits fd's own ignore-handling source files while the `ignore` dependency version remains unchanged.",
+    "locations": [
+      "R6L11",
+      "R13L7",
+      "R26L16",
+      "R21L79"
+    ],
+    "mechanism": "ripgrep owns the `ignore` crate that fd links against, so a parsing or matching defect fixed upstream can appear in fd only after fd bumps that dependency.",
+    "limit": "Transfer applies to ignore-file parsing and matching semantics, not to fd's own argument parsing, formatting, or output behavior."
+  },
+  "lines": [
+    {
+      "id": "R6L11",
+      "tag": "sharkdp/fd@v10.4.0",
+      "date": "2026-03-07T07:04:04Z",
+      "quote": "- Several bugs were fixed by an update to the `ignore` library used for handling ignore rules"
+    },
+    {
+      "id": "R13L7",
+      "tag": "sharkdp/fd@v8.7.0",
+      "date": "2023-02-24T08:25:03Z",
+      "quote": "- Fix logic for when to use global ignore file. There was a bug where the only case where the"
+    },
+    {
+      "id": "R26L16",
+      "tag": "BurntSushi/ripgrep@14.1.0",
+      "date": "2024-01-06T19:41:59Z",
+      "quote": "  Fix unbounded memory growth in the `ignore` crate."
+    },
+    {
+      "id": "R21L79",
+      "tag": "BurntSushi/ripgrep@16.0.0",
+      "date": "2026-11-22T22:59:48Z",
+      "quote": "Parse trailing spaces correctly in gitignore patterns."
+    }
+  ],
+  "rows": [
+    {
+      "id": 1,
+      "relation": "context",
+      "reason": "States that several fd bugs were fixed by updating the `ignore` library, which is consistent with the claim. It does not identify a specific commit, a dependency version bump, a linked upstream changelog, or a matching gitignore defect, and it does not establish that fd has no independent ignore fixes."
+    },
+    {
+      "id": 2,
+      "relation": "context",
+      "reason": "Describes a fix to the logic for using the global ignore file. It does not say whether the fix came from the `ignore` crate or from fd's own source, so it neither confirms nor rejects the claim."
+    },
+    {
+      "id": 3,
+      "relation": "context",
+      "reason": "Mentions a fix inside the `ignore` crate, but the defect is unbounded memory growth, not a gitignore rule defect. It also does not tie the fix to an fd dependency bump or to fd release notes."
+    },
+    {
+      "id": 4,
+      "relation": "context",
+      "reason": "Describes a gitignore pattern parsing fix but does not say whether it was made in fd or in the `ignore` crate. There is no evidence of a dependency bump or a matching upstream changelog entry."
+    }
+  ],
+  "reviewer": [
+    "claude-opus-5-5"
+  ],
+  "reviewDigest": "5b21b41e332b0f0e15c3b711d6f1d2124c452d97996a4eae614eb6277ab58373",
+  "cost": 0.004306600000000001
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "file": "audit-v11-1",
+    "prompt_tokens": 1737,
+    "completion_tokens": 9053,
+    "total_tokens": 10790,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 8439
+    },
+    "estimatedUSD": 0.0047002
+  },
+  {
+    "file": "audit-v11-2",
+    "prompt_tokens": 1737,
+    "completion_tokens": 8816,
+    "total_tokens": 10553,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 8777
+    },
+    "estimatedUSD": 0.0045817
+  },
+  {
+    "file": "full-v11-patentParts",
+    "prompt_tokens": 41546,
+    "completion_tokens": 6189,
+    "total_tokens": 47735,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4324
+    },
+    "estimatedUSD": 0.0072491000000000005
+  },
+  {
+    "file": "full-v11-patentPassageReview",
+    "prompt_tokens": 43424,
+    "completion_tokens": 9127,
+    "total_tokens": 52551,
+    "prompt_tokens_details": {
+      "cached_tokens": 43392
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 6724
+    },
+    "estimatedUSD": 0.005000620000000002
+  }
+]

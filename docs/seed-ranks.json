@@ -1,0 +1,1977 @@
+[
+  {
+    "families": [
+      {
+        "code": "NCT01352247",
+        "rows": [
+          {
+            "pmid": "31326135",
+            "ranks": [
+              1,
+              2
+            ],
+            "first": "31326135",
+            "rank": 1,
+            "flag": false
+          },
+          {
+            "pmid": "41270774",
+            "ranks": [
+              1,
+              2
+            ],
+            "first": "41270774",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "32369436",
+            "ranks": [
+              2,
+              1
+            ],
+            "first": "32369436",
+            "rank": 1,
+            "flag": false
+          }
+        ],
+        "flag": false
+      },
+      {
+        "code": "NCT02577354",
+        "rows": [
+          {
+            "pmid": "36175320",
+            "ranks": [
+              2,
+              1,
+              4
+            ],
+            "first": "36175320",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "38483366",
+            "ranks": [
+              1,
+              2,
+              4
+            ],
+            "first": "38483366",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "35088722",
+            "ranks": [
+              1,
+              2,
+              3
+            ],
+            "first": "35088722",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "34534176",
+            "ranks": [
+              4,
+              1,
+              3
+            ],
+            "first": "38107760",
+            "rank": 2,
+            "flag": false
+          }
+        ],
+        "flag": true
+      },
+      {
+        "code": "NCT02333656",
+        "rows": [
+          {
+            "pmid": "37839506",
+            "ranks": [
+              1,
+              2
+            ],
+            "first": "37839506",
+            "rank": 1,
+            "flag": false
+          },
+          {
+            "pmid": "31613885",
+            "ranks": [
+              1,
+              2
+            ],
+            "first": "31613885",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "32284049",
+            "ranks": [
+              2,
+              1
+            ],
+            "first": "32284049",
+            "rank": 1,
+            "flag": false
+          }
+        ],
+        "flag": false
+      },
+      {
+        "code": "NCT01846585",
+        "rows": [
+          {
+            "pmid": "36448328",
+            "ranks": [
+              2,
+              21
+            ],
+            "first": "31968068",
+            "rank": 7,
+            "flag": false
+          },
+          {
+            "pmid": "37078188",
+            "ranks": [
+              2,
+              3
+            ],
+            "first": "37078188",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "30969203",
+            "ranks": [
+              17,
+              1
+            ],
+            "first": "35089982",
+            "rank": 6,
+            "flag": true
+          }
+        ],
+        "flag": true
+      },
+      {
+        "code": "NCT02660385",
+        "rows": [
+          {
+            "pmid": "36740924",
+            "ranks": [
+              1,
+              2
+            ],
+            "first": "36740924",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "34657160",
+            "ranks": [
+              1,
+              2
+            ],
+            "first": "34657160",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "35938348",
+            "ranks": [
+              2,
+              1
+            ],
+            "first": "35938348",
+            "rank": 1,
+            "flag": false
+          }
+        ],
+        "flag": false
+      },
+      {
+        "code": "NCT03810365",
+        "rows": [
+          {
+            "pmid": "36182027",
+            "ranks": [
+              1,
+              2
+            ],
+            "first": "36182027",
+            "rank": 1,
+            "flag": false
+          },
+          {
+            "pmid": "39589721",
+            "ranks": [
+              2,
+              3
+            ],
+            "first": "39589721",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "39887070",
+            "ranks": [
+              5,
+              1
+            ],
+            "first": "39316400",
+            "rank": 2,
+            "flag": false
+          }
+        ],
+        "flag": false
+      },
+      {
+        "code": "NCT02952820",
+        "rows": [
+          {
+            "pmid": "35402894",
+            "ranks": [
+              2,
+              1,
+              8,
+              3,
+              10,
+              4
+            ],
+            "first": "35402894",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "38748321",
+            "ranks": [
+              1,
+              2,
+              4,
+              7,
+              12,
+              10
+            ],
+            "first": "38748321",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "32585700",
+            "ranks": [
+              2,
+              5,
+              3,
+              1,
+              15,
+              11
+            ],
+            "first": "32585700",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "33576735",
+            "ranks": [
+              3,
+              6,
+              1,
+              2,
+              14,
+              8
+            ],
+            "first": "33576735",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "33636648",
+            "ranks": [
+              2,
+              10,
+              1,
+              4,
+              6,
+              3
+            ],
+            "first": "33636648",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "39823487",
+            "ranks": [
+              4,
+              10,
+              6,
+              11,
+              3,
+              8
+            ],
+            "first": "41442783",
+            "rank": 5,
+            "flag": true
+          },
+          {
+            "pmid": "35220140",
+            "ranks": [
+              2,
+              6,
+              3,
+              5,
+              1,
+              9
+            ],
+            "first": "41442783",
+            "rank": 2,
+            "flag": true
+          }
+        ],
+        "flag": true
+      },
+      {
+        "code": "NCT03825133",
+        "rows": [
+          {
+            "pmid": "37577967",
+            "ranks": [
+              1,
+              4
+            ],
+            "first": "37577967",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "33151802",
+            "ranks": [
+              1,
+              7
+            ],
+            "first": "33151802",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "40028743",
+            "ranks": [
+              4,
+              1
+            ],
+            "first": "30545387",
+            "rank": 5,
+            "flag": false
+          }
+        ],
+        "flag": true
+      },
+      {
+        "code": "NCT01651442",
+        "rows": [
+          {
+            "pmid": "38153735",
+            "ranks": [
+              1,
+              2
+            ],
+            "first": "38153735",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "32639561",
+            "ranks": [
+              1,
+              2
+            ],
+            "first": "32639561",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "34792177",
+            "ranks": [
+              2,
+              1
+            ],
+            "first": "34792177",
+            "rank": 1,
+            "flag": false
+          }
+        ],
+        "flag": false
+      },
+      {
+        "code": "NCT02905864",
+        "rows": [
+          {
+            "pmid": "33471039",
+            "ranks": [
+              5,
+              8
+            ],
+            "first": "33471039",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "39877802",
+            "ranks": [
+              1,
+              8
+            ],
+            "first": "36511925",
+            "rank": 5,
+            "flag": true
+          },
+          {
+            "pmid": "32165240",
+            "ranks": [
+              2,
+              6
+            ],
+            "first": "38637135",
+            "rank": 6,
+            "flag": true
+          }
+        ],
+        "flag": true
+      },
+      {
+        "code": "NCT02323412",
+        "rows": [
+          {
+            "pmid": "37252109",
+            "ranks": [
+              1,
+              2,
+              5,
+              3,
+              4
+            ],
+            "first": "37252109",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "32660517",
+            "ranks": [
+              2,
+              1,
+              5,
+              3,
+              4
+            ],
+            "first": "32660517",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "31619437",
+            "ranks": [
+              4,
+              1,
+              3,
+              2,
+              5
+            ],
+            "first": "31619437",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "32546490",
+            "ranks": [
+              9,
+              5,
+              2,
+              3,
+              19
+            ],
+            "first": "32546490",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "29246188",
+            "ranks": [
+              6,
+              2,
+              1,
+              4,
+              5
+            ],
+            "first": "29246188",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "32522268",
+            "ranks": [
+              4,
+              1,
+              3,
+              12,
+              2
+            ],
+            "first": "32522268",
+            "rank": 1,
+            "flag": false
+          }
+        ],
+        "flag": false
+      },
+      {
+        "code": "NCT01689909",
+        "rows": [
+          {
+            "pmid": "31238203",
+            "ranks": [
+              110,
+              386
+            ],
+            "first": "36472134",
+            "rank": 455,
+            "flag": false
+          },
+          {
+            "pmid": "39119911",
+            "ranks": [
+              147,
+              3
+            ],
+            "first": "36988304",
+            "rank": 5,
+            "flag": true
+          },
+          {
+            "pmid": "32329435",
+            "ranks": [
+              834,
+              1
+            ],
+            "first": "28742292",
+            "rank": 9,
+            "flag": true
+          }
+        ],
+        "flag": true
+      },
+      {
+        "code": "NCT04928170",
+        "rows": [
+          {
+            "pmid": "36307803",
+            "ranks": [
+              2,
+              1,
+              8
+            ],
+            "first": "36307803",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "38458788",
+            "ranks": [
+              1,
+              6,
+              21
+            ],
+            "first": "38458788",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "35835523",
+            "ranks": [
+              1,
+              4,
+              67
+            ],
+            "first": "35835523",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "40200207",
+            "ranks": [
+              3,
+              10,
+              48
+            ],
+            "first": "34088340",
+            "rank": 10,
+            "flag": false
+          }
+        ],
+        "flag": true
+      },
+      {
+        "code": "NCT00080171",
+        "rows": [
+          {
+            "pmid": "31502936",
+            "ranks": [
+              3,
+              6,
+              4
+            ],
+            "first": "31502936",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "39287521",
+            "ranks": [
+              2,
+              10,
+              6
+            ],
+            "first": "39287521",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "40423542",
+            "ranks": [
+              11,
+              17,
+              73
+            ],
+            "first": "38458788",
+            "rank": 5,
+            "flag": true
+          },
+          {
+            "pmid": "35638929",
+            "ranks": [
+              1,
+              4,
+              23
+            ],
+            "first": "34088340",
+            "rank": 4,
+            "flag": true
+          }
+        ],
+        "flag": true
+      },
+      {
+        "code": "NCT03771430",
+        "rows": [
+          {
+            "pmid": "38419024",
+            "ranks": [
+              2,
+              4,
+              1104
+            ],
+            "first": "38419024",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "34696785",
+            "ranks": [
+              2,
+              1,
+              654
+            ],
+            "first": "34696785",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "34930194",
+            "ranks": [
+              3,
+              1,
+              954
+            ],
+            "first": "34930194",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "41410384",
+            "ranks": [
+              963,
+              392,
+              499
+            ],
+            "first": "33051212",
+            "rank": 1007,
+            "flag": false
+          }
+        ],
+        "flag": true
+      },
+      {
+        "code": "NCT03589703",
+        "rows": [
+          {
+            "pmid": "40152243",
+            "ranks": [
+              2,
+              3
+            ],
+            "first": "40152243",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "31959226",
+            "ranks": [
+              1,
+              64
+            ],
+            "first": "26903081",
+            "rank": 2,
+            "flag": false
+          },
+          {
+            "pmid": "41170529",
+            "ranks": [
+              1,
+              51
+            ],
+            "first": "29514705",
+            "rank": 7,
+            "flag": false
+          }
+        ],
+        "flag": true
+      },
+      {
+        "code": "NCT03798288",
+        "rows": [
+          {
+            "pmid": "33118959",
+            "ranks": [
+              1,
+              31
+            ],
+            "first": "37368401",
+            "rank": 2,
+            "flag": true
+          },
+          {
+            "pmid": "31793897",
+            "ranks": [
+              1,
+              6
+            ],
+            "first": "37368401",
+            "rank": 2,
+            "flag": true
+          },
+          {
+            "pmid": "37738237",
+            "ranks": [
+              26,
+              4
+            ],
+            "first": "32489674",
+            "rank": 11,
+            "flag": false
+          }
+        ],
+        "flag": true
+      },
+      {
+        "code": "NCT01176344",
+        "rows": [
+          {
+            "pmid": "40677617",
+            "ranks": [
+              1,
+              4,
+              10,
+              8,
+              180,
+              18
+            ],
+            "first": "40677617",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "26954409",
+            "ranks": [
+              1,
+              3,
+              14,
+              5,
+              243,
+              8
+            ],
+            "first": "26954409",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "28864651",
+            "ranks": [
+              9,
+              4,
+              2,
+              176,
+              52,
+              8
+            ],
+            "first": "28864651",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "35086561",
+            "ranks": [
+              11,
+              13,
+              1,
+              479,
+              23,
+              7
+            ],
+            "first": "28510679",
+            "rank": 3,
+            "flag": true
+          },
+          {
+            "pmid": "30565892",
+            "ranks": [
+              2,
+              1,
+              570,
+              948,
+              247,
+              64
+            ],
+            "first": "28728606",
+            "rank": 18,
+            "flag": true
+          },
+          {
+            "pmid": "33413273",
+            "ranks": [
+              207,
+              187,
+              124,
+              16,
+              244,
+              57
+            ],
+            "first": "28728606",
+            "rank": 58,
+            "flag": true
+          },
+          {
+            "pmid": "27836676",
+            "ranks": [
+              8,
+              2,
+              1,
+              3,
+              60,
+              58
+            ],
+            "first": "28510679",
+            "rank": 4,
+            "flag": true
+          }
+        ],
+        "flag": true
+      },
+      {
+        "code": "NCT03883568",
+        "rows": [
+          {
+            "pmid": "37179936",
+            "ranks": [
+              1,
+              2,
+              31
+            ],
+            "first": "37179936",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "35575381",
+            "ranks": [
+              1,
+              3,
+              89
+            ],
+            "first": "35575381",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "36397054",
+            "ranks": [
+              2,
+              9,
+              54
+            ],
+            "first": "36397054",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "34911812",
+            "ranks": [
+              12,
+              122,
+              19
+            ],
+            "first": "28864651",
+            "rank": 37,
+            "flag": false
+          }
+        ],
+        "flag": true
+      },
+      {
+        "code": "NCT03859713",
+        "rows": [
+          {
+            "pmid": "32393216",
+            "ranks": [
+              21,
+              186
+            ],
+            "first": "33394268",
+            "rank": 9,
+            "flag": true
+          },
+          {
+            "pmid": "36823645",
+            "ranks": [
+              12,
+              23
+            ],
+            "first": "33394268",
+            "rank": 4,
+            "flag": true
+          },
+          {
+            "pmid": "34927165",
+            "ranks": [
+              18,
+              8
+            ],
+            "first": "40205455",
+            "rank": 43,
+            "flag": true
+          }
+        ],
+        "flag": true
+      },
+      {
+        "code": "NCT05233800",
+        "rows": [
+          {
+            "pmid": "35729605",
+            "ranks": [
+              1,
+              95
+            ],
+            "first": "39589721",
+            "rank": 2,
+            "flag": true
+          },
+          {
+            "pmid": "39316400",
+            "ranks": [
+              2,
+              24
+            ],
+            "first": "39316400",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "37869974",
+            "ranks": [
+              22,
+              1
+            ],
+            "first": "39589721",
+            "rank": 31,
+            "flag": false
+          }
+        ],
+        "flag": true
+      },
+      {
+        "code": "NCT02647658",
+        "rows": [
+          {
+            "pmid": "33870150",
+            "ranks": [
+              1,
+              10,
+              28
+            ],
+            "first": "33870150",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "33238964",
+            "ranks": [
+              1,
+              64,
+              3
+            ],
+            "first": "33238964",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "36534910",
+            "ranks": [
+              3,
+              56,
+              73
+            ],
+            "first": "37410465",
+            "rank": 18,
+            "flag": true
+          },
+          {
+            "pmid": "31060589",
+            "ranks": [
+              16,
+              2,
+              82
+            ],
+            "first": "37410465",
+            "rank": 5,
+            "flag": true
+          }
+        ],
+        "flag": true
+      }
+    ],
+    "proposals": [
+      [
+        "all",
+        2,
+        true
+      ],
+      [
+        "all",
+        3,
+        false
+      ],
+      [
+        "all",
+        5,
+        true
+      ],
+      [
+        "top",
+        1,
+        false
+      ],
+      [
+        "top",
+        2,
+        false
+      ],
+      [
+        "top",
+        3,
+        true
+      ],
+      [
+        "expanded",
+        1,
+        false
+      ],
+      [
+        "expanded",
+        2,
+        false
+      ],
+      [
+        "expanded",
+        3,
+        false
+      ],
+      [
+        "expanded",
+        4,
+        false
+      ],
+      [
+        "expanded",
+        5,
+        false
+      ],
+      [
+        "local",
+        1,
+        false
+      ],
+      [
+        "local",
+        2,
+        false
+      ],
+      [
+        "local",
+        3,
+        false
+      ],
+      [
+        "local",
+        4,
+        false
+      ],
+      [
+        "local",
+        5,
+        false
+      ]
+    ]
+  },
+  {
+    "families": [
+      {
+        "code": "NCT02614261",
+        "rows": [
+          {
+            "pmid": "39901101",
+            "ranks": [
+              2,
+              19,
+              13
+            ],
+            "first": "34542830",
+            "rank": 3,
+            "flag": true
+          },
+          {
+            "pmid": "35392739",
+            "ranks": [
+              3,
+              14,
+              13
+            ],
+            "first": "35896988",
+            "rank": 2,
+            "flag": true
+          },
+          {
+            "pmid": "31104507",
+            "ranks": [
+              14,
+              8,
+              16
+            ],
+            "first": "34542830",
+            "rank": 12,
+            "flag": true
+          },
+          {
+            "pmid": "32930994",
+            "ranks": [
+              3,
+              5,
+              7
+            ],
+            "first": "34542830",
+            "rank": 10,
+            "flag": true
+          }
+        ],
+        "flag": true
+      },
+      {
+        "code": "NCT02959177",
+        "rows": [
+          {
+            "pmid": "37698836",
+            "ranks": [
+              2,
+              4,
+              10,
+              18
+            ],
+            "first": "37698836",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "34815708",
+            "ranks": [
+              2,
+              13,
+              10,
+              8
+            ],
+            "first": "35896988",
+            "rank": 3,
+            "flag": true
+          },
+          {
+            "pmid": "36266558",
+            "ranks": [
+              2,
+              11,
+              24,
+              21
+            ],
+            "first": "35896988",
+            "rank": 10,
+            "flag": true
+          },
+          {
+            "pmid": "33835383",
+            "ranks": [
+              2,
+              7,
+              19,
+              1
+            ],
+            "first": "35896988",
+            "rank": 4,
+            "flag": true
+          },
+          {
+            "pmid": "33408512",
+            "ranks": [
+              5,
+              2,
+              15,
+              1
+            ],
+            "first": "35896988",
+            "rank": 5,
+            "flag": true
+          }
+        ],
+        "flag": true
+      },
+      {
+        "code": "NCT01686581",
+        "rows": [
+          {
+            "pmid": "40329224",
+            "ranks": [
+              1,
+              2
+            ],
+            "first": "40329224",
+            "rank": 1,
+            "flag": false
+          },
+          {
+            "pmid": "30845917",
+            "ranks": [
+              2,
+              1
+            ],
+            "first": "30845917",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "34078259",
+            "ranks": [
+              2,
+              1
+            ],
+            "first": "34078259",
+            "rank": 1,
+            "flag": false
+          }
+        ],
+        "flag": false
+      },
+      {
+        "code": "NCT02974153",
+        "rows": [
+          {
+            "pmid": "33023473",
+            "ranks": [
+              9,
+              15,
+              48,
+              7,
+              113
+            ],
+            "first": "33023473",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "36068494",
+            "ranks": [
+              4,
+              2,
+              10,
+              1,
+              50
+            ],
+            "first": "36068494",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "35189811",
+            "ranks": [
+              4,
+              1,
+              31,
+              6,
+              44
+            ],
+            "first": "33250209",
+            "rank": 6,
+            "flag": true
+          },
+          {
+            "pmid": "37378754",
+            "ranks": [
+              11,
+              1,
+              21,
+              24,
+              3
+            ],
+            "first": "33250209",
+            "rank": 18,
+            "flag": true
+          },
+          {
+            "pmid": "35332807",
+            "ranks": [
+              3,
+              1,
+              8,
+              53,
+              9
+            ],
+            "first": "33250209",
+            "rank": 2,
+            "flag": true
+          },
+          {
+            "pmid": "39666143",
+            "ranks": [
+              28,
+              9,
+              31,
+              2,
+              1
+            ],
+            "first": "33250209",
+            "rank": 20,
+            "flag": true
+          }
+        ],
+        "flag": true
+      },
+      {
+        "code": "NCT03619213",
+        "rows": [
+          {
+            "pmid": "36027570",
+            "ranks": [
+              3,
+              6,
+              8,
+              15
+            ],
+            "first": "36027570",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "37099283",
+            "ranks": [
+              1,
+              3,
+              2,
+              5
+            ],
+            "first": "37099283",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "38265835",
+            "ranks": [
+              2,
+              1,
+              4,
+              5
+            ],
+            "first": "39225278",
+            "rank": 2,
+            "flag": true
+          },
+          {
+            "pmid": "37634087",
+            "ranks": [
+              3,
+              2,
+              8,
+              15
+            ],
+            "first": "39225278",
+            "rank": 2,
+            "flag": true
+          },
+          {
+            "pmid": "37952176",
+            "ranks": [
+              4,
+              1,
+              5,
+              9
+            ],
+            "first": "39225278",
+            "rank": 4,
+            "flag": true
+          }
+        ],
+        "flag": true
+      },
+      {
+        "code": "NCT03266588",
+        "rows": [
+          {
+            "pmid": "38659334",
+            "ranks": [
+              7,
+              2,
+              11,
+              12
+            ],
+            "first": "38659334",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "38985436",
+            "ranks": [
+              2,
+              8,
+              16,
+              3
+            ],
+            "first": "41066271",
+            "rank": 4,
+            "flag": true
+          },
+          {
+            "pmid": "38764606",
+            "ranks": [
+              1,
+              7,
+              5,
+              3
+            ],
+            "first": "38764606",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "35038983",
+            "ranks": [
+              3,
+              13,
+              1,
+              8
+            ],
+            "first": "41066271",
+            "rank": 8,
+            "flag": true
+          },
+          {
+            "pmid": "39520634",
+            "ranks": [
+              5,
+              2,
+              1,
+              11
+            ],
+            "first": "41066271",
+            "rank": 5,
+            "flag": true
+          }
+        ],
+        "flag": true
+      },
+      {
+        "code": "NCT03096834",
+        "rows": [
+          {
+            "pmid": "38669638",
+            "ranks": [
+              1,
+              7,
+              47
+            ],
+            "first": "34171973",
+            "rank": 4,
+            "flag": true
+          },
+          {
+            "pmid": "33910942",
+            "ranks": [
+              1,
+              9,
+              14
+            ],
+            "first": "33910942",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "30360965",
+            "ranks": [
+              21,
+              19,
+              36
+            ],
+            "first": "34171973",
+            "rank": 5,
+            "flag": true
+          },
+          {
+            "pmid": "33402419",
+            "ranks": [
+              21,
+              2,
+              3
+            ],
+            "first": "32216456",
+            "rank": 18,
+            "flag": true
+          }
+        ],
+        "flag": true
+      },
+      {
+        "code": "NCT01516892",
+        "rows": [
+          {
+            "pmid": "31102144",
+            "ranks": [
+              67,
+              2
+            ],
+            "first": "31102144",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "41393002",
+            "ranks": [
+              28,
+              5
+            ],
+            "first": "40252664",
+            "rank": 33,
+            "flag": false
+          },
+          {
+            "pmid": "29404713",
+            "ranks": [
+              1,
+              12
+            ],
+            "first": "29404713",
+            "rank": 1,
+            "flag": true
+          }
+        ],
+        "flag": true
+      },
+      {
+        "code": "NCT03978130",
+        "rows": [
+          {
+            "pmid": "39775808",
+            "ranks": [
+              1,
+              6
+            ],
+            "first": "39775808",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "35238793",
+            "ranks": [
+              1,
+              4
+            ],
+            "first": "35238793",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "41435373",
+            "ranks": [
+              2,
+              1
+            ],
+            "first": "35235834",
+            "rank": 2,
+            "flag": false
+          }
+        ],
+        "flag": false
+      },
+      {
+        "code": "NCT02747940",
+        "rows": [
+          {
+            "pmid": "35400174",
+            "ranks": [
+              2,
+              10
+            ],
+            "first": "35400174",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "37851663",
+            "ranks": [
+              1,
+              2
+            ],
+            "first": "37851663",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "33090368",
+            "ranks": [
+              4,
+              2
+            ],
+            "first": "38630960",
+            "rank": 2,
+            "flag": false
+          }
+        ],
+        "flag": true
+      },
+      {
+        "code": "NCT04418765",
+        "rows": [
+          {
+            "pmid": "39692817",
+            "ranks": [
+              1,
+              3,
+              14,
+              9,
+              5,
+              11,
+              18,
+              4,
+              10
+            ],
+            "first": "39692817",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "36460983",
+            "ranks": [
+              1,
+              2,
+              7,
+              3,
+              5,
+              11,
+              21,
+              19,
+              31
+            ],
+            "first": "36460983",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "37985968",
+            "ranks": [
+              10,
+              2,
+              1,
+              3,
+              5,
+              7,
+              6,
+              34,
+              17
+            ],
+            "first": "37985968",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "35716692",
+            "ranks": [
+              45,
+              14,
+              1,
+              5,
+              25,
+              7,
+              12,
+              39,
+              73
+            ],
+            "first": "35716692",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "36583633",
+            "ranks": [
+              16,
+              2,
+              1,
+              4,
+              3,
+              5,
+              12,
+              20,
+              6
+            ],
+            "first": "36583633",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "38236314",
+            "ranks": [
+              11,
+              6,
+              3,
+              14,
+              2,
+              1,
+              8,
+              23,
+              19
+            ],
+            "first": "38236314",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "37125484",
+            "ranks": [
+              16,
+              13,
+              2,
+              3,
+              4,
+              1,
+              20,
+              44,
+              47
+            ],
+            "first": "37125484",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "41395928",
+            "ranks": [
+              39,
+              33,
+              1,
+              4,
+              7,
+              3,
+              22,
+              34,
+              48
+            ],
+            "first": "33023473",
+            "rank": 4,
+            "flag": true
+          },
+          {
+            "pmid": "37256558",
+            "ranks": [
+              1,
+              12,
+              7,
+              5,
+              2,
+              6,
+              18,
+              14,
+              3
+            ],
+            "first": "33023473",
+            "rank": 12,
+            "flag": true
+          },
+          {
+            "pmid": "38549121",
+            "ranks": [
+              4,
+              12,
+              2,
+              14,
+              1,
+              3,
+              10,
+              19,
+              5
+            ],
+            "first": "33023473",
+            "rank": 13,
+            "flag": true
+          }
+        ],
+        "flag": true
+      },
+      {
+        "code": "NCT03132233",
+        "rows": [
+          {
+            "pmid": "30654835",
+            "ranks": [
+              31,
+              38,
+              80
+            ],
+            "first": "30654835",
+            "rank": 1,
+            "flag": false
+          },
+          {
+            "pmid": "33633187",
+            "ranks": [
+              3,
+              4,
+              2
+            ],
+            "first": "33633187",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "37214431",
+            "ranks": [
+              5,
+              4,
+              3
+            ],
+            "first": "37214431",
+            "rank": 1,
+            "flag": true
+          },
+          {
+            "pmid": "36882474",
+            "ranks": [
+              6,
+              2,
+              3
+            ],
+            "first": "36882474",
+            "rank": 1,
+            "flag": true
+          }
+        ],
+        "flag": false
+      },
+      {
+        "code": "NCT03180320",
+        "rows": [
+          {
+            "pmid": "34386535",
+            "ranks": [
+              2,
+              69
+            ],
+            "first": "30012193",
+            "rank": 2,
+            "flag": true
+          },
+          {
+            "pmid": "29490680",
+            "ranks": [
+              2,
+              124
+            ],
+            "first": "37355035",
+            "rank": 2,
+            "flag": true
+          },
+          {
+            "pmid": "36894879",
+            "ranks": [
+              19,
+              45
+            ],
+            "first": "37355035",
+            "rank": 84,
+            "flag": false
+          }
+        ],
+        "flag": true
+      }
+    ],
+    "proposals": [
+      [
+        "all",
+        3,
+        true
+      ],
+      [
+        "all",
+        5,
+        true
+      ],
+      [
+        "local",
+        1,
+        false
+      ],
+      [
+        "local",
+        2,
+        false
+      ],
+      [
+        "local",
+        3,
+        true
+      ],
+      [
+        "local",
+        4,
+        true
+      ],
+      [
+        "local",
+        5,
+        true
+      ]
+    ]
+  }
+]

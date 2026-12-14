@@ -1,0 +1,50 @@
+[
+  {
+    "method": "full",
+    "digest": "992734eb8d5e828066477557c5496e28b948962f4b0692b0546c027bfafaddf4",
+    "answer": {
+      "ideas": [
+        {
+          "claim": "D1040 exceeds V1019 capacity",
+          "excerpts": [
+            {
+              "index": 76,
+              "quote": "Delivery D1040 carries 23 crates on route R1053."
+            },
+            {
+              "index": 2,
+              "quote": "Route R1053 uses vehicle V1019."
+            },
+            {
+              "index": 23,
+              "quote": "Vehicle V1019 has a capacity of 22 crates."
+            }
+          ]
+        }
+      ]
+    },
+    "input": 3955,
+    "output": 2198
+  },
+  {
+    "method": "bm25",
+    "digest": "9912c724466a94f5a5de0dd9da2da509d9dba9539045937f2e7d4e0104672724",
+    "answer": {
+      "ideas": []
+    },
+    "input": 343,
+    "output": 232
+  },
+  {
+    "method": "full",
+    "digest": "a3b238404d3daa955dea84d21bd5e9d4892d2121a0e86821127c5327d1e54ea4",
+    "failure": "length"
+  },
+  {
+    "method": "full",
+    "digest": "eb694918b157d0966d4f7269f9ce2adf3a36b80418f1ea8eda34aa40d494b81c",
+    "input": 62667,
+    "output": 12000,
+    "failure": "length"
+  }
+]

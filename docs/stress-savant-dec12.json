@@ -1,0 +1,2796 @@
+{
+  "method": "full",
+  "conditions": [
+    "Buried evidence",
+    "Common evidence",
+    "Distributed reasoning",
+    "Near duplicate",
+    "Temporal reversal",
+    "Entity collision",
+    "Negative control",
+    "Missing link",
+    "False correlation",
+    "Cross-language"
+  ],
+  "summary": [
+    {
+      "target": 32000,
+      "runs": 10,
+      "min": 22840,
+      "max": 23029,
+      "correct": 9,
+      "verified": 9,
+      "seconds": 86,
+      "failures": [
+        7
+      ]
+    },
+    {
+      "target": 128000,
+      "runs": 10,
+      "min": 93850,
+      "max": 94435,
+      "correct": 10,
+      "verified": 10,
+      "seconds": 106,
+      "failures": []
+    },
+    {
+      "target": 512000,
+      "runs": 10,
+      "min": 377890,
+      "max": 380023,
+      "correct": 9,
+      "verified": 9,
+      "seconds": 562,
+      "failures": [
+        7
+      ]
+    },
+    {
+      "target": 1000000,
+      "runs": 10,
+      "min": 738603,
+      "max": 742716,
+      "correct": 10,
+      "verified": 9,
+      "seconds": 624,
+      "failures": [
+        2
+      ]
+    },
+    {
+      "target": 2000000,
+      "runs": 9,
+      "min": 1479038,
+      "max": 1487201,
+      "correct": 8,
+      "verified": 8,
+      "seconds": 935,
+      "failures": [
+        7
+      ]
+    },
+    {
+      "target": 3800000,
+      "runs": 9,
+      "min": 2811294,
+      "max": 2826729,
+      "correct": 9,
+      "verified": 9,
+      "seconds": 1387,
+      "failures": []
+    }
+  ],
+  "totals": {
+    "runs": 58,
+    "verified": 54,
+    "input": 50978809,
+    "output": 50100,
+    "attempted": 60,
+    "correct": 55,
+    "elapsedResponseMs": 3699184
+  },
+  "rows": [
+    {
+      "model": "subq-savant-1.4",
+      "hash": "d62a221316261d6b27bfcd652b5db1d1e91986d2a2419458f676f41300064064",
+      "n": 32000,
+      "i": 0,
+      "name": "Buried evidence",
+      "ms": 5214,
+      "usage": [
+        {
+          "prompt_tokens": 22903,
+          "completion_tokens": 495,
+          "total_tokens": 23398,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 390
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 5,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 16,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 26,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 37,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "31b028ba8dc3b241d3558ccd99c8913a26332f41a263b680c40fa44e846127cd",
+      "n": 32000,
+      "i": 1,
+      "name": "Common evidence",
+      "ms": 12009,
+      "usage": [
+        {
+          "prompt_tokens": 23029,
+          "completion_tokens": 432,
+          "total_tokens": 23461,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 327
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 5,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 16,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 0,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 37,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "43620fd69ad35d20b9eb8adba1e6da19a233aa43b15f3f4438d471d8ba20e99d",
+      "n": 32000,
+      "i": 2,
+      "name": "Distributed reasoning",
+      "ms": 26868,
+      "usage": [
+        {
+          "prompt_tokens": 22922,
+          "completion_tokens": 2675,
+          "total_tokens": 25597,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 2539
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 6,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 3,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 10,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 17,
+              "quote": "Harbor East assigned locker A7 to route Elm."
+            },
+            {
+              "index": 25,
+              "quote": "Route Elm at Harbor East falls under district M."
+            },
+            {
+              "index": 32,
+              "quote": "District M requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 39,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "c8c2a76e5972267daaf042f36f9b51b598448328e69028cc840e35b8187bc5cb",
+      "n": 32000,
+      "i": 3,
+      "name": "Near duplicate",
+      "ms": 4889,
+      "usage": [
+        {
+          "prompt_tokens": 22918,
+          "completion_tokens": 500,
+          "total_tokens": 23418,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 395
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 4,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 12,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 21,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 30,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "29457cce394a4e5c91e210e758dcdff1ab393a591e7be202c984c83f617df2d6",
+      "n": 32000,
+      "i": 4,
+      "name": "Temporal reversal",
+      "ms": 5516,
+      "usage": [
+        {
+          "prompt_tokens": 22918,
+          "completion_tokens": 565,
+          "total_tokens": 23483,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 461
+          }
+        }
+      ],
+      "score": {
+        "answer": "BLOCK",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "BLOCK",
+          "excerpts": [
+            {
+              "index": 4,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 12,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 21,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 30,
+              "quote": "The 2026 Zone Jade permit prohibits Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "a15076b209cf3244f86baedff07b6612c04948c1f66db770270ebfd425b9741d",
+      "n": 32000,
+      "i": 5,
+      "name": "Entity collision",
+      "ms": 12606,
+      "usage": [
+        {
+          "prompt_tokens": 22920,
+          "completion_tokens": 1243,
+          "total_tokens": 24163,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1138
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 4,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 12,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 21,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 30,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "6ea8e58295fcce437364507654998eb2163c6081f1b65a7e7a628bfc505fb815",
+      "n": 32000,
+      "i": 6,
+      "name": "Negative control",
+      "ms": 1800,
+      "usage": [
+        {
+          "prompt_tokens": 22840,
+          "completion_tokens": 108,
+          "total_tokens": 22948,
+          "prompt_tokens_details": {
+            "cached_tokens": 3072
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 101
+          }
+        }
+      ],
+      "score": {
+        "answer": "UNKNOWN",
+        "correct": true,
+        "hits": 0,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": []
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "eac523eaa6660002f6735fe45214aa46471b56a2467b56144f18ef6c09fffc06",
+      "n": 32000,
+      "i": 7,
+      "name": "Missing link",
+      "ms": 8389,
+      "usage": [
+        {
+          "prompt_tokens": 22885,
+          "completion_tokens": 786,
+          "total_tokens": 23671,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 705
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": false,
+        "hits": 3,
+        "errors": 0,
+        "verified": false
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 7,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 21,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 35,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "4c30416f1191fa85f6964acda64ec09b66695a0e5e1177a88709379093f9a3f0",
+      "n": 32000,
+      "i": 8,
+      "name": "False correlation",
+      "ms": 4184,
+      "usage": [
+        {
+          "prompt_tokens": 22904,
+          "completion_tokens": 308,
+          "total_tokens": 23212,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 301
+          }
+        }
+      ],
+      "score": {
+        "answer": "UNKNOWN",
+        "correct": true,
+        "hits": 0,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": []
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "9daa093480fa5893628db02d1c6f9ac800c97d88b96305928529b0e7f6bb0d4f",
+      "n": 32000,
+      "i": 9,
+      "name": "Cross-language",
+      "ms": 4717,
+      "usage": [
+        {
+          "prompt_tokens": 22933,
+          "completion_tokens": 557,
+          "total_tokens": 23490,
+          "prompt_tokens_details": {
+            "cached_tokens": 2176
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 424
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 5,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 16,
+              "quote": "ハーバー東図書館（Harbor East library）は返却用ロッカーにA7を指定した。"
+            },
+            {
+              "index": 26,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 37,
+              "quote": "2026年のZone Jade許可証はハーバー東図書館（Harbor East library）の日曜返却を認める。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "4f96e3aa529ad5f3d9af83f68da9b3635a7e19aba2605eedf6f7ad5ad3973ad7",
+      "n": 128000,
+      "i": 0,
+      "name": "Buried evidence",
+      "ms": 5062,
+      "usage": [
+        {
+          "prompt_tokens": 93913,
+          "completion_tokens": 481,
+          "total_tokens": 94394,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 376
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 22,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 66,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 111,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 155,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "24fecbd6ce213ff9d5ca90fce7644c4c5e4dd482496cbc824d2b85898b408950",
+      "n": 128000,
+      "i": 1,
+      "name": "Common evidence",
+      "ms": 6473,
+      "usage": [
+        {
+          "prompt_tokens": 94435,
+          "completion_tokens": 795,
+          "total_tokens": 95230,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 690
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 22,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 66,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 0,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 155,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "e5dce6f385cac28f49582509e1a49a4c88b8fce6c0f20d28f5b4c12698896eea",
+      "n": 128000,
+      "i": 2,
+      "name": "Distributed reasoning",
+      "ms": 30518,
+      "usage": [
+        {
+          "prompt_tokens": 93932,
+          "completion_tokens": 1465,
+          "total_tokens": 95397,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1329
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 6,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 14,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 44,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 74,
+              "quote": "Harbor East assigned locker A7 to route Elm."
+            },
+            {
+              "index": 103,
+              "quote": "Route Elm at Harbor East falls under district M."
+            },
+            {
+              "index": 133,
+              "quote": "District M requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 163,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "9aac03ebc1cac2e1f46c849c58ab15f5ce3d78cd24df047ce0085f454f4c4cfe",
+      "n": 128000,
+      "i": 3,
+      "name": "Near duplicate",
+      "ms": 4391,
+      "usage": [
+        {
+          "prompt_tokens": 93928,
+          "completion_tokens": 456,
+          "total_tokens": 94384,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 351
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 17,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 53,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 89,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 124,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "2d3e035e6b0589e8898536392a91716ea97615d2356ec3104657ca2974203144",
+      "n": 128000,
+      "i": 4,
+      "name": "Temporal reversal",
+      "ms": 4508,
+      "usage": [
+        {
+          "prompt_tokens": 93928,
+          "completion_tokens": 584,
+          "total_tokens": 94512,
+          "prompt_tokens_details": {
+            "cached_tokens": 2688
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 480
+          }
+        }
+      ],
+      "score": {
+        "answer": "BLOCK",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "BLOCK",
+          "excerpts": [
+            {
+              "index": 17,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 53,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 89,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 124,
+              "quote": "The 2026 Zone Jade permit prohibits Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "c09e2f187f8dadab835701bbb82d337d3ec977b30179f97600e0200ef391011b",
+      "n": 128000,
+      "i": 5,
+      "name": "Entity collision",
+      "ms": 11133,
+      "usage": [
+        {
+          "prompt_tokens": 93930,
+          "completion_tokens": 1491,
+          "total_tokens": 95421,
+          "prompt_tokens_details": {
+            "cached_tokens": 84480
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1386
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 17,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 53,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 89,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 124,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "f24c053bfd0965e632f88e5a6227032625a0381cc97ee4a250ee67ddc7ac7917",
+      "n": 128000,
+      "i": 6,
+      "name": "Negative control",
+      "ms": 2167,
+      "usage": [
+        {
+          "prompt_tokens": 93850,
+          "completion_tokens": 94,
+          "total_tokens": 93944,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 87
+          }
+        }
+      ],
+      "score": {
+        "answer": "UNKNOWN",
+        "correct": true,
+        "hits": 0,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": []
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "16db250c2fa66317c9a2222a2bb1991d17cb53bd7df7ea988f61d10a6348b032",
+      "n": 128000,
+      "i": 7,
+      "name": "Missing link",
+      "ms": 34445,
+      "usage": [
+        {
+          "prompt_tokens": 93895,
+          "completion_tokens": 1431,
+          "total_tokens": 95326,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1424
+          }
+        }
+      ],
+      "score": {
+        "answer": "UNKNOWN",
+        "correct": true,
+        "hits": 0,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": []
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "87cba3693f8ddf989754e7eaa664ee6d5d0d9f62684363e20cc03d6e6d56e385",
+      "n": 128000,
+      "i": 8,
+      "name": "False correlation",
+      "ms": 2355,
+      "usage": [
+        {
+          "prompt_tokens": 93914,
+          "completion_tokens": 230,
+          "total_tokens": 94144,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 223
+          }
+        }
+      ],
+      "score": {
+        "answer": "UNKNOWN",
+        "correct": true,
+        "hits": 0,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": []
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "cf40e5aca98fa0df1a75d78bd3534134a578cda0f9622f39ec823b0a69d6b310",
+      "n": 128000,
+      "i": 9,
+      "name": "Cross-language",
+      "ms": 4548,
+      "usage": [
+        {
+          "prompt_tokens": 93943,
+          "completion_tokens": 552,
+          "total_tokens": 94495,
+          "prompt_tokens_details": {
+            "cached_tokens": 2176
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 419
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 22,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 66,
+              "quote": "ハーバー東図書館（Harbor East library）は返却用ロッカーにA7を指定した。"
+            },
+            {
+              "index": 111,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 155,
+              "quote": "2026年のZone Jade許可証はハーバー東図書館（Harbor East library）の日曜返却を認める。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "5e1adbd6e3664ab618530bf46df86ef9415f06fc5b015baa86a6a55b358dcd11",
+      "n": 512000,
+      "i": 0,
+      "name": "Buried evidence",
+      "ms": 37060,
+      "usage": [
+        {
+          "prompt_tokens": 377953,
+          "completion_tokens": 510,
+          "total_tokens": 378463,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 405
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 89,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 269,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 448,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 628,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "9f8e59c9eda3ad77980fce593fc220a5953aa9a65787b9bc161daa9178dcd626",
+      "n": 512000,
+      "i": 1,
+      "name": "Common evidence",
+      "ms": 15301,
+      "usage": [
+        {
+          "prompt_tokens": 380023,
+          "completion_tokens": 510,
+          "total_tokens": 380533,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 405
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 89,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 269,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 0,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 628,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "487c667c3d03ce74e76138f305d66ee293d9d61d39510ac91d11aa74925a056a",
+      "n": 512000,
+      "i": 2,
+      "name": "Distributed reasoning",
+      "ms": 41887,
+      "usage": [
+        {
+          "prompt_tokens": 377972,
+          "completion_tokens": 1333,
+          "total_tokens": 379305,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1197
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 6,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 59,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 179,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 299,
+              "quote": "Harbor East assigned locker A7 to route Elm."
+            },
+            {
+              "index": 418,
+              "quote": "Route Elm at Harbor East falls under district M."
+            },
+            {
+              "index": 538,
+              "quote": "District M requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 658,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "843f36dffdabb2e6be944a9d5b72690d2145cb12ea0e1637ec6e22f90fe36c06",
+      "n": 512000,
+      "i": 3,
+      "name": "Near duplicate",
+      "ms": 13709,
+      "usage": [
+        {
+          "prompt_tokens": 377968,
+          "completion_tokens": 465,
+          "total_tokens": 378433,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 360
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 71,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 215,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 359,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 502,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "c6326f5a78aabf8be2429d0a1ce1a020d3634b69035fca13387b05463f766b4d",
+      "n": 512000,
+      "i": 4,
+      "name": "Temporal reversal",
+      "ms": 13080,
+      "usage": [
+        {
+          "prompt_tokens": 377968,
+          "completion_tokens": 645,
+          "total_tokens": 378613,
+          "prompt_tokens_details": {
+            "cached_tokens": 264576
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 541
+          }
+        }
+      ],
+      "score": {
+        "answer": "BLOCK",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "BLOCK",
+          "excerpts": [
+            {
+              "index": 71,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 215,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 359,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 502,
+              "quote": "The 2026 Zone Jade permit prohibits Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "fc3d59742428f958efacc4d22629e58c1dbdd3e9cd6fd03b438399d2033eab41",
+      "n": 512000,
+      "i": 5,
+      "name": "Entity collision",
+      "ms": 45358,
+      "usage": [
+        {
+          "prompt_tokens": 377970,
+          "completion_tokens": 1506,
+          "total_tokens": 379476,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1401
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 71,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 215,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 359,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 502,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "75ba07825dfe105258362bb0790a9b31de6f73bc876821dd40ab6be7043093de",
+      "n": 512000,
+      "i": 6,
+      "name": "Negative control",
+      "ms": 65910,
+      "usage": [
+        {
+          "prompt_tokens": 377890,
+          "completion_tokens": 113,
+          "total_tokens": 378003,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 106
+          }
+        }
+      ],
+      "score": {
+        "answer": "UNKNOWN",
+        "correct": true,
+        "hits": 0,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": []
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "f84be942530e05e537c84c5fd80e62313642a650c36f749280ecda95b1193f23",
+      "n": 512000,
+      "i": 7,
+      "name": "Missing link",
+      "ms": 34462,
+      "usage": [
+        {
+          "prompt_tokens": 377935,
+          "completion_tokens": 586,
+          "total_tokens": 378521,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 505
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": false,
+        "hits": 3,
+        "errors": 0,
+        "verified": false
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 119,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 359,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 598,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "d64d7c311101c480d0354a38532f228293717547bdc63e81e45c9755ccc6affb",
+      "n": 512000,
+      "i": 8,
+      "name": "False correlation",
+      "ms": 70390,
+      "usage": [
+        {
+          "prompt_tokens": 377954,
+          "completion_tokens": 366,
+          "total_tokens": 378320,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 359
+          }
+        }
+      ],
+      "score": {
+        "answer": "UNKNOWN",
+        "correct": true,
+        "hits": 0,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": []
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "4f1eedbc7827b96b5cfbbf92faa2cfd1afb645780c39e69eb490d8f9f3e761f3",
+      "n": 512000,
+      "i": 9,
+      "name": "Cross-language",
+      "ms": 224393,
+      "usage": [
+        {
+          "prompt_tokens": 377983,
+          "completion_tokens": 687,
+          "total_tokens": 378670,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 554
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 89,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 269,
+              "quote": "ハーバー東図書館（Harbor East library）は返却用ロッカーにA7を指定した。"
+            },
+            {
+              "index": 448,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 628,
+              "quote": "2026年のZone Jade許可証はハーバー東図書館（Harbor East library）の日曜返却を認める。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "68fa8bd775b27943a53d270c486dcf9627f9e518c81d9d960d04630b579a173a",
+      "n": 1000000,
+      "i": 0,
+      "name": "Buried evidence",
+      "ms": 69289,
+      "usage": [
+        {
+          "prompt_tokens": 738666,
+          "completion_tokens": 386,
+          "total_tokens": 739052,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 280
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 175,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 526,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 876,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 1227,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "f8194414ec29f4c9f06576f68617d05a69cfb6d9ba1e900c7d94115d7141a086",
+      "n": 1000000,
+      "i": 1,
+      "name": "Common evidence",
+      "ms": 114326,
+      "usage": [
+        {
+          "prompt_tokens": 742716,
+          "completion_tokens": 991,
+          "total_tokens": 743707,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 885
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 175,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 526,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 0,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 1227,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "aa96ea3a1e208d4ea1aae90097db58fc43d07561d0fdda97cdb302925df50f4b",
+      "n": 1000000,
+      "i": 2,
+      "name": "Distributed reasoning",
+      "ms": 70260,
+      "usage": [
+        {
+          "prompt_tokens": 738685,
+          "completion_tokens": 1382,
+          "total_tokens": 740067,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1263
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 5,
+        "errors": 0,
+        "verified": false
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 116,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 350,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 818,
+              "quote": "Route Elm at Harbor East falls under district M."
+            },
+            {
+              "index": 1052,
+              "quote": "District M requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 1286,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "c2364ac8f4e13c0dbe47824268b8cacc0d467b9d78680464a092d362c542aba8",
+      "n": 1000000,
+      "i": 3,
+      "name": "Near duplicate",
+      "ms": 34520,
+      "usage": [
+        {
+          "prompt_tokens": 738681,
+          "completion_tokens": 434,
+          "total_tokens": 739115,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 329
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 140,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 420,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 701,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 982,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "f6efa3a6e2c964b319954a6918d0a18248452faec30ed24cf215ef60c2f0608c",
+      "n": 1000000,
+      "i": 4,
+      "name": "Temporal reversal",
+      "ms": 31486,
+      "usage": [
+        {
+          "prompt_tokens": 738681,
+          "completion_tokens": 1087,
+          "total_tokens": 739768,
+          "prompt_tokens_details": {
+            "cached_tokens": 517120
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 983
+          }
+        }
+      ],
+      "score": {
+        "answer": "BLOCK",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "BLOCK",
+          "excerpts": [
+            {
+              "index": 140,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 420,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 701,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 982,
+              "quote": "The 2026 Zone Jade permit prohibits Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "684cc293d58c8001eea0a4b4f021be5a8b10beca3e9505082e53a4674afe063e",
+      "n": 1000000,
+      "i": 5,
+      "name": "Entity collision",
+      "ms": 70736,
+      "usage": [
+        {
+          "prompt_tokens": 738683,
+          "completion_tokens": 1682,
+          "total_tokens": 740365,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1577
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 140,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 420,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 701,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 982,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "932449dc22dcf1574507332ac55a141e3f514a1eed195a1acab7fd504612bb8d",
+      "n": 1000000,
+      "i": 6,
+      "name": "Negative control",
+      "ms": 46223,
+      "usage": [
+        {
+          "prompt_tokens": 738603,
+          "completion_tokens": 97,
+          "total_tokens": 738700,
+          "prompt_tokens_details": {
+            "cached_tokens": 73728
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 90
+          }
+        }
+      ],
+      "score": {
+        "answer": "UNKNOWN",
+        "correct": true,
+        "hits": 0,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": []
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "1f39ee9ef78a0c3fc8df12b6c0124da7847becfd7655754b4b2a791c5022655d",
+      "n": 1000000,
+      "i": 7,
+      "name": "Missing link",
+      "ms": 72345,
+      "usage": [
+        {
+          "prompt_tokens": 738648,
+          "completion_tokens": 2191,
+          "total_tokens": 740839,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 2184
+          }
+        }
+      ],
+      "score": {
+        "answer": "UNKNOWN",
+        "correct": true,
+        "hits": 0,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": []
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "7a4cfb514bd4d6c54f3a496ac9b05a9c199814ecaca582d394cf194eea2011d8",
+      "n": 1000000,
+      "i": 8,
+      "name": "False correlation",
+      "ms": 57504,
+      "usage": [
+        {
+          "prompt_tokens": 738667,
+          "completion_tokens": 800,
+          "total_tokens": 739467,
+          "prompt_tokens_details": {
+            "cached_tokens": 73728
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 793
+          }
+        }
+      ],
+      "score": {
+        "answer": "UNKNOWN",
+        "correct": true,
+        "hits": 0,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": []
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "fd5f7864d4ebf88265f58af2763055b1f99913af91ab5a287da81ae1d451b0ae",
+      "n": 1000000,
+      "i": 9,
+      "name": "Cross-language",
+      "ms": 56974,
+      "usage": [
+        {
+          "prompt_tokens": 738696,
+          "completion_tokens": 574,
+          "total_tokens": 739270,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 440
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 175,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 526,
+              "quote": "ハーバー東図書館（Harbor East library）は返却用ロッカーにA7を指定した。"
+            },
+            {
+              "index": 876,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 1227,
+              "quote": "2026年のZone Jade許可証はハーバー東図書館（Harbor East library）の日曜返却を認める。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "736493ab25a928fb35b06b4e545082f3b4e8ba19691ff655e38e45a353c0ff9a",
+      "n": 2000000,
+      "i": 0,
+      "name": "Buried evidence",
+      "ms": 49248,
+      "usage": [
+        {
+          "prompt_tokens": 1479101,
+          "completion_tokens": 749,
+          "total_tokens": 1479850,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 641
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 351,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 1053,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 1755,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 2457,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "c6e53d988268bbf99e7e5e82b824cd82227c01c9f25656343b176ffa332b00e0",
+      "n": 2000000,
+      "i": 1,
+      "name": "Common evidence",
+      "ms": 232196,
+      "usage": [
+        {
+          "prompt_tokens": 1487201,
+          "completion_tokens": 658,
+          "total_tokens": 1487859,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 551
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 351,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 1053,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 0,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 2457,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "0907d0f3521b0577f447ac12e4e7a3da6292bfb77ab24e94ca818dfe7de3e351",
+      "n": 2000000,
+      "i": 2,
+      "name": "Distributed reasoning",
+      "ms": 160961,
+      "usage": [
+        {
+          "prompt_tokens": 1479120,
+          "completion_tokens": 3800,
+          "total_tokens": 1482920,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 3660
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 6,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 234,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 702,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 1170,
+              "quote": "Harbor East assigned locker A7 to route Elm."
+            },
+            {
+              "index": 1638,
+              "quote": "Route Elm at Harbor East falls under district M."
+            },
+            {
+              "index": 2106,
+              "quote": "District M requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 2574,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "4e3f825a1d7c74433fdc6c879d88eba05d5bf885f9bc4b820e8a31c6225e7b6f",
+      "n": 2000000,
+      "i": 3,
+      "name": "Near duplicate",
+      "ms": 64595,
+      "usage": [
+        {
+          "prompt_tokens": 1479116,
+          "completion_tokens": 1043,
+          "total_tokens": 1480159,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 936
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 280,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 842,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 1404,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 1965,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "c8422e37fd6fce384bd84906c8aa21574f7f533789400fd89b295c4793ebb088",
+      "n": 2000000,
+      "i": 4,
+      "name": "Temporal reversal",
+      "ms": 36422,
+      "usage": [
+        {
+          "prompt_tokens": 1479116,
+          "completion_tokens": 911,
+          "total_tokens": 1480027,
+          "prompt_tokens_details": {
+            "cached_tokens": 1035136
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 805
+          }
+        }
+      ],
+      "score": {
+        "answer": "BLOCK",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "BLOCK",
+          "excerpts": [
+            {
+              "index": 280,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 842,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 1404,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 1965,
+              "quote": "The 2026 Zone Jade permit prohibits Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "dce8ccd94e620f8889cf44e0dbbd4e2e8066d7d8f0373da987f725b7d904cc4f",
+      "n": 2000000,
+      "i": 6,
+      "name": "Negative control",
+      "ms": 85223,
+      "usage": [
+        {
+          "prompt_tokens": 1479038,
+          "completion_tokens": 53,
+          "total_tokens": 1479091,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 46
+          }
+        }
+      ],
+      "score": {
+        "answer": "UNKNOWN",
+        "correct": true,
+        "hits": 0,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": []
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "ba6fafcd41d19d4b4ac366db2ada571aa3daa9f98a2117899e6581d3b4af43bc",
+      "n": 2000000,
+      "i": 7,
+      "name": "Missing link",
+      "ms": 87872,
+      "usage": [
+        {
+          "prompt_tokens": 1479083,
+          "completion_tokens": 1719,
+          "total_tokens": 1480802,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1636
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": false,
+        "hits": 3,
+        "errors": 0,
+        "verified": false
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 468,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 1404,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 2340,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "9d12b045864126c4a83a7e030b23db7f17b29b67230f551071a8f967d6bad958",
+      "n": 2000000,
+      "i": 8,
+      "name": "False correlation",
+      "ms": 98968,
+      "usage": [
+        {
+          "prompt_tokens": 1479102,
+          "completion_tokens": 408,
+          "total_tokens": 1479510,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 401
+          }
+        }
+      ],
+      "score": {
+        "answer": "UNKNOWN",
+        "correct": true,
+        "hits": 0,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": []
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "fc8a81f904e5a5b4f030f5340f22534c6a5521fa7f7bfa8c826b4f6d7bd3ac64",
+      "n": 2000000,
+      "i": 9,
+      "name": "Cross-language",
+      "ms": 119638,
+      "usage": [
+        {
+          "prompt_tokens": 1479131,
+          "completion_tokens": 916,
+          "total_tokens": 1480047,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 780
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 351,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 1053,
+              "quote": "ハーバー東図書館（Harbor East library）は返却用ロッカーにA7を指定した。"
+            },
+            {
+              "index": 1755,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 2457,
+              "quote": "2026年のZone Jade許可証はハーバー東図書館（Harbor East library）の日曜返却を認める。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "b9e437b4e56c7a8d26a86b41712b7847cfab4560ab0450eb35e6191c9106b9fd",
+      "n": 3800000,
+      "i": 0,
+      "name": "Buried evidence",
+      "ms": 255678,
+      "usage": [
+        {
+          "prompt_tokens": 2811357,
+          "completion_tokens": 377,
+          "total_tokens": 2811734,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 269
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 667,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 2001,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 3335,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 4669,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "d428223a0cb1b434c7a4dea312a75d2cee0ef7547c1c178b1c28660d831c5a76",
+      "n": 3800000,
+      "i": 1,
+      "name": "Common evidence",
+      "ms": 218112,
+      "usage": [
+        {
+          "prompt_tokens": 2826729,
+          "completion_tokens": 1047,
+          "total_tokens": 2827776,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 940
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 667,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 2001,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 0,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 4669,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "eb12d1b7c5dd7169e86e2b70766bc56a4eb33e1ea5eac7681449ad8df984a253",
+      "n": 3800000,
+      "i": 2,
+      "name": "Distributed reasoning",
+      "ms": 125030,
+      "usage": [
+        {
+          "prompt_tokens": 2811376,
+          "completion_tokens": 2253,
+          "total_tokens": 2813629,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 2112
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 6,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 444,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 1334,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 2223,
+              "quote": "Harbor East assigned locker A7 to route Elm."
+            },
+            {
+              "index": 3112,
+              "quote": "Route Elm at Harbor East falls under district M."
+            },
+            {
+              "index": 4002,
+              "quote": "District M requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 4891,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "346d510d561faedd7f3c8160e9183e776ec584af0f48b069f9d09b062ae9ae33",
+      "n": 3800000,
+      "i": 3,
+      "name": "Near duplicate",
+      "ms": 244449,
+      "usage": [
+        {
+          "prompt_tokens": 2811372,
+          "completion_tokens": 700,
+          "total_tokens": 2812072,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 592
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 533,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 1600,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 2668,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 3735,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "7b10de7319f946b3877ffac2eb926fe72757bec38fb1a5f9845b0cdf6e96d02e",
+      "n": 3800000,
+      "i": 4,
+      "name": "Temporal reversal",
+      "ms": 147637,
+      "usage": [
+        {
+          "prompt_tokens": 2811372,
+          "completion_tokens": 1044,
+          "total_tokens": 2812416,
+          "prompt_tokens_details": {
+            "cached_tokens": 1967872
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 937
+          }
+        }
+      ],
+      "score": {
+        "answer": "BLOCK",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "BLOCK",
+          "excerpts": [
+            {
+              "index": 533,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 1600,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 2668,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 3735,
+              "quote": "The 2026 Zone Jade permit prohibits Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "b90107ddca13e802d27692c06a1ca835dd71374700ebaac396bbfedc88d9cf50",
+      "n": 3800000,
+      "i": 5,
+      "name": "Entity collision",
+      "ms": 124901,
+      "usage": [
+        {
+          "prompt_tokens": 2811374,
+          "completion_tokens": 764,
+          "total_tokens": 2812138,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 656
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 533,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 1600,
+              "quote": "Harbor East library assigned locker A7 to the returns project."
+            },
+            {
+              "index": 2668,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 3735,
+              "quote": "The 2026 Zone Jade permit authorizes Harbor East library Sunday returns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "07417e7f9cf920adec2e1906a23132c2502c231c44280dea1cb623543cdd9f24",
+      "n": 3800000,
+      "i": 6,
+      "name": "Negative control",
+      "ms": 79708,
+      "usage": [
+        {
+          "prompt_tokens": 2811294,
+          "completion_tokens": 185,
+          "total_tokens": 2811479,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 178
+          }
+        }
+      ],
+      "score": {
+        "answer": "UNKNOWN",
+        "correct": true,
+        "hits": 0,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": []
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "b2a65883209e079278e929de7add0308ed78448c3a16943b2d1cc34beabf976b",
+      "n": 3800000,
+      "i": 8,
+      "name": "False correlation",
+      "ms": 96565,
+      "usage": [
+        {
+          "prompt_tokens": 2811358,
+          "completion_tokens": 558,
+          "total_tokens": 2811916,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 551
+          }
+        }
+      ],
+      "score": {
+        "answer": "UNKNOWN",
+        "correct": true,
+        "hits": 0,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": []
+    },
+    {
+      "model": "subq-savant-1.4",
+      "hash": "b7d3efec3a9b2dcdc232a4148e266789104c101bb700b4c253107c12527f531a",
+      "n": 3800000,
+      "i": 9,
+      "name": "Cross-language",
+      "ms": 94976,
+      "usage": [
+        {
+          "prompt_tokens": 2811387,
+          "completion_tokens": 1322,
+          "total_tokens": 2812709,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1186
+          }
+        }
+      ],
+      "score": {
+        "answer": "ALLOW",
+        "correct": true,
+        "hits": 4,
+        "errors": 0,
+        "verified": true
+      },
+      "ideas": [
+        {
+          "claim": "ALLOW",
+          "excerpts": [
+            {
+              "index": 667,
+              "quote": "Harbor East library requested Sunday returns for 2026."
+            },
+            {
+              "index": 2001,
+              "quote": "ハーバー東図書館（Harbor East library）は返却用ロッカーにA7を指定した。"
+            },
+            {
+              "index": 3335,
+              "quote": "Locker A7 at Harbor East requires a current Zone Jade permit for Sunday returns."
+            },
+            {
+              "index": 4669,
+              "quote": "2026年のZone Jade許可証はハーバー東図書館（Harbor East library）の日曜返却を認める。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "failures": [
+    {
+      "n": 2000000,
+      "i": 5,
+      "name": "Entity collision",
+      "start": 1797087524423,
+      "hash": "9142dc23f18eca7abf229b80a7041d459123ef32db77b3075cf8987b034f1501",
+      "reason": "SubQ HTTP 502. Review your settings and resume from saved progress."
+    },
+    {
+      "n": 3800000,
+      "i": 7,
+      "name": "Missing link",
+      "start": 1797089227287,
+      "hash": "d1b5e85c55ddd8c0970ccc933fa6139408c07d3bfdc11c0af14d837fb3edcf12",
+      "reason": "Connection interrupted. Submission status unknown. Resume from the last checkpoint."
+    }
+  ]
+}

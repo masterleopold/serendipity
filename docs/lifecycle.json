@@ -1,0 +1,2436 @@
+{
+  "license": "Copyright (c) Django Software Foundation and individual contributors.\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without modification,\nare permitted provided that the following conditions are met:\n\n    1. Redistributions of source code must retain the above copyright notice,\n       this list of conditions and the following disclaimer.\n\n    2. Redistributions in binary form must reproduce the above copyright\n       notice, this list of conditions and the following disclaimer in the\n       documentation and/or other materials provided with the distribution.\n\n    3. Neither the name of Django nor the names of its contributors may be used\n       to endorse or promote products derived from this software without\n       specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND\nANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED\nWARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE\nDISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR\nANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES\n(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;\nLOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON\nANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS\nSOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n",
+  "pilot": {
+    "plan": {
+      "version": "5.2",
+      "sources": [
+        "0.95.txt",
+        "0.96.txt",
+        "1.0.txt",
+        "1.1.txt",
+        "1.10.txt",
+        "1.11.txt",
+        "1.2.txt",
+        "1.3.txt",
+        "1.4.txt",
+        "1.5.txt",
+        "1.6.txt",
+        "1.7.txt",
+        "1.8.txt",
+        "1.9.txt",
+        "2.0.txt",
+        "2.1.txt",
+        "2.2.txt",
+        "3.0.txt",
+        "3.1.txt",
+        "3.2.txt",
+        "4.0.txt",
+        "4.1.txt",
+        "4.2.txt",
+        "5.0.txt",
+        "5.1.txt",
+        "5.2.txt"
+      ],
+      "digest": "0859186f612dc14a388be27537cdaad69429733556f4a76417dac88ea9c87bbe",
+      "timeline": "836f9748f24976f7a245fc5e9c3292fc1911678b27348ac134b2b9ec6550028c",
+      "trials": [
+        {
+          "name": "whole",
+          "records": 4523,
+          "characters": 1428756,
+          "digest": "a551ce54e78f7ca5702e32ae99f02b6fc7c6b7f7bbea67ce8e8565ec7d11a7a0"
+        },
+        {
+          "name": "short",
+          "records": 366,
+          "characters": 95938,
+          "digest": "23934c1ac45d6cd63c741bbc076f35506910cd9008928f60f205f9fccb186455"
+        }
+      ]
+    },
+    "calls": [
+      {
+        "digest": "a551ce54e78f7ca5702e32ae99f02b6fc7c6b7f7bbea67ce8e8565ec7d11a7a0",
+        "status": "answered",
+        "answer": {
+          "paths": []
+        },
+        "usage": {
+          "input": 396129,
+          "output": 5419
+        },
+        "ms": 89726
+      }
+    ],
+    "results": [
+      {
+        "name": "whole",
+        "usage": {
+          "input": 396129,
+          "output": 5419
+        },
+        "status": "answered",
+        "paths": []
+      }
+    ]
+  },
+  "indexed": {
+    "plan": {
+      "version": "5.2",
+      "sources": [
+        "0.95.txt",
+        "0.96.txt",
+        "1.0.txt",
+        "1.1.txt",
+        "1.10.txt",
+        "1.11.txt",
+        "1.2.txt",
+        "1.3.txt",
+        "1.4.txt",
+        "1.5.txt",
+        "1.6.txt",
+        "1.7.txt",
+        "1.8.txt",
+        "1.9.txt",
+        "2.0.txt",
+        "2.1.txt",
+        "2.2.txt",
+        "3.0.txt",
+        "3.1.txt",
+        "3.2.txt",
+        "4.0.txt",
+        "4.1.txt",
+        "4.2.txt",
+        "5.0.txt",
+        "5.1.txt",
+        "5.2.txt"
+      ],
+      "digest": "0859186f612dc14a388be27537cdaad69429733556f4a76417dac88ea9c87bbe",
+      "timeline": "836f9748f24976f7a245fc5e9c3292fc1911678b27348ac134b2b9ec6550028c",
+      "trials": [
+        {
+          "name": "whole",
+          "records": 4523,
+          "characters": 1428756,
+          "digest": "0d0fdff066b1fbd5e84b6559da43567ed8747f314b66e2888e1d4a0ea19d4bf4"
+        },
+        {
+          "name": "short",
+          "records": 366,
+          "characters": 95938,
+          "digest": "929e141c9074ee447338702395209f21272f41b66bae13b8b9f7c3458243f79d"
+        }
+      ]
+    },
+    "calls": [
+      {
+        "digest": "0d0fdff066b1fbd5e84b6559da43567ed8747f314b66e2888e1d4a0ea19d4bf4",
+        "status": "answered",
+        "answer": {
+          "paths": [
+            {
+              "deprecated": 3869,
+              "early": 814,
+              "identifier": "CACHES",
+              "migration": "Move cache configuration from the old individual cache settings into the CACHES dictionary, defining each named cache connection there.",
+              "removed": 1454
+            },
+            {
+              "deprecated": 2587,
+              "early": 1610,
+              "identifier": "distinct",
+              "migration": "Replace aggregate calls that rely on the old implicit DISTINCT handling with explicit DISTINCT usage, or pass distinct=True where the aggregate supports it.",
+              "removed": 1119
+            },
+            {
+              "deprecated": 3420,
+              "early": 3387,
+              "identifier": "assertFormsetError",
+              "migration": "Rename assertFormsetError() calls to assertFormSetError().",
+              "removed": 992
+            }
+          ]
+        },
+        "usage": {
+          "input": 411408,
+          "output": 9187
+        },
+        "ms": 159213
+      }
+    ],
+    "results": [
+      {
+        "name": "whole",
+        "usage": {
+          "input": 411408,
+          "output": 9187
+        },
+        "status": "answered",
+        "paths": [
+          {
+            "identifier": "CACHES",
+            "migration": "Move cache configuration from the old individual cache settings into the CACHES dictionary, defining each named cache connection there.",
+            "located": false,
+            "literal": false,
+            "matched": false,
+            "evidence": [
+              {
+                "version": "1.3",
+                "title": "What's new in Django 1.3",
+                "heading": "Caching changes",
+                "start": 213,
+                "end": 216,
+                "text": "Firstly, Django now supports multiple named caches. In the same way\nthat Django 1.2 introduced support for multiple database connections,\nDjango 1.3 allows you to use the new :setting:`CACHES` setting to\ndefine multiple named cache connections.",
+                "id": 814
+              },
+              {
+                "version": "3.1",
+                "title": "Backwards incompatible changes in 3.1",
+                "heading": "Miscellaneous",
+                "start": 619,
+                "end": 623,
+                "text": "* The cache keys used by :ttag:`cache` and generated by\n  :func:`~django.core.cache.utils.make_template_fragment_key` are different\n  from the keys generated by older versions of Django. After upgrading to\n  Django 3.1, the first request to any previously cached template fragment will\n  be a cache miss.",
+                "id": 3869
+              },
+              {
+                "version": "1.6",
+                "title": "Features deprecated in 1.6",
+                "heading": "Changes to :ttag:`cycle` and :ttag:`firstof`",
+                "start": 1033,
+                "end": 1033,
+                "text": ".. code-block:: html+django",
+                "id": 1454
+              }
+            ],
+            "timeline": null
+          },
+          {
+            "identifier": "distinct",
+            "migration": "Replace aggregate calls that rely on the old implicit DISTINCT handling with explicit DISTINCT usage, or pass distinct=True where the aggregate supports it.",
+            "located": false,
+            "literal": false,
+            "matched": false,
+            "evidence": [
+              {
+                "version": "1.11",
+                "title": "What's new in Django 1.11",
+                "heading": ":mod:`django.contrib.postgres`",
+                "start": 206,
+                "end": 208,
+                "text": "* The new ``distinct`` argument for\n  :class:`~django.contrib.postgres.aggregates.StringAgg` determines if\n  concatenated values will be distinct.",
+                "id": 1610
+              },
+              {
+                "version": "5.0",
+                "title": "What's new in Django 5.0",
+                "heading": ":mod:`django.contrib.gis`",
+                "start": 266,
+                "end": 267,
+                "text": "* :ref:`GIS aggregates <gis-aggregation-functions>` now support the ``filter``\n  argument.",
+                "id": 2587
+              },
+              {
+                "version": "1.2",
+                "title": "Backwards-incompatible changes in 1.2",
+                "heading": "Stateful template tags",
+                "start": 539,
+                "end": 539,
+                "text": "with a ``subtemplate.html`` that reads:",
+                "id": 1119
+              }
+            ],
+            "timeline": null
+          },
+          {
+            "identifier": "assertFormsetError",
+            "migration": "Rename assertFormsetError() calls to assertFormSetError().",
+            "located": true,
+            "literal": true,
+            "matched": false,
+            "evidence": [
+              {
+                "version": "1.6",
+                "title": "What's new in Django 1.6",
+                "heading": "Minor features",
+                "start": 320,
+                "end": 322,
+                "text": "* The :class:`~django.test.SimpleTestCase` class includes a new assertion\n  helper for testing formset errors:\n  ``django.test.SimpleTestCase.assertFormsetError()``.",
+                "id": 3387
+              },
+              {
+                "version": "4.1",
+                "title": "Features deprecated in 4.1",
+                "heading": "Miscellaneous",
+                "start": 679,
+                "end": 682,
+                "text": "* The undocumented ability to pass ``errors=None`` to\n  :meth:`.SimpleTestCase.assertFormError` and\n  :meth:`assertFormsetError() <django.test.SimpleTestCase.assertFormSetError>`\n  is deprecated. Use ``errors=[]`` instead.",
+                "id": 3420
+              },
+              {
+                "version": "5.1",
+                "title": "Features removed in 5.1",
+                "heading": "",
+                "start": 482,
+                "end": 482,
+                "text": "* The ``SimpleTestCase.assertFormsetError()`` method is removed.",
+                "id": 992
+              }
+            ],
+            "timeline": null
+          }
+        ]
+      }
+    ]
+  },
+  "guided": {
+    "plan": {
+      "version": "5.2",
+      "sources": [
+        "0.95.txt",
+        "0.96.txt",
+        "1.0.txt",
+        "1.1.txt",
+        "1.10.txt",
+        "1.11.txt",
+        "1.2.txt",
+        "1.3.txt",
+        "1.4.txt",
+        "1.5.txt",
+        "1.6.txt",
+        "1.7.txt",
+        "1.8.txt",
+        "1.9.txt",
+        "2.0.txt",
+        "2.1.txt",
+        "2.2.txt",
+        "3.0.txt",
+        "3.1.txt",
+        "3.2.txt",
+        "4.0.txt",
+        "4.1.txt",
+        "4.2.txt",
+        "5.0.txt",
+        "5.1.txt",
+        "5.2.txt"
+      ],
+      "digest": "0859186f612dc14a388be27537cdaad69429733556f4a76417dac88ea9c87bbe",
+      "timeline": "836f9748f24976f7a245fc5e9c3292fc1911678b27348ac134b2b9ec6550028c",
+      "trials": [
+        {
+          "name": "whole",
+          "records": 4523,
+          "characters": 1428756,
+          "digest": "15fb36a8afb3007c9d865191423d87eb65bba48da2d6c62c3765a2d4e165c1f8"
+        },
+        {
+          "name": "short",
+          "records": 366,
+          "characters": 95938,
+          "digest": "8f50cbe5ca3f863a1762ca96587b1888ad26042dfac9d06fbcd1073d90fc4441"
+        }
+      ]
+    },
+    "calls": [
+      {
+        "digest": "15fb36a8afb3007c9d865191423d87eb65bba48da2d6c62c3765a2d4e165c1f8",
+        "status": "answered",
+        "answer": {
+          "paths": []
+        },
+        "usage": {
+          "input": 456159,
+          "output": 1994
+        },
+        "ms": 37354
+      }
+    ],
+    "results": [
+      {
+        "name": "whole",
+        "usage": {
+          "input": 456159,
+          "output": 1994
+        },
+        "status": "answered",
+        "paths": []
+      }
+    ]
+  },
+  "plan": {
+    "version": "5.2",
+    "sources": [
+      "0.95.txt",
+      "0.96.txt",
+      "1.0.txt",
+      "1.1.txt",
+      "1.10.txt",
+      "1.11.txt",
+      "1.2.txt",
+      "1.3.txt",
+      "1.4.txt",
+      "1.5.txt",
+      "1.6.txt",
+      "1.7.txt",
+      "1.8.txt",
+      "1.9.txt",
+      "2.0.txt",
+      "2.1.txt",
+      "2.2.txt",
+      "3.0.txt",
+      "3.1.txt",
+      "3.2.txt",
+      "4.0.txt",
+      "4.1.txt",
+      "4.2.txt",
+      "5.0.txt",
+      "5.1.txt",
+      "5.2.txt"
+    ],
+    "digest": "0859186f612dc14a388be27537cdaad69429733556f4a76417dac88ea9c87bbe",
+    "timeline": "836f9748f24976f7a245fc5e9c3292fc1911678b27348ac134b2b9ec6550028c",
+    "trials": [
+      {
+        "name": "whole",
+        "records": 4523,
+        "characters": 1428756,
+        "digest": "19dab36c0e500746146e07357bb1055552777a0cb36b4e1b061eff0aee85857e"
+      },
+      {
+        "name": "short",
+        "records": 366,
+        "characters": 95938,
+        "digest": "67a04e9c1c1e52e5bd0fff8328ca7c925bbf9a0bc0bf14cf44c8115cfc58257e"
+      }
+    ]
+  },
+  "calls": [
+    {
+      "digest": "19dab36c0e500746146e07357bb1055552777a0cb36b4e1b061eff0aee85857e",
+      "status": "answered",
+      "answer": {
+        "paths": [
+          {
+            "identifier": "CachedStaticFilesStorage",
+            "early": 2643,
+            "deprecated": 3541,
+            "removed": 3009,
+            "migration": "CachedStaticFilesStorage was deprecated because of intractable problems and removed; use ManifestStaticFilesStorage or a third-party cloud storage instead."
+          },
+          {
+            "identifier": "index_together",
+            "early": 2465,
+            "deprecated": 3969,
+            "removed": 4351,
+            "migration": "The Meta.index_together option was deprecated in favor of Meta.indexes and removed; define indexes with models.Index in Meta.indexes and migrate existing indexes."
+          },
+          {
+            "identifier": "ExclusionConstraint",
+            "early": 3187,
+            "deprecated": 3126,
+            "removed": 2646,
+            "migration": "The opclasses argument of ExclusionConstraint was deprecated in favor of OpClass() in expressions and removed; use OpClass() in ExclusionConstraint.expressions instead."
+          }
+        ]
+      },
+      "usage": {
+        "input": 54614,
+        "output": 2808
+      },
+      "ms": 23354
+    },
+    {
+      "digest": "67a04e9c1c1e52e5bd0fff8328ca7c925bbf9a0bc0bf14cf44c8115cfc58257e",
+      "status": "answered",
+      "answer": {
+        "paths": [
+          {
+            "identifier": "on_delete",
+            "early": 1207,
+            "deprecated": 2460,
+            "removed": 1028,
+            "migration": "The `on_delete` argument became required on `ForeignKey` and `OneToOneField`; set it explicitly, for example `on_delete=models.CASCADE`, in models and migrations."
+          },
+          {
+            "identifier": "NullBooleanField",
+            "early": 3590,
+            "deprecated": 3359,
+            "removed": 1954,
+            "migration": "`NullBooleanField` was replaced by `BooleanField(null=True, blank=True)`; update models and new migrations, leaving historical migrations alone."
+          },
+          {
+            "identifier": "assignment_tag",
+            "early": 547,
+            "deprecated": 853,
+            "removed": 407,
+            "migration": "The `assignment_tag()` helper was made obsolete by `simple_tag()`; replace `assignment_tag` with `simple_tag` in template libraries."
+          }
+        ]
+      },
+      "usage": {
+        "input": 14363,
+        "output": 3394
+      },
+      "ms": 26897
+    }
+  ],
+  "results": [
+    {
+      "name": "whole",
+      "usage": {
+        "input": 54614,
+        "output": 2808
+      },
+      "status": "answered",
+      "paths": [
+        {
+          "identifier": "CachedStaticFilesStorage",
+          "migration": "CachedStaticFilesStorage was deprecated because of intractable problems and removed; use ManifestStaticFilesStorage or a third-party cloud storage instead.",
+          "located": true,
+          "literal": true,
+          "matched": true,
+          "evidence": [
+            {
+              "version": "1.4",
+              "title": "What's new in Django 1.4",
+              "heading": "``CachedStaticFilesStorage`` storage backend",
+              "start": 476,
+              "end": 481,
+              "text": "The :mod:`staticfiles<django.contrib.staticfiles>` contrib app now has a\n``django.contrib.staticfiles.storage.CachedStaticFilesStorage`` backend\nthat caches the files it saves (when running the :djadmin:`collectstatic`\nmanagement command) by appending the MD5 hash of the file's content to the\nfilename. For example, the file ``css/styles.css`` would also be saved as\n``css/styles.55e7cbb9ba48.css``",
+              "id": 2643
+            },
+            {
+              "version": "2.2",
+              "title": "Features deprecated in 2.2",
+              "heading": "Miscellaneous",
+              "start": 518,
+              "end": 520,
+              "text": "* ``django.contrib.staticfiles.storage.CachedStaticFilesStorage`` is\n  deprecated due to the intractable problems that it has. Use\n  :class:`.ManifestStaticFilesStorage` or a third-party cloud storage instead.",
+              "id": 3541
+            },
+            {
+              "version": "3.1",
+              "title": "Features removed in 3.1",
+              "heading": "",
+              "start": 860,
+              "end": 860,
+              "text": "* ``django.contrib.staticfiles.storage.CachedStaticFilesStorage`` is removed.",
+              "id": 3009
+            }
+          ],
+          "timeline": {
+            "line": 393,
+            "text": "* ``django.contrib.staticfiles.storage.CachedStaticFilesStorage`` will be"
+          }
+        },
+        {
+          "identifier": "index_together",
+          "migration": "The Meta.index_together option was deprecated in favor of Meta.indexes and removed; define indexes with models.Index in Meta.indexes and migrate existing indexes.",
+          "located": true,
+          "literal": true,
+          "matched": true,
+          "evidence": [
+            {
+              "version": "1.5",
+              "title": "What's new in Django 1.5",
+              "heading": "Minor features",
+              "start": 331,
+              "end": 332,
+              "text": "* Multi-column indexes can now be created on models. Read the\n  ``index_together`` documentation for more information.",
+              "id": 2465
+            },
+            {
+              "version": "4.2",
+              "title": "Features deprecated in 4.2",
+              "heading": "``index_together`` option is deprecated in favor of ``indexes``",
+              "start": 491,
+              "end": 492,
+              "text": "The ``Meta.index_together`` option is deprecated in favor of the\n:attr:`~django.db.models.Options.indexes` option.",
+              "id": 3969
+            },
+            {
+              "version": "5.1",
+              "title": "Features removed in 5.1",
+              "heading": "",
+              "start": 464,
+              "end": 464,
+              "text": "* The model's ``Meta.index_together`` option is removed.",
+              "id": 4351
+            }
+          ],
+          "timeline": {
+            "line": 117,
+            "text": "* The model's ``Meta.index_together`` option will be removed."
+          }
+        },
+        {
+          "identifier": "ExclusionConstraint",
+          "migration": "The opclasses argument of ExclusionConstraint was deprecated in favor of OpClass() in expressions and removed; use OpClass() in ExclusionConstraint.expressions instead.",
+          "located": true,
+          "literal": true,
+          "matched": true,
+          "evidence": [
+            {
+              "version": "3.2",
+              "title": "What's new in Django 3.2",
+              "heading": ":mod:`django.contrib.postgres`",
+              "start": 250,
+              "end": 251,
+              "text": "* The new ``ExclusionConstraint.opclasses`` attribute allows setting PostgreSQL\n  operator classes.",
+              "id": 3187
+            },
+            {
+              "version": "4.1",
+              "title": "Features deprecated in 4.1",
+              "heading": "Miscellaneous",
+              "start": 651,
+              "end": 655,
+              "text": "* The ``opclasses`` argument of\n  ``django.contrib.postgres.constraints.ExclusionConstraint`` is deprecated in\n  favor of using :class:`OpClass() <django.contrib.postgres.indexes.OpClass>`\n  in :attr:`.ExclusionConstraint.expressions`. To use it, you need to add\n  ``'django.contrib.postgres'`` in your :setting:`INSTALLED_APPS`.",
+              "id": 3126
+            },
+            {
+              "version": "5.0",
+              "title": "Features removed in 5.0",
+              "heading": "",
+              "start": 721,
+              "end": 722,
+              "text": "* The ``opclasses`` argument of\n  ``django.contrib.postgres.constraints.ExclusionConstraint`` is removed.",
+              "id": 2646
+            }
+          ],
+          "timeline": {
+            "line": 217,
+            "text": "  ``django.contrib.postgres.constraints.ExclusionConstraint`` will be removed."
+          }
+        }
+      ],
+      "groups": 99,
+      "records": 572
+    },
+    {
+      "name": "short",
+      "usage": {
+        "input": 14363,
+        "output": 3394
+      },
+      "status": "answered",
+      "paths": [
+        {
+          "identifier": "on_delete",
+          "migration": "The `on_delete` argument became required on `ForeignKey` and `OneToOneField`; set it explicitly, for example `on_delete=models.CASCADE`, in models and migrations.",
+          "located": true,
+          "literal": true,
+          "matched": true,
+          "evidence": [
+            {
+              "version": "1.3",
+              "title": "What's new in Django 1.3",
+              "heading": "Configurable delete-cascade",
+              "start": 154,
+              "end": 155,
+              "text": "For more information, see the :attr:`~django.db.models.ForeignKey.on_delete`\ndocumentation.",
+              "id": 1207
+            },
+            {
+              "version": "1.9",
+              "title": "Features deprecated in 1.9",
+              "heading": "``ForeignKey`` and ``OneToOneField`` ``on_delete`` argument",
+              "start": 1205,
+              "end": 1209,
+              "text": "Update models and existing migrations to explicitly set the argument. Since the\ndefault is ``models.CASCADE``, add ``on_delete=models.CASCADE`` to all\n``ForeignKey`` and ``OneToOneField``\\s that don't use a different option. You\ncan also pass it as the second positional argument if you don't care about\ncompatibility with older versions of Django.",
+              "id": 2460
+            },
+            {
+              "version": "2.0",
+              "title": "Features removed in 2.0",
+              "heading": "",
+              "start": 714,
+              "end": 716,
+              "text": "* The ``on_delete`` argument for ``ForeignKey`` and ``OneToOneField`` is now\n  required in models and migrations. Consider squashing migrations so that you\n  have fewer of them to update.",
+              "id": 1028
+            }
+          ],
+          "timeline": {
+            "line": 512,
+            "text": "* The ``on_delete`` argument for ``ForeignKey`` and ``OneToOneField``  will be"
+          }
+        },
+        {
+          "identifier": "NullBooleanField",
+          "migration": "`NullBooleanField` was replaced by `BooleanField(null=True, blank=True)`; update models and new migrations, leaving historical migrations alone.",
+          "located": true,
+          "literal": true,
+          "matched": true,
+          "evidence": [
+            {
+              "version": "2.1",
+              "title": "What's new in Django 2.1",
+              "heading": "Models",
+              "start": 191,
+              "end": 193,
+              "text": "* :class:`~django.db.models.BooleanField` can now be ``null=True``. This is\n  encouraged instead of ``NullBooleanField``, which will likely be deprecated\n  in the future.",
+              "id": 3590
+            },
+            {
+              "version": "3.1",
+              "title": "Features deprecated in 3.1",
+              "heading": "Miscellaneous",
+              "start": 823,
+              "end": 824,
+              "text": "* The ``NullBooleanField`` model field is deprecated in favor of\n  ``BooleanField(null=True, blank=True)``.",
+              "id": 3359
+            },
+            {
+              "version": "4.0",
+              "title": "Features removed in 4.0",
+              "heading": "",
+              "start": 757,
+              "end": 758,
+              "text": "* The ``NullBooleanField`` model field is removed, except for support in\n  historical migrations.",
+              "id": 1954
+            }
+          ],
+          "timeline": {
+            "line": 358,
+            "text": "* The model ``NullBooleanField`` will be removed. A stub field will remain for"
+          }
+        },
+        {
+          "identifier": "assignment_tag",
+          "migration": "The `assignment_tag()` helper was made obsolete by `simple_tag()`; replace `assignment_tag` with `simple_tag` in template libraries.",
+          "located": true,
+          "literal": true,
+          "matched": true,
+          "evidence": [
+            {
+              "version": "1.4",
+              "title": "What's new in Django 1.4",
+              "heading": "Assignment template tags",
+              "start": 415,
+              "end": 417,
+              "text": "A new ``assignment_tag`` helper function was added to ``template.Library`` to\nease the creation of template tags that store data in a specified context\nvariable.",
+              "id": 547
+            },
+            {
+              "version": "1.9",
+              "title": "Features deprecated in 1.9",
+              "heading": "``assignment_tag()``",
+              "start": 1179,
+              "end": 1183,
+              "text": "Django 1.4 added the ``assignment_tag`` helper to ease the creation of\ntemplate tags that store results in a template variable. The\n:meth:`~django.template.Library.simple_tag` helper has gained this same\nability, making the ``assignment_tag`` obsolete. Tags that use\n``assignment_tag`` should be updated to use ``simple_tag``.",
+              "id": 853
+            },
+            {
+              "version": "2.0",
+              "title": "Features removed in 2.0",
+              "heading": "",
+              "start": 706,
+              "end": 706,
+              "text": "* The ``assignment_tag`` helper is removed.",
+              "id": 407
+            }
+          ],
+          "timeline": {
+            "line": 502,
+            "text": "* The ``assignment_tag`` helper will be removed."
+          }
+        }
+      ],
+      "groups": 48,
+      "records": 141
+    }
+  ],
+  "corrections": [
+    {
+      "identifier": "assertFormsetError",
+      "located": true,
+      "literal": true,
+      "matched": true,
+      "evidence": [
+        {
+          "version": "1.6",
+          "title": "What's new in Django 1.6",
+          "heading": "Minor features",
+          "start": 320,
+          "end": 322,
+          "text": "* The :class:`~django.test.SimpleTestCase` class includes a new assertion\n  helper for testing formset errors:\n  ``django.test.SimpleTestCase.assertFormsetError()``.",
+          "id": 3387
+        },
+        {
+          "version": "4.1",
+          "title": "Features deprecated in 4.1",
+          "heading": "Miscellaneous",
+          "start": 679,
+          "end": 682,
+          "text": "* The undocumented ability to pass ``errors=None`` to\n  :meth:`.SimpleTestCase.assertFormError` and\n  :meth:`assertFormsetError() <django.test.SimpleTestCase.assertFormSetError>`\n  is deprecated. Use ``errors=[]`` instead.",
+          "id": 3420
+        },
+        {
+          "version": "5.0",
+          "title": "Features removed in 5.0",
+          "heading": "",
+          "start": 724,
+          "end": 725,
+          "text": "* The undocumented ability to pass ``errors=None`` to\n  ``SimpleTestCase.assertFormError()`` and ``assertFormsetError()`` is removed.",
+          "id": 254
+        }
+      ],
+      "timeline": {
+        "line": 220,
+        "text": "  ``SimpleTestCase.assertFormError()`` and ``assertFormsetError()`` will be"
+      }
+    },
+    {
+      "identifier": "assertFormsetError",
+      "located": true,
+      "literal": true,
+      "matched": true,
+      "evidence": [
+        {
+          "version": "1.6",
+          "title": "What's new in Django 1.6",
+          "heading": "Minor features",
+          "start": 320,
+          "end": 322,
+          "text": "* The :class:`~django.test.SimpleTestCase` class includes a new assertion\n  helper for testing formset errors:\n  ``django.test.SimpleTestCase.assertFormsetError()``.",
+          "id": 3387
+        },
+        {
+          "version": "4.2",
+          "title": "Features deprecated in 4.2",
+          "heading": "Miscellaneous",
+          "start": 605,
+          "end": 606,
+          "text": "* ``SimpleTestCase.assertFormsetError()`` is deprecated in favor of\n  ``assertFormSetError()``.",
+          "id": 2635
+        },
+        {
+          "version": "5.1",
+          "title": "Features removed in 5.1",
+          "heading": "",
+          "start": 482,
+          "end": 482,
+          "text": "* The ``SimpleTestCase.assertFormsetError()`` method is removed.",
+          "id": 992
+        }
+      ],
+      "timeline": {
+        "line": 135,
+        "text": "* The ``SimpleTestCase.assertFormsetError()`` method will be removed."
+      }
+    }
+  ],
+  "available": [
+    {
+      "APIs": [
+        726,
+        3700,
+        85,
+        2695,
+        3531,
+        1520,
+        3295,
+        3364,
+        2873,
+        3840,
+        3895,
+        3946,
+        912,
+        2418,
+        2821,
+        2991
+      ],
+      "ArrayAgg": [
+        2119,
+        4016,
+        2650,
+        3602
+      ],
+      "Atom1Feed": [
+        3143,
+        1675,
+        3394
+      ],
+      "BaseCommand": [
+        459,
+        4301,
+        1524,
+        2217,
+        2407,
+        657,
+        783,
+        1833,
+        4010,
+        200
+      ],
+      "BaseUserManager": [
+        952,
+        2959,
+        2206
+      ],
+      "CICharField": [
+        5,
+        4175,
+        3022
+      ],
+      "CIEmailField": [
+        5,
+        2495,
+        3022
+      ],
+      "CIText": [
+        5,
+        2605,
+        394
+      ],
+      "CITextField": [
+        5,
+        2323,
+        3022
+      ],
+      "CacheMiddleware": [
+        1600,
+        2670,
+        2546,
+        3911
+      ],
+      "CachedStaticFilesStorage": [
+        2643,
+        3889,
+        3541,
+        3009
+      ],
+      "CommonMiddleware": [
+        944,
+        1902,
+        1373,
+        409
+      ],
+      "DateTimeField": [
+        4418,
+        2545,
+        4065,
+        2309
+      ],
+      "DiscoverRunner": [
+        203,
+        1280,
+        894,
+        3268,
+        2471,
+        2820,
+        415,
+        4515,
+        1000,
+        3335,
+        551,
+        589
+      ],
+      "EmailValidator": [
+        3992,
+        70,
+        354
+      ],
+      "ErrorList": [
+        2439,
+        2695,
+        3277,
+        2982,
+        1599
+      ],
+      "ExclusionConstraint": [
+        733,
+        4058,
+        2376,
+        3187,
+        3126,
+        2646
+      ],
+      "FileField": [
+        3182,
+        2806,
+        4157,
+        2947,
+        2886
+      ],
+      "ForeignKey": [
+        831,
+        1207,
+        86,
+        581,
+        1887,
+        1945,
+        2308,
+        2626,
+        521,
+        4260,
+        722,
+        2460,
+        2025,
+        1028
+      ],
+      "FormMixin": [
+        4402,
+        3211,
+        1459
+      ],
+      "GEOSGeometry": [
+        3940,
+        318,
+        4466,
+        4480,
+        1110,
+        1585,
+        4133
+      ],
+      "GenericForeignKey": [
+        1166,
+        2319,
+        3771,
+        802
+      ],
+      "GeoQuerySet": [
+        3338,
+        380,
+        4359,
+        2503,
+        1015,
+        1254,
+        1990
+      ],
+      "HttpRequest": [
+        1022,
+        1586,
+        2699,
+        3196,
+        4122,
+        1618,
+        2924,
+        1071,
+        4054,
+        4259,
+        4078,
+        2999,
+        3326,
+        3174,
+        303,
+        3691,
+        28,
+        30
+      ],
+      "HttpResponse": [
+        2003,
+        2498,
+        3199,
+        1153,
+        3092
+      ],
+      "JSON": [
+        1935,
+        3889,
+        4349,
+        3871,
+        1561,
+        3479,
+        1714,
+        851,
+        2506,
+        3654,
+        788,
+        3402,
+        972,
+        1341,
+        2856,
+        1237,
+        2929,
+        3286,
+        3454,
+        3873,
+        4073,
+        4201,
+        1375
+      ],
+      "JSONBAgg": [
+        851,
+        2881,
+        3511,
+        2650,
+        3286,
+        3454,
+        3602
+      ],
+      "JSONField": [
+        2513,
+        3522,
+        265,
+        884,
+        1317,
+        1341,
+        1996,
+        2798,
+        2124,
+        2542,
+        2964,
+        1237,
+        2929,
+        3286,
+        3454,
+        3873,
+        4073,
+        4201,
+        760,
+        3784,
+        1375
+      ],
+      "LOGIN_REDIRECT_URL": [
+        1931,
+        268,
+        2836
+      ],
+      "LOGIN_URL": [
+        1931,
+        268,
+        2836
+      ],
+      "LogoutView": [
+        460,
+        575,
+        441,
+        4393,
+        1548
+      ],
+      "MemcachedCache": [
+        556,
+        1770,
+        3937
+      ],
+      "ModelAdmin": [
+        2725,
+        4485,
+        1396,
+        1983,
+        2204,
+        3533,
+        2100,
+        4124,
+        4391,
+        473,
+        751,
+        774,
+        1400,
+        1544,
+        1587,
+        3170,
+        632,
+        2164,
+        3603,
+        4364,
+        1047,
+        1442,
+        517,
+        1450,
+        2416,
+        3786,
+        4112,
+        1982,
+        239,
+        1555,
+        3395,
+        4092,
+        3483
+      ],
+      "MySQL": [
+        1693,
+        3678,
+        4062,
+        452,
+        1123,
+        2608,
+        3044,
+        3690,
+        535,
+        3776
+      ],
+      "NullBooleanField": [
+        3590,
+        3359,
+        1954
+      ],
+      "OPTIONS": [
+        1878,
+        356,
+        196,
+        684
+      ],
+      "OneToOneField": [
+        831,
+        1356,
+        1945,
+        722,
+        2460,
+        1687,
+        1028,
+        1160
+      ],
+      "OpenLayersWidget": [
+        4164,
+        3882,
+        2805
+      ],
+      "OrderBy": [
+        2296,
+        1087,
+        410
+      ],
+      "QuerySet": [
+        1089,
+        2938,
+        3618,
+        1352,
+        1166,
+        1483,
+        2046,
+        2842,
+        3192,
+        4302,
+        1588,
+        4215,
+        688,
+        1639,
+        1803,
+        2545,
+        2793,
+        3795,
+        467,
+        581,
+        776,
+        1308,
+        1552,
+        1679,
+        1927,
+        2692,
+        2720,
+        2755,
+        2931,
+        3237,
+        3635,
+        3957,
+        4376,
+        3705,
+        302,
+        1703,
+        3218,
+        2892,
+        3733,
+        4005,
+        734,
+        893,
+        1088,
+        1977,
+        3347,
+        122,
+        360,
+        563,
+        2560,
+        3039,
+        236,
+        967,
+        3707,
+        486,
+        1873,
+        2928,
+        3661,
+        1055,
+        220,
+        617,
+        4492,
+        1596,
+        1750,
+        2411,
+        3754,
+        3794,
+        905,
+        1321,
+        2110,
+        2744,
+        4273,
+        3197,
+        1047,
+        1021,
+        4029,
+        491,
+        3334,
+        620,
+        641,
+        2274,
+        4315,
+        282,
+        102,
+        3486
+      ],
+      "RedirectView": [
+        3299,
+        3396,
+        4334
+      ],
+      "RemoteUserBackend": [
+        1279,
+        3326,
+        2520,
+        1613,
+        3232,
+        4446
+      ],
+      "RequestContext": [
+        2580,
+        134,
+        794,
+        2873,
+        3840,
+        208
+      ],
+      "STATICFILES_STORAGE": [
+        3926,
+        727,
+        896
+      ],
+      "SessionAuthenticationMiddleware": [
+        4090,
+        378,
+        4339,
+        342
+      ],
+      "SimpleTestCase": [
+        317,
+        4089,
+        1197,
+        3387,
+        779,
+        4141,
+        3871,
+        3982,
+        2758,
+        277,
+        3879,
+        3311,
+        3173,
+        629,
+        1607,
+        431,
+        3420,
+        2635,
+        349,
+        274,
+        3721,
+        1626,
+        254,
+        1762,
+        992
+      ],
+      "StringAgg": [
+        1610,
+        4016,
+        2650,
+        3602
+      ],
+      "TEMPLATE_DEBUG": [
+        1173,
+        1571,
+        2953,
+        331,
+        3609
+      ],
+      "TEMPLATE_DIRS": [
+        960,
+        331,
+        1969,
+        3609
+      ],
+      "TEMPLATE_LOADERS": [
+        1025,
+        331,
+        3609
+      ],
+      "TEMPLATE_STRING_IF_INVALID": [
+        7,
+        331,
+        3609
+      ],
+      "TemplateResponse": [
+        2003,
+        2358,
+        3441,
+        3013,
+        3840,
+        3375,
+        208
+      ],
+      "TestCase": [
+        267,
+        317,
+        3617,
+        1123,
+        2854,
+        3559,
+        2848,
+        824,
+        2758,
+        1296,
+        1374,
+        2090,
+        1607,
+        210,
+        2816,
+        3134
+      ],
+      "TimestampSigner": [
+        97,
+        3584,
+        42,
+        2067
+      ],
+      "TransactionTestCase": [
+        267,
+        1010,
+        4268,
+        4507,
+        4075,
+        2090,
+        4357,
+        1607,
+        286,
+        3759,
+        1626,
+        1924,
+        907
+      ],
+      "TruncQuarter": [
+        3158,
+        620,
+        102
+      ],
+      "TruncWeek": [
+        4132,
+        620,
+        102
+      ],
+      "URLs": [
+        3549,
+        3669,
+        3672,
+        4141,
+        1573,
+        931,
+        1075,
+        1379,
+        3248,
+        4330,
+        1033,
+        36,
+        1005,
+        949,
+        3721
+      ],
+      "USE_TZ": [
+        2971,
+        1019,
+        2293,
+        1726,
+        3265,
+        3624,
+        255
+      ],
+      "ValueError": [
+        688,
+        2599,
+        999
+      ],
+      "__init__": [
+        11,
+        4327,
+        4304,
+        18,
+        2532,
+        4166,
+        2655,
+        3315,
+        1550
+      ],
+      "allow_migrate": [
+        3999,
+        137,
+        2109,
+        4121,
+        2629
+      ],
+      "app_label": [
+        1449,
+        2420,
+        137,
+        2505
+      ],
+      "app_name": [
+        3963,
+        869,
+        545,
+        796,
+        1041,
+        1111,
+        1476,
+        1727,
+        1967,
+        2041,
+        2456,
+        2698,
+        3154,
+        3243,
+        3467,
+        3538,
+        3850,
+        3965,
+        4004,
+        4495,
+        1584
+      ],
+      "assertFormSetError": [
+        3173,
+        2635,
+        1762
+      ],
+      "assertFormsetError": [
+        3387,
+        3173,
+        431,
+        2935,
+        3420,
+        2635,
+        254,
+        992
+      ],
+      "assertQuerysetEqual": [
+        688,
+        4357,
+        286,
+        3759,
+        1924,
+        907
+      ],
+      "assignment_tag": [
+        456,
+        547,
+        853,
+        407
+      ],
+      "chunk_size": [
+        563,
+        641,
+        3486
+      ],
+      "configure_user": [
+        3326,
+        1613,
+        4446
+      ],
+      "default_app_config": [
+        4082,
+        2556,
+        2396
+      ],
+      "default_related_name": [
+        219,
+        224,
+        1739,
+        2025,
+        2901,
+        3190,
+        3257,
+        3349,
+        3554,
+        3782,
+        3827,
+        4373,
+        275
+      ],
+      "extra_context": [
+        1026,
+        2296,
+        423,
+        1067
+      ],
+      "field_name": [
+        2724,
+        2102,
+        491,
+        4315
+      ],
+      "get_available_name": [
+        6,
+        1292,
+        3067
+      ],
+      "get_template": [
+        1578,
+        3425,
+        1427,
+        2449,
+        3078,
+        3487,
+        1366,
+        4055,
+        2888
+      ],
+      "i18n_patterns": [
+        2073,
+        1424,
+        4031
+      ],
+      "index_together": [
+        2465,
+        3488,
+        153,
+        1300,
+        2796,
+        189,
+        782,
+        917,
+        1946,
+        2573,
+        3118,
+        3969,
+        4110,
+        4388,
+        4351
+      ],
+      "is_ajax": [
+        4218,
+        658,
+        3691,
+        30
+      ],
+      "is_dst": [
+        2933,
+        4191,
+        220,
+        359,
+        4095
+      ],
+      "javascript_catalog": [
+        1737,
+        4233,
+        3150
+      ],
+      "json_catalog": [
+        3479,
+        4233,
+        3150
+      ],
+      "make_aware": [
+        2933,
+        620,
+        102
+      ],
+      "max_length": [
+        2990,
+        3237,
+        1292,
+        3067
+      ],
+      "nulls_first": [
+        1256,
+        1087,
+        410
+      ],
+      "nulls_last": [
+        1256,
+        1087,
+        410
+      ],
+      "on_delete": [
+        831,
+        1207,
+        722,
+        2460,
+        1028
+      ],
+      "order_by": [
+        2931,
+        3705,
+        967,
+        1532,
+        3334,
+        282
+      ],
+      "password_change": [
+        2163,
+        1062,
+        1026,
+        4027,
+        1706
+      ],
+      "password_reset": [
+        1062,
+        2817,
+        3409,
+        1824,
+        4027,
+        2876,
+        1706
+      ],
+      "password_reset_confirm": [
+        2163,
+        1062,
+        4027,
+        1706
+      ],
+      "postgresql_psycopg2": [
+        136,
+        526,
+        1605,
+        1734,
+        2343,
+        4449,
+        1344,
+        1412
+      ],
+      "render_to_response": [
+        2580,
+        3425,
+        3487,
+        4206,
+        3074,
+        1112,
+        1366,
+        2286
+      ],
+      "select_related": [
+        1166,
+        3197,
+        2274
+      ],
+      "select_template": [
+        3425,
+        1427,
+        3487,
+        1366,
+        4055
+      ],
+      "setUpTestData": [
+        2854,
+        210,
+        3134
+      ],
+      "set_language": [
+        4330,
+        1663,
+        2529,
+        1603
+      ],
+      "success_url": [
+        3747,
+        923,
+        3925
+      ],
+      "ugettext_lazy": [
+        2073,
+        3015,
+        2987
+      ]
+    },
+    {
+      "ArrayAgg": [
+        4016,
+        2650,
+        3602
+      ],
+      "Atom1Feed": [
+        3143,
+        1675,
+        3394
+      ],
+      "CICharField": [
+        5,
+        4175,
+        3022
+      ],
+      "CIEmailField": [
+        5,
+        2495,
+        3022
+      ],
+      "CIText": [
+        5,
+        2605,
+        394
+      ],
+      "CITextField": [
+        5,
+        2323,
+        3022
+      ],
+      "ExclusionConstraint": [
+        3187,
+        3126,
+        2646
+      ],
+      "FileField": [
+        4157,
+        2947,
+        2886
+      ],
+      "ForeignKey": [
+        1207,
+        2626,
+        2460,
+        2025,
+        1028
+      ],
+      "FormMixin": [
+        4402,
+        3211,
+        1459
+      ],
+      "JSONField": [
+        2513,
+        2124,
+        2542,
+        2929,
+        3873,
+        760,
+        1375
+      ],
+      "LOGIN_REDIRECT_URL": [
+        1931,
+        268,
+        2836
+      ],
+      "LOGIN_URL": [
+        1931,
+        268,
+        2836
+      ],
+      "LogoutView": [
+        460,
+        4393,
+        1548
+      ],
+      "NullBooleanField": [
+        3590,
+        3359,
+        1954
+      ],
+      "OneToOneField": [
+        1356,
+        2460,
+        1687,
+        1028,
+        1160
+      ],
+      "OpenLayersWidget": [
+        4164,
+        3882,
+        2805
+      ],
+      "QuerySet": [
+        2793,
+        4376,
+        236,
+        1021,
+        491,
+        3334,
+        4315,
+        282
+      ],
+      "RedirectView": [
+        3299,
+        3396,
+        4334
+      ],
+      "RemoteUserBackend": [
+        3326,
+        1613,
+        4446
+      ],
+      "RequestContext": [
+        2580,
+        3840,
+        208
+      ],
+      "STATICFILES_STORAGE": [
+        3926,
+        727,
+        896
+      ],
+      "SessionAuthenticationMiddleware": [
+        4090,
+        4339,
+        342
+      ],
+      "SimpleTestCase": [
+        3387,
+        3173,
+        431,
+        3420,
+        2635,
+        254,
+        1762,
+        992
+      ],
+      "StringAgg": [
+        4016,
+        2650,
+        3602
+      ],
+      "TemplateResponse": [
+        3441,
+        3013,
+        3840,
+        208
+      ],
+      "TransactionTestCase": [
+        4268,
+        4357,
+        3759,
+        907
+      ],
+      "assertFormSetError": [
+        3173,
+        2635,
+        1762
+      ],
+      "assertFormsetError": [
+        3387,
+        3173,
+        431,
+        3420,
+        2635,
+        254,
+        992
+      ],
+      "assertQuerysetEqual": [
+        4357,
+        3759,
+        907
+      ],
+      "assignment_tag": [
+        547,
+        853,
+        407
+      ],
+      "configure_user": [
+        3326,
+        1613,
+        4446
+      ],
+      "default_related_name": [
+        219,
+        224,
+        2025,
+        2901,
+        3190,
+        3257,
+        3349,
+        3554,
+        3782,
+        3827,
+        4373,
+        275
+      ],
+      "extra_context": [
+        1026,
+        423,
+        1067
+      ],
+      "get_template": [
+        3425,
+        1427,
+        2449,
+        3078,
+        3487,
+        1366,
+        4055
+      ],
+      "i18n_patterns": [
+        2073,
+        1424,
+        4031
+      ],
+      "index_together": [
+        2465,
+        782,
+        917,
+        1946,
+        2573,
+        3969,
+        4110,
+        4388,
+        4351
+      ],
+      "javascript_catalog": [
+        1737,
+        4233,
+        3150
+      ],
+      "nulls_first": [
+        1256,
+        1087,
+        410
+      ],
+      "nulls_last": [
+        1256,
+        1087,
+        410
+      ],
+      "on_delete": [
+        1207,
+        2460,
+        1028
+      ],
+      "password_change": [
+        1062,
+        1026,
+        4027,
+        1706
+      ],
+      "password_reset": [
+        1062,
+        4027,
+        1706
+      ],
+      "password_reset_confirm": [
+        1062,
+        4027,
+        1706
+      ],
+      "postgresql_psycopg2": [
+        526,
+        1344,
+        1412
+      ],
+      "render_to_response": [
+        2580,
+        3425,
+        3487,
+        4206,
+        3074,
+        1112,
+        1366,
+        2286
+      ],
+      "select_template": [
+        3425,
+        1427,
+        3487,
+        1366,
+        4055
+      ],
+      "success_url": [
+        3747,
+        923,
+        3925
+      ]
+    }
+  ],
+  "timelines": {
+    "117": {
+      "start": 117,
+      "end": 117,
+      "text": "* The model's ``Meta.index_together`` option will be removed."
+    },
+    "217": {
+      "start": 216,
+      "end": 217,
+      "text": "* The ``opclasses`` argument of\n  ``django.contrib.postgres.constraints.ExclusionConstraint`` will be removed."
+    },
+    "358": {
+      "start": 358,
+      "end": 359,
+      "text": "* The model ``NullBooleanField`` will be removed. A stub field will remain for\n  compatibility with historical migrations."
+    },
+    "393": {
+      "start": 393,
+      "end": 394,
+      "text": "* ``django.contrib.staticfiles.storage.CachedStaticFilesStorage`` will be\n  removed."
+    },
+    "502": {
+      "start": 502,
+      "end": 502,
+      "text": "* The ``assignment_tag`` helper will be removed."
+    },
+    "512": {
+      "start": 512,
+      "end": 513,
+      "text": "* The ``on_delete`` argument for ``ForeignKey`` and ``OneToOneField``  will be\n  required."
+    }
+  },
+  "retained": [
+    5,
+    11,
+    28,
+    36,
+    42,
+    51,
+    141,
+    144,
+    154,
+    180,
+    200,
+    208,
+    219,
+    224,
+    236,
+    254,
+    255,
+    268,
+    275,
+    282,
+    295,
+    303,
+    314,
+    336,
+    342,
+    350,
+    356,
+    387,
+    394,
+    404,
+    407,
+    410,
+    423,
+    431,
+    450,
+    455,
+    460,
+    491,
+    494,
+    500,
+    513,
+    515,
+    526,
+    527,
+    534,
+    545,
+    547,
+    557,
+    672,
+    676,
+    701,
+    716,
+    717,
+    723,
+    727,
+    751,
+    760,
+    761,
+    782,
+    784,
+    787,
+    827,
+    828,
+    846,
+    852,
+    853,
+    867,
+    896,
+    901,
+    907,
+    917,
+    923,
+    935,
+    949,
+    960,
+    961,
+    973,
+    992,
+    1020,
+    1021,
+    1026,
+    1028,
+    1029,
+    1049,
+    1050,
+    1052,
+    1062,
+    1067,
+    1068,
+    1082,
+    1087,
+    1092,
+    1112,
+    1124,
+    1160,
+    1193,
+    1202,
+    1207,
+    1254,
+    1255,
+    1256,
+    1266,
+    1274,
+    1285,
+    1289,
+    1301,
+    1344,
+    1355,
+    1356,
+    1358,
+    1366,
+    1375,
+    1382,
+    1393,
+    1402,
+    1410,
+    1412,
+    1423,
+    1424,
+    1427,
+    1453,
+    1454,
+    1459,
+    1460,
+    1496,
+    1533,
+    1546,
+    1548,
+    1584,
+    1597,
+    1613,
+    1649,
+    1660,
+    1669,
+    1675,
+    1687,
+    1695,
+    1700,
+    1706,
+    1711,
+    1713,
+    1726,
+    1737,
+    1762,
+    1775,
+    1779,
+    1784,
+    1786,
+    1793,
+    1804,
+    1833,
+    1841,
+    1843,
+    1884,
+    1898,
+    1911,
+    1931,
+    1946,
+    1954,
+    1969,
+    2011,
+    2025,
+    2034,
+    2047,
+    2056,
+    2066,
+    2067,
+    2073,
+    2115,
+    2124,
+    2137,
+    2150,
+    2157,
+    2183,
+    2197,
+    2200,
+    2207,
+    2210,
+    2223,
+    2250,
+    2266,
+    2267,
+    2286,
+    2298,
+    2311,
+    2323,
+    2367,
+    2396,
+    2400,
+    2449,
+    2460,
+    2465,
+    2481,
+    2488,
+    2495,
+    2503,
+    2513,
+    2523,
+    2542,
+    2553,
+    2556,
+    2558,
+    2573,
+    2580,
+    2605,
+    2612,
+    2614,
+    2616,
+    2626,
+    2629,
+    2635,
+    2637,
+    2646,
+    2648,
+    2650,
+    2698,
+    2715,
+    2735,
+    2738,
+    2765,
+    2793,
+    2805,
+    2811,
+    2816,
+    2836,
+    2837,
+    2852,
+    2886,
+    2889,
+    2901,
+    2908,
+    2916,
+    2929,
+    2946,
+    2947,
+    2972,
+    2986,
+    2988,
+    2991,
+    3008,
+    3009,
+    3013,
+    3022,
+    3035,
+    3060,
+    3068,
+    3074,
+    3078,
+    3096,
+    3099,
+    3112,
+    3123,
+    3126,
+    3143,
+    3146,
+    3150,
+    3173,
+    3180,
+    3187,
+    3190,
+    3198,
+    3211,
+    3242,
+    3243,
+    3257,
+    3265,
+    3282,
+    3292,
+    3295,
+    3298,
+    3299,
+    3309,
+    3326,
+    3334,
+    3349,
+    3359,
+    3384,
+    3387,
+    3394,
+    3396,
+    3413,
+    3420,
+    3425,
+    3441,
+    3458,
+    3475,
+    3480,
+    3487,
+    3528,
+    3541,
+    3547,
+    3554,
+    3580,
+    3590,
+    3600,
+    3602,
+    3627,
+    3632,
+    3663,
+    3715,
+    3739,
+    3745,
+    3747,
+    3755,
+    3759,
+    3776,
+    3782,
+    3819,
+    3827,
+    3840,
+    3873,
+    3876,
+    3878,
+    3882,
+    3895,
+    3925,
+    3926,
+    3969,
+    3980,
+    3981,
+    3995,
+    4002,
+    4016,
+    4027,
+    4031,
+    4032,
+    4044,
+    4055,
+    4056,
+    4067,
+    4076,
+    4088,
+    4090,
+    4110,
+    4121,
+    4144,
+    4157,
+    4164,
+    4171,
+    4175,
+    4185,
+    4203,
+    4206,
+    4233,
+    4268,
+    4271,
+    4291,
+    4315,
+    4334,
+    4339,
+    4351,
+    4357,
+    4373,
+    4376,
+    4386,
+    4388,
+    4393,
+    4402,
+    4410,
+    4414,
+    4425,
+    4431,
+    4446,
+    4451,
+    4477,
+    4509
+  ],
+  "counts": [
+    2330,
+    128
+  ]
+}

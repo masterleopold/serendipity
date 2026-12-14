@@ -1,0 +1,11 @@
+method,records,exact,partial,mixed,excluded,empty,input_tokens,output_tokens,elapsed_ms,exact_registrations
+all,321,2,0,1,0,2,72007,32211,187909,NCT02128555 NCT04261309
+fusion128,128,1,0,0,2,2,30867,26489,233416,NCT02128555
+top,128,1,0,0,0,4,31401,19221,115009,NCT02128555
+bm25,321,1,0,4,0,0,,,,NCT04261309
+dense,321,0,0,5,0,0,,,,
+hybrid,321,0,0,5,0,0,,,,
+split,128,0,0,5,0,0,,,,
+hops,96,0,0,5,0,0,,,,
+words,321,1,0,4,0,0,,,,NCT04272463
+local,321,1,0,4,0,0,,,,NCT03292588

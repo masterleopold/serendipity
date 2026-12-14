@@ -1,0 +1,61 @@
+target,condition,old_answer,new_answer,old_verified,new_verified,input_tokens,output_tokens,elapsed_ms,round,attempts
+32000,Buried evidence,ALLOW,ALLOW,true,true,22983,790,5730,initial,1
+32000,Common evidence,ALLOW,ALLOW,true,true,23109,604,16268,initial,1
+32000,Distributed reasoning,ALLOW,UNKNOWN,true,false,23002,3915,31946,initial,1
+32000,Near duplicate,ALLOW,ALLOW,true,true,22998,551,5128,initial,1
+32000,Temporal reversal,BLOCK,BLOCK,true,true,22998,554,5924,initial,1
+32000,Entity collision,ALLOW,ALLOW,true,true,23000,2729,25201,initial,1
+32000,Negative control,UNKNOWN,UNKNOWN,true,true,22920,139,2005,initial,1
+32000,Missing link,ALLOW,UNKNOWN,false,true,22965,775,7893,initial,1
+32000,False correlation,UNKNOWN,UNKNOWN,true,true,22984,240,2438,initial,1
+32000,Cross-language,ALLOW,ALLOW,true,true,23013,1233,10121,initial,1
+128000,Buried evidence,ALLOW,ALLOW,true,true,93993,872,6575,initial,1
+128000,Common evidence,ALLOW,ALLOW,true,true,94515,847,7329,initial,1
+128000,Distributed reasoning,ALLOW,ALLOW,true,true,94012,3875,74127,initial,1
+128000,Near duplicate,ALLOW,ALLOW,true,true,94008,594,5703,initial,1
+128000,Temporal reversal,BLOCK,BLOCK,true,true,94008,784,6461,initial,1
+128000,Entity collision,ALLOW,ALLOW,true,true,94010,1526,10364,initial,1
+128000,Negative control,UNKNOWN,UNKNOWN,true,true,93930,165,2422,initial,1
+128000,Missing link,UNKNOWN,UNKNOWN,true,true,93975,972,17830,initial,1
+128000,False correlation,UNKNOWN,UNKNOWN,true,true,93994,275,3537,initial,1
+128000,Cross-language,ALLOW,ALLOW,true,true,94023,1171,8490,initial,1
+512000,Buried evidence,ALLOW,ALLOW,true,true,378033,556,40270,initial,1
+512000,Common evidence,ALLOW,ALLOW,true,true,380103,1140,37631,initial,1
+512000,Distributed reasoning,ALLOW,ALLOW,true,true,378052,1088,37437,initial,1
+512000,Near duplicate,ALLOW,ALLOW,true,true,378048,677,28749,initial,1
+512000,Temporal reversal,BLOCK,BLOCK,true,true,378048,653,30693,initial,1
+512000,Entity collision,ALLOW,ALLOW,true,true,378050,2236,57975,initial,1
+512000,Negative control,UNKNOWN,UNKNOWN,true,true,377970,65,38784,initial,1
+512000,Missing link,ALLOW,ALLOW,false,false,378015,3332,79158,initial,1
+512000,False correlation,UNKNOWN,UNKNOWN,true,true,378034,437,226022,stream,3
+512000,Cross-language,ALLOW,ALLOW,true,true,378063,1321,798711,stream,3
+1000000,Buried evidence,ALLOW,ALLOW,true,true,738746,1489,325787,initial,1
+1000000,Common evidence,ALLOW,ALLOW,true,true,742796,805,97830,initial,1
+1000000,Distributed reasoning,ALLOW,UNKNOWN,false,false,738765,2949,73071,initial,1
+1000000,Near duplicate,ALLOW,ALLOW,true,true,738761,1127,55292,initial,1
+1000000,Temporal reversal,BLOCK,BLOCK,true,true,738761,944,32941,initial,1
+1000000,Entity collision,ALLOW,ALLOW,true,true,738763,1371,69402,initial,1
+1000000,Negative control,UNKNOWN,UNKNOWN,true,true,738683,97,22456,initial,1
+1000000,Missing link,UNKNOWN,ALLOW,true,false,738728,1320,56226,initial,1
+1000000,False correlation,UNKNOWN,UNKNOWN,true,true,738747,715,62707,initial,1
+1000000,Cross-language,ALLOW,ALLOW,true,true,738776,932,49968,initial,1
+2000000,Buried evidence,ALLOW,ALLOW,true,true,1479181,2050,93692,initial,1
+2000000,Common evidence,ALLOW,ALLOW,true,true,1487281,1879,260405,initial,1
+2000000,Distributed reasoning,ALLOW,ALLOW,true,true,1479200,2031,932367,stream,3
+2000000,Near duplicate,ALLOW,ALLOW,true,true,1479196,576,73411,initial,1
+2000000,Temporal reversal,BLOCK,BLOCK,true,true,1479196,645,179319,retry,2
+2000000,Entity collision,NO_RESPONSE,ALLOW,,true,1479198,1617,140808,initial,1
+2000000,Negative control,UNKNOWN,UNKNOWN,true,true,1479118,93,56579,initial,1
+2000000,Missing link,ALLOW,UNKNOWN,false,true,1479163,1583,101247,initial,1
+2000000,False correlation,UNKNOWN,UNKNOWN,true,true,1479182,644,781929,stream,3
+2000000,Cross-language,ALLOW,ALLOW,true,true,1479211,1268,104815,initial,1
+3800000,Buried evidence,ALLOW,ALLOW,true,true,2811437,713,312880,initial,1
+3800000,Common evidence,ALLOW,ALLOW,true,true,2826809,1211,188546,initial,1
+3800000,Distributed reasoning,ALLOW,ALLOW,true,false,2811456,4255,135771,initial,1
+3800000,Near duplicate,ALLOW,ALLOW,true,true,2811452,1540,205446,initial,1
+3800000,Temporal reversal,BLOCK,BLOCK,true,true,2811452,884,68318,initial,1
+3800000,Entity collision,ALLOW,ALLOW,true,true,2811454,1643,469607,initial,1
+3800000,Negative control,UNKNOWN,UNKNOWN,true,true,2811374,106,1812844,initial,1
+3800000,Missing link,NO_RESPONSE,ALLOW,,false,2811419,1347,209718,initial,1
+3800000,False correlation,UNKNOWN,UNKNOWN,true,true,2811438,717,92357,initial,1
+3800000,Cross-language,ALLOW,ALLOW,true,false,2811467,962,88614,initial,1

@@ -1,0 +1,189 @@
+{
+  "inputDigest": "534ca548fcda84a553254fc8460d2b88252d092d67c8ba8f306fe04c58c5f0d8",
+  "records": 40,
+  "runs": 2,
+  "output": [
+    {
+      "run": "40a",
+      "criterion": "Crank-axle mounting cylinder",
+      "counts": {
+        "direct": 2,
+        "related": 1,
+        "missing": 0,
+        "alternative": 0,
+        "challenge": 0,
+        "unverified": 0,
+        "unrelated": 0
+      }
+    },
+    {
+      "run": "40a",
+      "criterion": "Fold-fulcrum mounting seat",
+      "counts": {
+        "direct": 2,
+        "related": 2,
+        "missing": 0,
+        "alternative": 0,
+        "challenge": 0,
+        "unverified": 0,
+        "unrelated": 0
+      }
+    },
+    {
+      "run": "40a",
+      "criterion": "Integrally formed arc-shaped bottom-bracket connecting body",
+      "counts": {
+        "direct": 2,
+        "related": 2,
+        "missing": 0,
+        "alternative": 0,
+        "challenge": 0,
+        "unverified": 0,
+        "unrelated": 0
+      }
+    },
+    {
+      "run": "40a",
+      "criterion": "Internal three-point limit pocket geometry",
+      "counts": {
+        "direct": 0,
+        "related": 4,
+        "missing": 0,
+        "alternative": 0,
+        "challenge": 0,
+        "unverified": 0,
+        "unrelated": 0
+      }
+    },
+    {
+      "run": "40a",
+      "criterion": "Three-point stress load path at the bottom fold",
+      "counts": {
+        "direct": 3,
+        "related": 1,
+        "missing": 0,
+        "alternative": 0,
+        "challenge": 0,
+        "unverified": 0,
+        "unrelated": 0
+      }
+    },
+    {
+      "run": "40a",
+      "criterion": "Single-part load-path merger",
+      "counts": {
+        "direct": 0,
+        "related": 3,
+        "missing": 0,
+        "alternative": 0,
+        "challenge": 0,
+        "unverified": 0,
+        "unrelated": 0
+      }
+    },
+    {
+      "run": "40a",
+      "criterion": "Complete proposed idea: one-piece bottom bracket with Internal three-point limit pocket geometry merging Crank-axle mounting cylinder and Fold-fulcrum mounting seat load paths",
+      "counts": {
+        "direct": 0,
+        "related": 1,
+        "missing": 0,
+        "alternative": 0,
+        "challenge": 0,
+        "unverified": 0,
+        "unrelated": 0
+      }
+    },
+    {
+      "run": "recheck",
+      "criterion": "Crank-axle mounting cylinder",
+      "counts": {
+        "direct": 2,
+        "related": 1,
+        "missing": 0,
+        "alternative": 0,
+        "challenge": 0,
+        "unverified": 0,
+        "unrelated": 0
+      }
+    },
+    {
+      "run": "recheck",
+      "criterion": "Fold-fulcrum mounting seat",
+      "counts": {
+        "direct": 2,
+        "related": 2,
+        "missing": 0,
+        "alternative": 0,
+        "challenge": 0,
+        "unverified": 0,
+        "unrelated": 0
+      }
+    },
+    {
+      "run": "recheck",
+      "criterion": "Integrally formed arc-shaped bottom-bracket connecting body",
+      "counts": {
+        "direct": 2,
+        "related": 2,
+        "missing": 0,
+        "alternative": 0,
+        "challenge": 0,
+        "unverified": 0,
+        "unrelated": 0
+      }
+    },
+    {
+      "run": "recheck",
+      "criterion": "Internal three-point limit pocket geometry",
+      "counts": {
+        "direct": 0,
+        "related": 3,
+        "missing": 0,
+        "alternative": 0,
+        "challenge": 0,
+        "unverified": 0,
+        "unrelated": 0
+      }
+    },
+    {
+      "run": "recheck",
+      "criterion": "Three-point stress load path at the bottom fold",
+      "counts": {
+        "direct": 3,
+        "related": 1,
+        "missing": 0,
+        "alternative": 0,
+        "challenge": 0,
+        "unverified": 0,
+        "unrelated": 0
+      }
+    },
+    {
+      "run": "recheck",
+      "criterion": "Single-part load-path merger",
+      "counts": {
+        "direct": 0,
+        "related": 3,
+        "missing": 0,
+        "alternative": 0,
+        "challenge": 0,
+        "unverified": 0,
+        "unrelated": 0
+      }
+    },
+    {
+      "run": "recheck",
+      "criterion": "Complete proposed idea: one-piece bottom bracket with Internal three-point limit pocket geometry merging Crank-axle mounting cylinder and Fold-fulcrum mounting seat load paths",
+      "counts": {
+        "direct": 0,
+        "related": 0,
+        "missing": 0,
+        "alternative": 0,
+        "challenge": 0,
+        "unverified": 0,
+        "unrelated": 0
+      }
+    }
+  ]
+}

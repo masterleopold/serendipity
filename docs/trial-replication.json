@@ -1,0 +1,8087 @@
+{
+  "time": "2026-12-13T10:08:35.268Z",
+  "plan": {
+    "searches": [
+      {
+        "term": "heart failure",
+        "total": 2068,
+        "loaded": 500,
+        "oneNumber": 372,
+        "added": 370
+      },
+      {
+        "term": "migraine",
+        "total": 476,
+        "loaded": 476,
+        "oneNumber": 328,
+        "added": 319
+      },
+      {
+        "term": "cardiac rehabilitation",
+        "total": 149,
+        "loaded": 149,
+        "oneNumber": 133,
+        "added": 123
+      }
+    ],
+    "index": [
+      {
+        "pmid": "36752782",
+        "code": "NCT01878630",
+        "date": "2023-12-01",
+        "period": "later",
+        "rank": 653
+      },
+      {
+        "pmid": "35821400",
+        "code": "NCT03935438",
+        "date": "2022-07-12",
+        "period": "earlier",
+        "rank": 30
+      },
+      {
+        "pmid": "40455369",
+        "code": "NCT05892757",
+        "date": "2025-06-02",
+        "period": "later",
+        "rank": 119
+      },
+      {
+        "pmid": "35659622",
+        "code": "NCT04152083",
+        "date": "2022-06-03",
+        "period": "earlier",
+        "rank": 183
+      },
+      {
+        "pmid": "39076951",
+        "code": "NCT03538119",
+        "date": "2024-03-11",
+        "period": "later",
+        "rank": 239
+      },
+      {
+        "pmid": "35615041",
+        "code": "NCT05196802",
+        "date": "2022-05-09",
+        "period": "earlier",
+        "rank": 427
+      },
+      {
+        "pmid": "32321288",
+        "code": "NCT02510742",
+        "date": "2020-04-22",
+        "period": "earlier",
+        "rank": 641
+      },
+      {
+        "pmid": "38181724",
+        "code": "NCT05889442",
+        "date": "2024-01-01",
+        "period": "later",
+        "rank": 128
+      },
+      {
+        "pmid": "37950897",
+        "code": "NCT04069156",
+        "date": "2023-12-01",
+        "period": "later",
+        "rank": 652
+      },
+      {
+        "pmid": "41224473",
+        "code": "NCT05043610",
+        "date": "2025-10-29",
+        "period": "later",
+        "rank": 575
+      },
+      {
+        "pmid": "39661119",
+        "code": "NCT01858532",
+        "date": "2024-12-11",
+        "period": "later",
+        "rank": 779
+      },
+      {
+        "pmid": "29022755",
+        "code": "NCT02745392",
+        "date": "2017-10-12",
+        "period": "earlier",
+        "rank": 56
+      },
+      {
+        "pmid": "40737012",
+        "code": "NCT01288352",
+        "date": "2025-09-01",
+        "period": "later",
+        "rank": 372
+      },
+      {
+        "pmid": "31559634",
+        "code": "NCT02191579",
+        "date": "2019-09-26",
+        "period": "earlier",
+        "rank": 136
+      },
+      {
+        "pmid": "31279240",
+        "code": "NCT03004313",
+        "date": "2019-06-18",
+        "period": "earlier",
+        "rank": 684
+      },
+      {
+        "pmid": "39070853",
+        "code": "NCT03235479",
+        "date": "2024-07-22",
+        "period": "later",
+        "rank": 7
+      },
+      {
+        "pmid": "32985341",
+        "code": "NCT02191579",
+        "date": "2020-01-01",
+        "period": "earlier",
+        "rank": 163
+      },
+      {
+        "pmid": "40738310",
+        "code": "NCT04939805",
+        "date": "2025-07-28",
+        "period": "later",
+        "rank": 744
+      },
+      {
+        "pmid": "37815254",
+        "code": "NCT04592952",
+        "date": "2023-10-01",
+        "period": "later",
+        "rank": 157
+      },
+      {
+        "pmid": "33961501",
+        "code": "NCT03907293",
+        "date": "2021-05-07",
+        "period": "earlier",
+        "rank": 305
+      },
+      {
+        "pmid": "31529385",
+        "code": "NCT01810029",
+        "date": "2019-09-16",
+        "period": "earlier",
+        "rank": 691
+      },
+      {
+        "pmid": "41608717",
+        "code": "NCT00403078",
+        "date": "2025-09-26",
+        "period": "later",
+        "rank": 741
+      },
+      {
+        "pmid": "40776960",
+        "code": "NCT03362385",
+        "date": "2025-07-28",
+        "period": "later",
+        "rank": 503
+      },
+      {
+        "pmid": "38959500",
+        "code": "NCT01389843",
+        "date": "2024-07-03",
+        "period": "later",
+        "rank": 785
+      },
+      {
+        "pmid": "35804294",
+        "code": "NCT02985398",
+        "date": "2022-07-08",
+        "period": "earlier",
+        "rank": 125
+      },
+      {
+        "pmid": "40025277",
+        "code": "NCT05266144",
+        "date": "2025-03-01",
+        "period": "later",
+        "rank": 676
+      },
+      {
+        "pmid": "33413109",
+        "code": "NCT04172974",
+        "date": "2021-01-07",
+        "period": "earlier",
+        "rank": 310
+      },
+      {
+        "pmid": "39666143",
+        "code": "NCT02974153",
+        "date": "2024-12-12",
+        "period": "later",
+        "rank": 256
+      },
+      {
+        "pmid": "38858629",
+        "code": "NCT03671681",
+        "date": "2024-06-11",
+        "period": "later",
+        "rank": 567
+      },
+      {
+        "pmid": "32958075",
+        "code": "NCT02621931",
+        "date": "2020-09-21",
+        "period": "earlier",
+        "rank": 103
+      },
+      {
+        "pmid": "40300786",
+        "code": "NCT03036462",
+        "date": "2025-04-29",
+        "period": "later",
+        "rank": 554
+      },
+      {
+        "pmid": "40955916",
+        "code": "NCT05596292",
+        "date": "2025-09-15",
+        "period": "later",
+        "rank": 767
+      },
+      {
+        "pmid": "38776640",
+        "code": "NCT00094302",
+        "date": "2024-03-26",
+        "period": "later",
+        "rank": 797
+      },
+      {
+        "pmid": "33184743",
+        "code": "NCT03341689",
+        "date": "2020-11-12",
+        "period": "earlier",
+        "rank": 609
+      },
+      {
+        "pmid": "40307938",
+        "code": "NCT06008067",
+        "date": "2025-04-30",
+        "period": "later",
+        "rank": 810
+      },
+      {
+        "pmid": "34386535",
+        "code": "NCT03180320",
+        "date": "2021-07-27",
+        "period": "earlier",
+        "rank": 190
+      },
+      {
+        "pmid": "39855451",
+        "code": "NCT06495892",
+        "date": "2025-01-22",
+        "period": "later",
+        "rank": 806
+      },
+      {
+        "pmid": "31964402",
+        "code": "NCT03730623",
+        "date": "2020-01-21",
+        "period": "earlier",
+        "rank": 322
+      },
+      {
+        "pmid": "26284164",
+        "code": "NCT01752595",
+        "date": "2015-05-08",
+        "period": "earlier",
+        "rank": 447
+      },
+      {
+        "pmid": "38215973",
+        "code": "NCT01647932",
+        "date": "2024-01-11",
+        "period": "later",
+        "rank": 602
+      },
+      {
+        "pmid": "37698836",
+        "code": "NCT02959177",
+        "date": "2023-09-12",
+        "period": "later",
+        "rank": 17
+      },
+      {
+        "pmid": "40396434",
+        "code": "NCT05063097",
+        "date": "2025-05-21",
+        "period": "later",
+        "rank": 805
+      },
+      {
+        "pmid": "36028192",
+        "code": "NCT05001165",
+        "date": "2022-08-24",
+        "period": "earlier",
+        "rank": 439
+      },
+      {
+        "pmid": "38850034",
+        "code": "NCT05889455",
+        "date": "2024-06-01",
+        "period": "later",
+        "rank": 159
+      },
+      {
+        "pmid": "40252664",
+        "code": "NCT05064397",
+        "date": "2025-05-01",
+        "period": "later",
+        "rank": 78
+      },
+      {
+        "pmid": "32806954",
+        "code": "NCT03886922",
+        "date": "2020-08-17",
+        "period": "earlier",
+        "rank": 132
+      },
+      {
+        "pmid": "27241876",
+        "code": "NCT02270177",
+        "date": "2016-05-30",
+        "period": "earlier",
+        "rank": 492
+      },
+      {
+        "pmid": "40914510",
+        "code": "NCT05878041",
+        "date": "2025-09-04",
+        "period": "later",
+        "rank": 692
+      },
+      {
+        "pmid": "40512403",
+        "code": "NCT05262764",
+        "date": "2025-06-18",
+        "period": "later",
+        "rank": 241
+      },
+      {
+        "pmid": "40598287",
+        "code": "NCT03015311",
+        "date": "2025-07-01",
+        "period": "later",
+        "rank": 697
+      },
+      {
+        "pmid": "39968942",
+        "code": "NCT04967235",
+        "date": "2025-02-19",
+        "period": "later",
+        "rank": 637
+      },
+      {
+        "pmid": "34687446",
+        "code": "NCT03303105",
+        "date": "2021-10-23",
+        "period": "earlier",
+        "rank": 314
+      },
+      {
+        "pmid": "30115112",
+        "code": "NCT03129282",
+        "date": "2018-08-16",
+        "period": "earlier",
+        "rank": 346
+      },
+      {
+        "pmid": "39784128",
+        "code": "NCT05770349",
+        "date": "2024-12-24",
+        "period": "later",
+        "rank": 667
+      },
+      {
+        "pmid": "41070535",
+        "code": "NCT04884763",
+        "date": "2025-06-12",
+        "period": "later",
+        "rank": 354
+      },
+      {
+        "pmid": "33910942",
+        "code": "NCT03096834",
+        "date": "2021-05-31",
+        "period": "earlier",
+        "rank": 34
+      },
+      {
+        "pmid": "40633750",
+        "code": "NCT06077799",
+        "date": "2025-07-07",
+        "period": "later",
+        "rank": 722
+      },
+      {
+        "pmid": "35238793",
+        "code": "NCT03978130",
+        "date": "2022-03-03",
+        "period": "earlier",
+        "rank": 88
+      },
+      {
+        "pmid": "35748757",
+        "code": "NCT03631550",
+        "date": "2022-06-24",
+        "period": "earlier",
+        "rank": 313
+      },
+      {
+        "pmid": "34048509",
+        "code": "NCT03270124",
+        "date": "2021-02-04",
+        "period": "earlier",
+        "rank": 269
+      },
+      {
+        "pmid": "40479720",
+        "code": "NCT06651073",
+        "date": "2025-06-06",
+        "period": "later",
+        "rank": 702
+      },
+      {
+        "pmid": "36180844",
+        "code": "NCT05377437",
+        "date": "2022-09-30",
+        "period": "earlier",
+        "rank": 666
+      },
+      {
+        "pmid": "30654835",
+        "code": "NCT03132233",
+        "date": "2019-01-17",
+        "period": "earlier",
+        "rank": 468
+      },
+      {
+        "pmid": "39046727",
+        "code": "NCT04730947",
+        "date": "2024-09-01",
+        "period": "later",
+        "rank": 516
+      },
+      {
+        "pmid": "41067758",
+        "code": "NCT03183817",
+        "date": "2025-10-09",
+        "period": "later",
+        "rank": 362
+      },
+      {
+        "pmid": "39603580",
+        "code": "NCT01685840",
+        "date": "2024-11-26",
+        "period": "later",
+        "rank": 807
+      },
+      {
+        "pmid": "41194755",
+        "code": "NCT03335839",
+        "date": "2025-10-28",
+        "period": "later",
+        "rank": 712
+      },
+      {
+        "pmid": "32930994",
+        "code": "NCT02614261",
+        "date": "2020-09-15",
+        "period": "earlier",
+        "rank": 89
+      },
+      {
+        "pmid": "32822633",
+        "code": "NCT02848326",
+        "date": "2020-09-01",
+        "period": "earlier",
+        "rank": 5
+      },
+      {
+        "pmid": "38303550",
+        "code": "NCT02112227",
+        "date": "2024-02-01",
+        "period": "later",
+        "rank": 727
+      },
+      {
+        "pmid": "38416391",
+        "code": "NCT03608657",
+        "date": "2024-02-28",
+        "period": "later",
+        "rank": 611
+      },
+      {
+        "pmid": "36583806",
+        "code": "NCT05569733",
+        "date": "2022-12-30",
+        "period": "earlier",
+        "rank": 529
+      },
+      {
+        "pmid": "32883724",
+        "code": "NCT02382731",
+        "date": "2020-09-03",
+        "period": "earlier",
+        "rank": 387
+      },
+      {
+        "pmid": "34171973",
+        "code": "NCT03333109",
+        "date": "2021-06-25",
+        "period": "earlier",
+        "rank": 105
+      },
+      {
+        "pmid": "41390047",
+        "code": "NCT04803175",
+        "date": "2025-12-11",
+        "period": "later",
+        "rank": 700
+      },
+      {
+        "pmid": "31742631",
+        "code": "NCT02867709",
+        "date": "2019-11-01",
+        "period": "earlier",
+        "rank": 9
+      },
+      {
+        "pmid": "33740902",
+        "code": "NCT02985398",
+        "date": "2021-03-19",
+        "period": "earlier",
+        "rank": 77
+      },
+      {
+        "pmid": "40580209",
+        "code": "NCT05115682",
+        "date": "2025-06-28",
+        "period": "later",
+        "rank": 547
+      },
+      {
+        "pmid": "39778202",
+        "code": "NCT05235763",
+        "date": "2025-01-08",
+        "period": "later",
+        "rank": 268
+      },
+      {
+        "pmid": "41205227",
+        "code": "NCT03229941",
+        "date": "2025-12-01",
+        "period": "later",
+        "rank": 640
+      },
+      {
+        "pmid": "35392739",
+        "code": "NCT02614261",
+        "date": "2022-04-15",
+        "period": "earlier",
+        "rank": 25
+      },
+      {
+        "pmid": "35332807",
+        "code": "NCT02974153",
+        "date": "2022-03-25",
+        "period": "earlier",
+        "rank": 226
+      },
+      {
+        "pmid": "37506747",
+        "code": "NCT00412984",
+        "date": "2023-07-26",
+        "period": "later",
+        "rank": 290
+      },
+      {
+        "pmid": "38745502",
+        "code": "NCT03296813",
+        "date": "2024-05-15",
+        "period": "later",
+        "rank": 726
+      },
+      {
+        "pmid": "38386376",
+        "code": "NCT05461729",
+        "date": "2024-02-22",
+        "period": "later",
+        "rank": 464
+      },
+      {
+        "pmid": "40272201",
+        "code": "NCT06268535",
+        "date": "2025-08-01",
+        "period": "later",
+        "rank": 746
+      },
+      {
+        "pmid": "40879429",
+        "code": "NCT03833089",
+        "date": "2025-08-29",
+        "period": "later",
+        "rank": 486
+      },
+      {
+        "pmid": "34526307",
+        "code": "NCT02012790",
+        "date": "2021-06-30",
+        "period": "earlier",
+        "rank": 320
+      },
+      {
+        "pmid": "41213039",
+        "code": "NCT04239911",
+        "date": "2025-11-03",
+        "period": "later",
+        "rank": 422
+      },
+      {
+        "pmid": "29050498",
+        "code": "NCT02903329",
+        "date": "2017-10-19",
+        "period": "earlier",
+        "rank": 271
+      },
+      {
+        "pmid": "34418951",
+        "code": "NCT02202486",
+        "date": "2021-08-21",
+        "period": "earlier",
+        "rank": 218
+      },
+      {
+        "pmid": "39901101",
+        "code": "NCT02614261",
+        "date": "2025-02-03",
+        "period": "later",
+        "rank": 22
+      },
+      {
+        "pmid": "39438942",
+        "code": "NCT03717194",
+        "date": "2024-10-22",
+        "period": "later",
+        "rank": 462
+      },
+      {
+        "pmid": "31102144",
+        "code": "NCT01516892",
+        "date": "2019-08-01",
+        "period": "earlier",
+        "rank": 91
+      },
+      {
+        "pmid": "31842860",
+        "code": "NCT02035111",
+        "date": "2019-12-16",
+        "period": "earlier",
+        "rank": 580
+      },
+      {
+        "pmid": "29171821",
+        "code": "NCT02456740",
+        "date": "2017-11-01",
+        "period": "earlier",
+        "rank": 236
+      },
+      {
+        "pmid": "33567890",
+        "code": "NCT03881644",
+        "date": "2021-02-10",
+        "period": "earlier",
+        "rank": 62
+      },
+      {
+        "pmid": "39920395",
+        "code": "NCT03835923",
+        "date": "2025-02-07",
+        "period": "later",
+        "rank": 518
+      },
+      {
+        "pmid": "31060619",
+        "code": "NCT02824250",
+        "date": "2019-05-06",
+        "period": "earlier",
+        "rank": 556
+      },
+      {
+        "pmid": "39181597",
+        "code": "NCT03574597",
+        "date": "2024-08-01",
+        "period": "later",
+        "rank": 259
+      },
+      {
+        "pmid": "41408264",
+        "code": "NCT00000620",
+        "date": "2025-12-17",
+        "period": "later",
+        "rank": 386
+      },
+      {
+        "pmid": "38755568",
+        "code": "NCT04659226",
+        "date": "2024-05-16",
+        "period": "later",
+        "rank": 297
+      },
+      {
+        "pmid": "42932487",
+        "code": "NCT05734690",
+        "date": "2024-06-17",
+        "period": "later",
+        "rank": 745
+      },
+      {
+        "pmid": "40823423",
+        "code": "NCT05166213",
+        "date": "2025-07-31",
+        "period": "later",
+        "rank": 788
+      },
+      {
+        "pmid": "40377177",
+        "code": "NCT04435626",
+        "date": "2025-05-16",
+        "period": "later",
+        "rank": 714
+      },
+      {
+        "pmid": "41066271",
+        "code": "NCT05371652",
+        "date": "2025-10-09",
+        "period": "later",
+        "rank": 57
+      },
+      {
+        "pmid": "40884493",
+        "code": "NCT06684743",
+        "date": "2025-10-01",
+        "period": "later",
+        "rank": 685
+      },
+      {
+        "pmid": "40928765",
+        "code": "NCT03812172",
+        "date": "2025-10-01",
+        "period": "later",
+        "rank": 630
+      },
+      {
+        "pmid": "40388178",
+        "code": "NCT04688775",
+        "date": "2025-07-01",
+        "period": "later",
+        "rank": 68
+      },
+      {
+        "pmid": "33543444",
+        "code": "NCT04413110",
+        "date": "2021-02-04",
+        "period": "earlier",
+        "rank": 267
+      },
+      {
+        "pmid": "40293994",
+        "code": "NCT06050382",
+        "date": "2025-04-28",
+        "period": "later",
+        "rank": 338
+      },
+      {
+        "pmid": "39701488",
+        "code": "NCT06592690",
+        "date": "2024-12-17",
+        "period": "later",
+        "rank": 551
+      },
+      {
+        "pmid": "34743579",
+        "code": "NCT03828539",
+        "date": "2021-11-07",
+        "period": "earlier",
+        "rank": 98
+      },
+      {
+        "pmid": "39231342",
+        "code": "NCT05133323",
+        "date": "2024-09-01",
+        "period": "later",
+        "rank": 97
+      },
+      {
+        "pmid": "40252258",
+        "code": "NCT00512109",
+        "date": "2025-04-11",
+        "period": "later",
+        "rank": 403
+      },
+      {
+        "pmid": "40122364",
+        "code": "NCT06742684",
+        "date": "2025-03-21",
+        "period": "later",
+        "rank": 598
+      },
+      {
+        "pmid": "37871528",
+        "code": "NCT03461107",
+        "date": "2023-10-21",
+        "period": "later",
+        "rank": 782
+      },
+      {
+        "pmid": "39787477",
+        "code": "NCT03400059",
+        "date": "2025-01-09",
+        "period": "later",
+        "rank": 275
+      },
+      {
+        "pmid": "39216092",
+        "code": "NCT02444338",
+        "date": "2024-08-31",
+        "period": "later",
+        "rank": 595
+      },
+      {
+        "pmid": "40473009",
+        "code": "NCT05602454",
+        "date": "2025-06-03",
+        "period": "later",
+        "rank": 623
+      },
+      {
+        "pmid": "38193327",
+        "code": "NCT01389843",
+        "date": "2024-01-08",
+        "period": "later",
+        "rank": 490
+      },
+      {
+        "pmid": "38321153",
+        "code": "NCT05383950",
+        "date": "2024-02-06",
+        "period": "later",
+        "rank": 519
+      },
+      {
+        "pmid": "37707361",
+        "code": "NCT04090749",
+        "date": "2023-09-14",
+        "period": "later",
+        "rank": 634
+      },
+      {
+        "pmid": "40672055",
+        "code": "NCT01878630",
+        "date": "2025-05-18",
+        "period": "later",
+        "rank": 707
+      },
+      {
+        "pmid": "39136260",
+        "code": "NCT01854385",
+        "date": "2024-08-13",
+        "period": "later",
+        "rank": 148
+      },
+      {
+        "pmid": "40972554",
+        "code": "NCT01920048",
+        "date": "2025-12-01",
+        "period": "later",
+        "rank": 792
+      },
+      {
+        "pmid": "41070573",
+        "code": "NCT05976399",
+        "date": "2025-09-12",
+        "period": "later",
+        "rank": 296
+      },
+      {
+        "pmid": "38663902",
+        "code": "NCT02764320",
+        "date": "2024-04-01",
+        "period": "later",
+        "rank": 493
+      },
+      {
+        "pmid": "35896988",
+        "code": "NCT03963232",
+        "date": "2022-07-28",
+        "period": "earlier",
+        "rank": 16
+      },
+      {
+        "pmid": "40159247",
+        "code": "NCT04435626",
+        "date": "2025-07-01",
+        "period": "later",
+        "rank": 546
+      },
+      {
+        "pmid": "28854909",
+        "code": "NCT02901756",
+        "date": "2017-08-30",
+        "period": "earlier",
+        "rank": 543
+      },
+      {
+        "pmid": "30616811",
+        "code": "NCT03690518",
+        "date": "2018-12-20",
+        "period": "earlier",
+        "rank": 350
+      },
+      {
+        "pmid": "38533983",
+        "code": "NCT04807049",
+        "date": "2024-03-27",
+        "period": "later",
+        "rank": 754
+      },
+      {
+        "pmid": "37210098",
+        "code": "NCT04574362",
+        "date": "2023-06-01",
+        "period": "later",
+        "rank": 2
+      },
+      {
+        "pmid": "35379222",
+        "code": "NCT04539171",
+        "date": "2022-04-04",
+        "period": "earlier",
+        "rank": 530
+      },
+      {
+        "pmid": "36445668",
+        "code": "NCT05209919",
+        "date": "2022-08-08",
+        "period": "earlier",
+        "rank": 384
+      },
+      {
+        "pmid": "36027570",
+        "code": "NCT03619213",
+        "date": "2022-08-27",
+        "period": "earlier",
+        "rank": 11
+      },
+      {
+        "pmid": "29987329",
+        "code": "NCT02466334",
+        "date": "2018-10-01",
+        "period": "earlier",
+        "rank": 143
+      },
+      {
+        "pmid": "40042880",
+        "code": "NCT04435626",
+        "date": "2025-06-01",
+        "period": "later",
+        "rank": 282
+      },
+      {
+        "pmid": "38701881",
+        "code": "NCT05151861",
+        "date": "2024-05-01",
+        "period": "later",
+        "rank": 716
+      },
+      {
+        "pmid": "39582705",
+        "code": "NCT05459987",
+        "date": "2024-08-10",
+        "period": "later",
+        "rank": 498
+      },
+      {
+        "pmid": "30360965",
+        "code": "NCT03096834",
+        "date": "2018-10-22",
+        "period": "earlier",
+        "rank": 54
+      },
+      {
+        "pmid": "40877033",
+        "code": "NCT01024049",
+        "date": "2025-08-28",
+        "period": "later",
+        "rank": 799
+      },
+      {
+        "pmid": "25602857",
+        "code": "NCT01432639",
+        "date": "2015-01-14",
+        "period": "earlier",
+        "rank": 542
+      },
+      {
+        "pmid": "35169011",
+        "code": "NCT02764320",
+        "date": "2022-02-15",
+        "period": "earlier",
+        "rank": 302
+      },
+      {
+        "pmid": "28778843",
+        "code": "NCT02783287",
+        "date": "2017-08-03",
+        "period": "earlier",
+        "rank": 467
+      },
+      {
+        "pmid": "39556016",
+        "code": "NCT03882437",
+        "date": "2024-11-18",
+        "period": "later",
+        "rank": 686
+      },
+      {
+        "pmid": "39984118",
+        "code": "NCT02302300",
+        "date": "2025-02-19",
+        "period": "later",
+        "rank": 84
+      },
+      {
+        "pmid": "41144631",
+        "code": "NCT02675114",
+        "date": "2025-10-27",
+        "period": "later",
+        "rank": 537
+      },
+      {
+        "pmid": "37294588",
+        "code": "NCT04084964",
+        "date": "2024-03-01",
+        "period": "later",
+        "rank": 559
+      },
+      {
+        "pmid": "37031887",
+        "code": "NCT00887588",
+        "date": "2023-04-07",
+        "period": "later",
+        "rank": 207
+      },
+      {
+        "pmid": "39555814",
+        "code": "NCT03048825",
+        "date": "2024-11-17",
+        "period": "later",
+        "rank": 264
+      },
+      {
+        "pmid": "40229719",
+        "code": "NCT05635604",
+        "date": "2025-04-14",
+        "period": "later",
+        "rank": 61
+      },
+      {
+        "pmid": "34078259",
+        "code": "NCT01686581",
+        "date": "2021-06-02",
+        "period": "earlier",
+        "rank": 142
+      },
+      {
+        "pmid": "32933511",
+        "code": "NCT01854580",
+        "date": "2020-09-15",
+        "period": "earlier",
+        "rank": 361
+      },
+      {
+        "pmid": "40118805",
+        "code": "NCT03766386",
+        "date": "2025-03-21",
+        "period": "later",
+        "rank": 446
+      },
+      {
+        "pmid": "39225278",
+        "code": "NCT04435626",
+        "date": "2024-09-01",
+        "period": "later",
+        "rank": 10
+      },
+      {
+        "pmid": "37871997",
+        "code": "NCT00512759",
+        "date": "2023-11-09",
+        "period": "later",
+        "rank": 586
+      },
+      {
+        "pmid": "40888702",
+        "code": "NCT03596385",
+        "date": "2025-08-30",
+        "period": "later",
+        "rank": 394
+      },
+      {
+        "pmid": "33939497",
+        "code": "NCT02456740",
+        "date": "2021-05-03",
+        "period": "earlier",
+        "rank": 360
+      },
+      {
+        "pmid": "39495056",
+        "code": "NCT03548909",
+        "date": "2025-03-01",
+        "period": "later",
+        "rank": 626
+      },
+      {
+        "pmid": "32903062",
+        "code": "NCT03677206",
+        "date": "2020-09-09",
+        "period": "earlier",
+        "rank": 291
+      },
+      {
+        "pmid": "34620087",
+        "code": "NCT02124486",
+        "date": "2021-10-07",
+        "period": "earlier",
+        "rank": 332
+      },
+      {
+        "pmid": "37099283",
+        "code": "NCT03619213",
+        "date": "2023-06-01",
+        "period": "later",
+        "rank": 37
+      },
+      {
+        "pmid": "31398997",
+        "code": "NCT02570633",
+        "date": "2019-08-09",
+        "period": "earlier",
+        "rank": 364
+      },
+      {
+        "pmid": "26551304",
+        "code": "NCT00799045",
+        "date": "2015-11-01",
+        "period": "earlier",
+        "rank": 470
+      },
+      {
+        "pmid": "37640861",
+        "code": "NCT04606927",
+        "date": "2023-08-28",
+        "period": "later",
+        "rank": 804
+      },
+      {
+        "pmid": "40916719",
+        "code": "NCT04435626",
+        "date": "2025-09-08",
+        "period": "later",
+        "rank": 639
+      },
+      {
+        "pmid": "40530474",
+        "code": "NCT02787044",
+        "date": "2025-06-18",
+        "period": "later",
+        "rank": 642
+      },
+      {
+        "pmid": "37355035",
+        "code": "NCT04862351",
+        "date": "2023-06-22",
+        "period": "later",
+        "rank": 189
+      },
+      {
+        "pmid": "39354472",
+        "code": "NCT06118983",
+        "date": "2024-10-01",
+        "period": "later",
+        "rank": 549
+      },
+      {
+        "pmid": "34476122",
+        "code": "NCT01648530",
+        "date": "2021-06-01",
+        "period": "earlier",
+        "rank": 392
+      },
+      {
+        "pmid": "39984634",
+        "code": "NCT04622514",
+        "date": "2025-02-21",
+        "period": "later",
+        "rank": 229
+      },
+      {
+        "pmid": "40465275",
+        "code": "NCT03036124",
+        "date": "2025-08-01",
+        "period": "later",
+        "rank": 373
+      },
+      {
+        "pmid": "30678709",
+        "code": "NCT03260582",
+        "date": "2019-01-24",
+        "period": "earlier",
+        "rank": 420
+      },
+      {
+        "pmid": "39846066",
+        "code": "NCT05698121",
+        "date": "2024-11-14",
+        "period": "later",
+        "rank": 359
+      },
+      {
+        "pmid": "39258729",
+        "code": "NCT01994889",
+        "date": "2024-09-11",
+        "period": "later",
+        "rank": 663
+      },
+      {
+        "pmid": "41275111",
+        "code": "NCT05064371",
+        "date": "2025-11-22",
+        "period": "later",
+        "rank": 86
+      },
+      {
+        "pmid": "39420468",
+        "code": "NCT05329727",
+        "date": "2024-10-17",
+        "period": "later",
+        "rank": 521
+      },
+      {
+        "pmid": "37114990",
+        "code": "NCT04164004",
+        "date": "2023-04-28",
+        "period": "later",
+        "rank": 703
+      },
+      {
+        "pmid": "40736394",
+        "code": "NCT04367051",
+        "date": "2025-07-08",
+        "period": "later",
+        "rank": 371
+      },
+      {
+        "pmid": "32522811",
+        "code": "NCT02382731",
+        "date": "2020-06-10",
+        "period": "earlier",
+        "rank": 286
+      },
+      {
+        "pmid": "37456641",
+        "code": "NCT04549532",
+        "date": "2023-06-30",
+        "period": "later",
+        "rank": 577
+      },
+      {
+        "pmid": "40097371",
+        "code": "NCT03484806",
+        "date": "2025-03-18",
+        "period": "later",
+        "rank": 628
+      },
+      {
+        "pmid": "39037811",
+        "code": "NCT03759873",
+        "date": "2024-09-01",
+        "period": "later",
+        "rank": 262
+      },
+      {
+        "pmid": "39824208",
+        "code": "NCT03338504",
+        "date": "2025-03-01",
+        "period": "later",
+        "rank": 758
+      },
+      {
+        "pmid": "38619714",
+        "code": "NCT02204267",
+        "date": "2024-04-15",
+        "period": "later",
+        "rank": 203
+      },
+      {
+        "pmid": "38236314",
+        "code": "NCT04418765",
+        "date": "2024-01-18",
+        "period": "later",
+        "rank": 75
+      },
+      {
+        "pmid": "39224752",
+        "code": "NCT05207072",
+        "date": "2024-07-29",
+        "period": "later",
+        "rank": 181
+      },
+      {
+        "pmid": "33250209",
+        "code": "NCT02559895",
+        "date": "2020-11-27",
+        "period": "earlier",
+        "rank": 146
+      },
+      {
+        "pmid": "39161224",
+        "code": "NCT04905654",
+        "date": "2024-08-01",
+        "period": "later",
+        "rank": 40
+      },
+      {
+        "pmid": "40884411",
+        "code": "NCT05517174",
+        "date": "2025-08-30",
+        "period": "later",
+        "rank": 789
+      },
+      {
+        "pmid": "32380271",
+        "code": "NCT02363738",
+        "date": "2020-05-04",
+        "period": "earlier",
+        "rank": 150
+      },
+      {
+        "pmid": "37923161",
+        "code": "NCT05406505",
+        "date": "2023-11-02",
+        "period": "later",
+        "rank": 718
+      },
+      {
+        "pmid": "35945611",
+        "code": "NCT04507529",
+        "date": "2022-08-09",
+        "period": "earlier",
+        "rank": 198
+      },
+      {
+        "pmid": "29813147",
+        "code": "NCT02614183",
+        "date": "2018-09-01",
+        "period": "earlier",
+        "rank": 90
+      },
+      {
+        "pmid": "41446931",
+        "code": "NCT01640769",
+        "date": "2025-12-25",
+        "period": "later",
+        "rank": 771
+      },
+      {
+        "pmid": "37331690",
+        "code": "NCT02861534",
+        "date": "2023-06-17",
+        "period": "later",
+        "rank": 778
+      },
+      {
+        "pmid": "38583185",
+        "code": "NCT05792085",
+        "date": "2024-06-01",
+        "period": "later",
+        "rank": 487
+      },
+      {
+        "pmid": "41272403",
+        "code": "NCT05546385",
+        "date": "2025-11-21",
+        "period": "later",
+        "rank": 81
+      },
+      {
+        "pmid": "38652523",
+        "code": "NCT06002321",
+        "date": "2024-04-26",
+        "period": "later",
+        "rank": 407
+      },
+      {
+        "pmid": "36719715",
+        "code": "NCT01755988",
+        "date": "2023-01-31",
+        "period": "later",
+        "rank": 510
+      },
+      {
+        "pmid": "40975098",
+        "code": "NCT04574713",
+        "date": "2025-10-01",
+        "period": "later",
+        "rank": 106
+      },
+      {
+        "pmid": "38231622",
+        "code": "NCT00251251",
+        "date": "2024-01-01",
+        "period": "later",
+        "rank": 287
+      },
+      {
+        "pmid": "38509698",
+        "code": "NCT05332223",
+        "date": "2024-03-20",
+        "period": "later",
+        "rank": 266
+      },
+      {
+        "pmid": "35902796",
+        "code": "NCT04152083",
+        "date": "2022-07-28",
+        "period": "earlier",
+        "rank": 164
+      },
+      {
+        "pmid": "37604662",
+        "code": "NCT04112823",
+        "date": "2023-08-21",
+        "period": "later",
+        "rank": 220
+      },
+      {
+        "pmid": "40887551",
+        "code": "NCT05592275",
+        "date": "2025-08-31",
+        "period": "later",
+        "rank": 374
+      },
+      {
+        "pmid": "30134739",
+        "code": "NCT03472417",
+        "date": "2018-08-22",
+        "period": "earlier",
+        "rank": 80
+      },
+      {
+        "pmid": "30564436",
+        "code": "NCT02921880",
+        "date": "2018-12-13",
+        "period": "earlier",
+        "rank": 336
+      },
+      {
+        "pmid": "39818225",
+        "code": "NCT04435626",
+        "date": "2025-01-13",
+        "period": "later",
+        "rank": 479
+      },
+      {
+        "pmid": "40450733",
+        "code": "NCT01831115",
+        "date": "2025-04-15",
+        "period": "later",
+        "rank": 802
+      },
+      {
+        "pmid": "32453406",
+        "code": "NCT02993289",
+        "date": "2020-09-01",
+        "period": "earlier",
+        "rank": 370
+      },
+      {
+        "pmid": "25623151",
+        "code": "NCT01898455",
+        "date": "2015-01-26",
+        "period": "earlier",
+        "rank": 508
+      },
+      {
+        "pmid": "37721791",
+        "code": "NCT04857268",
+        "date": "2023-09-18",
+        "period": "later",
+        "rank": 728
+      },
+      {
+        "pmid": "40110211",
+        "code": "NCT05063097",
+        "date": "2024-12-16",
+        "period": "later",
+        "rank": 750
+      },
+      {
+        "pmid": "31234642",
+        "code": "NCT02275117",
+        "date": "2019-06-24",
+        "period": "earlier",
+        "rank": 117
+      },
+      {
+        "pmid": "28954826",
+        "code": "NCT01395095",
+        "date": "2017-09-27",
+        "period": "earlier",
+        "rank": 608
+      },
+      {
+        "pmid": "39217271",
+        "code": "NCT05413447",
+        "date": "2024-08-31",
+        "period": "later",
+        "rank": 600
+      },
+      {
+        "pmid": "39089896",
+        "code": "NCT03035123",
+        "date": "2024-07-04",
+        "period": "later",
+        "rank": 675
+      },
+      {
+        "pmid": "33338437",
+        "code": "NCT03732638",
+        "date": "2020-12-15",
+        "period": "earlier",
+        "rank": 49
+      },
+      {
+        "pmid": "37378754",
+        "code": "NCT02974153",
+        "date": "2023-06-28",
+        "period": "later",
+        "rank": 175
+      },
+      {
+        "pmid": "33090368",
+        "code": "NCT02747940",
+        "date": "2020-10-22",
+        "period": "earlier",
+        "rank": 511
+      },
+      {
+        "pmid": "38924724",
+        "code": "NCT03855137",
+        "date": "2024-06-26",
+        "period": "later",
+        "rank": 13
+      },
+      {
+        "pmid": "30413151",
+        "code": "NCT02614287",
+        "date": "2018-11-09",
+        "period": "earlier",
+        "rank": 85
+      },
+      {
+        "pmid": "40329826",
+        "code": "NCT04688190",
+        "date": "2025-07-01",
+        "period": "later",
+        "rank": 636
+      },
+      {
+        "pmid": "40138689",
+        "code": "NCT05839067",
+        "date": "2025-03-26",
+        "period": "later",
+        "rank": 212
+      },
+      {
+        "pmid": "30455167",
+        "code": "NCT01909349",
+        "date": "2018-11-19",
+        "period": "earlier",
+        "rank": 335
+      },
+      {
+        "pmid": "40383506",
+        "code": "NCT03834155",
+        "date": "2025-05-16",
+        "period": "later",
+        "rank": 643
+      },
+      {
+        "pmid": "25887433",
+        "code": "NCT01558765",
+        "date": "2015-02-05",
+        "period": "earlier",
+        "rank": 484
+      },
+      {
+        "pmid": "37632463",
+        "code": "NCT03037931",
+        "date": "2023-08-26",
+        "period": "later",
+        "rank": 208
+      },
+      {
+        "pmid": "36786322",
+        "code": "NCT02993289",
+        "date": "2023-03-01",
+        "period": "later",
+        "rank": 270
+      },
+      {
+        "pmid": "39332395",
+        "code": "NCT04435626",
+        "date": "2025-02-01",
+        "period": "later",
+        "rank": 358
+      },
+      {
+        "pmid": "36964866",
+        "code": "NCT04183465",
+        "date": "2023-03-25",
+        "period": "later",
+        "rank": 555
+      },
+      {
+        "pmid": "41255098",
+        "code": "NCT05518123",
+        "date": "2025-11-18",
+        "period": "later",
+        "rank": 102
+      },
+      {
+        "pmid": "38510574",
+        "code": "NCT05247606",
+        "date": "2024-01-01",
+        "period": "later",
+        "rank": 238
+      },
+      {
+        "pmid": "39212246",
+        "code": "NCT03783429",
+        "date": "2024-08-30",
+        "period": "later",
+        "rank": 453
+      },
+      {
+        "pmid": "41243777",
+        "code": "NCT05126030",
+        "date": "2025-11-01",
+        "period": "later",
+        "rank": 591
+      },
+      {
+        "pmid": "41100087",
+        "code": "NCT04281030",
+        "date": "2025-10-01",
+        "period": "later",
+        "rank": 283
+      },
+      {
+        "pmid": "37406374",
+        "code": "NCT02997865",
+        "date": "2023-06-07",
+        "period": "later",
+        "rank": 590
+      },
+      {
+        "pmid": "40668096",
+        "code": "NCT01517191",
+        "date": "2025-07-01",
+        "period": "later",
+        "rank": 803
+      },
+      {
+        "pmid": "33512980",
+        "code": "NCT03892460",
+        "date": "2021-11-01",
+        "period": "earlier",
+        "rank": 250
+      },
+      {
+        "pmid": "38835104",
+        "code": "NCT02044211",
+        "date": "2024-06-04",
+        "period": "later",
+        "rank": 345
+      },
+      {
+        "pmid": "40317097",
+        "code": "NCT03930680",
+        "date": "2025-05-02",
+        "period": "later",
+        "rank": 450
+      },
+      {
+        "pmid": "29878341",
+        "code": "NCT02856802",
+        "date": "2018-05-01",
+        "period": "earlier",
+        "rank": 65
+      },
+      {
+        "pmid": "38501895",
+        "code": "NCT04905654",
+        "date": "2024-03-01",
+        "period": "later",
+        "rank": 63
+      },
+      {
+        "pmid": "38564167",
+        "code": "NCT02402582",
+        "date": "2024-03-01",
+        "period": "later",
+        "rank": 644
+      },
+      {
+        "pmid": "39333875",
+        "code": "NCT05709106",
+        "date": "2024-09-27",
+        "period": "later",
+        "rank": 126
+      },
+      {
+        "pmid": "31104507",
+        "code": "NCT02614261",
+        "date": "2019-05-19",
+        "period": "earlier",
+        "rank": 79
+      },
+      {
+        "pmid": "37634520",
+        "code": "NCT02205359",
+        "date": "2023-08-24",
+        "period": "later",
+        "rank": 533
+      },
+      {
+        "pmid": "38526461",
+        "code": "NCT03927144",
+        "date": "2024-05-01",
+        "period": "later",
+        "rank": 122
+      },
+      {
+        "pmid": "33176870",
+        "code": "NCT03556722",
+        "date": "2020-11-11",
+        "period": "earlier",
+        "rank": 333
+      },
+      {
+        "pmid": "38892738",
+        "code": "NCT06243874",
+        "date": "2024-05-21",
+        "period": "later",
+        "rank": 172
+      },
+      {
+        "pmid": "29404713",
+        "code": "NCT01516892",
+        "date": "2018-02-05",
+        "period": "earlier",
+        "rank": 382
+      },
+      {
+        "pmid": "40884442",
+        "code": "NCT05517174",
+        "date": "2025-11-01",
+        "period": "later",
+        "rank": 526
+      },
+      {
+        "pmid": "40922034",
+        "code": "NCT02932436",
+        "date": "2025-09-08",
+        "period": "later",
+        "rank": 776
+      },
+      {
+        "pmid": "31863406",
+        "code": "NCT02108678",
+        "date": "2020-04-01",
+        "period": "earlier",
+        "rank": 539
+      },
+      {
+        "pmid": "40105785",
+        "code": "NCT00187278",
+        "date": "2025-03-01",
+        "period": "later",
+        "rank": 342
+      },
+      {
+        "pmid": "28241154",
+        "code": "NCT01687660",
+        "date": "2017-04-01",
+        "period": "earlier",
+        "rank": 368
+      },
+      {
+        "pmid": "36717833",
+        "code": "NCT02684916",
+        "date": "2023-01-30",
+        "period": "later",
+        "rank": 491
+      },
+      {
+        "pmid": "39378432",
+        "code": "NCT06162793",
+        "date": "2024-10-08",
+        "period": "later",
+        "rank": 334
+      },
+      {
+        "pmid": "40593481",
+        "code": "NCT04329624",
+        "date": "2025-07-01",
+        "period": "later",
+        "rank": 276
+      },
+      {
+        "pmid": "40864451",
+        "code": "NCT04721314",
+        "date": "2025-10-01",
+        "period": "later",
+        "rank": 678
+      },
+      {
+        "pmid": "37388640",
+        "code": "NCT00000558",
+        "date": "2023-06-14",
+        "period": "later",
+        "rank": 772
+      },
+      {
+        "pmid": "37126739",
+        "code": "NCT02532023",
+        "date": "2023-04-26",
+        "period": "later",
+        "rank": 149
+      },
+      {
+        "pmid": "40770799",
+        "code": "NCT06377761",
+        "date": "2025-08-06",
+        "period": "later",
+        "rank": 588
+      },
+      {
+        "pmid": "28656612",
+        "code": "NCT01899040",
+        "date": "2017-06-27",
+        "period": "earlier",
+        "rank": 369
+      },
+      {
+        "pmid": "37125397",
+        "code": "NCT01490502",
+        "date": "2023-04-13",
+        "period": "later",
+        "rank": 557
+      },
+      {
+        "pmid": "39693096",
+        "code": "NCT02840799",
+        "date": "2025-03-01",
+        "period": "later",
+        "rank": 263
+      },
+      {
+        "pmid": "34542830",
+        "code": "NCT03559257",
+        "date": "2021-09-20",
+        "period": "earlier",
+        "rank": 27
+      },
+      {
+        "pmid": "29471679",
+        "code": "NCT02483585",
+        "date": "2018-02-22",
+        "period": "earlier",
+        "rank": 224
+      },
+      {
+        "pmid": "37125484",
+        "code": "NCT04418765",
+        "date": "2023-05-01",
+        "period": "later",
+        "rank": 99
+      },
+      {
+        "pmid": "39399572",
+        "code": "NCT04492020",
+        "date": "2024-10-08",
+        "period": "later",
+        "rank": 449
+      },
+      {
+        "pmid": "40230406",
+        "code": "NCT06721442",
+        "date": "2025-03-31",
+        "period": "later",
+        "rank": 485
+      },
+      {
+        "pmid": "41073186",
+        "code": "NCT04810806",
+        "date": "2025-10-06",
+        "period": "later",
+        "rank": 234
+      },
+      {
+        "pmid": "37552407",
+        "code": "NCT04736329",
+        "date": "2023-08-08",
+        "period": "later",
+        "rank": 513
+      },
+      {
+        "pmid": "34521260",
+        "code": "NCT03777059",
+        "date": "2021-09-14",
+        "period": "earlier",
+        "rank": 14
+      },
+      {
+        "pmid": "39302982",
+        "code": "NCT05337033",
+        "date": "2024-09-20",
+        "period": "later",
+        "rank": 520
+      },
+      {
+        "pmid": "38764606",
+        "code": "NCT03266588",
+        "date": "2024-05-15",
+        "period": "later",
+        "rank": 66
+      },
+      {
+        "pmid": "41235431",
+        "code": "NCT06307262",
+        "date": "2025-11-14",
+        "period": "later",
+        "rank": 478
+      },
+      {
+        "pmid": "26432182",
+        "code": "NCT02025556",
+        "date": "2015-09-30",
+        "period": "earlier",
+        "rank": 129
+      },
+      {
+        "pmid": "41397478",
+        "code": "NCT06145035",
+        "date": "2025-12-13",
+        "period": "later",
+        "rank": 730
+      },
+      {
+        "pmid": "39931041",
+        "code": "NCT06199869",
+        "date": "2025-02-05",
+        "period": "later",
+        "rank": 756
+      },
+      {
+        "pmid": "36704479",
+        "code": "NCT05586048",
+        "date": "2023-01-10",
+        "period": "later",
+        "rank": 426
+      },
+      {
+        "pmid": "38663903",
+        "code": "NCT04032379",
+        "date": "2024-04-01",
+        "period": "later",
+        "rank": 331
+      },
+      {
+        "pmid": "40062358",
+        "code": "NCT02967718",
+        "date": "2025-03-05",
+        "period": "later",
+        "rank": 477
+      },
+      {
+        "pmid": "39695726",
+        "code": "NCT06575764",
+        "date": "2024-12-18",
+        "period": "later",
+        "rank": 473
+      },
+      {
+        "pmid": "37623428",
+        "code": "NCT03505788",
+        "date": "2023-10-01",
+        "period": "later",
+        "rank": 747
+      },
+      {
+        "pmid": "33665614",
+        "code": "NCT03235674",
+        "date": "2021-02-16",
+        "period": "earlier",
+        "rank": 116
+      },
+      {
+        "pmid": "35729626",
+        "code": "NCT04793425",
+        "date": "2022-06-21",
+        "period": "earlier",
+        "rank": 339
+      },
+      {
+        "pmid": "40168298",
+        "code": "NCT05525611",
+        "date": "2025-04-01",
+        "period": "later",
+        "rank": 281
+      },
+      {
+        "pmid": "40281528",
+        "code": "NCT06046612",
+        "date": "2025-04-25",
+        "period": "later",
+        "rank": 731
+      },
+      {
+        "pmid": "38954674",
+        "code": "NCT05848674",
+        "date": "2024-07-02",
+        "period": "later",
+        "rank": 419
+      },
+      {
+        "pmid": "35332812",
+        "code": "NCT02795351",
+        "date": "2022-03-25",
+        "period": "earlier",
+        "rank": 39
+      },
+      {
+        "pmid": "40299034",
+        "code": "NCT06381427",
+        "date": "2025-04-29",
+        "period": "later",
+        "rank": 561
+      },
+      {
+        "pmid": "31104505",
+        "code": "NCT02549898",
+        "date": "2019-05-19",
+        "period": "earlier",
+        "rank": 474
+      },
+      {
+        "pmid": "40177505",
+        "code": "NCT03671122",
+        "date": "2025-03-05",
+        "period": "later",
+        "rank": 514
+      },
+      {
+        "pmid": "38747246",
+        "code": "NCT02825134",
+        "date": "2024-10-01",
+        "period": "later",
+        "rank": 544
+      },
+      {
+        "pmid": "40459491",
+        "code": "NCT02981407",
+        "date": "2025-08-01",
+        "period": "later",
+        "rank": 589
+      },
+      {
+        "pmid": "31752521",
+        "code": "NCT02629861",
+        "date": "2019-11-21",
+        "period": "earlier",
+        "rank": 169
+      },
+      {
+        "pmid": "36927366",
+        "code": "NCT04271202",
+        "date": "2023-03-16",
+        "period": "later",
+        "rank": 280
+      },
+      {
+        "pmid": "40818850",
+        "code": "NCT03020303",
+        "date": "2025-08-01",
+        "period": "later",
+        "rank": 489
+      },
+      {
+        "pmid": "38997778",
+        "code": "NCT05964322",
+        "date": "2024-07-12",
+        "period": "later",
+        "rank": 188
+      },
+      {
+        "pmid": "35957963",
+        "code": "NCT04766762",
+        "date": "2022-08-04",
+        "period": "earlier",
+        "rank": 341
+      },
+      {
+        "pmid": "37851663",
+        "code": "NCT02747940",
+        "date": "2023-10-01",
+        "period": "later",
+        "rank": 353
+      },
+      {
+        "pmid": "38589582",
+        "code": "NCT02517632",
+        "date": "2024-04-08",
+        "period": "later",
+        "rank": 204
+      },
+      {
+        "pmid": "34085549",
+        "code": "NCT04519346",
+        "date": "2021-05-01",
+        "period": "earlier",
+        "rank": 437
+      },
+      {
+        "pmid": "36740691",
+        "code": "NCT03905460",
+        "date": "2023-02-05",
+        "period": "later",
+        "rank": 798
+      },
+      {
+        "pmid": "31668556",
+        "code": "NCT03503903",
+        "date": "2019-10-18",
+        "period": "earlier",
+        "rank": 171
+      },
+      {
+        "pmid": "38630960",
+        "code": "NCT04674020",
+        "date": "2024-04-17",
+        "period": "later",
+        "rank": 217
+      },
+      {
+        "pmid": "32847403",
+        "code": "NCT03887325",
+        "date": "2020-08-26",
+        "period": "earlier",
+        "rank": 73
+      },
+      {
+        "pmid": "39775808",
+        "code": "NCT03978130",
+        "date": "2025-01-02",
+        "period": "later",
+        "rank": 87
+      },
+      {
+        "pmid": "33863272",
+        "code": "NCT03308968",
+        "date": "2021-04-16",
+        "period": "earlier",
+        "rank": 118
+      },
+      {
+        "pmid": "41002192",
+        "code": "NCT05861427",
+        "date": "2025-09-26",
+        "period": "later",
+        "rank": 36
+      },
+      {
+        "pmid": "40397470",
+        "code": "NCT04435626",
+        "date": "2025-07-01",
+        "period": "later",
+        "rank": 411
+      },
+      {
+        "pmid": "34255642",
+        "code": "NCT03388918",
+        "date": "2021-07-02",
+        "period": "earlier",
+        "rank": 448
+      },
+      {
+        "pmid": "39475399",
+        "code": "NCT04482062",
+        "date": "2024-10-30",
+        "period": "later",
+        "rank": 383
+      },
+      {
+        "pmid": "39145733",
+        "code": "NCT03260621",
+        "date": "2024-08-01",
+        "period": "later",
+        "rank": 749
+      },
+      {
+        "pmid": "39033994",
+        "code": "NCT05196659",
+        "date": "2024-07-20",
+        "period": "later",
+        "rank": 553
+      },
+      {
+        "pmid": "41393002",
+        "code": "NCT01516892",
+        "date": "2025-12-15",
+        "period": "later",
+        "rank": 232
+      },
+      {
+        "pmid": "40685241",
+        "code": "NCT04334447",
+        "date": "2025-07-20",
+        "period": "later",
+        "rank": 570
+      },
+      {
+        "pmid": "40967296",
+        "code": "NCT04962711",
+        "date": "2025-09-16",
+        "period": "later",
+        "rank": 194
+      },
+      {
+        "pmid": "32014842",
+        "code": "NCT02717806",
+        "date": "2020-02-04",
+        "period": "earlier",
+        "rank": 247
+      },
+      {
+        "pmid": "41357360",
+        "code": "NCT01415921",
+        "date": "2025-10-31",
+        "period": "later",
+        "rank": 656
+      },
+      {
+        "pmid": "37214431",
+        "code": "NCT03132233",
+        "date": "2023-05-04",
+        "period": "later",
+        "rank": 616
+      },
+      {
+        "pmid": "39819610",
+        "code": "NCT02391337",
+        "date": "2025-03-26",
+        "period": "later",
+        "rank": 430
+      },
+      {
+        "pmid": "32867535",
+        "code": "NCT02419131",
+        "date": "2020-08-31",
+        "period": "earlier",
+        "rank": 527
+      },
+      {
+        "pmid": "29233087",
+        "code": "NCT02712385",
+        "date": "2017-12-12",
+        "period": "earlier",
+        "rank": 472
+      },
+      {
+        "pmid": "39555826",
+        "code": "NCT04847557",
+        "date": "2024-11-16",
+        "period": "later",
+        "rank": 123
+      },
+      {
+        "pmid": "40241396",
+        "code": "NCT05270993",
+        "date": "2025-09-01",
+        "period": "later",
+        "rank": 481
+      },
+      {
+        "pmid": "37587489",
+        "code": "NCT03041610",
+        "date": "2023-08-17",
+        "period": "later",
+        "rank": 321
+      },
+      {
+        "pmid": "40404111",
+        "code": "NCT01471522",
+        "date": "2025-05-20",
+        "period": "later",
+        "rank": 558
+      },
+      {
+        "pmid": "40897189",
+        "code": "NCT05093933",
+        "date": "2025-08-30",
+        "period": "later",
+        "rank": 100
+      },
+      {
+        "pmid": "39097733",
+        "code": "NCT04153890",
+        "date": "2024-08-03",
+        "period": "later",
+        "rank": 309
+      },
+      {
+        "pmid": "39167748",
+        "code": "NCT00000479",
+        "date": "2024-08-21",
+        "period": "later",
+        "rank": 605
+      },
+      {
+        "pmid": "38659334",
+        "code": "NCT03266588",
+        "date": "2024-04-01",
+        "period": "later",
+        "rank": 55
+      },
+      {
+        "pmid": "38801597",
+        "code": "NCT05236829",
+        "date": "2024-05-27",
+        "period": "later",
+        "rank": 323
+      },
+      {
+        "pmid": "40804644",
+        "code": "NCT06203873",
+        "date": "2025-08-13",
+        "period": "later",
+        "rank": 720
+      },
+      {
+        "pmid": "31146544",
+        "code": "NCT01952574",
+        "date": "2019-05-30",
+        "period": "earlier",
+        "rank": 153
+      },
+      {
+        "pmid": "39505123",
+        "code": "NCT03988634",
+        "date": "2024-11-04",
+        "period": "later",
+        "rank": 717
+      },
+      {
+        "pmid": "34815708",
+        "code": "NCT02959177",
+        "date": "2021-11-16",
+        "period": "earlier",
+        "rank": 31
+      },
+      {
+        "pmid": "38959294",
+        "code": "NCT05130008",
+        "date": "2024-08-08",
+        "period": "later",
+        "rank": 593
+      },
+      {
+        "pmid": "28378600",
+        "code": "NCT02384798",
+        "date": "2017-04-05",
+        "period": "earlier",
+        "rank": 196
+      },
+      {
+        "pmid": "40171878",
+        "code": "NCT04160130",
+        "date": "2025-06-01",
+        "period": "later",
+        "rank": 483
+      },
+      {
+        "pmid": "34667919",
+        "code": "NCT04194008",
+        "date": "2021-10-14",
+        "period": "earlier",
+        "rank": 410
+      },
+      {
+        "pmid": "36894879",
+        "code": "NCT03180320",
+        "date": "2023-03-09",
+        "period": "later",
+        "rank": 674
+      },
+      {
+        "pmid": "41033581",
+        "code": "NCT03527719",
+        "date": "2025-09-29",
+        "period": "later",
+        "rank": 456
+      },
+      {
+        "pmid": "39356542",
+        "code": "NCT01722942",
+        "date": "2024-12-01",
+        "period": "later",
+        "rank": 525
+      },
+      {
+        "pmid": "35716692",
+        "code": "NCT04418765",
+        "date": "2022-07-01",
+        "period": "earlier",
+        "rank": 24
+      },
+      {
+        "pmid": "36578916",
+        "code": "NCT02998697",
+        "date": "2022-11-22",
+        "period": "earlier",
+        "rank": 178
+      },
+      {
+        "pmid": "39076700",
+        "code": "NCT02664818",
+        "date": "2023-08-09",
+        "period": "later",
+        "rank": 688
+      },
+      {
+        "pmid": "39586754",
+        "code": "NCT01561651",
+        "date": "2024-11-25",
+        "period": "later",
+        "rank": 672
+      },
+      {
+        "pmid": "39300290",
+        "code": "NCT01819662",
+        "date": "2024-09-19",
+        "period": "later",
+        "rank": 659
+      },
+      {
+        "pmid": "33982623",
+        "code": "NCT02066415",
+        "date": "2021-05-13",
+        "period": "earlier",
+        "rank": 254
+      },
+      {
+        "pmid": "38790045",
+        "code": "NCT05889416",
+        "date": "2024-05-24",
+        "period": "later",
+        "rank": 463
+      },
+      {
+        "pmid": "38470867",
+        "code": "NCT02894502",
+        "date": "2024-03-12",
+        "period": "later",
+        "rank": 705
+      },
+      {
+        "pmid": "41055129",
+        "code": "NCT04995848",
+        "date": "2025-10-07",
+        "period": "later",
+        "rank": 683
+      },
+      {
+        "pmid": "29401239",
+        "code": "NCT00877643",
+        "date": "2018-08-01",
+        "period": "earlier",
+        "rank": 348
+      },
+      {
+        "pmid": "37105430",
+        "code": "NCT04260958",
+        "date": "2023-04-25",
+        "period": "later",
+        "rank": 260
+      },
+      {
+        "pmid": "38820577",
+        "code": "NCT06126848",
+        "date": "2024-05-31",
+        "period": "later",
+        "rank": 434
+      },
+      {
+        "pmid": "39356530",
+        "code": "NCT04592445",
+        "date": "2024-12-01",
+        "period": "later",
+        "rank": 300
+      },
+      {
+        "pmid": "28460892",
+        "code": "NCT02066415",
+        "date": "2017-04-28",
+        "period": "earlier",
+        "rank": 69
+      },
+      {
+        "pmid": "32965476",
+        "code": "NCT00799045",
+        "date": "2021-02-01",
+        "period": "earlier",
+        "rank": 523
+      },
+      {
+        "pmid": "39484118",
+        "code": "NCT00094302",
+        "date": "2024-10-22",
+        "period": "later",
+        "rank": 725
+      },
+      {
+        "pmid": "40638607",
+        "code": "NCT05761639",
+        "date": "2025-07-10",
+        "period": "later",
+        "rank": 560
+      },
+      {
+        "pmid": "30182753",
+        "code": "NCT01695460",
+        "date": "2018-09-28",
+        "period": "earlier",
+        "rank": 405
+      },
+      {
+        "pmid": "40261600",
+        "code": "NCT06640634",
+        "date": "2025-04-22",
+        "period": "later",
+        "rank": 385
+      },
+      {
+        "pmid": "40531488",
+        "code": "NCT04435626",
+        "date": "2025-08-01",
+        "period": "later",
+        "rank": 315
+      },
+      {
+        "pmid": "39873659",
+        "code": "NCT01905176",
+        "date": "2025-03-01",
+        "period": "later",
+        "rank": 581
+      },
+      {
+        "pmid": "28369734",
+        "code": "NCT01314768",
+        "date": "2017-03-28",
+        "period": "earlier",
+        "rank": 402
+      },
+      {
+        "pmid": "40628839",
+        "code": "NCT00000620",
+        "date": "2025-07-08",
+        "period": "later",
+        "rank": 648
+      },
+      {
+        "pmid": "41031485",
+        "code": "NCT02595814",
+        "date": "2025-10-01",
+        "period": "later",
+        "rank": 800
+      },
+      {
+        "pmid": "38502425",
+        "code": "NCT05632133",
+        "date": "2024-03-19",
+        "period": "later",
+        "rank": 406
+      },
+      {
+        "pmid": "40719668",
+        "code": "NCT05854992",
+        "date": "2025-07-28",
+        "period": "later",
+        "rank": 665
+      },
+      {
+        "pmid": "33827963",
+        "code": "NCT04111484",
+        "date": "2021-04-07",
+        "period": "earlier",
+        "rank": 114
+      },
+      {
+        "pmid": "27743855",
+        "code": "NCT01887080",
+        "date": "2016-09-13",
+        "period": "earlier",
+        "rank": 255
+      },
+      {
+        "pmid": "38773662",
+        "code": "NCT05633784",
+        "date": "2024-05-21",
+        "period": "later",
+        "rank": 246
+      },
+      {
+        "pmid": "26682921",
+        "code": "NCT01019135",
+        "date": "2015-12-10",
+        "period": "earlier",
+        "rank": 329
+      },
+      {
+        "pmid": "34407343",
+        "code": "NCT03777059",
+        "date": "2021-08-01",
+        "period": "earlier",
+        "rank": 12
+      },
+      {
+        "pmid": "38985436",
+        "code": "NCT03266588",
+        "date": "2024-07-10",
+        "period": "later",
+        "rank": 58
+      },
+      {
+        "pmid": "35861823",
+        "code": "NCT02932566",
+        "date": "2022-07-13",
+        "period": "earlier",
+        "rank": 206
+      },
+      {
+        "pmid": "40402390",
+        "code": "NCT06245980",
+        "date": "2025-05-22",
+        "period": "later",
+        "rank": 736
+      },
+      {
+        "pmid": "36635633",
+        "code": "NCT03300791",
+        "date": "2023-01-12",
+        "period": "later",
+        "rank": 397
+      },
+      {
+        "pmid": "32819957",
+        "code": "NCT03872050",
+        "date": "2020-08-20",
+        "period": "earlier",
+        "rank": 680
+      },
+      {
+        "pmid": "40222820",
+        "code": "NCT04435626",
+        "date": "2025-04-13",
+        "period": "later",
+        "rank": 460
+      },
+      {
+        "pmid": "27142174",
+        "code": "NCT02436187",
+        "date": "2016-05-03",
+        "period": "earlier",
+        "rank": 574
+      },
+      {
+        "pmid": "40692561",
+        "code": "NCT05481177",
+        "date": "2025-07-07",
+        "period": "later",
+        "rank": 738
+      },
+      {
+        "pmid": "33315046",
+        "code": "NCT02695498",
+        "date": "2021-03-01",
+        "period": "earlier",
+        "rank": 326
+      },
+      {
+        "pmid": "39813671",
+        "code": "NCT03642275",
+        "date": "2025-01-15",
+        "period": "later",
+        "rank": 298
+      },
+      {
+        "pmid": "40622949",
+        "code": "NCT05433610",
+        "date": "2025-07-07",
+        "period": "later",
+        "rank": 365
+      },
+      {
+        "pmid": "40868251",
+        "code": "NCT06798714",
+        "date": "2025-08-17",
+        "period": "later",
+        "rank": 249
+      },
+      {
+        "pmid": "39520634",
+        "code": "NCT03266588",
+        "date": "2024-11-09",
+        "period": "later",
+        "rank": 285
+      },
+      {
+        "pmid": "39528108",
+        "code": "NCT03959748",
+        "date": "2024-11-09",
+        "period": "later",
+        "rank": 710
+      },
+      {
+        "pmid": "39217577",
+        "code": "NCT01920711",
+        "date": "2024-09-01",
+        "period": "later",
+        "rank": 497
+      },
+      {
+        "pmid": "39076879",
+        "code": "NCT02387411",
+        "date": "2023-01-16",
+        "period": "later",
+        "rank": 42
+      },
+      {
+        "pmid": "35591811",
+        "code": "NCT03235674",
+        "date": "2022-05-01",
+        "period": "earlier",
+        "rank": 507
+      },
+      {
+        "pmid": "33050719",
+        "code": "NCT03177616",
+        "date": "2020-10-13",
+        "period": "earlier",
+        "rank": 390
+      },
+      {
+        "pmid": "40055735",
+        "code": "NCT06791850",
+        "date": "2025-03-07",
+        "period": "later",
+        "rank": 352
+      },
+      {
+        "pmid": "40374486",
+        "code": "NCT03663907",
+        "date": "2025-05-14",
+        "period": "later",
+        "rank": 606
+      },
+      {
+        "pmid": "35130832",
+        "code": "NCT04152083",
+        "date": "2022-02-07",
+        "period": "earlier",
+        "rank": 167
+      },
+      {
+        "pmid": "38102535",
+        "code": "NCT04772742",
+        "date": "2023-12-15",
+        "period": "later",
+        "rank": 165
+      },
+      {
+        "pmid": "34922436",
+        "code": "NCT03308968",
+        "date": "2021-12-18",
+        "period": "earlier",
+        "rank": 113
+      },
+      {
+        "pmid": "36597719",
+        "code": "NCT02929329",
+        "date": "2023-01-16",
+        "period": "later",
+        "rank": 231
+      },
+      {
+        "pmid": "37320999",
+        "code": "NCT04125966",
+        "date": "2023-06-07",
+        "period": "later",
+        "rank": 715
+      },
+      {
+        "pmid": "38950668",
+        "code": "NCT05230225",
+        "date": "2024-06-29",
+        "period": "later",
+        "rank": 638
+      },
+      {
+        "pmid": "34600468",
+        "code": "NCT04361721",
+        "date": "2021-10-02",
+        "period": "earlier",
+        "rank": 476
+      },
+      {
+        "pmid": "41393265",
+        "code": "NCT06199869",
+        "date": "2025-11-27",
+        "period": "later",
+        "rank": 669
+      },
+      {
+        "pmid": "40455066",
+        "code": "NCT05962255",
+        "date": "2025-06-02",
+        "period": "later",
+        "rank": 812
+      },
+      {
+        "pmid": "33861204",
+        "code": "NCT03446313",
+        "date": "2021-04-16",
+        "period": "earlier",
+        "rank": 294
+      },
+      {
+        "pmid": "39588067",
+        "code": "NCT05603611",
+        "date": "2024-11-11",
+        "period": "later",
+        "rank": 601
+      },
+      {
+        "pmid": "40678912",
+        "code": "NCT02874794",
+        "date": "2025-07-18",
+        "period": "later",
+        "rank": 596
+      },
+      {
+        "pmid": "38936755",
+        "code": "NCT03048825",
+        "date": "2024-06-25",
+        "period": "later",
+        "rank": 579
+      },
+      {
+        "pmid": "38587233",
+        "code": "NCT04916470",
+        "date": "2024-04-06",
+        "period": "later",
+        "rank": 378
+      },
+      {
+        "pmid": "26783523",
+        "code": "NCT01980927",
+        "date": "2015-12-10",
+        "period": "earlier",
+        "rank": 423
+      },
+      {
+        "pmid": "30112725",
+        "code": "NCT02569853",
+        "date": "2018-08-15",
+        "period": "earlier",
+        "rank": 137
+      },
+      {
+        "pmid": "40859286",
+        "code": "NCT06499116",
+        "date": "2025-08-26",
+        "period": "later",
+        "rank": 303
+      },
+      {
+        "pmid": "36698174",
+        "code": "NCT04737759",
+        "date": "2023-01-25",
+        "period": "later",
+        "rank": 522
+      },
+      {
+        "pmid": "38694931",
+        "code": "NCT04329234",
+        "date": "2024-04-01",
+        "period": "later",
+        "rank": 774
+      },
+      {
+        "pmid": "30581100",
+        "code": "NCT02885077",
+        "date": "2018-12-10",
+        "period": "earlier",
+        "rank": 41
+      },
+      {
+        "pmid": "28108386",
+        "code": "NCT00389038",
+        "date": "2017-01-18",
+        "period": "earlier",
+        "rank": 599
+      },
+      {
+        "pmid": "35113860",
+        "code": "NCT04158219",
+        "date": "2022-02-03",
+        "period": "earlier",
+        "rank": 534
+      },
+      {
+        "pmid": "31427046",
+        "code": "NCT03308968",
+        "date": "2019-08-16",
+        "period": "earlier",
+        "rank": 43
+      },
+      {
+        "pmid": "39373843",
+        "code": "NCT04406649",
+        "date": "2024-10-07",
+        "period": "later",
+        "rank": 108
+      },
+      {
+        "pmid": "41054211",
+        "code": "NCT05988450",
+        "date": "2025-10-06",
+        "period": "later",
+        "rank": 604
+      },
+      {
+        "pmid": "41084597",
+        "code": "NCT07023926",
+        "date": "2025-10-08",
+        "period": "later",
+        "rank": 340
+      },
+      {
+        "pmid": "41437987",
+        "code": "NCT05173584",
+        "date": "2025-12-08",
+        "period": "later",
+        "rank": 541
+      },
+      {
+        "pmid": "31433669",
+        "code": "NCT02565186",
+        "date": "2019-08-21",
+        "period": "earlier",
+        "rank": 195
+      },
+      {
+        "pmid": "41311237",
+        "code": "NCT03982381",
+        "date": "2025-11-28",
+        "period": "later",
+        "rank": 801
+      },
+      {
+        "pmid": "41073114",
+        "code": "NCT02670031",
+        "date": "2025-10-10",
+        "period": "later",
+        "rank": 786
+      },
+      {
+        "pmid": "39290050",
+        "code": "NCT05102591",
+        "date": "2024-09-17",
+        "period": "later",
+        "rank": 432
+      },
+      {
+        "pmid": "40952180",
+        "code": "NCT01730534",
+        "date": "2025-09-15",
+        "period": "later",
+        "rank": 781
+      },
+      {
+        "pmid": "41624570",
+        "code": "NCT04619888",
+        "date": "2025-11-13",
+        "period": "later",
+        "rank": 723
+      },
+      {
+        "pmid": "37210742",
+        "code": "NCT04860011",
+        "date": "2023-08-01",
+        "period": "later",
+        "rank": 435
+      },
+      {
+        "pmid": "40055670",
+        "code": "NCT03325985",
+        "date": "2025-03-08",
+        "period": "later",
+        "rank": 796
+      },
+      {
+        "pmid": "30629160",
+        "code": "NCT00877643",
+        "date": "2019-04-01",
+        "period": "earlier",
+        "rank": 289
+      },
+      {
+        "pmid": "40351678",
+        "code": "NCT06703411",
+        "date": "2025-04-17",
+        "period": "later",
+        "rank": 242
+      },
+      {
+        "pmid": "40206122",
+        "code": "NCT03926312",
+        "date": "2024-06-20",
+        "period": "later",
+        "rank": 469
+      },
+      {
+        "pmid": "36460983",
+        "code": "NCT04418765",
+        "date": "2022-12-02",
+        "period": "earlier",
+        "rank": 19
+      },
+      {
+        "pmid": "36380284",
+        "code": "NCT03828539",
+        "date": "2022-11-15",
+        "period": "earlier",
+        "rank": 179
+      },
+      {
+        "pmid": "34592919",
+        "code": "NCT03559257",
+        "date": "2021-09-30",
+        "period": "earlier",
+        "rank": 209
+      },
+      {
+        "pmid": "33765912",
+        "code": "NCT03559257",
+        "date": "2021-03-25",
+        "period": "earlier",
+        "rank": 38
+      },
+      {
+        "pmid": "34322089",
+        "code": "NCT03577548",
+        "date": "2021-07-12",
+        "period": "earlier",
+        "rank": 704
+      },
+      {
+        "pmid": "34001002",
+        "code": "NCT03282227",
+        "date": "2021-05-17",
+        "period": "earlier",
+        "rank": 107
+      },
+      {
+        "pmid": "35594123",
+        "code": "NCT03335163",
+        "date": "2022-03-10",
+        "period": "earlier",
+        "rank": 475
+      },
+      {
+        "pmid": "38635558",
+        "code": "NCT04917159",
+        "date": "2024-04-18",
+        "period": "later",
+        "rank": 471
+      },
+      {
+        "pmid": "32648205",
+        "code": "NCT04161807",
+        "date": "2020-07-09",
+        "period": "earlier",
+        "rank": 421
+      },
+      {
+        "pmid": "36396451",
+        "code": "NCT03777059",
+        "date": "2022-11-17",
+        "period": "earlier",
+        "rank": 15
+      },
+      {
+        "pmid": "40110212",
+        "code": "NCT04940312",
+        "date": "2025-01-30",
+        "period": "later",
+        "rank": 375
+      },
+      {
+        "pmid": "38514823",
+        "code": "NCT03015311",
+        "date": "2024-03-21",
+        "period": "later",
+        "rank": 682
+      },
+      {
+        "pmid": "37723467",
+        "code": "NCT05690737",
+        "date": "2023-09-18",
+        "period": "later",
+        "rank": 363
+      },
+      {
+        "pmid": "40879426",
+        "code": "NCT03772743",
+        "date": "2025-11-01",
+        "period": "later",
+        "rank": 724
+      },
+      {
+        "pmid": "39638553",
+        "code": "NCT03314636",
+        "date": "2024-12-05",
+        "period": "later",
+        "rank": 784
+      },
+      {
+        "pmid": "38533961",
+        "code": "NCT00763867",
+        "date": "2024-03-27",
+        "period": "later",
+        "rank": 380
+      },
+      {
+        "pmid": "32949542",
+        "code": "NCT03559257",
+        "date": "2020-09-16",
+        "period": "earlier",
+        "rank": 50
+      },
+      {
+        "pmid": "33941080",
+        "code": "NCT04803513",
+        "date": "2021-05-03",
+        "period": "earlier",
+        "rank": 93
+      },
+      {
+        "pmid": "36882474",
+        "code": "NCT03132233",
+        "date": "2023-03-07",
+        "period": "later",
+        "rank": 617
+      },
+      {
+        "pmid": "34484887",
+        "code": "NCT02443519",
+        "date": "2021-06-01",
+        "period": "earlier",
+        "rank": 501
+      },
+      {
+        "pmid": "29654841",
+        "code": "NCT02592681",
+        "date": "2018-04-11",
+        "period": "earlier",
+        "rank": 295
+      },
+      {
+        "pmid": "36583633",
+        "code": "NCT04418765",
+        "date": "2023-01-21",
+        "period": "later",
+        "rank": 44
+      },
+      {
+        "pmid": "41457512",
+        "code": "NCT04862351",
+        "date": "2025-12-01",
+        "period": "later",
+        "rank": 138
+      },
+      {
+        "pmid": "39725988",
+        "code": "NCT06225453",
+        "date": "2024-12-26",
+        "period": "later",
+        "rank": 572
+      },
+      {
+        "pmid": "40987446",
+        "code": "NCT05423652",
+        "date": "2025-09-23",
+        "period": "later",
+        "rank": 548
+      },
+      {
+        "pmid": "36068494",
+        "code": "NCT02974153",
+        "date": "2022-09-06",
+        "period": "earlier",
+        "rank": 109
+      },
+      {
+        "pmid": "36950929",
+        "code": "NCT03670810",
+        "date": "2023-04-01",
+        "period": "later",
+        "rank": 121
+      },
+      {
+        "pmid": "37634135",
+        "code": "NCT04649801",
+        "date": "2023-08-27",
+        "period": "later",
+        "rank": 618
+      },
+      {
+        "pmid": "32024471",
+        "code": "NCT02309255",
+        "date": "2020-02-05",
+        "period": "earlier",
+        "rank": 202
+      },
+      {
+        "pmid": "40300840",
+        "code": "NCT04435626",
+        "date": "2025-04-29",
+        "period": "later",
+        "rank": 357
+      },
+      {
+        "pmid": "39484131",
+        "code": "NCT04996901",
+        "date": "2024-10-24",
+        "period": "later",
+        "rank": 773
+      },
+      {
+        "pmid": "33768245",
+        "code": "NCT04012047",
+        "date": "2021-09-01",
+        "period": "earlier",
+        "rank": 166
+      },
+      {
+        "pmid": "31311674",
+        "code": "NCT03461757",
+        "date": "2019-07-13",
+        "period": "earlier",
+        "rank": 1
+      },
+      {
+        "pmid": "33023473",
+        "code": "NCT02974153",
+        "date": "2020-10-06",
+        "period": "earlier",
+        "rank": 74
+      },
+      {
+        "pmid": "28545575",
+        "code": "NCT02358603",
+        "date": "2017-05-25",
+        "period": "earlier",
+        "rank": 619
+      },
+      {
+        "pmid": "39875816",
+        "code": "NCT05579678",
+        "date": "2025-01-28",
+        "period": "later",
+        "rank": 330
+      },
+      {
+        "pmid": "41120766",
+        "code": "NCT04179643",
+        "date": "2025-10-21",
+        "period": "later",
+        "rank": 592
+      },
+      {
+        "pmid": "40794615",
+        "code": "NCT03379831",
+        "date": "2025-12-01",
+        "period": "later",
+        "rank": 713
+      },
+      {
+        "pmid": "38177986",
+        "code": "NCT05969990",
+        "date": "2024-01-05",
+        "period": "later",
+        "rank": 775
+      },
+      {
+        "pmid": "40643915",
+        "code": "NCT03527719",
+        "date": "2025-07-01",
+        "period": "later",
+        "rank": 429
+      },
+      {
+        "pmid": "38932589",
+        "code": "NCT01920711",
+        "date": "2024-06-26",
+        "period": "later",
+        "rank": 657
+      },
+      {
+        "pmid": "40550123",
+        "code": "NCT06622928",
+        "date": "2025-06-23",
+        "period": "later",
+        "rank": 594
+      },
+      {
+        "pmid": "38374158",
+        "code": "NCT06139705",
+        "date": "2024-02-19",
+        "period": "later",
+        "rank": 391
+      },
+      {
+        "pmid": "36573717",
+        "code": "NCT05538819",
+        "date": "2023-04-01",
+        "period": "later",
+        "rank": 660
+      },
+      {
+        "pmid": "39817535",
+        "code": "NCT05603390",
+        "date": "2025-01-16",
+        "period": "later",
+        "rank": 614
+      },
+      {
+        "pmid": "38997620",
+        "code": "NCT02956811",
+        "date": "2024-07-12",
+        "period": "later",
+        "rank": 366
+      },
+      {
+        "pmid": "29255900",
+        "code": "NCT02163993",
+        "date": "2018-02-01",
+        "period": "earlier",
+        "rank": 70
+      },
+      {
+        "pmid": "31021880",
+        "code": "NCT03757208",
+        "date": "2019-08-01",
+        "period": "earlier",
+        "rank": 584
+      },
+      {
+        "pmid": "38669638",
+        "code": "NCT03096834",
+        "date": "2024-04-26",
+        "period": "later",
+        "rank": 33
+      },
+      {
+        "pmid": "41462450",
+        "code": "NCT02391337",
+        "date": "2025-12-29",
+        "period": "later",
+        "rank": 759
+      },
+      {
+        "pmid": "41684415",
+        "code": "NCT05336864",
+        "date": "2025-12-05",
+        "period": "later",
+        "rank": 512
+      },
+      {
+        "pmid": "32216457",
+        "code": "NCT03422796",
+        "date": "2020-03-26",
+        "period": "earlier",
+        "rank": 170
+      },
+      {
+        "pmid": "39394158",
+        "code": "NCT05600829",
+        "date": "2024-10-11",
+        "period": "later",
+        "rank": 418
+      },
+      {
+        "pmid": "40119839",
+        "code": "NCT02713347",
+        "date": "2025-03-22",
+        "period": "later",
+        "rank": 711
+      },
+      {
+        "pmid": "30877622",
+        "code": "NCT02856802",
+        "date": "2019-04-01",
+        "period": "earlier",
+        "rank": 428
+      },
+      {
+        "pmid": "32746775",
+        "code": "NCT02456740",
+        "date": "2020-08-03",
+        "period": "earlier",
+        "rank": 193
+      },
+      {
+        "pmid": "38886304",
+        "code": "NCT05726474",
+        "date": "2024-06-18",
+        "period": "later",
+        "rank": 337
+      },
+      {
+        "pmid": "38774370",
+        "code": "NCT04508972",
+        "date": "2024-02-16",
+        "period": "later",
+        "rank": 764
+      },
+      {
+        "pmid": "39467305",
+        "code": "NCT00092677",
+        "date": "2025-01-01",
+        "period": "later",
+        "rank": 732
+      },
+      {
+        "pmid": "33393835",
+        "code": "NCT02959190",
+        "date": "2021-01-04",
+        "period": "earlier",
+        "rank": 76
+      },
+      {
+        "pmid": "34089600",
+        "code": "NCT01512615",
+        "date": "2022-04-01",
+        "period": "earlier",
+        "rank": 307
+      },
+      {
+        "pmid": "34817540",
+        "code": "NCT03438968",
+        "date": "2022-02-01",
+        "period": "earlier",
+        "rank": 95
+      },
+      {
+        "pmid": "40384614",
+        "code": "NCT05161871",
+        "date": "2025-05-19",
+        "period": "later",
+        "rank": 152
+      },
+      {
+        "pmid": "31292608",
+        "code": "NCT03228355",
+        "date": "2019-09-01",
+        "period": "earlier",
+        "rank": 135
+      },
+      {
+        "pmid": "33856355",
+        "code": "NCT03945201",
+        "date": "2021-04-15",
+        "period": "earlier",
+        "rank": 509
+      },
+      {
+        "pmid": "35357316",
+        "code": "NCT03260582",
+        "date": "2022-03-31",
+        "period": "earlier",
+        "rank": 187
+      },
+      {
+        "pmid": "39890138",
+        "code": "NCT06401148",
+        "date": "2025-01-30",
+        "period": "later",
+        "rank": 347
+      },
+      {
+        "pmid": "37985968",
+        "code": "NCT04418765",
+        "date": "2023-11-20",
+        "period": "later",
+        "rank": 23
+      },
+      {
+        "pmid": "29934286",
+        "code": "NCT02047942",
+        "date": "2018-06-22",
+        "period": "earlier",
+        "rank": 277
+      },
+      {
+        "pmid": "37612192",
+        "code": "NCT01831128",
+        "date": "2023-07-22",
+        "period": "later",
+        "rank": 415
+      },
+      {
+        "pmid": "39550716",
+        "code": "NCT04435626",
+        "date": "2025-01-01",
+        "period": "later",
+        "rank": 376
+      },
+      {
+        "pmid": "40519716",
+        "code": "NCT01389843",
+        "date": "2025-04-24",
+        "period": "later",
+        "rank": 603
+      },
+      {
+        "pmid": "36345825",
+        "code": "NCT02196038",
+        "date": "2022-11-08",
+        "period": "earlier",
+        "rank": 396
+      },
+      {
+        "pmid": "41446321",
+        "code": "NCT05903040",
+        "date": "2025-12-21",
+        "period": "later",
+        "rank": 258
+      },
+      {
+        "pmid": "38583091",
+        "code": "NCT02787044",
+        "date": "2024-06-01",
+        "period": "later",
+        "rank": 646
+      },
+      {
+        "pmid": "34246226",
+        "code": "NCT03308968",
+        "date": "2021-07-10",
+        "period": "earlier",
+        "rank": 192
+      },
+      {
+        "pmid": "38683665",
+        "code": "NCT05668000",
+        "date": "2024-04-29",
+        "period": "later",
+        "rank": 317
+      },
+      {
+        "pmid": "34404270",
+        "code": "NCT01581281",
+        "date": "2021-08-17",
+        "period": "earlier",
+        "rank": 565
+      },
+      {
+        "pmid": "39197113",
+        "code": "NCT04492020",
+        "date": "2024-08-28",
+        "period": "later",
+        "rank": 168
+      },
+      {
+        "pmid": "36266558",
+        "code": "NCT02959177",
+        "date": "2022-10-20",
+        "period": "earlier",
+        "rank": 51
+      },
+      {
+        "pmid": "31833000",
+        "code": "NCT02664116",
+        "date": "2019-12-12",
+        "period": "earlier",
+        "rank": 540
+      },
+      {
+        "pmid": "34363617",
+        "code": "NCT02389829",
+        "date": "2021-08-07",
+        "period": "earlier",
+        "rank": 219
+      },
+      {
+        "pmid": "36808232",
+        "code": "NCT03909919",
+        "date": "2024-01-01",
+        "period": "later",
+        "rank": 550
+      },
+      {
+        "pmid": "31800988",
+        "code": "NCT02828020",
+        "date": "2019-12-01",
+        "period": "earlier",
+        "rank": 21
+      },
+      {
+        "pmid": "39610971",
+        "code": "NCT06313684",
+        "date": "2024-11-14",
+        "period": "later",
+        "rank": 184
+      },
+      {
+        "pmid": "40268180",
+        "code": "NCT03988634",
+        "date": "2025-04-21",
+        "period": "later",
+        "rank": 690
+      },
+      {
+        "pmid": "37917826",
+        "code": "NCT05243953",
+        "date": "2023-11-01",
+        "period": "later",
+        "rank": 131
+      },
+      {
+        "pmid": "33990144",
+        "code": "NCT03308968",
+        "date": "2021-05-14",
+        "period": "earlier",
+        "rank": 101
+      },
+      {
+        "pmid": "39242065",
+        "code": "NCT05649787",
+        "date": "2024-09-04",
+        "period": "later",
+        "rank": 110
+      },
+      {
+        "pmid": "39749912",
+        "code": "NCT04775472",
+        "date": "2025-04-01",
+        "period": "later",
+        "rank": 709
+      },
+      {
+        "pmid": "41574039",
+        "code": "NCT05520307",
+        "date": "2025-09-02",
+        "period": "later",
+        "rank": 211
+      },
+      {
+        "pmid": "40812736",
+        "code": "NCT05955625",
+        "date": "2025-08-14",
+        "period": "later",
+        "rank": 416
+      },
+      {
+        "pmid": "41395928",
+        "code": "NCT04418765",
+        "date": "2025-12-01",
+        "period": "later",
+        "rank": 112
+      },
+      {
+        "pmid": "39774588",
+        "code": "NCT04069156",
+        "date": "2025-03-01",
+        "period": "later",
+        "rank": 770
+      },
+      {
+        "pmid": "30449151",
+        "code": "NCT02590939",
+        "date": "2018-11-17",
+        "period": "earlier",
+        "rank": 299
+      },
+      {
+        "pmid": "41167201",
+        "code": "NCT04153292",
+        "date": "2025-10-27",
+        "period": "later",
+        "rank": 454
+      },
+      {
+        "pmid": "32825989",
+        "code": "NCT01714791",
+        "date": "2020-03-17",
+        "period": "earlier",
+        "rank": 83
+      },
+      {
+        "pmid": "31792696",
+        "code": "NCT03304886",
+        "date": "2019-12-02",
+        "period": "earlier",
+        "rank": 535
+      },
+      {
+        "pmid": "38549121",
+        "code": "NCT04418765",
+        "date": "2024-03-28",
+        "period": "later",
+        "rank": 571
+      },
+      {
+        "pmid": "40909914",
+        "code": "NCT05616741",
+        "date": "2024-01-01",
+        "period": "later",
+        "rank": 620
+      },
+      {
+        "pmid": "40323613",
+        "code": "NCT04041284",
+        "date": "2025-06-01",
+        "period": "later",
+        "rank": 53
+      },
+      {
+        "pmid": "38733253",
+        "code": "NCT00542945",
+        "date": "2024-05-11",
+        "period": "later",
+        "rank": 502
+      },
+      {
+        "pmid": "33835383",
+        "code": "NCT02959177",
+        "date": "2021-04-09",
+        "period": "earlier",
+        "rank": 96
+      },
+      {
+        "pmid": "40802267",
+        "code": "NCT04435626",
+        "date": "2025-08-13",
+        "period": "later",
+        "rank": 701
+      },
+      {
+        "pmid": "35977836",
+        "code": "NCT02873221",
+        "date": "2022-08-17",
+        "period": "earlier",
+        "rank": 201
+      },
+      {
+        "pmid": "40354049",
+        "code": "NCT02447991",
+        "date": "2025-07-01",
+        "period": "later",
+        "rank": 200
+      },
+      {
+        "pmid": "40004876",
+        "code": "NCT06426537",
+        "date": "2025-02-18",
+        "period": "later",
+        "rank": 761
+      },
+      {
+        "pmid": "37318865",
+        "code": "NCT02971813",
+        "date": "2023-06-15",
+        "period": "later",
+        "rank": 48
+      },
+      {
+        "pmid": "40072462",
+        "code": "NCT05284617",
+        "date": "2025-06-01",
+        "period": "later",
+        "rank": 488
+      },
+      {
+        "pmid": "37150129",
+        "code": "NCT04341298",
+        "date": "2023-05-05",
+        "period": "later",
+        "rank": 252
+      },
+      {
+        "pmid": "39470416",
+        "code": "NCT04591509",
+        "date": "2024-10-29",
+        "period": "later",
+        "rank": 783
+      },
+      {
+        "pmid": "30845917",
+        "code": "NCT01686581",
+        "date": "2019-03-07",
+        "period": "earlier",
+        "rank": 46
+      },
+      {
+        "pmid": "39848268",
+        "code": "NCT04916470",
+        "date": "2025-01-20",
+        "period": "later",
+        "rank": 367
+      },
+      {
+        "pmid": "37634087",
+        "code": "NCT03619213",
+        "date": "2023-09-01",
+        "period": "later",
+        "rank": 155
+      },
+      {
+        "pmid": "41108303",
+        "code": "NCT06146569",
+        "date": "2025-10-17",
+        "period": "later",
+        "rank": 424
+      },
+      {
+        "pmid": "40788620",
+        "code": "NCT04864795",
+        "date": "2025-08-11",
+        "period": "later",
+        "rank": 769
+      },
+      {
+        "pmid": "40133622",
+        "code": "NCT05899959",
+        "date": "2025-03-25",
+        "period": "later",
+        "rank": 811
+      },
+      {
+        "pmid": "37679723",
+        "code": "NCT04592952",
+        "date": "2023-09-07",
+        "period": "later",
+        "rank": 235
+      },
+      {
+        "pmid": "37284181",
+        "code": "NCT03036761",
+        "date": "2023-05-22",
+        "period": "later",
+        "rank": 563
+      },
+      {
+        "pmid": "28577682",
+        "code": "NCT01883050",
+        "date": "2017-02-20",
+        "period": "earlier",
+        "rank": 445
+      },
+      {
+        "pmid": "40516583",
+        "code": "NCT04536870",
+        "date": "2025-06-12",
+        "period": "later",
+        "rank": 632
+      },
+      {
+        "pmid": "38788821",
+        "code": "NCT01626079",
+        "date": "2024-05-23",
+        "period": "later",
+        "rank": 629
+      },
+      {
+        "pmid": "27884147",
+        "code": "NCT01714791",
+        "date": "2016-11-25",
+        "period": "earlier",
+        "rank": 144
+      },
+      {
+        "pmid": "40831309",
+        "code": "NCT05774509",
+        "date": "2025-08-01",
+        "period": "later",
+        "rank": 762
+      },
+      {
+        "pmid": "39216093",
+        "code": "NCT02371512",
+        "date": "2024-08-31",
+        "period": "later",
+        "rank": 505
+      },
+      {
+        "pmid": "39762160",
+        "code": "NCT05269875",
+        "date": "2025-04-01",
+        "period": "later",
+        "rank": 742
+      },
+      {
+        "pmid": "38282695",
+        "code": "NCT00663585",
+        "date": "2023-01-24",
+        "period": "later",
+        "rank": 568
+      },
+      {
+        "pmid": "39168180",
+        "code": "NCT01128816",
+        "date": "2024-08-20",
+        "period": "later",
+        "rank": 504
+      },
+      {
+        "pmid": "37622681",
+        "code": "NCT04788511",
+        "date": "2023-08-25",
+        "period": "later",
+        "rank": 506
+      },
+      {
+        "pmid": "28880380",
+        "code": "NCT01667679",
+        "date": "2017-09-07",
+        "period": "earlier",
+        "rank": 545
+      },
+      {
+        "pmid": "37256558",
+        "code": "NCT04418765",
+        "date": "2023-06-02",
+        "period": "later",
+        "rank": 398
+      },
+      {
+        "pmid": "38859744",
+        "code": "NCT04592952",
+        "date": "2024-06-01",
+        "period": "later",
+        "rank": 221
+      },
+      {
+        "pmid": "39217453",
+        "code": "NCT04600921",
+        "date": "2024-09-01",
+        "period": "later",
+        "rank": 240
+      },
+      {
+        "pmid": "40354045",
+        "code": "NCT02990663",
+        "date": "2025-06-01",
+        "period": "later",
+        "rank": 651
+      },
+      {
+        "pmid": "38834393",
+        "code": "NCT05063097",
+        "date": "2024-05-23",
+        "period": "later",
+        "rank": 562
+      },
+      {
+        "pmid": "39692817",
+        "code": "NCT04418765",
+        "date": "2024-12-18",
+        "period": "later",
+        "rank": 18
+      },
+      {
+        "pmid": "40976670",
+        "code": "NCT06795737",
+        "date": "2025-09-21",
+        "period": "later",
+        "rank": 414
+      },
+      {
+        "pmid": "35675076",
+        "code": "NCT03777059",
+        "date": "2022-06-01",
+        "period": "earlier",
+        "rank": 20
+      },
+      {
+        "pmid": "34800989",
+        "code": "NCT03237754",
+        "date": "2021-11-20",
+        "period": "earlier",
+        "rank": 443
+      },
+      {
+        "pmid": "41211981",
+        "code": "NCT04825743",
+        "date": "2025-11-10",
+        "period": "later",
+        "rank": 624
+      },
+      {
+        "pmid": "29490680",
+        "code": "NCT03180320",
+        "date": "2018-03-01",
+        "period": "earlier",
+        "rank": 306
+      },
+      {
+        "pmid": "41147829",
+        "code": "NCT05359263",
+        "date": "2025-10-28",
+        "period": "later",
+        "rank": 301
+      },
+      {
+        "pmid": "39283627",
+        "code": "NCT03971071",
+        "date": "2024-09-16",
+        "period": "later",
+        "rank": 104
+      },
+      {
+        "pmid": "39354453",
+        "code": "NCT04779931",
+        "date": "2024-10-01",
+        "period": "later",
+        "rank": 582
+      },
+      {
+        "pmid": "33380480",
+        "code": "NCT03528382",
+        "date": "2020-12-30",
+        "period": "earlier",
+        "rank": 664
+      },
+      {
+        "pmid": "40157409",
+        "code": "NCT05024864",
+        "date": "2025-03-27",
+        "period": "later",
+        "rank": 735
+      },
+      {
+        "pmid": "26879279",
+        "code": "NCT01952574",
+        "date": "2016-02-12",
+        "period": "earlier",
+        "rank": 191
+      },
+      {
+        "pmid": "31697246",
+        "code": "NCT03605992",
+        "date": "2019-11-07",
+        "period": "earlier",
+        "rank": 180
+      },
+      {
+        "pmid": "33560875",
+        "code": "NCT02437383",
+        "date": "2021-02-09",
+        "period": "earlier",
+        "rank": 433
+      },
+      {
+        "pmid": "33577375",
+        "code": "NCT04045977",
+        "date": "2021-02-11",
+        "period": "earlier",
+        "rank": 389
+      },
+      {
+        "pmid": "37516125",
+        "code": "NCT03855137",
+        "date": "2023-07-26",
+        "period": "later",
+        "rank": 4
+      },
+      {
+        "pmid": "40781621",
+        "code": "NCT05961202",
+        "date": "2025-08-08",
+        "period": "later",
+        "rank": 564
+      },
+      {
+        "pmid": "37282653",
+        "code": "NCT00094302",
+        "date": "2025-01-01",
+        "period": "later",
+        "rank": 633
+      },
+      {
+        "pmid": "32130116",
+        "code": "NCT01883050",
+        "date": "2020-02-26",
+        "period": "earlier",
+        "rank": 417
+      },
+      {
+        "pmid": "39154298",
+        "code": "NCT00533013",
+        "date": "2024-08-18",
+        "period": "later",
+        "rank": 751
+      },
+      {
+        "pmid": "38194236",
+        "code": "NCT03881150",
+        "date": "2024-01-02",
+        "period": "later",
+        "rank": 225
+      },
+      {
+        "pmid": "30198055",
+        "code": "NCT00201526",
+        "date": "2018-09-10",
+        "period": "earlier",
+        "rank": 351
+      },
+      {
+        "pmid": "30112726",
+        "code": "NCT02569853",
+        "date": "2018-08-15",
+        "period": "earlier",
+        "rank": 133
+      },
+      {
+        "pmid": "41184925",
+        "code": "NCT03870724",
+        "date": "2025-11-03",
+        "period": "later",
+        "rank": 679
+      },
+      {
+        "pmid": "37629671",
+        "code": "NCT05893914",
+        "date": "2023-07-28",
+        "period": "later",
+        "rank": 409
+      },
+      {
+        "pmid": "41469572",
+        "code": "NCT02306616",
+        "date": "2025-12-30",
+        "period": "later",
+        "rank": 613
+      },
+      {
+        "pmid": "40452225",
+        "code": "NCT06129331",
+        "date": "2025-11-01",
+        "period": "later",
+        "rank": 466
+      },
+      {
+        "pmid": "40953438",
+        "code": "NCT06025526",
+        "date": "2025-09-15",
+        "period": "later",
+        "rank": 141
+      },
+      {
+        "pmid": "27296456",
+        "code": "NCT02188394",
+        "date": "2016-06-12",
+        "period": "earlier",
+        "rank": 318
+      },
+      {
+        "pmid": "40475748",
+        "code": "NCT06533124",
+        "date": "2025-05-22",
+        "period": "later",
+        "rank": 748
+      },
+      {
+        "pmid": "38251589",
+        "code": "NCT04601883",
+        "date": "2023-04-04",
+        "period": "later",
+        "rank": 272
+      },
+      {
+        "pmid": "27788026",
+        "code": "NCT01581281",
+        "date": "2016-10-27",
+        "period": "earlier",
+        "rank": 60
+      },
+      {
+        "pmid": "41293617",
+        "code": "NCT02806102",
+        "date": "2025-11-10",
+        "period": "later",
+        "rank": 708
+      },
+      {
+        "pmid": "38867198",
+        "code": "NCT01878630",
+        "date": "2024-06-12",
+        "period": "later",
+        "rank": 517
+      },
+      {
+        "pmid": "40229734",
+        "code": "NCT06214325",
+        "date": "2025-04-14",
+        "period": "later",
+        "rank": 494
+      },
+      {
+        "pmid": "39155576",
+        "code": "NCT00542945",
+        "date": "2024-08-18",
+        "period": "later",
+        "rank": 695
+      },
+      {
+        "pmid": "36054568",
+        "code": "NCT03036124",
+        "date": "2022-08-22",
+        "period": "earlier",
+        "rank": 230
+      },
+      {
+        "pmid": "31450969",
+        "code": "NCT01706003",
+        "date": "2019-08-26",
+        "period": "earlier",
+        "rank": 228
+      },
+      {
+        "pmid": "39551891",
+        "code": "NCT04847557",
+        "date": "2024-11-17",
+        "period": "later",
+        "rank": 661
+      },
+      {
+        "pmid": "31522546",
+        "code": "NCT02378844",
+        "date": "2019-09-15",
+        "period": "earlier",
+        "rank": 292
+      },
+      {
+        "pmid": "37590267",
+        "code": "NCT05118178",
+        "date": "2023-08-17",
+        "period": "later",
+        "rank": 327
+      },
+      {
+        "pmid": "29768938",
+        "code": "NCT02568644",
+        "date": "2018-05-16",
+        "period": "earlier",
+        "rank": 444
+      },
+      {
+        "pmid": "39052330",
+        "code": "NCT05247606",
+        "date": "2024-07-25",
+        "period": "later",
+        "rank": 186
+      },
+      {
+        "pmid": "29332626",
+        "code": "NCT00356863",
+        "date": "2017-12-01",
+        "period": "earlier",
+        "rank": 216
+      },
+      {
+        "pmid": "39552153",
+        "code": "NCT05126836",
+        "date": "2024-11-17",
+        "period": "later",
+        "rank": 662
+      },
+      {
+        "pmid": "37819656",
+        "code": "NCT05132998",
+        "date": "2023-12-01",
+        "period": "later",
+        "rank": 94
+      },
+      {
+        "pmid": "39743172",
+        "code": "NCT06509074",
+        "date": "2024-12-30",
+        "period": "later",
+        "rank": 687
+      },
+      {
+        "pmid": "33737935",
+        "code": "NCT03576469",
+        "date": "2021-03-02",
+        "period": "earlier",
+        "rank": 585
+      },
+      {
+        "pmid": "36876756",
+        "code": "NCT01626079",
+        "date": "2023-03-05",
+        "period": "later",
+        "rank": 573
+      },
+      {
+        "pmid": "39270940",
+        "code": "NCT04136392",
+        "date": "2024-09-11",
+        "period": "later",
+        "rank": 668
+      },
+      {
+        "pmid": "40928512",
+        "code": "NCT03135275",
+        "date": "2025-09-10",
+        "period": "later",
+        "rank": 536
+      },
+      {
+        "pmid": "40325986",
+        "code": "NCT02318342",
+        "date": "2025-05-05",
+        "period": "later",
+        "rank": 532
+      },
+      {
+        "pmid": "39513018",
+        "code": "NCT03513653",
+        "date": "2024-10-28",
+        "period": "later",
+        "rank": 765
+      },
+      {
+        "pmid": "41364416",
+        "code": "NCT05526157",
+        "date": "2025-12-09",
+        "period": "later",
+        "rank": 757
+      },
+      {
+        "pmid": "36804093",
+        "code": "NCT04571060",
+        "date": "2023-03-01",
+        "period": "later",
+        "rank": 8
+      },
+      {
+        "pmid": "38597735",
+        "code": "NCT01658670",
+        "date": "2024-10-01",
+        "period": "later",
+        "rank": 304
+      },
+      {
+        "pmid": "40504550",
+        "code": "NCT03949634",
+        "date": "2025-06-01",
+        "period": "later",
+        "rank": 621
+      },
+      {
+        "pmid": "41043840",
+        "code": "NCT06320652",
+        "date": "2025-10-02",
+        "period": "later",
+        "rank": 440
+      },
+      {
+        "pmid": "41196596",
+        "code": "NCT05676216",
+        "date": "2025-11-03",
+        "period": "later",
+        "rank": 436
+      },
+      {
+        "pmid": "37952176",
+        "code": "NCT03619213",
+        "date": "2024-02-01",
+        "period": "later",
+        "rank": 274
+      },
+      {
+        "pmid": "37644779",
+        "code": "NCT02334891",
+        "date": "2023-08-29",
+        "period": "later",
+        "rank": 790
+      },
+      {
+        "pmid": "39696255",
+        "code": "NCT02105844",
+        "date": "2024-12-18",
+        "period": "later",
+        "rank": 647
+      },
+      {
+        "pmid": "36934987",
+        "code": "NCT03163030",
+        "date": "2023-03-17",
+        "period": "later",
+        "rank": 635
+      },
+      {
+        "pmid": "32887548",
+        "code": "NCT02638103",
+        "date": "2020-09-04",
+        "period": "earlier",
+        "rank": 176
+      },
+      {
+        "pmid": "38114046",
+        "code": "NCT05824364",
+        "date": "2023-12-17",
+        "period": "later",
+        "rank": 377
+      },
+      {
+        "pmid": "40324513",
+        "code": "NCT00271154",
+        "date": "2025-05-03",
+        "period": "later",
+        "rank": 743
+      },
+      {
+        "pmid": "37794395",
+        "code": "NCT04360148",
+        "date": "2023-10-04",
+        "period": "later",
+        "rank": 465
+      },
+      {
+        "pmid": "29158678",
+        "code": "NCT02472418",
+        "date": "2017-11-07",
+        "period": "earlier",
+        "rank": 251
+      },
+      {
+        "pmid": "39041933",
+        "code": "NCT00005487",
+        "date": "2024-07-01",
+        "period": "later",
+        "rank": 763
+      },
+      {
+        "pmid": "30975195",
+        "code": "NCT03335319",
+        "date": "2019-04-11",
+        "period": "earlier",
+        "rank": 174
+      },
+      {
+        "pmid": "38738695",
+        "code": "NCT04127383",
+        "date": "2024-05-13",
+        "period": "later",
+        "rank": 734
+      },
+      {
+        "pmid": "34357396",
+        "code": "NCT04260035",
+        "date": "2021-08-02",
+        "period": "earlier",
+        "rank": 127
+      },
+      {
+        "pmid": "32532283",
+        "code": "NCT02600000",
+        "date": "2020-06-12",
+        "period": "earlier",
+        "rank": 185
+      },
+      {
+        "pmid": "27440251",
+        "code": "NCT02435056",
+        "date": "2016-07-20",
+        "period": "earlier",
+        "rank": 499
+      },
+      {
+        "pmid": "33402419",
+        "code": "NCT03096834",
+        "date": "2021-01-05",
+        "period": "earlier",
+        "rank": 355
+      },
+      {
+        "pmid": "39550721",
+        "code": "NCT04435626",
+        "date": "2025-01-01",
+        "period": "later",
+        "rank": 413
+      },
+      {
+        "pmid": "30075751",
+        "code": "NCT02309255",
+        "date": "2018-08-03",
+        "period": "earlier",
+        "rank": 344
+      },
+      {
+        "pmid": "28733943",
+        "code": "NCT03175263",
+        "date": "2017-07-21",
+        "period": "earlier",
+        "rank": 412
+      },
+      {
+        "pmid": "41067773",
+        "code": "NCT03183817",
+        "date": "2025-10-09",
+        "period": "later",
+        "rank": 645
+      },
+      {
+        "pmid": "38150260",
+        "code": "NCT03412201",
+        "date": "2024-02-01",
+        "period": "later",
+        "rank": 631
+      },
+      {
+        "pmid": "40480626",
+        "code": "NCT03268642",
+        "date": "2025-06-04",
+        "period": "later",
+        "rank": 654
+      },
+      {
+        "pmid": "39182902",
+        "code": "NCT04347330",
+        "date": "2024-09-07",
+        "period": "later",
+        "rank": 733
+      },
+      {
+        "pmid": "34620360",
+        "code": "NCT04272073",
+        "date": "2021-08-15",
+        "period": "earlier",
+        "rank": 393
+      },
+      {
+        "pmid": "31080813",
+        "code": "NCT02855138",
+        "date": "2019-04-07",
+        "period": "earlier",
+        "rank": 795
+      },
+      {
+        "pmid": "30382909",
+        "code": "NCT02686034",
+        "date": "2018-11-01",
+        "period": "earlier",
+        "rank": 265
+      },
+      {
+        "pmid": "40876541",
+        "code": "NCT02943590",
+        "date": "2025-08-26",
+        "period": "later",
+        "rank": 583
+      },
+      {
+        "pmid": "40519712",
+        "code": "NCT04853563",
+        "date": "2025-04-23",
+        "period": "later",
+        "rank": 791
+      },
+      {
+        "pmid": "41379282",
+        "code": "NCT04408794",
+        "date": "2025-12-11",
+        "period": "later",
+        "rank": 253
+      },
+      {
+        "pmid": "30012193",
+        "code": "NCT03229681",
+        "date": "2018-07-16",
+        "period": "earlier",
+        "rank": 343
+      },
+      {
+        "pmid": "39909110",
+        "code": "NCT00005487",
+        "date": "2025-02-03",
+        "period": "later",
+        "rank": 576
+      },
+      {
+        "pmid": "35400174",
+        "code": "NCT02747940",
+        "date": "2022-04-11",
+        "period": "earlier",
+        "rank": 248
+      },
+      {
+        "pmid": "37950216",
+        "code": "NCT05393362",
+        "date": "2023-11-10",
+        "period": "later",
+        "rank": 461
+      },
+      {
+        "pmid": "40868691",
+        "code": "NCT07023536",
+        "date": "2025-08-21",
+        "period": "later",
+        "rank": 408
+      },
+      {
+        "pmid": "32216456",
+        "code": "NCT02174861",
+        "date": "2020-03-26",
+        "period": "earlier",
+        "rank": 71
+      },
+      {
+        "pmid": "38656579",
+        "code": "NCT06322550",
+        "date": "2024-04-01",
+        "period": "later",
+        "rank": 622
+      },
+      {
+        "pmid": "34791160",
+        "code": "NCT00877643",
+        "date": "2022-07-01",
+        "period": "earlier",
+        "rank": 308
+      },
+      {
+        "pmid": "31331265",
+        "code": "NCT03361423",
+        "date": "2019-07-22",
+        "period": "earlier",
+        "rank": 311
+      },
+      {
+        "pmid": "39432252",
+        "code": "NCT03551964",
+        "date": "2024-10-21",
+        "period": "later",
+        "rank": 740
+      },
+      {
+        "pmid": "40434768",
+        "code": "NCT02750462",
+        "date": "2025-08-01",
+        "period": "later",
+        "rank": 766
+      },
+      {
+        "pmid": "40329224",
+        "code": "NCT01686581",
+        "date": "2025-05-06",
+        "period": "later",
+        "rank": 45
+      },
+      {
+        "pmid": "39348299",
+        "code": "NCT04304833",
+        "date": "2024-09-30",
+        "period": "later",
+        "rank": 780
+      },
+      {
+        "pmid": "41435373",
+        "code": "NCT03978130",
+        "date": "2025-12-23",
+        "period": "later",
+        "rank": 457
+      },
+      {
+        "pmid": "37942723",
+        "code": "NCT03057951",
+        "date": "2023-11-09",
+        "period": "later",
+        "rank": 752
+      },
+      {
+        "pmid": "39453738",
+        "code": "NCT02642562",
+        "date": "2024-10-25",
+        "period": "later",
+        "rank": 177
+      },
+      {
+        "pmid": "31538944",
+        "code": "NCT03388918",
+        "date": "2019-09-19",
+        "period": "earlier",
+        "rank": 140
+      },
+      {
+        "pmid": "40886802",
+        "code": "NCT06327672",
+        "date": "2025-08-29",
+        "period": "later",
+        "rank": 671
+      },
+      {
+        "pmid": "38165027",
+        "code": "NCT04955600",
+        "date": "2024-07-01",
+        "period": "later",
+        "rank": 670
+      },
+      {
+        "pmid": "39988204",
+        "code": "NCT04939883",
+        "date": "2025-02-22",
+        "period": "later",
+        "rank": 451
+      },
+      {
+        "pmid": "40020561",
+        "code": "NCT06248931",
+        "date": "2025-02-27",
+        "period": "later",
+        "rank": 120
+      },
+      {
+        "pmid": "38109984",
+        "code": "NCT05546320",
+        "date": "2023-12-16",
+        "period": "later",
+        "rank": 719
+      },
+      {
+        "pmid": "40159390",
+        "code": "NCT03036462",
+        "date": "2025-06-01",
+        "period": "later",
+        "rank": 210
+      },
+      {
+        "pmid": "30340460",
+        "code": "NCT02686034",
+        "date": "2018-10-19",
+        "period": "earlier",
+        "rank": 482
+      },
+      {
+        "pmid": "35332216",
+        "code": "NCT03465904",
+        "date": "2022-03-24",
+        "period": "earlier",
+        "rank": 237
+      },
+      {
+        "pmid": "36818155",
+        "code": "NCT05292287",
+        "date": "2023-01-01",
+        "period": "later",
+        "rank": 223
+      },
+      {
+        "pmid": "39141378",
+        "code": "NCT04327024",
+        "date": "2024-10-01",
+        "period": "later",
+        "rank": 587
+      },
+      {
+        "pmid": "39498574",
+        "code": "NCT02112227",
+        "date": "2024-11-05",
+        "period": "later",
+        "rank": 215
+      },
+      {
+        "pmid": "39347697",
+        "code": "NCT04766892",
+        "date": "2025-02-01",
+        "period": "later",
+        "rank": 578
+      },
+      {
+        "pmid": "40886309",
+        "code": "NCT04432220",
+        "date": "2025-10-01",
+        "period": "later",
+        "rank": 649
+      },
+      {
+        "pmid": "41319356",
+        "code": "NCT06993948",
+        "date": "2025-11-29",
+        "period": "later",
+        "rank": 768
+      },
+      {
+        "pmid": "34895133",
+        "code": "NCT04019496",
+        "date": "2021-12-11",
+        "period": "earlier",
+        "rank": 182
+      },
+      {
+        "pmid": "41159879",
+        "code": "NCT03298659",
+        "date": "2025-10-28",
+        "period": "later",
+        "rank": 658
+      },
+      {
+        "pmid": "35038983",
+        "code": "NCT03266588",
+        "date": "2022-01-17",
+        "period": "earlier",
+        "rank": 72
+      },
+      {
+        "pmid": "26542509",
+        "code": "NCT02342808",
+        "date": "2015-08-14",
+        "period": "earlier",
+        "rank": 455
+      },
+      {
+        "pmid": "41451381",
+        "code": "NCT06909682",
+        "date": "2025-12-10",
+        "period": "later",
+        "rank": 496
+      },
+      {
+        "pmid": "41696058",
+        "code": "NCT04329234",
+        "date": "2025-11-26",
+        "period": "later",
+        "rank": 737
+      },
+      {
+        "pmid": "37528337",
+        "code": "NCT03929692",
+        "date": "2023-08-01",
+        "period": "later",
+        "rank": 400
+      },
+      {
+        "pmid": "37942680",
+        "code": "NCT03057977",
+        "date": "2023-10-01",
+        "period": "later",
+        "rank": 721
+      },
+      {
+        "pmid": "29848108",
+        "code": "NCT02614196",
+        "date": "2018-05-31",
+        "period": "earlier",
+        "rank": 139
+      },
+      {
+        "pmid": "35331020",
+        "code": "NCT03929692",
+        "date": "2022-03-25",
+        "period": "earlier",
+        "rank": 399
+      },
+      {
+        "pmid": "39150858",
+        "code": "NCT05804500",
+        "date": "2024-10-01",
+        "period": "later",
+        "rank": 293
+      },
+      {
+        "pmid": "36517767",
+        "code": "NCT03773562",
+        "date": "2022-12-14",
+        "period": "earlier",
+        "rank": 279
+      },
+      {
+        "pmid": "40008502",
+        "code": "NCT02726698",
+        "date": "2025-02-26",
+        "period": "later",
+        "rank": 777
+      },
+      {
+        "pmid": "38630494",
+        "code": "NCT03088033",
+        "date": "2024-06-01",
+        "period": "later",
+        "rank": 699
+      },
+      {
+        "pmid": "39094432",
+        "code": "NCT04437199",
+        "date": "2024-07-22",
+        "period": "later",
+        "rank": 288
+      },
+      {
+        "pmid": "41061788",
+        "code": "NCT04882449",
+        "date": "2025-10-07",
+        "period": "later",
+        "rank": 689
+      },
+      {
+        "pmid": "41198895",
+        "code": "NCT03935438",
+        "date": "2025-11-06",
+        "period": "later",
+        "rank": 29
+      },
+      {
+        "pmid": "40551045",
+        "code": "NCT05968612",
+        "date": "2025-06-23",
+        "period": "later",
+        "rank": 214
+      },
+      {
+        "pmid": "32715736",
+        "code": "NCT04361721",
+        "date": "2020-07-26",
+        "period": "earlier",
+        "rank": 356
+      },
+      {
+        "pmid": "29396788",
+        "code": "NCT02486276",
+        "date": "2018-02-02",
+        "period": "earlier",
+        "rank": 147
+      },
+      {
+        "pmid": "38528476",
+        "code": "NCT03670810",
+        "date": "2024-03-25",
+        "period": "later",
+        "rank": 273
+      },
+      {
+        "pmid": "39656628",
+        "code": "NCT04507061",
+        "date": "2025-05-01",
+        "period": "later",
+        "rank": 760
+      },
+      {
+        "pmid": "40828040",
+        "code": "NCT00005487",
+        "date": "2025-08-01",
+        "period": "later",
+        "rank": 681
+      },
+      {
+        "pmid": "31228957",
+        "code": "NCT03775252",
+        "date": "2019-06-22",
+        "period": "earlier",
+        "rank": 615
+      },
+      {
+        "pmid": "32075406",
+        "code": "NCT02559895",
+        "date": "2020-02-19",
+        "period": "earlier",
+        "rank": 67
+      },
+      {
+        "pmid": "35486437",
+        "code": "NCT04725526",
+        "date": "2022-04-29",
+        "period": "earlier",
+        "rank": 316
+      },
+      {
+        "pmid": "31787026",
+        "code": "NCT02047942",
+        "date": "2019-12-01",
+        "period": "earlier",
+        "rank": 222
+      },
+      {
+        "pmid": "31768261",
+        "code": "NCT03174106",
+        "date": "2019-11-21",
+        "period": "earlier",
+        "rank": 312
+      },
+      {
+        "pmid": "30450545",
+        "code": "NCT02025556",
+        "date": "2018-11-18",
+        "period": "earlier",
+        "rank": 257
+      },
+      {
+        "pmid": "41452958",
+        "code": "NCT05603390",
+        "date": "2025-12-26",
+        "period": "later",
+        "rank": 794
+      },
+      {
+        "pmid": "40009358",
+        "code": "NCT04435626",
+        "date": "2025-02-26",
+        "period": "later",
+        "rank": 154
+      },
+      {
+        "pmid": "37314435",
+        "code": "NCT04815577",
+        "date": "2023-11-01",
+        "period": "later",
+        "rank": 538
+      },
+      {
+        "pmid": "35392478",
+        "code": "NCT03636724",
+        "date": "2022-03-22",
+        "period": "earlier",
+        "rank": 245
+      },
+      {
+        "pmid": "40162639",
+        "code": "NCT04696185",
+        "date": "2025-03-29",
+        "period": "later",
+        "rank": 28
+      },
+      {
+        "pmid": "29616144",
+        "code": "NCT02712385",
+        "date": "2016-01-01",
+        "period": "earlier",
+        "rank": 698
+      },
+      {
+        "pmid": "39563094",
+        "code": "NCT01035255",
+        "date": "2024-11-19",
+        "period": "later",
+        "rank": 673
+      },
+      {
+        "pmid": "39055663",
+        "code": "NCT02306616",
+        "date": "2024-07-11",
+        "period": "later",
+        "rank": 729
+      },
+      {
+        "pmid": "41384236",
+        "code": "NCT06243692",
+        "date": "2025-12-09",
+        "period": "later",
+        "rank": 59
+      },
+      {
+        "pmid": "31684759",
+        "code": "NCT03143465",
+        "date": "2019-11-04",
+        "period": "earlier",
+        "rank": 199
+      },
+      {
+        "pmid": "38265835",
+        "code": "NCT03619213",
+        "date": "2024-03-01",
+        "period": "later",
+        "rank": 145
+      },
+      {
+        "pmid": "31060491",
+        "code": "NCT03143465",
+        "date": "2019-05-06",
+        "period": "earlier",
+        "rank": 693
+      },
+      {
+        "pmid": "37979595",
+        "code": "NCT04492020",
+        "date": "2023-11-15",
+        "period": "later",
+        "rank": 26
+      },
+      {
+        "pmid": "41147625",
+        "code": "NCT03003780",
+        "date": "2025-10-28",
+        "period": "later",
+        "rank": 349
+      },
+      {
+        "pmid": "40788619",
+        "code": "NCT03901729",
+        "date": "2025-08-11",
+        "period": "later",
+        "rank": 677
+      },
+      {
+        "pmid": "40824685",
+        "code": "NCT06126848",
+        "date": "2025-08-18",
+        "period": "later",
+        "rank": 515
+      },
+      {
+        "pmid": "35731506",
+        "code": "NCT03223558",
+        "date": "2022-08-01",
+        "period": "earlier",
+        "rank": 381
+      },
+      {
+        "pmid": "31291516",
+        "code": "NCT03237845",
+        "date": "2019-07-01",
+        "period": "earlier",
+        "rank": 6
+      },
+      {
+        "pmid": "39961315",
+        "code": "NCT03315143",
+        "date": "2025-02-14",
+        "period": "later",
+        "rank": 452
+      },
+      {
+        "pmid": "25601916",
+        "code": "NCT01695317",
+        "date": "2015-01-19",
+        "period": "earlier",
+        "rank": 458
+      },
+      {
+        "pmid": "38663908",
+        "code": "NCT04138316",
+        "date": "2024-04-01",
+        "period": "later",
+        "rank": 401
+      },
+      {
+        "pmid": "29171818",
+        "code": "NCT02621931",
+        "date": "2017-11-01",
+        "period": "earlier",
+        "rank": 173
+      },
+      {
+        "pmid": "35189811",
+        "code": "NCT02974153",
+        "date": "2022-02-21",
+        "period": "earlier",
+        "rank": 111
+      },
+      {
+        "pmid": "40555938",
+        "code": "NCT03671681",
+        "date": "2025-06-25",
+        "period": "later",
+        "rank": 379
+      },
+      {
+        "pmid": "32213509",
+        "code": "NCT02765581",
+        "date": "2020-03-25",
+        "period": "earlier",
+        "rank": 459
+      },
+      {
+        "pmid": "39916475",
+        "code": "NCT05254002",
+        "date": "2025-08-01",
+        "period": "later",
+        "rank": 696
+      },
+      {
+        "pmid": "39996449",
+        "code": "NCT00000611",
+        "date": "2025-02-25",
+        "period": "later",
+        "rank": 787
+      },
+      {
+        "pmid": "38587237",
+        "code": "NCT04509674",
+        "date": "2024-04-06",
+        "period": "later",
+        "rank": 227
+      },
+      {
+        "pmid": "35001643",
+        "code": "NCT03716505",
+        "date": "2022-01-09",
+        "period": "earlier",
+        "rank": 151
+      },
+      {
+        "pmid": "33231489",
+        "code": "NCT03238781",
+        "date": "2020-11-24",
+        "period": "earlier",
+        "rank": 244
+      },
+      {
+        "pmid": "38537636",
+        "code": "NCT03096613",
+        "date": "2024-03-26",
+        "period": "later",
+        "rank": 500
+      },
+      {
+        "pmid": "33633187",
+        "code": "NCT03132233",
+        "date": "2021-02-25",
+        "period": "earlier",
+        "rank": 607
+      },
+      {
+        "pmid": "41272616",
+        "code": "NCT03988621",
+        "date": "2025-11-22",
+        "period": "later",
+        "rank": 388
+      },
+      {
+        "pmid": "32807709",
+        "code": "NCT02619422",
+        "date": "2020-08-15",
+        "period": "earlier",
+        "rank": 233
+      },
+      {
+        "pmid": "33408512",
+        "code": "NCT02959177",
+        "date": "2020-12-31",
+        "period": "earlier",
+        "rank": 130
+      },
+      {
+        "pmid": "39505933",
+        "code": "NCT04075162",
+        "date": "2024-11-06",
+        "period": "later",
+        "rank": 793
+      },
+      {
+        "pmid": "39900615",
+        "code": "NCT03260621",
+        "date": "2025-02-03",
+        "period": "later",
+        "rank": 755
+      },
+      {
+        "pmid": "28840587",
+        "code": "NCT03068169",
+        "date": "2017-08-25",
+        "period": "earlier",
+        "rank": 495
+      },
+      {
+        "pmid": "38627638",
+        "code": "NCT04574362",
+        "date": "2024-04-16",
+        "period": "later",
+        "rank": 3
+      },
+      {
+        "pmid": "39504548",
+        "code": "NCT05377190",
+        "date": "2024-11-06",
+        "period": "later",
+        "rank": 395
+      },
+      {
+        "pmid": "35166150",
+        "code": "NCT03543254",
+        "date": "2022-02-15",
+        "period": "earlier",
+        "rank": 753
+      },
+      {
+        "pmid": "30732459",
+        "code": "NCT02903329",
+        "date": "2019-02-07",
+        "period": "earlier",
+        "rank": 438
+      },
+      {
+        "pmid": "41204073",
+        "code": "NCT06221267",
+        "date": "2025-11-07",
+        "period": "later",
+        "rank": 431
+      },
+      {
+        "pmid": "40952734",
+        "code": "NCT04662541",
+        "date": "2025-11-01",
+        "period": "later",
+        "rank": 610
+      },
+      {
+        "pmid": "33827450",
+        "code": "NCT03964142",
+        "date": "2021-04-07",
+        "period": "earlier",
+        "rank": 161
+      },
+      {
+        "pmid": "40890873",
+        "code": "NCT06341842",
+        "date": "2025-09-01",
+        "period": "later",
+        "rank": 160
+      },
+      {
+        "pmid": "38364831",
+        "code": "NCT04740827",
+        "date": "2024-02-13",
+        "period": "later",
+        "rank": 32
+      },
+      {
+        "pmid": "29800211",
+        "code": "NCT02629861",
+        "date": "2018-05-01",
+        "period": "earlier",
+        "rank": 52
+      },
+      {
+        "pmid": "37452281",
+        "code": "NCT03671681",
+        "date": "2023-07-14",
+        "period": "later",
+        "rank": 441
+      },
+      {
+        "pmid": "34128999",
+        "code": "NCT04152083",
+        "date": "2021-06-01",
+        "period": "earlier",
+        "rank": 64
+      },
+      {
+        "pmid": "41306066",
+        "code": "NCT03026634",
+        "date": "2025-11-27",
+        "period": "later",
+        "rank": 808
+      },
+      {
+        "pmid": "33892641",
+        "code": "NCT03559257",
+        "date": "2021-04-23",
+        "period": "earlier",
+        "rank": 82
+      },
+      {
+        "pmid": "41342643",
+        "code": "NCT05891808",
+        "date": "2025-12-04",
+        "period": "later",
+        "rank": 569
+      },
+      {
+        "pmid": "39623426",
+        "code": "NCT04695522",
+        "date": "2024-12-02",
+        "period": "later",
+        "rank": 425
+      },
+      {
+        "pmid": "40156827",
+        "code": "NCT04435626",
+        "date": "2025-07-01",
+        "period": "later",
+        "rank": 480
+      },
+      {
+        "pmid": "41131499",
+        "code": "NCT04185714",
+        "date": "2025-10-23",
+        "period": "later",
+        "rank": 404
+      },
+      {
+        "pmid": "40735550",
+        "code": "NCT06542575",
+        "date": "2025-01-01",
+        "period": "later",
+        "rank": 284
+      },
+      {
+        "pmid": "36510826",
+        "code": "NCT05480969",
+        "date": "2023-10-01",
+        "period": "later",
+        "rank": 655
+      },
+      {
+        "pmid": "40840822",
+        "code": "NCT05321706",
+        "date": "2025-08-19",
+        "period": "later",
+        "rank": 552
+      },
+      {
+        "pmid": "35235834",
+        "code": "NCT04587882",
+        "date": "2022-02-27",
+        "period": "earlier",
+        "rank": 328
+      },
+      {
+        "pmid": "39927495",
+        "code": "NCT04548986",
+        "date": "2025-02-07",
+        "period": "later",
+        "rank": 531
+      },
+      {
+        "pmid": "37477967",
+        "code": "NCT05813652",
+        "date": "2023-07-21",
+        "period": "later",
+        "rank": 524
+      },
+      {
+        "pmid": "36093154",
+        "code": "NCT04638764",
+        "date": "2022-08-24",
+        "period": "earlier",
+        "rank": 205
+      },
+      {
+        "pmid": "34569467",
+        "code": "NCT04795505",
+        "date": "2021-10-27",
+        "period": "earlier",
+        "rank": 261
+      },
+      {
+        "pmid": "30963506",
+        "code": "NCT02792517",
+        "date": "2019-05-01",
+        "period": "earlier",
+        "rank": 213
+      },
+      {
+        "pmid": "34657825",
+        "code": "NCT03416920",
+        "date": "2021-10-14",
+        "period": "earlier",
+        "rank": 325
+      },
+      {
+        "pmid": "39893364",
+        "code": "NCT05646160",
+        "date": "2025-02-01",
+        "period": "later",
+        "rank": 612
+      },
+      {
+        "pmid": "39709786",
+        "code": "NCT04860596",
+        "date": "2024-12-19",
+        "period": "later",
+        "rank": 625
+      },
+      {
+        "pmid": "38169574",
+        "code": "NCT04983043",
+        "date": "2023-12-28",
+        "period": "later",
+        "rank": 650
+      },
+      {
+        "pmid": "41366286",
+        "code": "NCT05207865",
+        "date": "2025-12-09",
+        "period": "later",
+        "rank": 162
+      },
+      {
+        "pmid": "37024948",
+        "code": "NCT04939922",
+        "date": "2023-04-07",
+        "period": "later",
+        "rank": 442
+      },
+      {
+        "pmid": "40357673",
+        "code": "NCT04637776",
+        "date": "2025-05-13",
+        "period": "later",
+        "rank": 809
+      },
+      {
+        "pmid": "28821473",
+        "code": "NCT02971813",
+        "date": "2017-08-18",
+        "period": "earlier",
+        "rank": 47
+      },
+      {
+        "pmid": "34447267",
+        "code": "NCT03009019",
+        "date": "2021-08-19",
+        "period": "earlier",
+        "rank": 35
+      },
+      {
+        "pmid": "40159556",
+        "code": "NCT04551729",
+        "date": "2025-03-30",
+        "period": "later",
+        "rank": 706
+      },
+      {
+        "pmid": "36753063",
+        "code": "NCT02784873",
+        "date": "2023-07-01",
+        "period": "later",
+        "rank": 115
+      },
+      {
+        "pmid": "39236063",
+        "code": "NCT02898246",
+        "date": "2024-09-05",
+        "period": "later",
+        "rank": 694
+      },
+      {
+        "pmid": "39210835",
+        "code": "NCT04408794",
+        "date": "2024-08-01",
+        "period": "later",
+        "rank": 124
+      },
+      {
+        "pmid": "41551843",
+        "code": "NCT05374291",
+        "date": "2025-12-02",
+        "period": "later",
+        "rank": 627
+      },
+      {
+        "pmid": "38428980",
+        "code": "NCT05063097",
+        "date": "2024-07-01",
+        "period": "later",
+        "rank": 739
+      },
+      {
+        "pmid": "40095257",
+        "code": "NCT04945486",
+        "date": "2025-03-17",
+        "period": "later",
+        "rank": 197
+      },
+      {
+        "pmid": "35661128",
+        "code": "NCT03398668",
+        "date": "2022-06-04",
+        "period": "earlier",
+        "rank": 324
+      },
+      {
+        "pmid": "26432181",
+        "code": "NCT02021773",
+        "date": "2015-09-30",
+        "period": "earlier",
+        "rank": 156
+      },
+      {
+        "pmid": "37700245",
+        "code": "NCT02791685",
+        "date": "2023-09-12",
+        "period": "later",
+        "rank": 566
+      },
+      {
+        "pmid": "38060997",
+        "code": "NCT01626079",
+        "date": "2024-04-01",
+        "period": "later",
+        "rank": 597
+      },
+      {
+        "pmid": "30409109",
+        "code": "NCT03481400",
+        "date": "2018-11-08",
+        "period": "earlier",
+        "rank": 158
+      },
+      {
+        "pmid": "35763113",
+        "code": "NCT04803513",
+        "date": "2022-06-28",
+        "period": "earlier",
+        "rank": 278
+      },
+      {
+        "pmid": "37954068",
+        "code": "NCT02012790",
+        "date": "2023-10-25",
+        "period": "later",
+        "rank": 319
+      },
+      {
+        "pmid": "34537006",
+        "code": "NCT03812224",
+        "date": "2021-09-18",
+        "period": "earlier",
+        "rank": 92
+      },
+      {
+        "pmid": "40102963",
+        "code": "NCT06142903",
+        "date": "2025-03-18",
+        "period": "later",
+        "rank": 528
+      },
+      {
+        "pmid": "37231350",
+        "code": "NCT04976309",
+        "date": "2023-05-25",
+        "period": "later",
+        "rank": 134
+      },
+      {
+        "pmid": "40740027",
+        "code": "NCT03036462",
+        "date": "2025-07-31",
+        "period": "later",
+        "rank": 243
+      }
+    ],
+    "local": {
+      "picks": [
+        {
+          "ids": [
+            15,
+            758,
+            737,
+            469,
+            133,
+            626
+          ],
+          "min": 0.55326194419172
+        },
+        {
+          "ids": [
+            68,
+            587,
+            766
+          ],
+          "min": 0.5335767212459566
+        },
+        {
+          "ids": [
+            40,
+            128,
+            340,
+            516,
+            440,
+            269,
+            80
+          ],
+          "min": 0.45803259217821296
+        },
+        {
+          "ids": [
+            348,
+            504,
+            437,
+            572
+          ],
+          "min": 0.45540280402700273
+        },
+        {
+          "ids": [
+            136,
+            156,
+            724,
+            721,
+            540
+          ],
+          "min": 0.4419334659630869
+        }
+      ],
+      "count": 37
+    },
+    "metric": "Five slots. Exact membership against the full sample. Report pure but incomplete groups separately. Invalid, mixed, reused and empty slots earn zero. Stop on truncation or no valid pure group on the first call.",
+    "sources": "71cda7b58f6849c90cd069a0c40dced9676159def13861f45e1e99b8b76d2287",
+    "words": "0f5f90f815c3a4cbe84dc65d3ee22d5273d6c7a1e9fe27829a6aaaaa2e517a3a",
+    "arms": [
+      {
+        "method": "all",
+        "ids": [
+          1,
+          3,
+          5,
+          6,
+          11,
+          13,
+          14,
+          16,
+          19,
+          20,
+          24,
+          26,
+          29,
+          33,
+          35,
+          37,
+          38,
+          42,
+          45,
+          46,
+          51,
+          52,
+          55,
+          57,
+          58,
+          59,
+          61,
+          62,
+          67,
+          68,
+          71,
+          72,
+          73,
+          75,
+          76,
+          80,
+          81,
+          87,
+          89,
+          90,
+          93,
+          94,
+          95,
+          96,
+          98,
+          109,
+          112,
+          128,
+          130,
+          131,
+          134,
+          135,
+          136,
+          137,
+          141,
+          143,
+          144,
+          145,
+          153,
+          154,
+          159,
+          161,
+          162,
+          164,
+          165,
+          171,
+          174,
+          181,
+          189,
+          192,
+          194,
+          195,
+          205,
+          208,
+          209,
+          212,
+          213,
+          216,
+          217,
+          220,
+          222,
+          224,
+          227,
+          229,
+          241,
+          244,
+          248,
+          251,
+          253,
+          256,
+          258,
+          266,
+          269,
+          270,
+          276,
+          280,
+          288,
+          289,
+          293,
+          295,
+          299,
+          303,
+          306,
+          308,
+          310,
+          312,
+          315,
+          322,
+          326,
+          327,
+          338,
+          340,
+          342,
+          344,
+          348,
+          349,
+          353,
+          357,
+          361,
+          362,
+          365,
+          369,
+          374,
+          375,
+          377,
+          378,
+          380,
+          383,
+          385,
+          387,
+          395,
+          396,
+          399,
+          401,
+          405,
+          408,
+          413,
+          414,
+          418,
+          419,
+          420,
+          421,
+          426,
+          434,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443,
+          445,
+          446,
+          453,
+          454,
+          456,
+          457,
+          462,
+          465,
+          468,
+          469,
+          470,
+          471,
+          483,
+          484,
+          488,
+          491,
+          492,
+          496,
+          497,
+          498,
+          500,
+          501,
+          502,
+          505,
+          509,
+          512,
+          514,
+          516,
+          517,
+          518,
+          520,
+          524,
+          531,
+          533,
+          534,
+          539,
+          541,
+          548,
+          556,
+          559,
+          566,
+          574,
+          575,
+          577,
+          581,
+          583,
+          584,
+          585,
+          586,
+          590,
+          593,
+          594,
+          600,
+          603,
+          608,
+          609,
+          611,
+          613,
+          615,
+          619,
+          635,
+          639,
+          641,
+          643,
+          644,
+          645,
+          646,
+          648,
+          649,
+          654,
+          655,
+          656,
+          660,
+          662,
+          665,
+          667,
+          668,
+          676,
+          683,
+          684,
+          691,
+          693,
+          694,
+          699,
+          700,
+          702,
+          709,
+          710,
+          714,
+          715,
+          716,
+          717,
+          718,
+          719,
+          723,
+          725,
+          729,
+          731,
+          736,
+          737,
+          739,
+          741,
+          742,
+          744,
+          748,
+          749,
+          751,
+          753,
+          754,
+          757,
+          760,
+          761,
+          764,
+          767,
+          769,
+          771,
+          779,
+          782,
+          783,
+          784,
+          785,
+          792,
+          793,
+          801,
+          802,
+          805,
+          806,
+          808,
+          0,
+          2,
+          4,
+          7,
+          8,
+          9,
+          10,
+          12,
+          15,
+          17,
+          18,
+          21,
+          22,
+          23,
+          25,
+          27,
+          28,
+          30,
+          31,
+          32,
+          34,
+          36,
+          39,
+          40,
+          41,
+          43,
+          44,
+          47,
+          48,
+          49,
+          50,
+          53,
+          54,
+          56,
+          60,
+          63,
+          64,
+          65,
+          66,
+          69,
+          70,
+          74,
+          77,
+          78,
+          79,
+          82,
+          83,
+          84,
+          85,
+          86,
+          88,
+          91,
+          92,
+          97,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          110,
+          111,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          129,
+          132,
+          133,
+          138,
+          139,
+          140,
+          142,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          155,
+          156,
+          157,
+          158,
+          160,
+          163,
+          166,
+          167,
+          168,
+          169,
+          170,
+          172,
+          173,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          190,
+          191,
+          193,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          206,
+          207,
+          210,
+          211,
+          214,
+          215,
+          218,
+          219,
+          221,
+          223,
+          225,
+          226,
+          228,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          242,
+          243,
+          245,
+          246,
+          247,
+          249,
+          250,
+          252,
+          254,
+          255,
+          257,
+          259,
+          260,
+          261,
+          262,
+          263,
+          264,
+          265,
+          267,
+          268,
+          271,
+          272,
+          273,
+          274,
+          275,
+          277,
+          278,
+          279,
+          281,
+          282,
+          283,
+          284,
+          285,
+          286,
+          287,
+          290,
+          291,
+          292,
+          294,
+          296,
+          297,
+          298,
+          300,
+          301,
+          302,
+          304,
+          305,
+          307,
+          309,
+          311,
+          313,
+          314,
+          316,
+          317,
+          318,
+          319,
+          320,
+          321,
+          323,
+          324,
+          325,
+          328,
+          329,
+          330,
+          331,
+          332,
+          333,
+          334,
+          335,
+          336,
+          337,
+          339,
+          341,
+          343,
+          345,
+          346,
+          347,
+          350,
+          351,
+          352,
+          354,
+          355,
+          356,
+          358,
+          359,
+          360,
+          363,
+          364,
+          366,
+          367,
+          368,
+          370,
+          371,
+          372,
+          373,
+          376,
+          379,
+          381,
+          382,
+          384,
+          386,
+          388,
+          389,
+          390,
+          391,
+          392,
+          393,
+          394,
+          397,
+          398,
+          400,
+          402,
+          403,
+          404,
+          406,
+          407,
+          409,
+          410,
+          411,
+          412,
+          415,
+          416,
+          417,
+          422,
+          423,
+          424,
+          425,
+          427,
+          428,
+          429,
+          430,
+          431,
+          432,
+          433,
+          435,
+          436,
+          444,
+          447,
+          448,
+          449,
+          450,
+          451,
+          452,
+          455,
+          458,
+          459,
+          460,
+          461,
+          463,
+          464,
+          466,
+          467,
+          472,
+          473,
+          474,
+          475,
+          476,
+          477,
+          478,
+          479,
+          480,
+          481,
+          482,
+          485,
+          486,
+          487,
+          489,
+          490,
+          493,
+          494,
+          495,
+          499,
+          503,
+          504,
+          506,
+          507,
+          508,
+          510,
+          511,
+          513,
+          515,
+          519,
+          521,
+          522,
+          523,
+          525,
+          526,
+          527,
+          528,
+          529,
+          530,
+          532,
+          535,
+          536,
+          537,
+          538,
+          540,
+          542,
+          543,
+          544,
+          545,
+          546,
+          547,
+          549,
+          550,
+          551,
+          552,
+          553,
+          554,
+          555,
+          557,
+          558,
+          560,
+          561,
+          562,
+          563,
+          564,
+          565,
+          567,
+          568,
+          569,
+          570,
+          571,
+          572,
+          573,
+          576,
+          578,
+          579,
+          580,
+          582,
+          587,
+          588,
+          589,
+          591,
+          592,
+          595,
+          596,
+          597,
+          598,
+          599,
+          601,
+          602,
+          604,
+          605,
+          606,
+          607,
+          610,
+          612,
+          614,
+          616,
+          617,
+          618,
+          620,
+          621,
+          622,
+          623,
+          624,
+          625,
+          626,
+          627,
+          628,
+          629,
+          630,
+          631,
+          632,
+          633,
+          634,
+          636,
+          637,
+          638,
+          640,
+          642,
+          647,
+          650,
+          651,
+          652,
+          653,
+          657,
+          658,
+          659,
+          661,
+          663,
+          664,
+          666,
+          669,
+          670,
+          671,
+          672,
+          673,
+          674,
+          675,
+          677,
+          678,
+          679,
+          680,
+          681,
+          682,
+          685,
+          686,
+          687,
+          688,
+          689,
+          690,
+          692,
+          695,
+          696,
+          697,
+          698,
+          701,
+          703,
+          704,
+          705,
+          706,
+          707,
+          708,
+          711,
+          712,
+          713,
+          720,
+          721,
+          722,
+          724,
+          726,
+          727,
+          728,
+          730,
+          732,
+          733,
+          734,
+          735,
+          738,
+          740,
+          743,
+          745,
+          746,
+          747,
+          750,
+          752,
+          755,
+          756,
+          758,
+          759,
+          762,
+          763,
+          765,
+          766,
+          768,
+          770,
+          772,
+          773,
+          774,
+          775,
+          776,
+          777,
+          778,
+          780,
+          781,
+          786,
+          787,
+          788,
+          789,
+          790,
+          791,
+          794,
+          795,
+          796,
+          797,
+          798,
+          799,
+          800,
+          803,
+          804,
+          807,
+          809,
+          810,
+          811
+        ],
+        "digest": "369f4244e1ae9c68e723295fee87f9361bea7cbbc36666b4f8955004ac9aad99"
+      },
+      {
+        "method": "top",
+        "ids": [
+          1,
+          11,
+          24,
+          29,
+          55,
+          57,
+          67,
+          68,
+          73,
+          75,
+          76,
+          80,
+          93,
+          96,
+          112,
+          128,
+          136,
+          141,
+          195,
+          208,
+          216,
+          220,
+          224,
+          244,
+          248,
+          269,
+          276,
+          288,
+          293,
+          310,
+          312,
+          340,
+          348,
+          361,
+          374,
+          378,
+          401,
+          418,
+          421,
+          437,
+          440,
+          442,
+          446,
+          453,
+          454,
+          462,
+          469,
+          470,
+          483,
+          496,
+          498,
+          516,
+          520,
+          524,
+          533,
+          539,
+          548,
+          574,
+          603,
+          643,
+          665,
+          693,
+          715,
+          737,
+          742,
+          767,
+          769,
+          771,
+          792,
+          793,
+          808,
+          2,
+          7,
+          15,
+          40,
+          44,
+          91,
+          105,
+          108,
+          113,
+          133,
+          147,
+          152,
+          156,
+          163,
+          177,
+          187,
+          190,
+          199,
+          202,
+          223,
+          234,
+          245,
+          247,
+          250,
+          271,
+          278,
+          311,
+          313,
+          328,
+          332,
+          335,
+          379,
+          394,
+          422,
+          458,
+          463,
+          485,
+          504,
+          525,
+          529,
+          537,
+          544,
+          572,
+          579,
+          587,
+          617,
+          626,
+          671,
+          680,
+          707,
+          724,
+          728,
+          732,
+          758,
+          766,
+          795,
+          797
+        ],
+        "digest": "0a9d6a3da72dc63487f79bb716fbce9ace0aea676a1334d6f13d5123c55e739a"
+      },
+      {
+        "method": "expanded",
+        "ids": [
+          1,
+          3,
+          11,
+          13,
+          24,
+          29,
+          55,
+          68,
+          73,
+          75,
+          76,
+          80,
+          96,
+          128,
+          136,
+          141,
+          153,
+          189,
+          195,
+          220,
+          244,
+          248,
+          253,
+          269,
+          276,
+          280,
+          293,
+          299,
+          310,
+          312,
+          340,
+          342,
+          348,
+          361,
+          378,
+          399,
+          401,
+          414,
+          418,
+          421,
+          437,
+          439,
+          440,
+          446,
+          453,
+          468,
+          469,
+          470,
+          483,
+          488,
+          512,
+          516,
+          520,
+          539,
+          548,
+          574,
+          583,
+          594,
+          603,
+          639,
+          643,
+          665,
+          676,
+          684,
+          693,
+          699,
+          715,
+          737,
+          741,
+          754,
+          767,
+          769,
+          771,
+          792,
+          793,
+          802,
+          2,
+          4,
+          15,
+          40,
+          43,
+          91,
+          105,
+          133,
+          152,
+          156,
+          163,
+          177,
+          187,
+          190,
+          199,
+          202,
+          223,
+          245,
+          247,
+          250,
+          271,
+          278,
+          313,
+          332,
+          335,
+          379,
+          391,
+          394,
+          458,
+          485,
+          504,
+          515,
+          525,
+          537,
+          544,
+          550,
+          572,
+          587,
+          626,
+          671,
+          680,
+          707,
+          721,
+          724,
+          728,
+          732,
+          733,
+          747,
+          758,
+          766,
+          789,
+          797
+        ],
+        "digest": "f9d4b276c28f1b63d31c03f4618ac4d54619f8da6285aa837b326405869a7370"
+      }
+    ],
+    "byPeriod": true
+  },
+  "runs": [
+    {
+      "digest": "369f4244e1ae9c68e723295fee87f9361bea7cbbc36666b4f8955004ac9aad99",
+      "status": "answered",
+      "answer": {
+        "group1": {
+          "earlier": [
+            115
+          ],
+          "later": [
+            145,
+            399,
+            457,
+            581,
+            610,
+            626
+          ],
+          "reason": "Matching clue: eptinezumab given every 12 weeks in adults with two to four prior preventive migraine treatment failures. Uncertainty: some later reports may come from the extension phase rather than the placebo-controlled period."
+        },
+        "group2": {
+          "earlier": [
+            35,
+            37,
+            73
+          ],
+          "later": [
+            254,
+            295,
+            390
+          ],
+          "reason": "Matching clue: eptinezumab every 12 weeks for chronic migraine with monthly headache/migraine days and acute medication use. Uncertainty: the reports mix post hoc analyses and open-label extension data, so exact trial attribution is not certain."
+        },
+        "group3": {
+          "earlier": [
+            55,
+            218
+          ],
+          "later": [
+            600
+          ],
+          "reason": "Matching clue: erenumab in episodic migraine with two to four prior preventive treatment failures. Uncertainty: the later report is a long-term open-label extension and may pool participants across study phases."
+        },
+        "group4": {
+          "earlier": [
+            142,
+            183
+          ],
+          "later": [
+            212
+          ],
+          "reason": "Matching clue: fremanezumab in patients with documented inadequate response to two to four migraine preventive medication classes. Uncertainty: the later patient survey may draw on an extension cohort rather than the main randomized trial."
+        },
+        "group5": {
+          "earlier": [
+            161,
+            251
+          ],
+          "later": [
+            288
+          ],
+          "reason": "Matching clue: rimegepant 75 mg oral tablet for a single moderate or severe migraine attack with 2-hour pain freedom and most bothersome symptom freedom endpoints. Uncertainty: regional or orally disintegrating tablet reports could belong to separate phase 3 trials."
+        }
+      },
+      "usage": {
+        "input": 191993,
+        "output": 12881
+      },
+      "ms": 224128,
+      "started": "2026-12-13T10:08:35.285Z"
+    }
+  ],
+  "titles": {
+    "30360965": "Efficacy and tolerability of erenumab in patients with episodic migraine in whom two-to-four previous preventive treatments were unsuccessful: a randomised, double-blind, placebo-controlled, phase 3b study.",
+    "31291516": "Rimegepant, an Oral Calcitonin Gene-Related Peptide Receptor Antagonist, for Migraine.",
+    "31311674": "Efficacy, safety, and tolerability of rimegepant orally disintegrating tablet for the acute treatment of migraine: a randomised, phase 3, double-blind, placebo-controlled trial.",
+    "32822633": "Safety, tolerability, and efficacy of orally administered atogepant for the prevention of episodic migraine in adults: a double-blind, randomised phase 2b/3 trial.",
+    "33402419": "Effect of erenumab on functional outcomes in patients with episodic migraine in whom 2-4 preventives were not useful: results from the LIBERTY study.",
+    "33765912": "Early onset of effect following galcanezumab treatment in patients with previous preventive medication failures.",
+    "33910942": "Long-term Efficacy and Safety of Erenumab: Results From 64 Weeks of the LIBERTY Study.",
+    "34128999": "Effects of Intravenous Eptinezumab vs Placebo on Headache Pain and Most Bothersome Symptom When Initiated During a Migraine Attack: A Randomized Clinical Trial.",
+    "34542830": "Galcanezumab in Patients with Multiple Previous Migraine Preventive Medication Category Failures: Results from the Open-Label Period of the CONQUER Trial.",
+    "34815708": "Early Onset and Maintenance Effect of Galcanezumab in Japanese Patients with Episodic Migraine.",
+    "35130832": "Eptinezumab treatment initiated during a migraine attack is associated with meaningful improvement in patient-reported outcome measures: secondary results from the randomized controlled RELIEF study.",
+    "35392739": "Long-term treatment with galcanezumab in patients with chronic migraine: results from the open-label extension of the REGAIN study.",
+    "35659622": "Rapid resolution of migraine symptoms after initiating the preventive treatment eptinezumab during a migraine attack: results from the randomized RELIEF trial.",
+    "35716692": "Safety and efficacy of eptinezumab for migraine prevention in patients with two-to-four previous preventive treatment failures (DELIVER): a multi-arm, randomised, double-blind, placebo-controlled, phase 3b trial.",
+    "35896988": "Galcanezumab in episodic migraine: the phase 3, randomized, double-blind, placebo-controlled PERSIST study.",
+    "35902796": "Optimization of acute medication use following eptinezumab initiation during a migraine attack: post hoc analysis of the RELIEF study.",
+    "36027570": "Dapagliflozin in Heart Failure with Mildly Reduced or Preserved Ejection Fraction.",
+    "36266558": "Galcanezumab Effects on Migraine Severity and Symptoms in Japanese Patients with Episodic Migraine: Secondary Analysis of a Phase 2 Randomized Trial.",
+    "36460983": "Effects of eptinezumab on self-reported work productivity in adults with migraine and prior preventive treatment failure in the randomized, double-blind, placebo-controlled DELIVER study.",
+    "36583633": "Eptinezumab improved patient-reported outcomes and quality of life in patients with migraine and prior preventive treatment failures.",
+    "36804093": "Safety, tolerability, and efficacy of zavegepant 10 mg nasal spray for the acute treatment of migraine in the USA: a phase 3, double-blind, randomised, placebo-controlled multicentre trial.",
+    "37125484": "Efficacy and safety of eptinezumab for migraine prevention in patients with prior preventive treatment failures: subgroup analysis of the randomized, placebo-controlled DELIVER study.",
+    "37210098": "Safety and efficacy of rimegepant orally disintegrating tablet for the acute treatment of migraine in China and South Korea: a phase 3, double-blind, randomised, placebo-controlled trial.",
+    "37256558": "Estimating treatment effects on health utility scores for patients living with migraine: a post hoc analysis of the DELIVER trial.",
+    "37516125": "Atogepant for the preventive treatment of chronic migraine (PROGRESS): a randomised, double-blind, placebo-controlled, phase 3 trial.",
+    "37698836": "Galcanezumab Efficacy Through the Dosing Interval in Japanese Patients with Episodic Migraine: Post Hoc Analysis of a Phase 2 Randomized Trial.",
+    "37985968": "Long-term effectiveness of eptinezumab in patients with migraine and prior preventive treatment failures: extension of a randomized controlled trial.",
+    "38236314": "Eptinezumab Demonstrated Efficacy Regardless of Prior Preventive Migraine Treatment Failure Type: Post Hoc Analyses of the DELIVER Study.",
+    "38364831": "Safety and efficacy of atogepant for the preventive treatment of episodic migraine in adults for whom conventional oral preventive treatments have failed (ELEVATE): a randomised, placebo-controlled, phase 3b trial.",
+    "38549121": "Structural equation modeling for identifying the drivers of health-related quality of life improvement experienced by patients with migraine receiving eptinezumab.",
+    "38627638": "Rimegepant orally disintegrating tablet 75 mg for acute treatment of migraine in adults from China: a subgroup analysis of a double-blind, randomized, placebo-controlled, phase 3 clinical trial.",
+    "38669638": "Efficacy and Safety of Erenumab in Participants With Episodic Migraine in Whom 2-4 Prior Preventive Treatments Had Failed: LIBERTY 3-Year Study.",
+    "39070853": "Efficacy and Safety of Rimegepant 75 mg Oral Tablet, a CGRP Receptor Antagonist, for the Acute Treatment of Migraine: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+    "39225278": "Finerenone in Heart Failure with Mildly Reduced or Preserved Ejection Fraction.",
+    "39692817": "Impact of eptinezumab on work productivity beyond reductions in monthly migraine days: post hoc analysis of the DELIVER trial.",
+    "40009358": "Finerenone and Outpatient Worsening Heart Failure With Mildly Reduced or Preserved Ejection Fraction: A Secondary Analysis of the FINEARTS-HF Randomized Clinical Trial.",
+    "40162639": "Dapagliflozin in Patients Undergoing Transcatheter Aortic-Valve Implantation.",
+    "40802267": "Efficacy and Tolerability of Finerenone According to the Use and Dosage of Diuretics: A Prespecified Analysis of the FINEARTS-HF Randomized Clinical Trial.",
+    "41395928": "Early and Sustained Shift in Headache Day Frequency Following Eptinezumab Treatment in Adults With Migraine for Whom 2-4 Previous Preventive Treatments Have Failed: A Post Hoc Analysis of the Randomized DELIVER Trial."
+  },
+  "initial": {
+    "time": "2026-12-13T10:03:53.956Z",
+    "arms": [
+      {
+        "method": "all",
+        "ids": [
+          1,
+          3,
+          5,
+          6,
+          11,
+          13,
+          14,
+          16,
+          19,
+          20,
+          24,
+          26,
+          29,
+          33,
+          35,
+          37,
+          38,
+          42,
+          45,
+          46,
+          51,
+          52,
+          55,
+          57,
+          58,
+          59,
+          61,
+          62,
+          67,
+          68,
+          71,
+          72,
+          73,
+          75,
+          76,
+          80,
+          81,
+          87,
+          89,
+          90,
+          93,
+          94,
+          95,
+          96,
+          98,
+          109,
+          112,
+          128,
+          130,
+          131,
+          134,
+          135,
+          136,
+          137,
+          141,
+          143,
+          144,
+          145,
+          153,
+          154,
+          159,
+          161,
+          162,
+          164,
+          165,
+          171,
+          174,
+          181,
+          189,
+          192,
+          194,
+          195,
+          205,
+          208,
+          209,
+          212,
+          213,
+          216,
+          217,
+          220,
+          222,
+          224,
+          227,
+          229,
+          241,
+          244,
+          248,
+          251,
+          253,
+          256,
+          258,
+          266,
+          269,
+          270,
+          276,
+          280,
+          288,
+          289,
+          293,
+          295,
+          299,
+          303,
+          306,
+          308,
+          310,
+          312,
+          315,
+          322,
+          326,
+          327,
+          338,
+          340,
+          342,
+          344,
+          348,
+          349,
+          353,
+          357,
+          361,
+          362,
+          365,
+          369,
+          374,
+          375,
+          377,
+          378,
+          380,
+          383,
+          385,
+          387,
+          395,
+          396,
+          399,
+          401,
+          405,
+          408,
+          413,
+          414,
+          418,
+          419,
+          420,
+          421,
+          426,
+          434,
+          437,
+          438,
+          439,
+          440,
+          441,
+          442,
+          443,
+          445,
+          446,
+          453,
+          454,
+          456,
+          457,
+          462,
+          465,
+          468,
+          469,
+          470,
+          471,
+          483,
+          484,
+          488,
+          491,
+          492,
+          496,
+          497,
+          498,
+          500,
+          501,
+          502,
+          505,
+          509,
+          512,
+          514,
+          516,
+          517,
+          518,
+          520,
+          524,
+          531,
+          533,
+          534,
+          539,
+          541,
+          548,
+          556,
+          559,
+          566,
+          574,
+          575,
+          577,
+          581,
+          583,
+          584,
+          585,
+          586,
+          590,
+          593,
+          594,
+          600,
+          603,
+          608,
+          609,
+          611,
+          613,
+          615,
+          619,
+          635,
+          639,
+          641,
+          643,
+          644,
+          645,
+          646,
+          648,
+          649,
+          654,
+          655,
+          656,
+          660,
+          662,
+          665,
+          667,
+          668,
+          676,
+          683,
+          684,
+          691,
+          693,
+          694,
+          699,
+          700,
+          702,
+          709,
+          710,
+          714,
+          715,
+          716,
+          717,
+          718,
+          719,
+          723,
+          725,
+          729,
+          731,
+          736,
+          737,
+          739,
+          741,
+          742,
+          744,
+          748,
+          749,
+          751,
+          753,
+          754,
+          757,
+          760,
+          761,
+          764,
+          767,
+          769,
+          771,
+          779,
+          782,
+          783,
+          784,
+          785,
+          792,
+          793,
+          801,
+          802,
+          805,
+          806,
+          808,
+          0,
+          2,
+          4,
+          7,
+          8,
+          9,
+          10,
+          12,
+          15,
+          17,
+          18,
+          21,
+          22,
+          23,
+          25,
+          27,
+          28,
+          30,
+          31,
+          32,
+          34,
+          36,
+          39,
+          40,
+          41,
+          43,
+          44,
+          47,
+          48,
+          49,
+          50,
+          53,
+          54,
+          56,
+          60,
+          63,
+          64,
+          65,
+          66,
+          69,
+          70,
+          74,
+          77,
+          78,
+          79,
+          82,
+          83,
+          84,
+          85,
+          86,
+          88,
+          91,
+          92,
+          97,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          110,
+          111,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          129,
+          132,
+          133,
+          138,
+          139,
+          140,
+          142,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          155,
+          156,
+          157,
+          158,
+          160,
+          163,
+          166,
+          167,
+          168,
+          169,
+          170,
+          172,
+          173,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          190,
+          191,
+          193,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          206,
+          207,
+          210,
+          211,
+          214,
+          215,
+          218,
+          219,
+          221,
+          223,
+          225,
+          226,
+          228,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          242,
+          243,
+          245,
+          246,
+          247,
+          249,
+          250,
+          252,
+          254,
+          255,
+          257,
+          259,
+          260,
+          261,
+          262,
+          263,
+          264,
+          265,
+          267,
+          268,
+          271,
+          272,
+          273,
+          274,
+          275,
+          277,
+          278,
+          279,
+          281,
+          282,
+          283,
+          284,
+          285,
+          286,
+          287,
+          290,
+          291,
+          292,
+          294,
+          296,
+          297,
+          298,
+          300,
+          301,
+          302,
+          304,
+          305,
+          307,
+          309,
+          311,
+          313,
+          314,
+          316,
+          317,
+          318,
+          319,
+          320,
+          321,
+          323,
+          324,
+          325,
+          328,
+          329,
+          330,
+          331,
+          332,
+          333,
+          334,
+          335,
+          336,
+          337,
+          339,
+          341,
+          343,
+          345,
+          346,
+          347,
+          350,
+          351,
+          352,
+          354,
+          355,
+          356,
+          358,
+          359,
+          360,
+          363,
+          364,
+          366,
+          367,
+          368,
+          370,
+          371,
+          372,
+          373,
+          376,
+          379,
+          381,
+          382,
+          384,
+          386,
+          388,
+          389,
+          390,
+          391,
+          392,
+          393,
+          394,
+          397,
+          398,
+          400,
+          402,
+          403,
+          404,
+          406,
+          407,
+          409,
+          410,
+          411,
+          412,
+          415,
+          416,
+          417,
+          422,
+          423,
+          424,
+          425,
+          427,
+          428,
+          429,
+          430,
+          431,
+          432,
+          433,
+          435,
+          436,
+          444,
+          447,
+          448,
+          449,
+          450,
+          451,
+          452,
+          455,
+          458,
+          459,
+          460,
+          461,
+          463,
+          464,
+          466,
+          467,
+          472,
+          473,
+          474,
+          475,
+          476,
+          477,
+          478,
+          479,
+          480,
+          481,
+          482,
+          485,
+          486,
+          487,
+          489,
+          490,
+          493,
+          494,
+          495,
+          499,
+          503,
+          504,
+          506,
+          507,
+          508,
+          510,
+          511,
+          513,
+          515,
+          519,
+          521,
+          522,
+          523,
+          525,
+          526,
+          527,
+          528,
+          529,
+          530,
+          532,
+          535,
+          536,
+          537,
+          538,
+          540,
+          542,
+          543,
+          544,
+          545,
+          546,
+          547,
+          549,
+          550,
+          551,
+          552,
+          553,
+          554,
+          555,
+          557,
+          558,
+          560,
+          561,
+          562,
+          563,
+          564,
+          565,
+          567,
+          568,
+          569,
+          570,
+          571,
+          572,
+          573,
+          576,
+          578,
+          579,
+          580,
+          582,
+          587,
+          588,
+          589,
+          591,
+          592,
+          595,
+          596,
+          597,
+          598,
+          599,
+          601,
+          602,
+          604,
+          605,
+          606,
+          607,
+          610,
+          612,
+          614,
+          616,
+          617,
+          618,
+          620,
+          621,
+          622,
+          623,
+          624,
+          625,
+          626,
+          627,
+          628,
+          629,
+          630,
+          631,
+          632,
+          633,
+          634,
+          636,
+          637,
+          638,
+          640,
+          642,
+          647,
+          650,
+          651,
+          652,
+          653,
+          657,
+          658,
+          659,
+          661,
+          663,
+          664,
+          666,
+          669,
+          670,
+          671,
+          672,
+          673,
+          674,
+          675,
+          677,
+          678,
+          679,
+          680,
+          681,
+          682,
+          685,
+          686,
+          687,
+          688,
+          689,
+          690,
+          692,
+          695,
+          696,
+          697,
+          698,
+          701,
+          703,
+          704,
+          705,
+          706,
+          707,
+          708,
+          711,
+          712,
+          713,
+          720,
+          721,
+          722,
+          724,
+          726,
+          727,
+          728,
+          730,
+          732,
+          733,
+          734,
+          735,
+          738,
+          740,
+          743,
+          745,
+          746,
+          747,
+          750,
+          752,
+          755,
+          756,
+          758,
+          759,
+          762,
+          763,
+          765,
+          766,
+          768,
+          770,
+          772,
+          773,
+          774,
+          775,
+          776,
+          777,
+          778,
+          780,
+          781,
+          786,
+          787,
+          788,
+          789,
+          790,
+          791,
+          794,
+          795,
+          796,
+          797,
+          798,
+          799,
+          800,
+          803,
+          804,
+          807,
+          809,
+          810,
+          811
+        ],
+        "digest": "9c5ac871aa62c6cca33a9b308410bfcdd69c3d404051a2dc1e2712c8b510f24f"
+      },
+      {
+        "method": "top",
+        "ids": [
+          1,
+          11,
+          24,
+          29,
+          55,
+          57,
+          67,
+          68,
+          73,
+          75,
+          76,
+          80,
+          93,
+          96,
+          112,
+          128,
+          136,
+          141,
+          195,
+          208,
+          216,
+          220,
+          224,
+          244,
+          248,
+          269,
+          276,
+          288,
+          293,
+          310,
+          312,
+          340,
+          348,
+          361,
+          374,
+          378,
+          401,
+          418,
+          421,
+          437,
+          440,
+          442,
+          446,
+          453,
+          454,
+          462,
+          469,
+          470,
+          483,
+          496,
+          498,
+          516,
+          520,
+          524,
+          533,
+          539,
+          548,
+          574,
+          603,
+          643,
+          665,
+          693,
+          715,
+          737,
+          742,
+          767,
+          769,
+          771,
+          792,
+          793,
+          808,
+          2,
+          7,
+          15,
+          40,
+          44,
+          91,
+          105,
+          108,
+          113,
+          133,
+          147,
+          152,
+          156,
+          163,
+          177,
+          187,
+          190,
+          199,
+          202,
+          223,
+          234,
+          245,
+          247,
+          250,
+          271,
+          278,
+          311,
+          313,
+          328,
+          332,
+          335,
+          379,
+          394,
+          422,
+          458,
+          463,
+          485,
+          504,
+          525,
+          529,
+          537,
+          544,
+          572,
+          579,
+          587,
+          617,
+          626,
+          671,
+          680,
+          707,
+          724,
+          728,
+          732,
+          758,
+          766,
+          795,
+          797
+        ],
+        "digest": "ced338addba3c9f7632f08af848205eb9b98e58494cdc367b6b56890adf1bec8"
+      },
+      {
+        "method": "expanded",
+        "ids": [
+          1,
+          3,
+          11,
+          13,
+          24,
+          29,
+          55,
+          68,
+          73,
+          75,
+          76,
+          80,
+          96,
+          128,
+          136,
+          141,
+          153,
+          189,
+          195,
+          220,
+          244,
+          248,
+          253,
+          269,
+          276,
+          280,
+          293,
+          299,
+          310,
+          312,
+          340,
+          342,
+          348,
+          361,
+          378,
+          399,
+          401,
+          414,
+          418,
+          421,
+          437,
+          439,
+          440,
+          446,
+          453,
+          468,
+          469,
+          470,
+          483,
+          488,
+          512,
+          516,
+          520,
+          539,
+          548,
+          574,
+          583,
+          594,
+          603,
+          639,
+          643,
+          665,
+          676,
+          684,
+          693,
+          699,
+          715,
+          737,
+          741,
+          754,
+          767,
+          769,
+          771,
+          792,
+          793,
+          802,
+          2,
+          4,
+          15,
+          40,
+          43,
+          91,
+          105,
+          133,
+          152,
+          156,
+          163,
+          177,
+          187,
+          190,
+          199,
+          202,
+          223,
+          245,
+          247,
+          250,
+          271,
+          278,
+          313,
+          332,
+          335,
+          379,
+          391,
+          394,
+          458,
+          485,
+          504,
+          515,
+          525,
+          537,
+          544,
+          550,
+          572,
+          587,
+          626,
+          671,
+          680,
+          707,
+          721,
+          724,
+          728,
+          732,
+          733,
+          747,
+          758,
+          766,
+          789,
+          797
+        ],
+        "digest": "8204b58ba1abe97e6b87f50060fff28657ff7e7317f191e5ea4e595e9041f5b6"
+      }
+    ],
+    "run": {
+      "digest": "9c5ac871aa62c6cca33a9b308410bfcdd69c3d404051a2dc1e2712c8b510f24f",
+      "status": "answered",
+      "answer": {
+        "groups": [
+          {
+            "ids": [
+              2,
+              73,
+              133,
+              266
+            ],
+            "reason": "Eptinezumab was given during a moderate-to-severe migraine attack, with time to pain freedom and most bothersome symptom as key endpoints; later reports describe acute-medication optimization and patient-reported outcomes from the same attack-initiation design. The shared features go beyond migraine topic alone. Uncertain: secondary-report overlap is inferred from matching design and endpoints, not from a visible registration number.}, {"
+          }
+        ]
+      },
+      "usage": {
+        "input": 191967,
+        "output": 10197
+      },
+      "ms": 220425,
+      "started": "2026-12-13T10:03:53.974Z"
+    }
+  }
+}

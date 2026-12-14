@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Serendipity · Python release check</title>
+<style>
+:root {
+        --key: light-dark(#5605fe, #6C3BFF);
+        --on-key: #fff;
+        --brand: light-dark(var(--key),#c1adff);
+        --grid: light-dark(#293d7552, #ebf1ff50);
+        --grid-fade: radial-gradient(ellipse 48% 68% at 50% 44%, #0004, #0009 62%, black);
+        --point: 18px;
+        --dot: 0.9px;
+        --feather: 1.35px;
+        --dots: radial-gradient(circle,var(--grid) var(--dot),transparent var(--feather));
+        --paper: light-dark(#f8f9ff, #08080b);
+        --panel: light-dark(#ffffff, #191a1e);
+        --ink: light-dark(#171722, #f6f7fc);
+        --muted: light-dark(#565864, #bfc1cb);
+        --line: light-dark(#d9dae4, #393a42);
+        --warn: light-dark(#923e17, #ffb788);
+}
+html{background:var(--paper)}
+
+      :root {
+        color-scheme: light dark;
+--rule: 1px solid var(--line);
+        --tiny: 0.4rem;
+        --sm: 0.8rem;
+        --gap: 1.25rem;
+        --lg: 2rem;
+        --xl: 3rem;
+        --width: 72rem;
+        --rad: 1rem;
+        --font: 1rem/1.55 system-ui;
+        --meta: 0.8rem/1.5 ui-monospace, monospace;
+        --display: normal clamp(2rem, 5vw, 3.8rem)/1.1 Georgia;
+        --heading: normal 1.55rem/1.15 Georgia;
+        --logo: italic 1.8rem Georgia;
+        --art: 6rem;
+        --selected: 2px solid var(--brand);
+        --inset: -2px;
+        --scroll: 14rem;
+        --col: 18rem;
+        --field-label: 9rem;
+        --field-height: 2.9rem;
+        --chevron: 0.45rem;
+        --icon-line: 2px;
+        --focus-gap: 3px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background:transparent;
+        color: var(--ink);
+        max-width: var(--width);
+        padding: var(--gap);
+        margin: auto;
+        font: var(--font);
+        overflow-wrap: anywhere;
+      }
+      header,
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--sm);
+        flex-wrap: wrap;
+      }
+      header {
+        border-bottom: var(--rule);
+        padding-bottom: var(--gap);
+      }
+      strong {
+        font: var(--logo);
+      }
+      small,
+      summary {
+        font: var(--meta);
+        color: var(--brand);
+      }
+      p {
+        margin: var(--sm) 0;
+        color: var(--muted);
+      }
+      h1 {
+        font: var(--display);
+        margin: var(--xl) 0 var(--sm);
+      }
+      h2 {
+        font: var(--heading);
+        margin: 0;
+      }
+
+:root,:root[data-theme="light"]{color-scheme:light;}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;}}
+:root[data-theme="dark"]{color-scheme:dark;}
+
+h1,h2{line-height:1.25;text-wrap:balance}
+button,select,label,input{font:inherit}
+button,select,.case{border:var(--rule);color:inherit;background:var(--panel);padding:var(--sm);border-radius:var(--sm)}
+button,summary,select{cursor:pointer}
+button:hover,button[aria-pressed=true]{border-color:var(--brand);background:var(--key);color:var(--on-key)}
+button:focus-visible,summary:focus-visible,select:focus-visible,a:focus-visible{outline:var(--selected);outline-offset:var(--focus-gap)}
+a,b,summary{color:var(--brand)}
+summary{font:inherit}
+.case,section,details{margin-top:var(--gap)}
+.case{padding:var(--gap)}
+.case h2,section h2{margin-block:var(--sm)}
+#trail{margin-top:var(--gap);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--col)),1fr));gap:var(--gap)}
+article,aside,details{border-top:var(--rule);padding-top:var(--gap)}
+aside{margin-top:var(--lg)}
+.btns{display:flex;flex-wrap:wrap;gap:var(--sm);align-items:center}
+code,pre,.code{font:var(--meta);font-variant-numeric:tabular-nums}
+pre{overflow:auto;padding:var(--gap);background:var(--panel);border:var(--rule);border-radius:var(--sm)}
+pre:focus{outline:var(--selected)}
+#versions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--art)),1fr));gap:var(--sm);margin-block:var(--gap)}
+#versions div{padding:var(--sm);background:var(--panel);border-top:var(--selected)}
+#versions .gone{border-color:var(--warn)}
+.gone b{color:var(--warn)}
+#versions span,#versions b{display:block}
+input{display:block;max-width:100%;margin-block:var(--sm)}
+label{display:block;margin-block:var(--sm)}
+select{max-width:100%;margin-top:var(--tiny)}
+details summary{padding-bottom:var(--sm)}
+#choice{font:var(--heading);font-family:system-ui}
+#rerun .btns{margin-block:var(--gap)}
+#checks>div{padding-block:var(--sm);border-top:var(--rule)}
+
+:root {
+        color-scheme: light dark;
+        --sans: "TT Norms Pro", "Helvetica Neue", "Hiragino Sans", Arial, sans-serif;
+        --desk: 84rem;
+        --key: light-dark(#5605fe, #6C3BFF);
+        --on-key: #fff;
+        --key-hover: #4710c5;
+        --key-edge: light-dark(var(--key),#9975ff);
+        --brand: light-dark(var(--key),#c1adff);
+        --selected-surface: light-dark(#eee9ff,#2a2145);
+        --art-business: light-dark(#066990,#68d8ff);
+        --art-patent: light-dark(#305be4,#88aaff);
+        --art-drug: var(--brand);
+        --canvas: light-dark(#f5f7fc, #111216);
+        --chrome: light-dark(#ffffffdc, #1c1d21dc);
+        --edge: light-dark(#14245332, #e2ebff38);
+        --grid: light-dark(#293d7552, #ebf1ff50);
+        --grid-fade: radial-gradient(ellipse 48% 68% at 50% 44%, #0004, #0009 62%, black);
+        --grid-top: linear-gradient(#0003,black calc(var(--bar) + var(--lg)));
+        --grid-hero: radial-gradient(ellipse 50% 41% at 50% 38%,#0002,black);
+        --grid-work: linear-gradient(#0004,black 20%);
+        --surface: light-dark(#eef2fb, #202124);
+        --glass: light-dark(#ffffffce, #121521cc);
+        --composer-surface: light-dark(#ffffff42,#35344536);
+        --composer-filter: blur(16px) saturate(4);
+        --drop: 0 1.25rem 4rem #06051d24;
+        --circle: 999px;
+        --bar: 4.8rem;
+        --point: 18px;
+        --dot: 0.9px;
+        --feather: 1.35px;
+        --dots: radial-gradient(circle,var(--grid) var(--dot),transparent var(--feather));
+        --dot-stencil: radial-gradient(circle,
+          black 1.2px,light-dark(#0003,#0008) 1.7px,light-dark(#0001,#0004) 2.5px,
+          light-dark(#00000006,#0000001c) 3.8px,light-dark(#00000002,#00000009) 5.6px,transparent 7.8px);
+        --dot-ice: light-dark(#0082a8b8,#35efff);
+        --dot-blue: light-dark(#1e54edb0,#508aff);
+        --dot-violet: light-dark(#5605fea6,#a071ff);
+        --dot-pink: light-dark(#b320a996,#ff78e4);
+        --dot-wave: repeating-linear-gradient(118deg,
+          var(--dot-ice) 0%,var(--dot-blue) 9%,var(--dot-violet) 16%,
+          var(--dot-pink) 23%,var(--dot-violet) 29%,var(--dot-blue) 35%,var(--dot-ice) 43%);
+        --dot-motion: dot-wave 14s -4s ease-in-out infinite alternate;
+        --dot-top: linear-gradient(#0002,#0006 var(--bar),black calc(var(--bar) + var(--xl)));
+        --dot-shade: radial-gradient(ellipse 51% 50% at 50% 36%,#0001 28%,#0004 56%,#000e 86%,black);
+        --dot-narrow: radial-gradient(ellipse 69% 32% at 50% 35%,#0001 38%,#0004 60%,black);
+        --hero-font: 450 clamp(3rem, min(7vw,11svh), 6.5rem)/1.02 var(--sans);
+        --tight: -0.042em;
+        --subhead: 450 clamp(1rem,1.65vw,1.42rem)/1.45 var(--sans);
+        --fade: 180ms ease;
+        --haze: 2rem;
+        --curve: 1.7rem;
+        --control: 2.8rem;
+        --paper: light-dark(#f8f9ff, #08080b);
+        --panel: light-dark(#ffffff, #191a1e);
+        --ink: light-dark(#171722, #f6f7fc);
+        --muted: light-dark(#565864, #bfc1cb);
+        --line: light-dark(#d9dae4, #393a42);
+        --warn: light-dark(#923e17, #ffb788);
+        --rule: 1px solid var(--line);
+        --tiny: 0.4rem;
+        --sm: 0.8rem;
+        --gap: 1.25rem;
+        --lg: 2rem;
+        --xl: 3rem;
+        --width: 72rem;
+        --touch: 2.65rem;
+        --prose: 46rem;
+        --deck: 450 clamp(1.05rem,1.35vw,1.2rem)/1.55 var(--sans);
+        --page-title: 450 clamp(2rem,4.25vw,3.35rem)/1.12 var(--sans);
+        --ring: 2px solid var(--brand);
+        --rad: 1rem;
+        --font: 450 1rem/1.55 var(--sans);
+        --meta: 500 0.875rem/1.45 var(--sans);
+        --display: 450 clamp(2rem, 5vw, 3.8rem)/1.1 var(--sans);
+        --heading: 500 1.55rem/1.2 var(--sans);
+        --logo: 600 1.65rem/1.2 var(--sans);
+        --art: 6rem;
+        --selected: 2px solid var(--brand);
+        --inset: -2px;
+        --scroll: 14rem;
+        --col: 18rem;
+        --field-label: 9rem;
+        --field-height: 2.9rem;
+        --chevron: 0.45rem;
+        --icon-line: 2px;
+        --focus-gap: 3px;
+      }
+
+/* Keep standalone benchmark exports readable without the workspace runtime. */
+:root[data-theme=light] {color-scheme:light}
+:root[data-theme=dark] {color-scheme:dark}
+html {background:var(--canvas)}
+body {
+  background:transparent;color:var(--ink);font:var(--font);max-width:var(--width);
+  margin:auto;padding:0 var(--gap) var(--xl);overflow-wrap:anywhere;
+}
+body::before {
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:var(--dot-wave);opacity:.3;
+  mask-image:var(--dot-stencil),var(--grid-fade);
+  mask-size:var(--point) var(--point),cover;mask-composite:intersect;
+}
+body > header {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--sm);
+  min-height:var(--bar);margin:0 0 var(--gap);padding-block:var(--sm);border-bottom:var(--rule);
+  font:var(--meta);letter-spacing:normal;
+}
+body > header > :is(strong,b) {font:var(--logo);letter-spacing:var(--tight);color:var(--ink)}
+body > header > :is(strong,b) {margin-right:auto}
+body > header > :is(strong,b) + :is(span,small) {margin-right:auto}
+body > header :is(nav,.btns) {display:flex;flex-wrap:wrap;gap:var(--tiny);align-items:center;margin:0}
+body > header a {font:var(--meta);color:var(--brand);text-decoration:none}
+body > header a:hover {text-decoration:underline}
+a {text-underline-offset:var(--focus-gap)}
+body :is(button,select) {
+  border-radius:var(--circle);font:var(--meta);min-height:var(--touch);
+  padding:var(--tiny) var(--gap);max-width:100%;
+}
+body > header button {background:var(--chrome);border:var(--rule);color:var(--ink)}
+body button:enabled:hover {border-color:var(--brand)}
+body :focus-visible {outline:var(--ring);outline-offset:var(--focus-gap)}
+body h1 {font:var(--page-title);letter-spacing:var(--tight);text-wrap:balance}
+body h1:lang(ja) {letter-spacing:normal;line-height:1.35}
+body h2 {font:var(--heading);text-wrap:balance}
+body h1 + p {font:var(--deck);color:var(--muted);max-width:var(--prose);text-wrap:pretty}
+body main > small:first-child,.kicker {font:var(--meta);letter-spacing:normal;color:var(--brand)}
+@media(max-width:44rem) {
+  body {padding-inline:var(--sm)}
+  body > header {min-height:auto;gap:var(--sm);margin-bottom:var(--sm)}
+  body > header > :is(strong,b) {font-size:var(--gap)}
+  body > header :is(nav,.btns) {flex:auto;justify-content:flex-end}
+  body :is(button,select) {padding-inline:var(--sm)}
+  body h1 + p {font:var(--font)}
+  body::before {opacity:.15}
+}
+body > header .backLink {display:inline-flex;margin-left:auto;align-items:center;min-height:var(--touch)}
+@media(max-width:44rem) {
+  body > header .backLink {order:2;min-height:auto;margin-left:0}
+}
+
+#choice {font-family:var(--sans)}
+main .case {border-radius:var(--rad);padding:clamp(var(--sm),3vw,var(--lg))}
+#versions div {border-radius:var(--sm)}
+</style>
+</head>
+<body>
+<header><strong>Serendipity</strong><div class="btns"><button id="color"></button><button id="lang"></button></div><a hidden class="backLink" href="/benchmark">← All benchmarks</a></header>
+<main>
+<h1 id="title"></h1>
+<p id="lead"></p><a id="jump" href="#rerun"></a>
+<div class="case">
+<div class="row"><small id="tag"></small><select id="api"></select></div>
+<h2 id="deadline"></h2>
+<p id="why"></p>
+<div class="btns" id="actions"></div>
+</div>
+<section id="reveal" hidden>
+<h2 id="choice" tabindex="-1"></h2>
+<div id="versions"></div>
+<p id="limit"></p>
+<h2 id="compare"></h2>
+<label><span id="poolLabel"></span> <select id="pool"></select></label>
+<label><input type="checkbox" id="restore" style="display:inline"> <span id="restoreLabel"></span></label>
+<p id="coverage" role="status"></p>
+<div id="trail"></div>
+<div class="btns" id="travel"></div>
+</section>
+<aside id="recordings" hidden>
+<h2 id="model"></h2><p id="method"></p>
+<div class="case" id="subject">
+<h2 id="same"></h2>
+<p id="pairStory"></p>
+<div class="btns" id="subjectActions"></div>
+<div id="subjectResult" role="status"></div>
+</div>
+<h2 id="allRuns"></h2>
+<div id="checks"></div><p id="caveat"></p>
+</aside>
+<div id="rerun" class="case"></div>
+<details>
+<summary id="mine"></summary>
+<p id="instructions"></p>
+<pre tabindex="0">python -I -S deadline_probe.py your_file.py &gt; check.json</pre>
+<label><span id="attach"></span><input id="file" type="file" accept=".json"></label>
+<div id="usage" role="status"></div>
+</details>
+</main>
+<script>
+const data={"experiment":{"plan":{"pilot":"9392ca7284ef7f75aa80d407fa555524d2f9a44eb3c555db720f643f13542b43","releases":["7727515b9a6dbd309145c764e3a5331d4d1af3cf1b58220d0fe3cf79ad156b77","4abadca184802c5a79cd65561c289de1e782d591d5a22bfb307c9a31f11ac1a5","99d4b1cea8e6c2cbb5f7403b4ce252af935f420ca4df3cc67c84340c736b85dc","1b7073e479f24f61243e96332574f90e2646d2d23f3b4ac730fbef489647d1ca","cd907e497002a556b58291c8bbb6025b62d51b24eb4fcd8d488e7e9f84b86835","68bbb96f841bd9201657f1d1709005d141f1d7e4a59a7bad0c6bc7ec813a0449","574d623b185ca8c314dc3de7f0e453a9bedb23c765aa28a80327c03f5989f84f","ec2c5e1b63b1b502337e037680ccee8cae2bbe1e1a2ad2881007526a7e9f7c57","9289fb320746f2d9324f2cc0f2deb39408efd7de38336263fe5dd3d67a5bb4a4","e113aa3ef537f6b3987af78f554d7c809e2288b06b2619257fa39cdd9e4fadf4","fbd8db92f21fadb387666b1734a9b0af6ad833e11a86334f7ad7a00350f6b6b8","c38f861ad360bf38d9ff8c51a666bb12db3064110fcd91ad99bcd982b3e33093"],"methods":["all","bm25","expanded","repeat"],"counts":[4269,90,1284,4269],"requests":["bf1c89ac4ab6e7e1f0d84eb82d3a854a21fb11fa4b33d2c5b4e374e4d1892307","014fafbc1ff278e8e8b1e15d88e9e2e375a50edc811033e6d22e94d053fbef34","5295def1160d3415124dd34f9e058779a65d7fb4640ad1c1a095bc1e96d6bdab","bf1c89ac4ab6e7e1f0d84eb82d3a854a21fb11fa4b33d2c5b4e374e4d1892307"],"stop":"Inspect first full response before continuing. Stop unless an earlier deadline and later deferral or late removal can be verified for at least one nomination. No automatic resend."},"pilot":{"digest":"9392ca7284ef7f75aa80d407fa555524d2f9a44eb3c555db720f643f13542b43","status":"length","usage":{"input":235288,"output":12000},"ms":188587},"runs":[{"digest":"bf1c89ac4ab6e7e1f0d84eb82d3a854a21fb11fa4b33d2c5b4e374e4d1892307","status":"answered","answer":{"earlier":269,"later":617},"usage":{"input":235198,"output":13781},"ms":208614},{"digest":"014fafbc1ff278e8e8b1e15d88e9e2e375a50edc811033e6d22e94d053fbef34","status":"answered","answer":{"earlier":1334,"later":1641},"usage":{"input":4740,"output":13447},"ms":118274},{"digest":"5295def1160d3415124dd34f9e058779a65d7fb4640ad1c1a095bc1e96d6bdab","status":"answered","answer":{"earlier":97,"later":2143},"usage":{"input":85421,"output":6106},"ms":37782},{"digest":"bf1c89ac4ab6e7e1f0d84eb82d3a854a21fb11fa4b33d2c5b4e374e4d1892307","status":"answered","answer":{"earlier":1581,"later":3014},"usage":{"input":235198,"output":10448},"ms":147320}],"trials":[{"method":"all","count":4269,"pairs":{"earlier":269,"later":617}},{"method":"bm25","count":90,"pairs":{"earlier":1334,"later":1641}},{"method":"expanded","count":1284,"pairs":{"earlier":97,"later":2143}},{"method":"repeat","count":4269,"pairs":{"earlier":1581,"later":3014}}],"sources":[{"id":33,"minor":7,"first":1930,"last":1934,"end":1933,"hash":"e4dd88d8372ad442e5a3f78f076581294cb25f1677b7bf8998c796d2306167aa","inPools":[true,false,true,true],"restored":[true,false,true,true]},{"id":43,"minor":10,"first":1823,"last":1825,"end":1824,"hash":"590e739c69e2f0786a4985576225157214c442c56cecba9bc09c718d3939fccd","inPools":[true,false,true,true],"restored":[true,false,true,true]},{"id":97,"minor":12,"first":1168,"last":1172,"end":1171,"hash":"615deadb6808ca0c932cae4f1f6c123662d136b43e8680791f68707c89bc6a24","inPools":[true,false,true,true],"restored":[true,false,true,true]},{"id":269,"minor":10,"first":412,"last":413,"end":412,"hash":"1a83e43aeac7f3a79e983cf4d74e1b457aba24465e63066710d749b380c057b7","inPools":[true,true,true,true],"restored":[true,false,true,true]},{"id":356,"minor":11,"first":1620,"last":1624,"end":1623,"hash":"ca6f1ae355939350b5cd18cea39c8baaac52acfe57c13c79407860cde7a88d3b","inPools":[true,false,true,true],"restored":[true,false,true,true]},{"id":617,"minor":12,"first":1323,"last":1326,"end":1325,"hash":"a3c9a36978208314e5cba0331c5ce6430137ca264cdd65ff2bdd0aa9f11cbb37","inPools":[true,false,true,true],"restored":[true,false,true,true]},{"id":823,"minor":9,"first":129,"last":132,"end":131,"hash":"21a139342ba82f47c113c2bc01378b6674c1e7d4ad5bf0c706f4925e2c350657","inPools":[true,false,true,true],"restored":[true,false,true,true]},{"id":1334,"minor":11,"first":1578,"last":1579,"end":1578,"hash":"8df3252f9b0cb4bc9b10fc575c71e822663b10e7399f5ee53354f38ee2c70e33","inPools":[true,true,true,true],"restored":[true,true,true,true]},{"id":1581,"minor":10,"first":1742,"last":1743,"end":1742,"hash":"cca549e0f2cd5b9e9021ded3ff77ce136bef85dca3ef0f0162c9336709274dd6","inPools":[true,true,true,true],"restored":[true,true,true,true]},{"id":1586,"minor":4,"first":2097,"last":2098,"end":2097,"hash":"b554df4e2e09d8a4e6f00f9c671e22aafc0c1f86e52826777de588c31869b9d0","inPools":[true,false,true,true],"restored":[true,false,true,true]},{"id":1641,"minor":13,"first":920,"last":921,"end":920,"hash":"7d95352e8129647de84635b5907318efa7e5b917fbd66ca1e0a56547b2d88386","inPools":[true,true,true,true],"restored":[true,true,true,true]},{"id":2143,"minor":14,"first":2593,"last":2595,"end":2594,"hash":"9732e89bf97dcae8cce36ec9d7c6170c7c96f6b50c2724ff17d54d0a1ca267d2","inPools":[true,true,true,true],"restored":[true,true,true,true]},{"id":2275,"minor":5,"first":1785,"last":1786,"end":1785,"hash":"8706a593ea0114c20d247e92a29807c2ae375b57278bb7550e3d169171b17e53","inPools":[true,false,true,true],"restored":[true,false,true,true]},{"id":3014,"minor":13,"first":182,"last":193,"end":192,"hash":"bcd033933663a8c6ba5d9fb4f5b0645d981c75970328a81cbce2e9ee834ba046","inPools":[true,false,true,true],"restored":[true,false,true,true]},{"id":3468,"minor":13,"first":1627,"last":1629,"end":1628,"hash":"60c78394e9a50fed0ae55ccfd9a52e0fa98aa1034c4b3f72e8690c75032f2605","inPools":[true,false,true,true],"restored":[true,false,true,true]},{"id":3919,"minor":10,"first":1812,"last":1817,"end":1816,"hash":"a6b8ebbe9a74e1ef32d4008bacb761181d9c5a933a02aa3a39e1f3e7be80907a","inPools":[true,true,true,true],"restored":[true,true,true,true]},{"id":4219,"minor":11,"first":1626,"last":1628,"end":1627,"hash":"64df840e87dfb2b98a77fea8c8eeae289b574dd79841abe863c0a8f9c1519a6f","inPools":[true,true,true,true],"restored":[true,true,true,true]}],"named":[[[10,412],[6,2105],[12,1323]],[[12,1430],[10,412],[6,2105],[12,1323]]],"restoredCounts":[5194,88,1483,5194]},"runtimes":[{"python":"3.8.20","present":{"formatter":true,"collections.Mapping":true,"locale.resetlocale":true,"locale.getdefaultlocale":true,"co_lnotab":true}},{"python":"3.9.6","present":{"formatter":true,"collections.Mapping":true,"locale.resetlocale":true,"locale.getdefaultlocale":true,"co_lnotab":true}},{"python":"3.10.18","present":{"formatter":false,"collections.Mapping":false,"locale.resetlocale":true,"locale.getdefaultlocale":true,"co_lnotab":true}},{"python":"3.11.12","present":{"formatter":false,"collections.Mapping":false,"locale.resetlocale":true,"locale.getdefaultlocale":true,"co_lnotab":true}},{"python":"3.12.10","present":{"formatter":false,"collections.Mapping":false,"locale.resetlocale":true,"locale.getdefaultlocale":true,"co_lnotab":true}},{"python":"3.13.2","present":{"formatter":false,"collections.Mapping":false,"locale.resetlocale":false,"locale.getdefaultlocale":true,"co_lnotab":true}},{"python":"3.14.5","present":{"formatter":false,"collections.Mapping":false,"locale.resetlocale":false,"locale.getdefaultlocale":true,"co_lnotab":true}}],"restored":{"plan":{"pilot":"89242134c7f5256c331552b73bf474b4407381efa8cb434199a9e7f86d7da901","releases":["7727515b9a6dbd309145c764e3a5331d4d1af3cf1b58220d0fe3cf79ad156b77","4abadca184802c5a79cd65561c289de1e782d591d5a22bfb307c9a31f11ac1a5","99d4b1cea8e6c2cbb5f7403b4ce252af935f420ca4df3cc67c84340c736b85dc","1b7073e479f24f61243e96332574f90e2646d2d23f3b4ac730fbef489647d1ca","cd907e497002a556b58291c8bbb6025b62d51b24eb4fcd8d488e7e9f84b86835","68bbb96f841bd9201657f1d1709005d141f1d7e4a59a7bad0c6bc7ec813a0449","574d623b185ca8c314dc3de7f0e453a9bedb23c765aa28a80327c03f5989f84f","ec2c5e1b63b1b502337e037680ccee8cae2bbe1e1a2ad2881007526a7e9f7c57","9289fb320746f2d9324f2cc0f2deb39408efd7de38336263fe5dd3d67a5bb4a4","e113aa3ef537f6b3987af78f554d7c809e2288b06b2619257fa39cdd9e4fadf4","fbd8db92f21fadb387666b1734a9b0af6ad833e11a86334f7ad7a00350f6b6b8","c38f861ad360bf38d9ff8c51a666bb12db3064110fcd91ad99bcd982b3e33093"],"methods":["all","bm25","expanded","repeat"],"counts":[5194,88,1483,5194],"requests":["c56d51a4e43e503ad86adbd11bb1f7c802c012937fe4811a36e9a329460876b7","44faa06d1e332399af72142e42aa33be683c099932dd3f7d3dfb2ccae08195ff","0ac742b4d709d449fa83a15de751e53f2ddb2a985ea9a1046797334d342533c0","c56d51a4e43e503ad86adbd11bb1f7c802c012937fe4811a36e9a329460876b7"],"stop":"Inspect first full response before continuing. Stop unless an earlier deadline and later deferral or late removal can be verified for at least one nomination. No automatic resend."},"run":{"digest":"c56d51a4e43e503ad86adbd11bb1f7c802c012937fe4811a36e9a329460876b7","status":"answered","answer":{"earlier":113,"later":2704},"usage":{"input":310351,"output":4734},"ms":83522},"sources":[{"id":113,"minor":12,"first":1168,"last":1172,"hash":"f629be6a44eca567f3bbedb83949ccc7e028ee4bdcda8ec0cdbac7dea7fa78c8","present":[true,false,true,false,true]},{"id":2663,"minor":14,"first":2352,"last":2353,"hash":"40325889df4534ea5a62d733e81bf0d9d60ef2d411e3aa13488261fd8718880d","present":[true,true,true,true,true]},{"id":2704,"minor":14,"first":2355,"last":2364,"hash":"ecc5bbd5c02f1dc6cbfaf48f4129cffd3078f2f3a2bcb6cbef3603f836fee24a","present":[true,false,false,true,true]}],"counts":[5194,88,1483,99,1532],"name":"set_child_watcher","due":14,"removed":14,"late":false}}
+const el=id=>document.getElementById(id)
+const node=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n}
+const src=id=>data.experiment.sources.find(r=>r.id===id)
+function link(id,start){
+  const r=src(id)
+  const a=node('a','Python 3.'+r.minor+' · L'+(start||r.first)+'–'+r.last+' ↗')
+  a.href='https://github.com/python/cpython/blob/v3.'+r.minor+'.0/Doc/whatsnew/3.'+r.minor+'.rst#L'+(start||r.first)+'-L'+r.last
+  a.target='_blank'
+  a.rel='noreferrer'
+  return a
+}
+let ja=false,report=null,invalid=false
+const t=(en,jp)=>ja?jp:en
+const entries=[
+  ['formatter',6,9,[2275,3919]],
+  ['collections.Mapping',8,9,[33,823,43]],
+  ['locale.resetlocale',13,13,[4219,3468]],
+  ['locale.getdefaultlocale',13,13,[356]],
+  ['co_lnotab',12,14,[269,617]]
+]
+let pool=0
+let selected=4
+const answers=new Map()
+function button(text,onclick){
+  const b=node('button',text)
+  b.onclick=onclick
+  return b
+}
+function change(i){
+  selected=i
+  pool=0
+  draw()
+  el('api').focus()
+}
+function draw(){
+  document.documentElement.lang=ja?'ja':'en'
+  const say=(id,en,jp)=>el(id).textContent=t(en,jp)
+  const [name,due,check,ids]=entries[selected]
+  const {runtimes,experiment}=data
+  const verdict=runtimes[check-8].present[name]
+  const answered=answers.has(selected)
+  say('jump','Try the complete-paragraph retest ↓','段落を復元した再測定を見る ↓')
+  say('color','Light / Dark','配色を切り替える')
+  say('lang','Japanese','English')
+  say('title','Did Python keep its deadline?','Pythonは予告どおりに機能を削除したか')
+  say('lead','Savant found two removal dates for the same attribute. Predict what happens on upgrade, then check seven Python installations.','Savantが同じ属性について異なる削除予定を2件見つけました。移行先にその属性が残っているか予想し、7つの実行環境で確かめましょう。')
+  if(selected===4)say('tag','SAVANT DISCOVERY','Savantが発見')
+  else say('tag','COMPARISON 0'+(selected+1)+' / 04','比較例 0'+(selected+1)+' / 04')
+  el('api').setAttribute('aria-label',t('Choose an API','APIを選択'))
+  el('api').replaceChildren(...entries.map(([n],i)=>new Option(n,i,false,i===selected)))
+  say('deadline','Is '+name+' still present in Python 3.'+check+'?', 'Python 3.'+check+'に'+name+'は残っているか')
+  const version='3.'+src(ids[0]).minor
+  say('why','Python '+version+' announced removal in 3.'+due+'. Predict whether the name still exists in CPython.','Python '+version+'では3.'+due+'での削除を予告しました。CPythonにこの名前が残っているか予想してください。')
+  const choose=x=>{answers.set(selected,x);draw();el('choice').focus()}
+  el('actions').replaceChildren(link(ids[0]),...answered?[button(t('Try again','もう一度試す'),()=>{answers.delete(selected);draw();el('api').focus()})]:[button(t('Available','利用できる'),()=>choose(true)),button(t('Missing','利用できない'),()=>choose(false))])
+  el('reveal').hidden=!answered
+  el('recordings').hidden=!answered
+  if(answered){
+    const result=answers.get(selected)===verdict?t('Correct. ','正解です。'):t('The probe disagrees. ','実測結果は予想と異なります。')
+    el('choice').textContent=result+name+' · '+runtimes[check-8].python+' · '+(verdict?t('Present','利用可'):t('Missing','利用不可'))
+    el('versions').replaceChildren(...runtimes.map(run=>{
+      const box=node('div','')
+      const ok=run.present[name]
+      if(!ok)box.className='gone'
+      box.append(node('span',run.python),node('b',ok?t('Present','あり'):t('Missing','なし')))
+      return box
+    }))
+    say('limit','Saved local probes check whether the module can be found or the attribute exists. Presence alone cannot establish compatibility.','手元の実測で、モジュールを探せるか、属性が存在するかを確認しました。関数の呼び出しやアプリ全体の動作は検証していません。')
+    say('compare','Which notices made it into the input?','どの記録が入力に残ったか')
+    say('poolLabel','Input selection','資料の選び方')
+    say('restoreLabel','Restore the last line of each paragraph locally','段落の末尾を端末内で復元する')
+    const restored=el('restore').checked
+    const counts=restored?experiment.restoredCounts:experiment.plan.counts
+    const named=experiment.named[Number(restored)]
+    const labels=[t('All','全て'),'BM25',t('Expanded search','拡張検索')]
+    if(selected===4)labels.push(t('After discovery · co_lnotab','発見後にco_lnotabを検索'))
+    el('pool').replaceChildren(...labels.map((label,i)=>new Option(label+' · '+(i===3?named.length:counts[i]).toLocaleString('en-US'),i,false,i===pool)))
+    const available=ids.filter(id=>{
+      const row=src(id)
+      return pool===3?named.some(([m,f])=>row.minor===m&&row.first===f):row[restored?'restored':'inPools'][pool]
+    })
+    const prefix=available.length+' / '+ids.length
+    const suffix=pool===3?t('Once we knew the name, a local text search found both notices. Savant did not receive this hint.','機能名が分かれば、端末内の文字列検索で両方の記録が見つかります。Savantには名前を伝えていません。'):restored?t('Restored input coverage. See the separate retest below.','末尾を復元した入力との比較です。再測定は下に表示します。'):t('The recorded inputs omitted each paragraph’s final line. Links open complete originals.','実測時の入力は各段落の最終行を欠いています。リンクから原文全体を確認できます。')
+    el('coverage').textContent=prefix+t(' selected passages present. ','件の関連箇所を含みます。')+suffix
+    const descriptions={
+      269:t('In 3.10 the removal date was 3.12.','3.10時点では3.12での削除を予告しました。'),
+      617:t('The original 3.12 release moved it to 3.14. Even 3.14.5 still exposes the deprecated attribute.','3.12公開時には3.14へ延期しました。3.14.5でも非推奨の属性が残っています。'),
+      33:t('The abstract base classes were due to disappear from collections in 3.8.','3.8でcollectionsから抽象基底クラスを外す予定でした。'),
+      823:t('One more release kept the aliases, including Mapping.','Mappingなどの別名をもう1版残すと記載しています。'),
+      43:t('Python 3.10 removed the aliases.','3.10で別名を削除しました。'),
+      2275:t('The 3.6 deadline appears only on the final line, omitted in the recorded input.','削除予定の3.6は実測時に省かれた最終行だけに記載されています。'),
+      3919:t('Removal waited until after Python 2.7 support ended.','Python 2.7のサポート終了後まで削除を延期しました。'),
+      4219:t('The release announced removal in 3.13.','3.13での削除を予告しました。'),
+      3468:t('The removal was recorded in 3.13.','3.13の記録には削除したとあります。'),
+      356:t('The 3.11 notes also gave this function a 3.13 deadline. Check the runtime above.','3.11ではこの関数も3.13で削除する予定でした。上の実測と比較してください。')
+    }
+    el('trail').replaceChildren(...available.map(id=>{
+      const a=node('article','')
+      a.append(link(id),node('p',descriptions[id]))
+      return a
+    }))
+    el('travel').replaceChildren(button(t('Next API →','次のAPIへ →'),()=>change((selected+1)%entries.length)))
+  }
+  drawChecks(experiment)
+  say('mine','Check your own code locally','手元のコードを調べる')
+  say('instructions','Run this command beside the included script with a local Python interpreter. The script parses one source file without executing it. Open its JSON here to see matching line numbers. It checks direct imports, simple aliases and .co_lnotab references on any object. Conditional imports, shadowing and dynamic access need review.','同梱のスクリプトと同じ場所で、手元のPythonを使って次のコマンドを実行します。対象ファイルを実行せずに解析します。出力したJSONを開くと、直接インポートや別名経由の参照と、全オブジェクトの.co_lnotab参照の行番号が分かります。条件付きインポートや名前の上書き、動的な参照は個別に確認してください。')
+  say('attach','Open check.json locally. Nothing is uploaded.','check.jsonを端末内で開く。外部には送信しません。')
+  renderReport()
+}
+function renderReport(){
+  const panel=el('usage')
+  panel.replaceChildren()
+  if(invalid)panel.textContent=t('Choose the JSON from deadline_probe.py with a source argument.','対象ファイルを指定してdeadline_probe.pyで作ったJSONを選んでください。')
+  if(!report)return
+  panel.append(node('p','Python '+report.python))
+  for(const [name] of entries){
+    const lines=report.lines[name]
+    if(!lines.length)continue
+    const label=report.present[name]?t('present','利用可'):t('missing','利用不可')
+    const p=node('p','')
+    p.append(button(name,()=>change(entries.findIndex(a=>a[0]===name))),document.createTextNode(' · '+label+' · L'+lines.join(', ')))
+    panel.append(p)
+  }
+  if(panel.childElementCount===1)panel.append(node('p',t('No direct references to these five names found.','5項目への直接参照は見つかりませんでした。')))
+}
+let generation=0
+el('file').onchange=async e=>{
+  const f=e.target.files[0]
+  const turn=++generation
+  report=null
+  invalid=false
+  renderReport()
+  if(!f)return
+  try{
+    if(f.size>500000)throw Error()
+    const input=JSON.parse(await f.text())
+    if(turn!==generation)return
+    if(typeof input.python!=='string'||!/^3\.\d+\.\d+$/.test(input.python))throw Error()
+    for(const [k] of entries){
+      const arr=input.lines[k]
+      if(typeof input.present[k]!=='boolean'||!Array.isArray(arr)||!arr.every(n=>Number.isSafeInteger(n)&&n>0))throw Error()
+    }
+    report=input
+  }catch{
+    if(turn!==generation)return
+    invalid=true
+  }
+  renderReport()
+}
+el('pool').onchange=()=>{pool=Number(el('pool').value);draw()}
+el('restore').onchange=draw
+el('api').onchange=()=>change(Number(el('api').value))
+el('lang').onclick=()=>{ja=!ja;draw()}
+el('color').onclick=()=>{const root=document.documentElement;root.dataset.theme=getComputedStyle(root).colorScheme==='dark'?'light':'dark'}
+let newPool=0
+let voted=null
+function drawRestored(){
+  const {run,counts,sources,due,removed,late,name}=data.restored
+  const root=el('rerun')
+  const labels=[t('All paragraphs','全段落'),'BM25',t('Expanded search','拡張検索'),t('BM25 + next','BM25＋次の段落'),t('Expanded + next','拡張検索＋次の段落')]
+  root.replaceChildren(
+    node('small',t('RETEST · COMPLETE PARAGRAPHS','再測定・段落の末尾を復元')),
+    node('h2',t('Did Savant catch a delay?','Savantが見つけたのは延期か')),
+    node('p',t('We restored the missing lines and ran Savant on 5,194 paragraphs. It picked the first and last records below. We checked the heading in between. See which pieces each input would include.', '欠けていた行を復元し、5,194段落でSavantを再実行しました。Savantが選んだ2件の間に、開発者が削除一覧の見出しを補いました。入力ごとにどの記録が残るか確認できます。')),
+    node('small','Savant · '+run.usage.input.toLocaleString('en-US')+t(' input tokens','入力トークン')+' · '+(run.ms/1000).toFixed(1)+' s')
+  )
+  const switches=node('div','')
+  switches.className='btns'
+  const stage=node('div','')
+  stage.setAttribute('aria-live','polite')
+  const parts=[
+    t('Python 3.'+sources[0].minor+' schedules removal of asyncio.'+name+' in 3.'+due+'.','Python 3.'+sources[0].minor+'ではasyncio.'+name+'を3.'+due+'で削除する予定でした。'),
+    t('Python 3.'+removed+' announces that the following classes, methods and functions were removed.','Python 3.'+removed+'には、以下のクラス、メソッド、関数を削除したとあります。'),
+    t('The list includes '+name+'.','一覧に'+name+'があります。')
+  ]
+  function update(){
+    Array.from(switches.children).forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===newPool)))
+    stage.replaceChildren()
+    const kept=sources.filter(row=>row.present[newPool]).length
+    stage.append(node('p',kept+' / 3 · '+(newPool===0?t('Recorded input','実測時の入力'):t('Local coverage only. No model call.','端末内での入力比較です。モデルの実測はありません。'))))
+    sources.forEach((row,i)=>{
+      const card=node('article','')
+      const title=[t('Schedule','予告'),t('Heading','見出し'),t('List','一覧')][i]
+      if(row.present[newPool]){
+        const source=node('a','3.'+row.minor+' · L'+row.first+'–'+row.last+' ↗')
+        source.href='https://github.com/python/cpython/blob/v3.'+row.minor+'.0/Doc/whatsnew/3.'+row.minor+'.rst#L'+row.first+'-L'+row.last
+        source.target='_blank'
+        source.rel='noreferrer'
+        card.append(node('b',title+' · '),source,node('p',parts[i]))
+      }else{
+        card.append(node('p',title+' · '+t('Absent from input','入力に含まれません')))
+      }
+      stage.append(card)
+    })
+    if(kept!==3){
+      stage.append(node('p',sources[2].present[newPool]?t('The list is back, but the schedule is missing.','一覧を復元できました。予告は含まれていません。'):t('The API list is missing. Try keeping the next paragraph.', 'APIの一覧がありません。次の段落を含めてみてください。')))
+      return
+    }
+    const vote=value=>{voted=value;update();stage.lastElementChild.focus()}
+    const actions=node('div','')
+    actions.className='btns'
+    if(voted===null){
+      actions.append(button(t('Delayed','延期'),()=>vote(true)),button(t('On time','予定どおり'),()=>vote(false)))
+    }else{
+      actions.append(button(t('Reset choice','選び直す'),()=>vote(null)))
+    }
+    stage.append(actions)
+    const result=node('p','')
+    result.tabIndex=-1
+    if(voted!==null)result.textContent=(voted===late?t('Correct. ','正解です。'):t('Compare the versions. ','バージョンを比べてください。'))+
+      t('Scheduled for 3.'+due+', removed in 3.'+removed+'. We rejected this pair and stopped before the three follow-ups.', '予告と実際の削除はともに3.'+due+'です。延期の事例から除外し、残り3回の実測を中止しました。')
+    stage.append(result)
+  }
+  labels.forEach((label,i)=>switches.append(button(label+' · '+counts[i].toLocaleString('en-US'),()=>{newPool=i;update()})))
+  root.append(node('p',t('Try “+ next” to keep the paragraph after each hit ending in a colon. We tried this local rule after seeing the result. Only the first input was sent to Savant.', '「＋次の段落」では、コロンで終わる検索結果の直後にある段落も残します。実測後に端末内で試した方法です。Savantには全段落だけを送りました。')),switches,stage)
+  update()
+}
+let same=null
+function drawChecks({runs,trials}){
+  drawRestored()
+  el('same').textContent=t('Would you cancel the migration?','移行を取りやめてもよいか')
+  el('pairStory').textContent=t('The keyword run paired two excerpts. Python 3.11 scheduled some unittest functions for removal. In 3.13, “these functions” were no longer scheduled for removal. Are they the same functions?', 'キーワード検索でSavantが選んだ2件です。3.11ではunittestの関数を削除する予定でした。3.13には「これらの関数」の削除を取りやめたとあります。同じ関数を指しているでしょうか。')
+  const choose=value=>{same=value;drawChecks({runs,trials})}
+  el('subjectActions').replaceChildren(...(same===null?[
+    button(t('Same functions','同じ関数'),()=>choose(true)),
+    button(t('Need more context','前後の記述を確認する'),()=>choose(false))
+  ]:[button(t('Try again','もう一度試す'),()=>choose(null))]))
+  const result=el('subjectResult')
+  result.replaceChildren()
+  if(same!==null){
+    const response=same?t('The scopes differ. ','対象が異なります。'):t('Good call. ','前後の記述が決め手です。')
+    const pair=trials[1].pairs
+    const outside=link(pair.later,908)
+    result.append(node('p',response+t('The list just above the second passage names importlib.resources. It says nothing about the unittest deadline. The first excerpt also lost its date during parsing. These links include the surrounding source text.', '後の記述の直前にある一覧はimportlib.resourcesの関数です。unittestの削除予定は判断できません。最初の抜粋では抽出時に期限も欠落しました。リンク先で前後の記述を確認できます。')),link(pair.earlier),node('span',' · '),outside)
+  }
+  el('allRuns').textContent=t('Recorded calls','実測の記録')+(same===null?t(' · Reveal the keyword result above','・キーワード検索の結果は上で確認できます'):'')
+  el('model').textContent=t('What did Savant find without a name?','機能名を伏せてSavantに調査を依頼')
+  el('method').textContent=t('We shuffled 4,269 excerpts from 12 original CPython release notes. We asked for a missed removal deadline without naming an API. A first attempt asking for two examples exhausted 12,000 output tokens. We then asked for just one pair of IDs.',
+    'CPythonのリリース当時の記録12版から4,269件を抜粋して順番を入れ替え、削除が延期された機能を名前を伏せて尋ねました。2例を求めた初回は出力上限の12,000トークンに達しました。次に1例の段落番号だけを求めました。')
+  const root=el('checks')
+  root.replaceChildren()
+  const names=[t('All','全て'),t('Keyword search','キーワード検索'),t('Search with names from the notes','資料中の識別子で検索を拡張'),t('Same full request again','同じ抜粋で再実行')]
+  trials.forEach(({count,pairs},i)=>{
+    if(i===1&&same===null)return
+    const run=runs[i]
+    const r=node('div','')
+    const head=node('div','')
+    head.className='row'
+    head.append(node('b',names[i]+' · '+count.toLocaleString('en-US')+t(' excerpts','件')),node('small',run.usage.input.toLocaleString('en-US')+t(' input tokens','入力トークン')+' · '+(run.ms/1000).toFixed(1)+' s'))
+    r.append(head)
+    const result=node('div','')
+    result.className='btns'
+    if(pairs)result.append(link(pairs.earlier),node('span','→'),link(pairs.later))
+    const review=[["co_lnotab moved from 3.12 to 3.14. Both dates appear in the excerpts.","co_lnotabの削除を3.12から3.14へ延期しました。抜粋に両方の予定が記載されています。"],["Different modules. The second entry concerns importlib.resources.","異なるモジュールです。後の記述はimportlib.resourcesに関するものです。"],["Different scopes. Python removed the child watcher APIs in 3.14. The 3.16 deadline concerns the policy system.","削除対象が異なります。子プロセス監視用のAPIは3.14で削除されました。3.16で削除予定なのはポリシーの仕組みです。"],["The later passage names the module only. A separate check found cgi.log in 3.12.10 and no cgi module in 3.13.2.","後の記述はモジュールの削除です。別途実測すると3.12.10にはcgi.logがあり、3.13.2にはcgiモジュールがありませんでした。"]][i]
+    result.append(node('span',ja?review[1]:review[0]))
+    if(i===2){
+      const check=node('a',t('See the removal list in 3.14 ↗','3.14で削除された機能の一覧 ↗'))
+      check.href='https://github.com/python/cpython/blob/v3.14.0/Doc/whatsnew/3.14.rst#L2349-L2364'
+      check.target='_blank'
+      check.rel='noreferrer'
+      result.append(check)
+    }
+    r.append(result)
+    root.append(r)
+  })
+  el('caveat').textContent=t('Savant returned the passage IDs. We checked the links, ran the probes and added four comparisons. Search pooled three BM25 rankings. Expansion also kept paragraphs about removal or delay and followed matching identifiers. Times are recorded API calls. This replay stays offline until you open a source link.',
+    'Savantの回答は段落番号です。開発者が原文と照合し、比較例4件を加えて実測しました。検索はBM25による3種類の順位を統合し、拡張時は削除や延期への言及と共通の識別子も追いました。時間はAPIの実測値です。原文リンクを開くまで外部通信はありません。')
+}
+draw()
+</script>
+</body>
+</html>

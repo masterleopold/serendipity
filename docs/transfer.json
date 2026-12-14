@@ -1,0 +1,72 @@
+[
+  {
+    "method": "full",
+    "digest": "e980f96346dce11c6b354b356bf3505e2bb7a741bad5b1391a77f48c42a11dd2",
+    "answer": {
+      "ideas": [
+        {
+          "claim": "Pilot short-range chapter loading at each gallery entrance for Museum 114, modeled on the local-link rail trial.",
+          "excerpts": [
+            {
+              "index": 17,
+              "quote": "Museum 114 still loses audio between basement galleries. Visitors leave before the tour ends."
+            },
+            {
+              "index": 46,
+              "quote": "Museum 114 permits short-range loading at each gallery entrance. Players hold just one chapter."
+            },
+            {
+              "index": 0,
+              "quote": "Rail line 101 loaded the next chapter over a local link at each station. Playback continued through tunnels during the trial."
+            }
+          ]
+        }
+      ]
+    },
+    "input": 1653,
+    "output": 1417
+  },
+  {
+    "method": "rare",
+    "digest": "292ab4b259489ad28838635236af9b988d1a469bee45599c071151be04cc961a",
+    "answer": {
+      "ideas": []
+    },
+    "input": 519,
+    "output": 505
+  },
+  {
+    "method": "full-large",
+    "failure": "length",
+    "digest": "d9702a12065da00416c22c4f96042afd24978edb4f68c55d322bd9d4c83ddad9",
+    "input": 153989,
+    "output": 12000
+  },
+  {
+    "method": "grouped-large",
+    "digest": "312f18d06dc0cf0ee1cb5f8287422b26b3898859b74dd6c0a8079c3c1147d43d",
+    "answer": {
+      "ideas": [
+        {
+          "claim": "Pilot station-style local chapter loading at Museum 232 gallery entrances, modeled on the successful Rail line 1463 trial.",
+          "excerpts": [
+            {
+              "index": 2587,
+              "quote": "Museum 232 still loses audio between basement galleries. Visitors leave before the tour ends."
+            },
+            {
+              "index": 2430,
+              "quote": "Museum 232 permits short-range loading at each gallery entrance. Players hold just one chapter."
+            },
+            {
+              "index": 397,
+              "quote": "Rail line 1463 loaded the next chapter over a local link at each station. Playback continued through tunnels during the trial."
+            }
+          ]
+        }
+      ]
+    },
+    "input": 511,
+    "output": 1008
+  }
+]

@@ -1,0 +1,930 @@
+{
+  "time": "2026-12-13T11:02:22.289Z",
+  "arms": [
+    {
+      "digest": "21e76a447cceeb6a56f834f64b903dc1180bc23defd48c70071ab773f440de32",
+      "size": 980
+    },
+    {
+      "digest": "8dd6a63a79f1bb91250b31179541cd048c9c7b03ee2dbe20cf4887d33554088e",
+      "size": 111
+    }
+  ],
+  "protocol": "Repeat both previously answered calls once, concurrently. Same model, exact request hashes, no retry or selection. Compare suggested registrations by question, keep abstentions, errors and all controls. No tuning.",
+  "runs": [
+    {
+      "started": "2026-12-13T11:02:22.323Z",
+      "digest": "21e76a447cceeb6a56f834f64b903dc1180bc23defd48c70071ab773f440de32",
+      "status": "answered",
+      "answer": {
+        "Q1": {
+          "a": 0,
+          "b": 0,
+          "reason": "Clue: migraine MRI reports exist; limitation: no two records share the same imaging design and registered trial details."
+        },
+        "Q2": {
+          "a": 0,
+          "b": 0,
+          "reason": "Clue: acute-treatment productivity surveys exist; limitation: no two records match the same survey cohort and outcomes."
+        },
+        "Q3": {
+          "a": 0,
+          "b": 0,
+          "reason": "Clue: post-MI heart-failure biomarkers appear; limitation: no two records share the same biomarker cohort and randomization approach."
+        },
+        "Q4": {
+          "a": 0,
+          "b": 0,
+          "reason": "Clue: volume-assessment reviews and device studies appear; limitation: no two records report the same registered trial."
+        },
+        "Q5": {
+          "a": 0,
+          "b": 0,
+          "reason": "Clue: heart-failure telerehabilitation trials appear; limitation: no two records share the same randomized design and outcomes."
+        },
+        "Q6": {
+          "a": 0,
+          "b": 0,
+          "reason": "Clue: acute neuromodulation reports appear; limitation: fewer than two credible records match the same trial."
+        },
+        "Q7": {
+          "a": 34,
+          "b": 887,
+          "reason": "Clue: same quarterly/monthly fremanezumab chronic-migraine trial; limitation: registration identifiers are masked."
+        },
+        "Q8": {
+          "a": 54,
+          "b": 960,
+          "reason": "Clue: same twice-weekly 4x4 HIIT versus moderate continuous cardiac rehabilitation trial; limitation: no registration number is shown."
+        },
+        "Q9": {
+          "a": 0,
+          "b": 0,
+          "reason": "Clue: topiramate adherence data appear; limitation: only one credible record matches the same trial."
+        },
+        "Q10": {
+          "a": 0,
+          "b": 0,
+          "reason": "Clue: migraine supplement/gene-expression trials appear; limitation: no two records clearly share the same four-arm trial."
+        },
+        "Q11": {
+          "a": 228,
+          "b": 539,
+          "reason": "Clue: same rural heart-failure self-care and diary trial; limitation: outcomes differ and registration is masked."
+        },
+        "Q12": {
+          "a": 462,
+          "b": 708,
+          "reason": "Clue: same month-long HIIT versus HIIT-plus-strength training design in male heart failure; limitation: no registration number is visible."
+        },
+        "Q13": {
+          "a": 0,
+          "b": 0,
+          "reason": "Clue: heart-failure insomnia/CBT reports appear; limitation: only one credible record matches the CBT-I trial."
+        },
+        "Q14": {
+          "a": 0,
+          "b": 0,
+          "reason": "Clue: trial-result interpretation discussion; limitation: no two records identify the same registered trial."
+        },
+        "Q15": {
+          "a": 0,
+          "b": 0,
+          "reason": "Clue: behavioral weight-loss migraine trial appears; limitation: only one credible record matches the same trial."
+        }
+      },
+      "usage": {
+        "input": 224871,
+        "output": 19184
+      },
+      "ms": 284190
+    },
+    {
+      "started": "2026-12-13T11:02:22.376Z",
+      "digest": "8dd6a63a79f1bb91250b31179541cd048c9c7b03ee2dbe20cf4887d33554088e",
+      "status": "answered",
+      "answer": {
+        "Q1": {
+          "a": 0,
+          "b": 0,
+          "reason": "Only general migraine-imaging overlap appears; no two records match the white-matter case-control design and null result."
+        },
+        "Q2": {
+          "a": 0,
+          "b": 0,
+          "reason": "Records concern preventive CGRP antibodies or WPAI post hoc analyses, not the acute-treatment productivity survey; no credible pair."
+        },
+        "Q3": {
+          "a": 0,
+          "b": 0,
+          "reason": "Only general AMI/heart-failure biomarker overlap is visible; no two records share the multi-cohort post-AMI design."
+        },
+        "Q4": {
+          "a": 0,
+          "b": 0,
+          "reason": "This is a volume-assessment review topic; the records describe distinct ADHF studies, so no two credible matches."
+        },
+        "Q5": {
+          "a": 0,
+          "b": 0,
+          "reason": "HF telerehabilitation records differ in design (cohort, protocol, or center-vs-home RCT); no two clearly report the same trial."
+        },
+        "Q6": {
+          "a": 143,
+          "b": 800,
+          "reason": "Both concern acute remote electrical neuromodulation in a sham-controlled migraine trial with 2-hour pain outcomes; limitation: 800 is a post hoc comparison and registration numbers are masked."
+        },
+        "Q7": {
+          "a": 34,
+          "b": 887,
+          "reason": "Both use the same chronic-migraine fremanezumab trial with quarterly 675 mg and monthly 225 mg dosing; limitation: 34 is a medication-overuse subgroup analysis."
+        },
+        "Q8": {
+          "a": 54,
+          "b": 960,
+          "reason": "Both are the multicentre cardiac-rehab trial comparing HIIT with moderate-intensity training, including economic evaluation; limitation: 54 is a protocol and 960 reports clinical results."
+        },
+        "Q9": {
+          "a": 0,
+          "b": 0,
+          "reason": "Only one record clearly matches the topiramate/placebo adherence trial; the pediatric topiramate trial is a different population and design."
+        },
+        "Q10": {
+          "a": 0,
+          "b": 0,
+          "reason": "Supplement RCTs in migraine appear, but their arms and markers differ; no two records clearly share the four-arm two-month trial."
+        },
+        "Q11": {
+          "a": 0,
+          "b": 0,
+          "reason": "Only the rural HF diary trial record overlaps; no second record clearly reports the same weight-gain/readmission analysis."
+        },
+        "Q12": {
+          "a": 462,
+          "b": 708,
+          "reason": "Both describe a chronic-HF exercise trial randomizing to HIIT versus HIIT plus strength training; limitation: 462 reports functional outcomes while 708 reports muscle gene expression, so overlap is inferred."
+        },
+        "Q13": {
+          "a": 0,
+          "b": 0,
+          "reason": "CBT-I in HF appears in a secondary analysis, but no two records clearly report the same RCT/protocol."
+        },
+        "Q14": {
+          "a": 0,
+          "b": 0,
+          "reason": "The text concerns data-analysis decisions after receiving results; no two HF records credibly match that specific context."
+        },
+        "Q15": {
+          "a": 0,
+          "b": 0,
+          "reason": "Only one record clearly matches the behavioral weight-loss versus migraine-education trial; no second credible report is present."
+        }
+      },
+      "usage": {
+        "input": 29657,
+        "output": 14186
+      },
+      "ms": 162133
+    }
+  ],
+  "details": [
+    {
+      "matching": [
+        1
+      ],
+      "sources": [
+        {
+          "pmid": "38630960",
+          "title": "Differences in Cortical Morphology in People With and Without Migraine: A Registry for Migraine (REFORM) MRI Study.",
+          "rank": 1
+        },
+        {
+          "pmid": "33606142",
+          "title": "Is Migraine Associated to Brain Anatomical Alterations? New Data and Coordinate-Based Meta-analysis.",
+          "rank": 2
+        },
+        {
+          "pmid": "31104505",
+          "title": "Investigating macrophage-mediated inflammation in migraine using ultrasmall superparamagnetic iron oxide-enhanced 3T magnetic resonance imaging.",
+          "rank": 3
+        },
+        {
+          "pmid": "39187749",
+          "title": "Expression of miR-155 in monocytes of people with migraine: association with phenotype, disease severity and inflammatory profile.",
+          "rank": 4
+        },
+        {
+          "pmid": "34418951",
+          "title": "Investigation of cortical thickness and volume during spontaneous attacks of migraine without aura: a 3-Tesla MRI study.",
+          "rank": 5
+        },
+        {
+          "pmid": "41342643",
+          "title": "miR-382-5p and miR-34a in migraine: Expression in monocytes and a post-hoc exploratory comparison with expression in peripheral blood mononuclear cells.",
+          "rank": 6
+        },
+        {
+          "pmid": "30296840",
+          "title": "Cerebral autoregulation in migraine with aura: A case control study.",
+          "rank": 7
+        },
+        {
+          "pmid": "39893364",
+          "title": "Myofascial trigger points therapy increases neck mobility and reduces headache pain in migraine patients - pilot study.",
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "matching": [
+        10,
+        93
+      ],
+      "sources": [
+        {
+          "pmid": "36460983",
+          "title": "Effects of eptinezumab on self-reported work productivity in adults with migraine and prior preventive treatment failure in the randomized, double-blind, placebo-controlled DELIVER study.",
+          "rank": 1
+        },
+        {
+          "pmid": "37016181",
+          "title": "Validation and meaningful within-patient change in work productivity and activity impairment questionnaire (WPAI) for episodic or chronic migraine.",
+          "rank": 2
+        },
+        {
+          "pmid": "39692817",
+          "title": "Impact of eptinezumab on work productivity beyond reductions in monthly migraine days: post hoc analysis of the DELIVER trial.",
+          "rank": 3
+        },
+        {
+          "pmid": "26374849",
+          "title": "Influence of ejection fraction on outcomes and efficacy of spironolactone in patients with heart failure with preserved ejection fraction.",
+          "rank": 4
+        },
+        {
+          "pmid": "33189635",
+          "title": "Cause of Death in Patients With Acute Heart Failure: Insights From RELAX-AHF-2.",
+          "rank": 5
+        },
+        {
+          "pmid": "34078259",
+          "title": "Real-life use of onabotulinumtoxinA reduces healthcare resource utilization in individuals with chronic migraine: the REPOSE study.",
+          "rank": 6
+        },
+        {
+          "pmid": "34592919",
+          "title": "Efficacy of galcanezumab in patients with migraine and history of failure to 3-4 preventive medication categories: subgroup analysis from CONQUER study.",
+          "rank": 7
+        },
+        {
+          "pmid": "37452281",
+          "title": "Efficacy of mindfulness added to treatment as usual in patients with chronic migraine and medication overuse headache: a phase-III single-blind randomized-controlled trial (the MIND-CM study).",
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "matching": [],
+      "sources": [
+        {
+          "pmid": "33818698",
+          "title": "The predictive value of left ventricular and left atrial mechanics for atrial fibrillation and heart failure in hypertrophic cardiomyopathy: a prospective cohort study.",
+          "rank": 1
+        },
+        {
+          "pmid": "41293617",
+          "title": "The role of serum uric acid in survival prediction in patients with acute myocardial infarction accompanied by heart failure with preserved ejection fraction.",
+          "rank": 2
+        },
+        {
+          "pmid": "37567614",
+          "title": "Growth differentiation factor-15 in patients with or at risk of heart failure but before first hospitalisation.",
+          "rank": 3
+        },
+        {
+          "pmid": "31093657",
+          "title": "Cardiovascular biomarkers in patients with acute decompensated heart failure randomized to sacubitril-valsartan or enalapril in the PIONEER-HF trial.",
+          "rank": 4
+        },
+        {
+          "pmid": "28624483",
+          "title": "Biomarker Profiles of Acute Heart Failure Patients With a Mid-Range Ejection Fraction.",
+          "rank": 5
+        },
+        {
+          "pmid": "36987929",
+          "title": "Serial assessment of biomarkers and heart failure outcomes in patients with atrial fibrillation.",
+          "rank": 6
+        },
+        {
+          "pmid": "26915719",
+          "title": "Effectiveness of advanced practice nurse-led telehealth on readmissions and health-related outcomes among patients with post-acute myocardial infarction: ALTRA Study Protocol.",
+          "rank": 7
+        },
+        {
+          "pmid": "32024471",
+          "title": "Preventable clinical and psychosocial factors predicted two out of three recurrent cardiovascular events in a coronary population.",
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "matching": [],
+      "sources": [
+        {
+          "pmid": "39716986",
+          "title": "Design and rationale of the eLym™ System for Decompensation of Excess Lymphatic Fluid via the Thoracic Duct in Acute Heart Failure (DELTA-HF).",
+          "rank": 1
+        },
+        {
+          "pmid": "32189575",
+          "title": "The value of the inferior vena cava ultrasound in the decision to hospitalise in patients with acute decompensated heart failure; the best sonographic measurement method?",
+          "rank": 2
+        },
+        {
+          "pmid": "31909303",
+          "title": "Cardiac Versus Renal Response to Volume Expansion in Preclinical Systolic Dysfunction With PDEV Inhibition and BNP.",
+          "rank": 3
+        },
+        {
+          "pmid": "27654854",
+          "title": "Efficacy and Safety of Tolvaptan in Patients Hospitalized With Acute Heart Failure.",
+          "rank": 4
+        },
+        {
+          "pmid": "33426003",
+          "title": "Safety and Efficacy of Adding Dapagliflozin to Furosemide in Type 2 Diabetic Patients With Decompensated Heart Failure and Reduced Ejection Fraction.",
+          "rank": 5
+        },
+        {
+          "pmid": "39855451",
+          "title": "Peripheral Venous Pressure-Guided Decongestive Therapy in Heart Failure 2 (PERIPHERAL-HF2).",
+          "rank": 6
+        },
+        {
+          "pmid": "39927495",
+          "title": "Evaluation of Aktiia cuffless blood pressure monitor across 24-h, daytime, and night-time measurements versus ambulatory monitoring: a prospective, single-centre observational study.",
+          "rank": 7
+        },
+        {
+          "pmid": "31609443",
+          "title": "The haemodynamic basis of lung congestion during exercise in heart failure with preserved ejection fraction.",
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "matching": [],
+      "sources": [
+        {
+          "pmid": "40868691",
+          "title": "Evaluation of the Effectiveness of a Cardiac Telerehabilitation Program in Chronic Heart Failure: Design and Rationale of the TELEREHAB-HF Study.",
+          "rank": 1
+        },
+        {
+          "pmid": "39224752",
+          "title": "Cardiac (tele)rehabilitation in routine clinical practice for patients with coronary artery disease: protocol of the REHAB + trial.",
+          "rank": 2
+        },
+        {
+          "pmid": "35738643",
+          "title": "Efficacy, efficiency and safety of a cardiac telerehabilitation programme using wearable sensors in patients with coronary heart disease: the TELEWEAR-CR study protocol.",
+          "rank": 3
+        },
+        {
+          "pmid": "31787026",
+          "title": "Home-based exercise with telemonitoring guidance in patients with coronary artery disease: Does it improve long-term physical fitness?",
+          "rank": 4
+        },
+        {
+          "pmid": "31180763",
+          "title": "Long-term functional outcomes after cardiac rehabilitation in older patients. Data from the Cardiac Rehabilitation in Advanced aGE: EXercise TRaining and Active follow-up (CR-AGE EXTRA) randomised study.",
+          "rank": 5
+        },
+        {
+          "pmid": "39317439",
+          "title": "Exercise training improves cardiovascular fitness in dilated cardiomyopathy caused by truncating titin variants.",
+          "rank": 6
+        },
+        {
+          "pmid": "39350291",
+          "title": "Exploring the feasibility, acceptability, and safety of a real-time cardiac telerehabilitation and tele coaching programme using wearable devices in people with a recent myocardial infarction.",
+          "rank": 7
+        },
+        {
+          "pmid": "39895436",
+          "title": "Center- vs Home-Based Cardiac Rehabilitation in Patients With Heart Failure: EXIT-HF Randomized Controlled Trial.",
+          "rank": 8
+        },
+        {
+          "pmid": "38108961",
+          "title": "The Influence of Hybrid Comprehensive Telerehabilitation on Anxiety in Heart Failure Patients: The TELEREH-HF Randomized Clinical Trial.",
+          "rank": 98
+        },
+        {
+          "pmid": "35928510",
+          "title": "Increased motivation for and use of digital services in heart failure patients participating in a telerehabilitation program: a randomized controlled trial.",
+          "rank": 18
+        }
+      ]
+    },
+    {
+      "matching": [],
+      "sources": [
+        {
+          "pmid": "31331265",
+          "title": "Remote electrical neuromodulation (REN) in the acute treatment of migraine: a comparison with usual care and acute migraine medications.",
+          "rank": 1
+        },
+        {
+          "pmid": "34667919",
+          "title": "Safety and efficacy of remote electrical neuromodulation for the acute treatment of chronic migraine: an open-label study.",
+          "rank": 2
+        },
+        {
+          "pmid": "32648205",
+          "title": "Remote Electrical Neuromodulation for the Acute Treatment of Migraine in Patients with Chronic Migraine: An Open-Label Pilot Study.",
+          "rank": 3
+        },
+        {
+          "pmid": "34001002",
+          "title": "Long term safety, tolerability, and efficacy of intracutaneous zolmitriptan (M207) in the acute treatment of migraine.",
+          "rank": 4
+        },
+        {
+          "pmid": "39070853",
+          "title": "Efficacy and Safety of Rimegepant 75 mg Oral Tablet, a CGRP Receptor Antagonist, for the Acute Treatment of Migraine: A Randomized, Double-Blind, Placebo-Controlled Trial.",
+          "rank": 5
+        },
+        {
+          "pmid": "29907608",
+          "title": "Noninvasive vagus nerve stimulation as acute therapy for migraine: The randomized PRESTO study.",
+          "rank": 6
+        },
+        {
+          "pmid": "35977836",
+          "title": "Efficacy of Ubrogepant in the Acute Treatment of Migraine With Mild Pain vs Moderate or Severe Pain.",
+          "rank": 7
+        },
+        {
+          "pmid": "29878341",
+          "title": "DFN-02 (Sumatriptan 10 mg With a Permeation Enhancer) Nasal Spray vs Placebo in the Acute Treatment of Migraine: A Double-Blind, Placebo-Controlled Study.",
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "matching": [
+        1,
+        2
+      ],
+      "sources": [
+        {
+          "pmid": "29171818",
+          "title": "Fremanezumab for the Preventive Treatment of Chronic Migraine.",
+          "rank": 1
+        },
+        {
+          "pmid": "32958075",
+          "title": "The impact of fremanezumab on medication overuse in patients with chronic migraine: subgroup analysis of the HALO CM study.",
+          "rank": 2
+        },
+        {
+          "pmid": "34922436",
+          "title": "Impact of age and sex on the efficacy of fremanezumab in patients with difficult-to-treat migraine: results of the randomized, placebo-controlled, phase 3b FOCUS study.",
+          "rank": 3
+        },
+        {
+          "pmid": "29800211",
+          "title": "Effect of Fremanezumab Compared With Placebo for Prevention of Episodic Migraine: A Randomized Clinical Trial.",
+          "rank": 4
+        },
+        {
+          "pmid": "31752521",
+          "title": "Effects of fremanezumab on the use of acute headache medication and associated symptoms of migraine in patients with episodic migraine.",
+          "rank": 5
+        },
+        {
+          "pmid": "34246226",
+          "title": "Efficacy and safety of fremanezumab in patients with episodic and chronic migraine with documented inadequate response to 2 to 4 classes of migraine preventive medications over 6 months of treatment in the phase 3b FOCUS study.",
+          "rank": 6
+        },
+        {
+          "pmid": "32913018",
+          "title": "Long-term safety, tolerability, and efficacy of fremanezumab in migraine: A randomized study.",
+          "rank": 7
+        },
+        {
+          "pmid": "33990144",
+          "title": "Fremanezumab for the Preventive Treatment of Migraine: Subgroup Analysis by Number of Prior Preventive Treatments with Inadequate Response.",
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "matching": [
+        1,
+        8
+      ],
+      "sources": [
+        {
+          "pmid": "36753063",
+          "title": "High-intensity interval training in cardiac rehabilitation: a multi-centre randomized controlled trial.",
+          "rank": 1
+        },
+        {
+          "pmid": "26412226",
+          "title": "Learning and coping strategies versus standard education in cardiac rehabilitation: a cost-utility analysis alongside a randomised controlled trial.",
+          "rank": 2
+        },
+        {
+          "pmid": "29531754",
+          "title": "Shared care versus hospital-based cardiac rehabilitation: a cost-utility analysis based on a randomised controlled trial.",
+          "rank": 3
+        },
+        {
+          "pmid": "27955682",
+          "title": "Health effectiveness and cost-effectiveness of telehealthcare for heart failure: study protocol for a randomized controlled trial.",
+          "rank": 4
+        },
+        {
+          "pmid": "33665614",
+          "title": "Brief Vigorous Stair Climbing Effectively Improves Cardiorespiratory Fitness in Patients With Coronary Artery Disease: A Randomized Trial.",
+          "rank": 5
+        },
+        {
+          "pmid": "35325562",
+          "title": "The First Year of Noninvasive Remote Telemonitoring in Chronic Heart Failure Is not Cost Saving but Improves Quality of Life: The Randomized Controlled CardioBBEAT Trial.",
+          "rank": 6
+        },
+        {
+          "pmid": "35731506",
+          "title": "Effectiveness and Safety of Early Initiation of Poststernotomy Cardiac Rehabilitation Exercise Training: The SCAR Randomized Clinical Trial.",
+          "rank": 7
+        },
+        {
+          "pmid": "27852718",
+          "title": "High-intensity interval training versus moderate-intensity steady-state training in UK cardiac rehabilitation programmes (HIIT or MISS UK): study protocol for a multicentre randomised controlled trial and economic evaluation.",
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "matching": [
+        1,
+        2
+      ],
+      "sources": [
+        {
+          "pmid": "27788026",
+          "title": "Trial of Amitriptyline, Topiramate, and Placebo for Pediatric Migraine.",
+          "rank": 1
+        },
+        {
+          "pmid": "34404270",
+          "title": "Trajectory of treatment response in the child and adolescent migraine prevention (CHAMP) study: A randomized clinical trial.",
+          "rank": 2
+        },
+        {
+          "pmid": "33892641",
+          "title": "Efficacy of galcanezumab in patients with migraine who did not benefit from commonly prescribed preventive treatments.",
+          "rank": 3
+        },
+        {
+          "pmid": "41384236",
+          "title": "Lacosamide versus topiramate in episodic migraine: a randomized controlled double-blinded trial.",
+          "rank": 4
+        },
+        {
+          "pmid": "40168298",
+          "title": "Cabergoline as a preventive migraine treatment: A randomized clinical pilot trial.",
+          "rank": 5
+        },
+        {
+          "pmid": "34521260",
+          "title": "Time course of efficacy of atogepant for the preventive treatment of migraine: Results from the randomized, double-blind ADVANCE trial.",
+          "rank": 6
+        },
+        {
+          "pmid": "25549933",
+          "title": "Association of pre- and post-treatment expectations with improvements after acupuncture in patients with migraine.",
+          "rank": 7
+        },
+        {
+          "pmid": "38502425",
+          "title": "The effect of lacosamide on calcitonin gene-related peptide serum level in episodic migraine patients: a randomized, controlled trial.",
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "matching": [
+        1,
+        3
+      ],
+      "sources": [
+        {
+          "pmid": "34301320",
+          "title": "The omega-3 and Nano-curcumin effects on vascular cell adhesion molecule (VCAM) in episodic migraine patients: a randomized clinical trial.",
+          "rank": 1
+        },
+        {
+          "pmid": "33066724",
+          "title": "Plasma levels of CGRP and expression of specific microRNAs in blood cells of episodic and chronic migraine subjects: towards the identification of a panel of peripheral biomarkers of migraine?",
+          "rank": 2
+        },
+        {
+          "pmid": "37126739",
+          "title": "The effect of omega-3 fatty acids supplementation on inflammatory biomarkers in subjects with migraine: a randomized, double-blind, placebo-controlled trial.",
+          "rank": 3
+        },
+        {
+          "pmid": "41342643",
+          "title": "miR-382-5p and miR-34a in migraine: Expression in monocytes and a post-hoc exploratory comparison with expression in peripheral blood mononuclear cells.",
+          "rank": 4
+        },
+        {
+          "pmid": "39187749",
+          "title": "Expression of miR-155 in monocytes of people with migraine: association with phenotype, disease severity and inflammatory profile.",
+          "rank": 5
+        },
+        {
+          "pmid": "38755568",
+          "title": "MicroRNA profiling in women with migraine: effects of CGRP-targeting treatment.",
+          "rank": 6
+        },
+        {
+          "pmid": "28854909",
+          "title": "A combination of coenzyme Q10, feverfew and magnesium for migraine prophylaxis: a prospective observational study.",
+          "rank": 7
+        },
+        {
+          "pmid": "28532406",
+          "title": "The addition of vildagliptin to metformin prevents the elevation of interleukin 1ß in patients with type 2 diabetes and coronary artery disease: a prospective, randomized, open-label study.",
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "matching": [
+        1,
+        17,
+        116
+      ],
+      "sources": [
+        {
+          "pmid": "29158435",
+          "title": "Symptom Diary Use and Improved Survival for Patients With Heart Failure.",
+          "rank": 1
+        },
+        {
+          "pmid": "34150872",
+          "title": "Weight Change and Mortality Risk in Heart Failure With Preserved Ejection Fraction.",
+          "rank": 2
+        },
+        {
+          "pmid": "34195237",
+          "title": "Association of Body-Weight Fluctuation With Outcomes in Heart Failure With Preserved Ejection Fraction.",
+          "rank": 3
+        },
+        {
+          "pmid": "39299540",
+          "title": "Surveillance and Alert-based Multiparameter Monitoring to Reduce Worsening Heart Failure Events: Results From SCALE-HF 1.",
+          "rank": 4
+        },
+        {
+          "pmid": "28577682",
+          "title": "Digital health intervention during cardiac rehabilitation: A randomized controlled trial.",
+          "rank": 5
+        },
+        {
+          "pmid": "27730492",
+          "title": "Creation and validation of the acute heart failure risk score: AHFRS.",
+          "rank": 6
+        },
+        {
+          "pmid": "39154298",
+          "title": "Causes and predictors of recurrent unplanned hospital admissions in heart failure patients: a cohort study.",
+          "rank": 7
+        },
+        {
+          "pmid": "29602842",
+          "title": "Hyponatraemia, hyperglycaemia and worsening renal function at first blood sample on emergency department admission as predictors of in-hospital death in patients with dyspnoea with suspected acute heart failure: retrospective observational analysis of the PARADISE cohort.",
+          "rank": 8
+        },
+        {
+          "pmid": "30663898",
+          "title": "Sedentary lifestyle associated with mortality in rural patients with heart failure.",
+          "rank": 17
+        }
+      ]
+    },
+    {
+      "matching": [
+        1,
+        2
+      ],
+      "sources": [
+        {
+          "pmid": "39077398",
+          "title": "Inflammation- and Tissue Remodeling-Related Gene Responses in Skeletal Muscle of Heart Failure Patients Following High-Intensity Interval Training.",
+          "rank": 1
+        },
+        {
+          "pmid": "39076879",
+          "title": "Does the Addition of Strength Training to a High-Intensity Interval Training Program Benefit More the Patients with Chronic Heart Failure.",
+          "rank": 2
+        },
+        {
+          "pmid": "34301320",
+          "title": "The omega-3 and Nano-curcumin effects on vascular cell adhesion molecule (VCAM) in episodic migraine patients: a randomized clinical trial.",
+          "rank": 3
+        },
+        {
+          "pmid": "30581100",
+          "title": "Moderate-to-high intensity inspiratory muscle training improves the effects of combined training on exercise capacity in patients after coronary artery bypass graft surgery: A randomized clinical trial.",
+          "rank": 4
+        },
+        {
+          "pmid": "32370544",
+          "title": "A randomized controlled trial of high-intensity interval training and inspiratory muscle training for chronic heart failure patients with inspiratory muscle weakness.",
+          "rank": 5
+        },
+        {
+          "pmid": "35472660",
+          "title": "A comparison of the effects of inspiratory muscle strength and endurance training on exercise capacity, respiratory muscle strength and endurance, and quality of life in pacemaker patients with heart failure: A randomized study.",
+          "rank": 6
+        },
+        {
+          "pmid": "33066724",
+          "title": "Plasma levels of CGRP and expression of specific microRNAs in blood cells of episodic and chronic migraine subjects: towards the identification of a panel of peripheral biomarkers of migraine?",
+          "rank": 7
+        },
+        {
+          "pmid": "31244668",
+          "title": "Blood Flow Restriction Resistance Exercise Improves Muscle Strength and Hemodynamics, but Not Vascular Function in Coronary Artery Disease Patients: A Pilot Randomized Controlled Trial.",
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "matching": [
+        6,
+        38
+      ],
+      "sources": [
+        {
+          "pmid": "36635741",
+          "title": "Intervention for Sleep and Pain in Youth (ISPY-RCT): protocol for a two-phase randomized controlled trial of sequenced cognitive-behavioral therapy for insomnia and pain management in adolescents with migraine.",
+          "rank": 1
+        },
+        {
+          "pmid": "30152164",
+          "title": "Hybrid Cognitive-Behavioral Therapy Intervention for Adolescents With Co-Occurring Migraine and Insomnia: A Single-Arm Pilot Trial.",
+          "rank": 2
+        },
+        {
+          "pmid": "36742203",
+          "title": "The effect of bright light therapy in migraine patients with sleep disturbance: A prospective, observational cohort study protocol.",
+          "rank": 3
+        },
+        {
+          "pmid": "26412226",
+          "title": "Learning and coping strategies versus standard education in cardiac rehabilitation: a cost-utility analysis alongside a randomised controlled trial.",
+          "rank": 4
+        },
+        {
+          "pmid": "39394158",
+          "title": "A randomized controlled trial of a \"Small Changes\" behavioral weight loss treatment delivered in cardiac rehabilitation for patients with atrial fibrillation and obesity: study protocol for the BE-WEL in CR-AF study.",
+          "rank": 5
+        },
+        {
+          "pmid": "35938348",
+          "title": "Coping, symptoms, and insomnia among people with heart failure during the COVID-19 pandemic.",
+          "rank": 6
+        },
+        {
+          "pmid": "42266645",
+          "title": "Telemedicine-based cognitive behavioral therapy (TENACITY) for Veterans with chronic migraine: A pilot randomized controlled trial protocol.",
+          "rank": 7
+        },
+        {
+          "pmid": "33413109",
+          "title": "Efficacy and cost-effectiveness of a therapist-assisted web-based intervention for depression and anxiety in patients with ischemic heart disease attending cardiac rehabilitation [eMindYourHeart trial]: a randomised controlled trial protocol.",
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "matching": [
+        280,
+        407,
+        428,
+        437,
+        475,
+        487,
+        712,
+        724,
+        755,
+        759,
+        843,
+        904
+      ],
+      "sources": [
+        {
+          "pmid": "31433708",
+          "title": "Cardiac Rehabilitation Patients' Accounts of Their Emotional Distress and Psychological Needs: A Qualitative Study.",
+          "rank": 1
+        },
+        {
+          "pmid": "38740297",
+          "title": "Leveraging home health aides to improve outcomes in heart failure: A pilot study protocol.",
+          "rank": 2
+        },
+        {
+          "pmid": "40110213",
+          "title": "Developing an artificial intelligence-based decision engine for disease-modifying therapy in heart failure: a pilot study.",
+          "rank": 3
+        },
+        {
+          "pmid": "29046364",
+          "title": "Randomized study of IV prochlorperazine plus diphenhydramine vs IV hydromorphone for migraine.",
+          "rank": 4
+        },
+        {
+          "pmid": "34279239",
+          "title": "The Danish Future Patient Telerehabilitation Program for Patients With Atrial Fibrillation: Design and Pilot Study in Collaboration With Patients and Their Spouses.",
+          "rank": 5
+        },
+        {
+          "pmid": "38904646",
+          "title": "Low Natriuretic Peptide Levels and Outcomes in Patients With Heart Failure and Preserved Ejection Fraction.",
+          "rank": 6
+        },
+        {
+          "pmid": "38364831",
+          "title": "Safety and efficacy of atogepant for the preventive treatment of episodic migraine in adults for whom conventional oral preventive treatments have failed (ELEVATE): a randomised, placebo-controlled, phase 3b trial.",
+          "rank": 7
+        },
+        {
+          "pmid": "29247098",
+          "title": "Dialogues between nurses, patients with heart failure and their partners during a dyadic psychoeducational intervention: a qualitative study.",
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "matching": [
+        2,
+        10
+      ],
+      "sources": [
+        {
+          "pmid": "39394158",
+          "title": "A randomized controlled trial of a \"Small Changes\" behavioral weight loss treatment delivered in cardiac rehabilitation for patients with atrial fibrillation and obesity: study protocol for the BE-WEL in CR-AF study.",
+          "rank": 1
+        },
+        {
+          "pmid": "30289426",
+          "title": "The Association of Changes in Pain Acceptance and Headache-Related Disability.",
+          "rank": 2
+        },
+        {
+          "pmid": "34150872",
+          "title": "Weight Change and Mortality Risk in Heart Failure With Preserved Ejection Fraction.",
+          "rank": 3
+        },
+        {
+          "pmid": "41100087",
+          "title": "Smartphone-Based Muscle Relaxation for Migraine in the Emergency Department: A Randomized Clinical Trial.",
+          "rank": 4
+        },
+        {
+          "pmid": "32130116",
+          "title": "Dose-Response Effect of a Digital Health Intervention During Cardiac Rehabilitation: Subanalysis of Randomized Controlled Trial.",
+          "rank": 5
+        },
+        {
+          "pmid": "26992129",
+          "title": "Cognitive Behavioral Therapy plus Amitriptyline for Children and Adolescents with Chronic Migraine Reduces Headache Days to ≤4 Per Month.",
+          "rank": 6
+        },
+        {
+          "pmid": "34195237",
+          "title": "Association of Body-Weight Fluctuation With Outcomes in Heart Failure With Preserved Ejection Fraction.",
+          "rank": 7
+        },
+        {
+          "pmid": "27788026",
+          "title": "Trial of Amitriptyline, Topiramate, and Placebo for Pediatric Migraine.",
+          "rank": 8
+        },
+        {
+          "pmid": "29237284",
+          "title": "Pain worsening with physical activity during migraine attacks in women with overweight/obesity: A prospective evaluation of frequency, consistency, and correlates.",
+          "rank": 10
+        }
+      ]
+    }
+  ]
+}

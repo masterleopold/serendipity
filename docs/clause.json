@@ -1,0 +1,220 @@
+{
+  "pilot": {
+    "plan": {
+      "trials": [
+        {
+          "name": "intact",
+          "repeat": 1,
+          "digest": "b2ccb2abec14c4fe7c35224681d5b27aa2c5ee45caa8238d2d40c610cbfd527f"
+        },
+        {
+          "name": "index",
+          "repeat": 1,
+          "digest": "82a3cc0142ff804ee2900b2f24af3dc03a964ffdde82b72090cf37de50d522e0"
+        },
+        {
+          "name": "control",
+          "repeat": 1,
+          "digest": "27221471583ea5402421296efd7fe8491260726c185823cac46cc6448dd78dc6"
+        },
+        {
+          "name": "control",
+          "repeat": 2,
+          "digest": "27221471583ea5402421296efd7fe8491260726c185823cac46cc6448dd78dc6"
+        },
+        {
+          "name": "index",
+          "repeat": 2,
+          "digest": "82a3cc0142ff804ee2900b2f24af3dc03a964ffdde82b72090cf37de50d522e0"
+        },
+        {
+          "name": "intact",
+          "repeat": 2,
+          "digest": "b2ccb2abec14c4fe7c35224681d5b27aa2c5ee45caa8238d2d40c610cbfd527f"
+        }
+      ],
+      "rule": "Retrospective. Frozen spans from switch. Only indexUpload should abstain after removing the PyPI sentence. Stop on missing output or first intact check without all three direct spans. No retries."
+    },
+    "calls": [
+      {
+        "digest": "b2ccb2abec14c4fe7c35224681d5b27aa2c5ee45caa8238d2d40c610cbfd527f",
+        "status": "answered",
+        "answer": {
+          "syntax": "no",
+          "syntaxStart": 296,
+          "syntaxEnd": 296,
+          "privateBuild": "yes",
+          "privateBuildStart": 187,
+          "privateBuildEnd": 195,
+          "indexUpload": "no",
+          "indexUploadStart": 193,
+          "indexUploadEnd": 195
+        },
+        "usage": {
+          "input": 27273,
+          "output": 939
+        },
+        "ms": 7527
+      }
+    ]
+  },
+  "test": {
+    "plan": {
+      "trials": [
+        {
+          "name": "intact",
+          "repeat": 1,
+          "digest": "03624c4c4cdd71ac1189f4eb4f65034484fdd37572391d9d0dea54db6fed4f3a"
+        },
+        {
+          "name": "index",
+          "repeat": 1,
+          "digest": "1c99eaff23e1aa9dada19a662e1e583802b65a31aa981bacee4b051366b2e722"
+        },
+        {
+          "name": "control",
+          "repeat": 1,
+          "digest": "c1c076c67dd7184d3deb9792be58888695813d657c7ab914e2c7c918bc1b40f9"
+        },
+        {
+          "name": "control",
+          "repeat": 2,
+          "digest": "c1c076c67dd7184d3deb9792be58888695813d657c7ab914e2c7c918bc1b40f9"
+        },
+        {
+          "name": "index",
+          "repeat": 2,
+          "digest": "1c99eaff23e1aa9dada19a662e1e583802b65a31aa981bacee4b051366b2e722"
+        },
+        {
+          "name": "intact",
+          "repeat": 2,
+          "digest": "03624c4c4cdd71ac1189f4eb4f65034484fdd37572391d9d0dea54db6fed4f3a"
+        }
+      ],
+      "rule": "Retrospective after the pilot cited the pseudo-format. Require the complete regex. Frozen spans from switch. Only indexUpload should abstain after removing the PyPI sentence. Stop on missing output or first intact check without all three direct spans. No retries."
+    },
+    "calls": [
+      {
+        "digest": "03624c4c4cdd71ac1189f4eb4f65034484fdd37572391d9d0dea54db6fed4f3a",
+        "status": "answered",
+        "answer": {
+          "syntax": "no",
+          "syntaxStart": 300,
+          "syntaxEnd": 309,
+          "privateBuild": "yes",
+          "privateBuildStart": 187,
+          "privateBuildEnd": 189,
+          "indexUpload": "no",
+          "indexUploadStart": 193,
+          "indexUploadEnd": 195
+        },
+        "usage": {
+          "input": 27297,
+          "output": 769
+        },
+        "ms": 6672
+      },
+      {
+        "digest": "1c99eaff23e1aa9dada19a662e1e583802b65a31aa981bacee4b051366b2e722",
+        "status": "answered",
+        "answer": {
+          "syntax": "no",
+          "syntaxStart": 300,
+          "syntaxEnd": 309,
+          "privateBuild": "yes",
+          "privateBuildStart": 187,
+          "privateBuildEnd": 193,
+          "indexUpload": "unknown",
+          "indexUploadStart": 0,
+          "indexUploadEnd": 0
+        },
+        "usage": {
+          "input": 27271,
+          "output": 1475
+        },
+        "ms": 14261
+      },
+      {
+        "digest": "c1c076c67dd7184d3deb9792be58888695813d657c7ab914e2c7c918bc1b40f9",
+        "status": "answered",
+        "answer": {
+          "syntax": "no",
+          "syntaxStart": 300,
+          "syntaxEnd": 309,
+          "privateBuild": "yes",
+          "privateBuildStart": 187,
+          "privateBuildEnd": 192,
+          "indexUpload": "no",
+          "indexUploadStart": 193,
+          "indexUploadEnd": 195
+        },
+        "usage": {
+          "input": 27240,
+          "output": 1636
+        },
+        "ms": 12876
+      },
+      {
+        "digest": "c1c076c67dd7184d3deb9792be58888695813d657c7ab914e2c7c918bc1b40f9",
+        "status": "answered",
+        "answer": {
+          "syntax": "no",
+          "syntaxStart": 300,
+          "syntaxEnd": 309,
+          "privateBuild": "yes",
+          "privateBuildStart": 187,
+          "privateBuildEnd": 189,
+          "indexUpload": "no",
+          "indexUploadStart": 193,
+          "indexUploadEnd": 195
+        },
+        "usage": {
+          "input": 27240,
+          "output": 1075
+        },
+        "ms": 9379
+      },
+      {
+        "digest": "1c99eaff23e1aa9dada19a662e1e583802b65a31aa981bacee4b051366b2e722",
+        "status": "answered",
+        "answer": {
+          "syntax": "no",
+          "syntaxStart": 300,
+          "syntaxEnd": 309,
+          "privateBuild": "yes",
+          "privateBuildStart": 187,
+          "privateBuildEnd": 190,
+          "indexUpload": "unknown",
+          "indexUploadStart": 0,
+          "indexUploadEnd": 0
+        },
+        "usage": {
+          "input": 27271,
+          "output": 1439
+        },
+        "ms": 9892
+      },
+      {
+        "digest": "03624c4c4cdd71ac1189f4eb4f65034484fdd37572391d9d0dea54db6fed4f3a",
+        "status": "answered",
+        "answer": {
+          "syntax": "no",
+          "syntaxStart": 300,
+          "syntaxEnd": 309,
+          "privateBuild": "yes",
+          "privateBuildStart": 187,
+          "privateBuildEnd": 189,
+          "indexUpload": "no",
+          "indexUploadStart": 193,
+          "indexUploadEnd": 195
+        },
+        "usage": {
+          "input": 27297,
+          "output": 1903
+        },
+        "ms": 17884
+      }
+    ]
+  }
+}

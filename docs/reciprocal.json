@@ -1,0 +1,705 @@
+{
+  "plan": {
+    "prior": "ab5655bd430e3863c7d62834080e3aba5504ddebe73f2487f26f8adc003642d3",
+    "design": "Retrospective on all valid nominations in the first grouped full and hybrid trials in each order. Keep duplicates across calls. No filtering by correctness. Only the query side of a nomination is fixed. All candidates renumbered in archive order. Rank labels and paired IDs withheld.",
+    "controls": "For each group supply all replies, all claims in reverse, or the union of eight hybrid hits per fixed claim. One fresh call per condition. No previous answer or history.",
+    "score": "Exact stored pair on both directions for reciprocal agreement. Report historical matches separately. Wrong and absent answers are misses. Stratify by nomination source, including invalid historical pairings.",
+    "stop": "Run first full-group forward call. Stop if fewer than three in-range positive IDs. Stop on transport errors or malformed IDs. No retries.",
+    "requests": [
+      [
+        0,
+        "forward",
+        638,
+        "54a7e9698ec77ee2a54152eed3d182f66007a434b0b134ed31a48a5456397ad2"
+      ],
+      [
+        0,
+        "reverse",
+        129,
+        "6c3bc5b90cc796322b1cc5a2556ac64c2bac981903303e54ee3c220215c439fe"
+      ],
+      [
+        0,
+        "search",
+        40,
+        "43283497dc709653f25089f20e82266873dcf60f25209018bcb23873570484e8"
+      ],
+      [
+        1,
+        "forward",
+        638,
+        "4fd5db4e831c8eee0202660c5544ff121f01beb6b15acdc42133691acce9b9ed"
+      ],
+      [
+        1,
+        "reverse",
+        129,
+        "c573660debe258c991fb718b26612ae5af74f038cbb3bff5848a1d1a76f82a89"
+      ],
+      [
+        1,
+        "search",
+        38,
+        "221c3f8f4d6580a5431e0eb2c262b7735f18521b4b115210efbb2d4765ac43dc"
+      ],
+      [
+        2,
+        "forward",
+        638,
+        "a64be25876c512cc0d980b168f748f10091a80524e9b584d67eb3c899334557b"
+      ],
+      [
+        2,
+        "reverse",
+        129,
+        "133904f1dfc4ff5420c4e916209a51288894e040abb62e2d0c476284f0eb745c"
+      ],
+      [
+        2,
+        "search",
+        27,
+        "66cc856ab5dc3155db60ba466f798c15f8364ca008fa10bf6fff304bbafef94d"
+      ],
+      [
+        3,
+        "forward",
+        638,
+        "1a230be57adb347e16530d886827097bab7ce0056d71a40cd5f5c38630c3455f"
+      ],
+      [
+        3,
+        "reverse",
+        129,
+        "db98fcdfbe3fc0cfea6c7cdc858ffd0dd1ad7656e3c626fc1d9326930833fbb8"
+      ],
+      [
+        3,
+        "search",
+        32,
+        "368590f9242bf0d4af91045044a0e75e2174cd64c7adf9393e24b0aebd7e4b47"
+      ],
+      [
+        4,
+        "forward",
+        638,
+        "c8602068182c0611c795074471af96c5b2475cdb5bb36f5083b3f6b1b9e9e79f"
+      ],
+      [
+        4,
+        "reverse",
+        129,
+        "1f91d746647b21f5cbd5438d0255f2052e2ef2dce4c335ecf38f1176b81df3fa"
+      ],
+      [
+        4,
+        "search",
+        39,
+        "3aa28c7ba1a497d636f9af56d5a90692f68cd6a0e1f6bed5dbd6e0f45adb9e62"
+      ],
+      [
+        5,
+        "forward",
+        638,
+        "5e60ab0a12f2468c2fe79278ffd7508e7c179d43e663798fb494cc193fb3193a"
+      ],
+      [
+        5,
+        "reverse",
+        129,
+        "598a2191bd2f605d0efb4e8627bbbe8e3498317a4672bc7163d7b98916a47d8b"
+      ],
+      [
+        5,
+        "search",
+        34,
+        "867f37f3e1672b75ddf7a0c577b95f9f5bf8fd80711ea0008749d037bb7e242c"
+      ]
+    ]
+  },
+  "rows": [
+    {
+      "mode": "spread",
+      "index": 0,
+      "claim": 14,
+      "reply": 129,
+      "target": 129,
+      "available": true,
+      "forward": 129,
+      "reverse": 14,
+      "search": 129
+    },
+    {
+      "mode": "spread",
+      "index": 0,
+      "claim": 30,
+      "reply": 103,
+      "target": 103,
+      "available": true,
+      "forward": 103,
+      "reverse": 30,
+      "search": 103
+    },
+    {
+      "mode": "spread",
+      "index": 0,
+      "claim": 64,
+      "reply": 365,
+      "target": 365,
+      "available": true,
+      "forward": 365,
+      "reverse": 64,
+      "search": 365
+    },
+    {
+      "mode": "spread",
+      "index": 0,
+      "claim": 102,
+      "reply": 463,
+      "target": 463,
+      "available": true,
+      "forward": 463,
+      "reverse": 102,
+      "search": 463
+    },
+    {
+      "mode": "spread",
+      "index": 0,
+      "claim": 105,
+      "reply": 42,
+      "target": 34,
+      "available": true,
+      "forward": 479,
+      "reverse": 103,
+      "search": 479
+    },
+    {
+      "mode": "shortlist",
+      "index": 0,
+      "claim": 14,
+      "reply": 129,
+      "target": 129,
+      "available": true,
+      "forward": null,
+      "reverse": 14,
+      "search": 129
+    },
+    {
+      "mode": "shortlist",
+      "index": 0,
+      "claim": 27,
+      "reply": 270,
+      "target": 270,
+      "available": true,
+      "forward": null,
+      "reverse": 27,
+      "search": 270
+    },
+    {
+      "mode": "shortlist",
+      "index": 0,
+      "claim": 54,
+      "reply": 72,
+      "target": 72,
+      "available": true,
+      "forward": null,
+      "reverse": 54,
+      "search": 72
+    },
+    {
+      "mode": "shortlist",
+      "index": 0,
+      "claim": 91,
+      "reply": 185,
+      "target": 185,
+      "available": true,
+      "forward": null,
+      "reverse": 91,
+      "search": 185
+    },
+    {
+      "mode": "shortlist",
+      "index": 0,
+      "claim": 105,
+      "reply": 34,
+      "target": 34,
+      "available": true,
+      "forward": null,
+      "reverse": 105,
+      "search": 479
+    },
+    {
+      "mode": "spread",
+      "index": 1,
+      "claim": 129,
+      "reply": 261,
+      "target": 261,
+      "available": true,
+      "forward": 0,
+      "reverse": 129,
+      "search": 261
+    },
+    {
+      "mode": "spread",
+      "index": 1,
+      "claim": 77,
+      "reply": 443,
+      "target": 443,
+      "available": true,
+      "forward": 0,
+      "reverse": 77,
+      "search": 443
+    },
+    {
+      "mode": "spread",
+      "index": 1,
+      "claim": 46,
+      "reply": 27,
+      "target": 27,
+      "available": true,
+      "forward": 0,
+      "reverse": 46,
+      "search": 27
+    },
+    {
+      "mode": "spread",
+      "index": 1,
+      "claim": 25,
+      "reply": 485,
+      "target": 485,
+      "available": true,
+      "forward": 0,
+      "reverse": 25,
+      "search": 485
+    },
+    {
+      "mode": "shortlist",
+      "index": 1,
+      "claim": 129,
+      "reply": 261,
+      "target": 261,
+      "available": true,
+      "forward": 261,
+      "reverse": 129,
+      "search": 261
+    },
+    {
+      "mode": "shortlist",
+      "index": 1,
+      "claim": 100,
+      "reply": 234,
+      "target": 234,
+      "available": true,
+      "forward": 234,
+      "reverse": 100,
+      "search": 234
+    },
+    {
+      "mode": "shortlist",
+      "index": 1,
+      "claim": 74,
+      "reply": 584,
+      "target": 584,
+      "available": true,
+      "forward": 584,
+      "reverse": 74,
+      "search": 584
+    },
+    {
+      "mode": "shortlist",
+      "index": 1,
+      "claim": 16,
+      "reply": 474,
+      "target": 474,
+      "available": true,
+      "forward": 474,
+      "reverse": 16,
+      "search": 474
+    },
+    {
+      "mode": "spread",
+      "index": 2,
+      "claim": 50,
+      "reply": 312,
+      "target": 312,
+      "available": true,
+      "forward": 312,
+      "reverse": 50,
+      "search": 312
+    },
+    {
+      "mode": "spread",
+      "index": 2,
+      "claim": 70,
+      "reply": 100,
+      "target": 100,
+      "available": true,
+      "forward": 100,
+      "reverse": 70,
+      "search": 100
+    },
+    {
+      "mode": "spread",
+      "index": 2,
+      "claim": 112,
+      "reply": 487,
+      "target": 487,
+      "available": true,
+      "forward": 487,
+      "reverse": 112,
+      "search": 487
+    },
+    {
+      "mode": "spread",
+      "index": 2,
+      "claim": 8,
+      "reply": 257,
+      "target": 257,
+      "available": true,
+      "forward": 257,
+      "reverse": 8,
+      "search": 257
+    },
+    {
+      "mode": "spread",
+      "index": 2,
+      "claim": 19,
+      "reply": 539,
+      "target": 0,
+      "available": false,
+      "forward": 539,
+      "reverse": 69,
+      "search": 539
+    },
+    {
+      "mode": "shortlist",
+      "index": 2,
+      "claim": 44,
+      "reply": 112,
+      "target": 112,
+      "available": true,
+      "forward": null,
+      "reverse": 44,
+      "search": 112
+    },
+    {
+      "mode": "shortlist",
+      "index": 2,
+      "claim": 71,
+      "reply": 166,
+      "target": 133,
+      "available": true,
+      "forward": null,
+      "reverse": 71,
+      "search": 133
+    },
+    {
+      "mode": "shortlist",
+      "index": 2,
+      "claim": 107,
+      "reply": 489,
+      "target": 489,
+      "available": true,
+      "forward": null,
+      "reverse": 107,
+      "search": 489
+    },
+    {
+      "mode": "shortlist",
+      "index": 2,
+      "claim": 123,
+      "reply": 153,
+      "target": 153,
+      "available": true,
+      "forward": null,
+      "reverse": 123,
+      "search": 153
+    },
+    {
+      "mode": "shortlist",
+      "index": 2,
+      "claim": 27,
+      "reply": 270,
+      "target": 270,
+      "available": true,
+      "forward": null,
+      "reverse": 27,
+      "search": 270
+    }
+  ],
+  "files": [
+    {
+      "digest": "54a7e9698ec77ee2a54152eed3d182f66007a434b0b134ed31a48a5456397ad2",
+      "status": "answered",
+      "answer": {
+        "pick1": 129,
+        "pick2": 103,
+        "pick3": 365,
+        "pick4": 463,
+        "pick5": 479
+      },
+      "usage": {
+        "input": 130550,
+        "output": 1041
+      },
+      "ms": 20004
+    },
+    {
+      "digest": "6c3bc5b90cc796322b1cc5a2556ac64c2bac981903303e54ee3c220215c439fe",
+      "status": "answered",
+      "answer": {
+        "pick1": 14,
+        "pick2": 30,
+        "pick3": 64,
+        "pick4": 102,
+        "pick5": 103
+      },
+      "usage": {
+        "input": 32535,
+        "output": 764
+      },
+      "ms": 7983
+    },
+    {
+      "digest": "43283497dc709653f25089f20e82266873dcf60f25209018bcb23873570484e8",
+      "status": "answered",
+      "answer": {
+        "pick1": 9,
+        "pick2": 6,
+        "pick3": 23,
+        "pick4": 33,
+        "pick5": 34
+      },
+      "usage": {
+        "input": 9337,
+        "output": 620
+      },
+      "ms": 8624
+    },
+    {
+      "digest": "4fd5db4e831c8eee0202660c5544ff121f01beb6b15acdc42133691acce9b9ed",
+      "status": "length",
+      "usage": {
+        "input": 130510,
+        "output": 16000
+      },
+      "ms": 186626
+    },
+    {
+      "digest": "c573660debe258c991fb718b26612ae5af74f038cbb3bff5848a1d1a76f82a89",
+      "status": "answered",
+      "answer": {
+        "pick1": 14,
+        "pick2": 27,
+        "pick3": 54,
+        "pick4": 91,
+        "pick5": 105
+      },
+      "usage": {
+        "input": 32861,
+        "output": 451
+      },
+      "ms": 6123
+    },
+    {
+      "digest": "221c3f8f4d6580a5431e0eb2c262b7735f18521b4b115210efbb2d4765ac43dc",
+      "status": "answered",
+      "answer": {
+        "pick1": 8,
+        "pick2": 19,
+        "pick3": 6,
+        "pick4": 11,
+        "pick5": 36
+      },
+      "usage": {
+        "input": 11182,
+        "output": 613
+      },
+      "ms": 9490
+    },
+    {
+      "digest": "a64be25876c512cc0d980b168f748f10091a80524e9b584d67eb3c899334557b",
+      "status": "answered",
+      "answer": {
+        "pick1": 0,
+        "pick2": 0,
+        "pick3": 0,
+        "pick4": 0,
+        "pick5": 0
+      },
+      "usage": {
+        "input": 130984,
+        "output": 8363
+      },
+      "ms": 154989
+    },
+    {
+      "digest": "133904f1dfc4ff5420c4e916209a51288894e040abb62e2d0c476284f0eb745c",
+      "status": "answered",
+      "answer": {
+        "pick1": 129,
+        "pick2": 77,
+        "pick3": 46,
+        "pick4": 25,
+        "pick5": 0
+      },
+      "usage": {
+        "input": 32648,
+        "output": 1542
+      },
+      "ms": 21021
+    },
+    {
+      "digest": "66cc856ab5dc3155db60ba466f798c15f8364ca008fa10bf6fff304bbafef94d",
+      "status": "answered",
+      "answer": {
+        "pick1": 12,
+        "pick2": 19,
+        "pick3": 2,
+        "pick4": 23,
+        "pick5": 0
+      },
+      "usage": {
+        "input": 9719,
+        "output": 2531
+      },
+      "ms": 42291
+    },
+    {
+      "digest": "1a230be57adb347e16530d886827097bab7ce0056d71a40cd5f5c38630c3455f",
+      "status": "answered",
+      "answer": {
+        "pick1": 261,
+        "pick2": 234,
+        "pick3": 584,
+        "pick4": 474,
+        "pick5": 488
+      },
+      "usage": {
+        "input": 130290,
+        "output": 12981
+      },
+      "ms": 217258
+    },
+    {
+      "digest": "db98fcdfbe3fc0cfea6c7cdc858ffd0dd1ad7656e3c626fc1d9326930833fbb8",
+      "status": "answered",
+      "answer": {
+        "pick1": 129,
+        "pick2": 100,
+        "pick3": 74,
+        "pick4": 16,
+        "pick5": 0
+      },
+      "usage": {
+        "input": 32894,
+        "output": 987
+      },
+      "ms": 15480
+    },
+    {
+      "digest": "368590f9242bf0d4af91045044a0e75e2174cd64c7adf9393e24b0aebd7e4b47",
+      "status": "answered",
+      "answer": {
+        "pick1": 18,
+        "pick2": 15,
+        "pick3": 29,
+        "pick4": 23,
+        "pick5": 0
+      },
+      "usage": {
+        "input": 9859,
+        "output": 1125
+      },
+      "ms": 13943
+    },
+    {
+      "digest": "c8602068182c0611c795074471af96c5b2475cdb5bb36f5083b3f6b1b9e9e79f",
+      "status": "answered",
+      "answer": {
+        "pick1": 312,
+        "pick2": 100,
+        "pick3": 487,
+        "pick4": 257,
+        "pick5": 539
+      },
+      "usage": {
+        "input": 130786,
+        "output": 759
+      },
+      "ms": 15902
+    },
+    {
+      "digest": "1f91d746647b21f5cbd5438d0255f2052e2ef2dce4c335ecf38f1176b81df3fa",
+      "status": "answered",
+      "answer": {
+        "pick1": 50,
+        "pick2": 70,
+        "pick3": 112,
+        "pick4": 8,
+        "pick5": 69
+      },
+      "usage": {
+        "input": 32875,
+        "output": 674
+      },
+      "ms": 6869
+    },
+    {
+      "digest": "3aa28c7ba1a497d636f9af56d5a90692f68cd6a0e1f6bed5dbd6e0f45adb9e62",
+      "status": "answered",
+      "answer": {
+        "pick1": 20,
+        "pick2": 8,
+        "pick3": 29,
+        "pick4": 17,
+        "pick5": 31
+      },
+      "usage": {
+        "input": 10705,
+        "output": 490
+      },
+      "ms": 6385
+    },
+    {
+      "digest": "5e60ab0a12f2468c2fe79278ffd7508e7c179d43e663798fb494cc193fb3193a",
+      "status": "length",
+      "usage": {
+        "input": 130423,
+        "output": 16000
+      },
+      "ms": 263566
+    },
+    {
+      "digest": "598a2191bd2f605d0efb4e8627bbbe8e3498317a4672bc7163d7b98916a47d8b",
+      "status": "answered",
+      "answer": {
+        "pick1": 44,
+        "pick2": 71,
+        "pick3": 107,
+        "pick4": 123,
+        "pick5": 27
+      },
+      "usage": {
+        "input": 32579,
+        "output": 298
+      },
+      "ms": 3785
+    },
+    {
+      "digest": "867f37f3e1672b75ddf7a0c577b95f9f5bf8fd80711ea0008749d037bb7e242c",
+      "status": "answered",
+      "answer": {
+        "pick1": 4,
+        "pick2": 6,
+        "pick3": 25,
+        "pick4": 8,
+        "pick5": 16
+      },
+      "usage": {
+        "input": 9444,
+        "output": 614
+      },
+      "ms": 10138
+    }
+  ]
+}

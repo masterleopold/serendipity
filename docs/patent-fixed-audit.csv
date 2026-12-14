@@ -1,0 +1,4 @@
+﻿id,criterion,publication,line,quote,previous,reassessment,reason_ja
+"1","Single-part load-path merger","CN224810845U","1","the connecting frame is an arc-shaped plate, and a hollow groove is formed in the bottom end of the connecting frame","challenge","related","接続架を一枚の弧形板件とし、その底端に镂空槽を設ける構成が示されており、単一部品で荷重経路をまとめる形態に部分的な支持がある。ただし荷重経路の統合については明示されていない。"
+"2","Three-point stress load path at the bottom fold","CN224797007U","2","所述底部折叠架包括中心座和连接杆","challenge","missing","底部折叠架が中心座と連接杆を含むという、基準に関連する部位の記載はあるが、三点の応力荷重経路については述べられていない。"
+"3","Three-point stress load path at the bottom fold","CN224810845U","2","连接架为弧形板件，且连接架的底端开设有镂空槽","challenge","unrelated","連接架が弧形板件で底端に镂空槽があるという形状の記載であり、底部折り返しでの三点応力荷重経路とは関係しない。"

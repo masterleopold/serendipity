@@ -1,0 +1,182 @@
+{
+  "plan": {
+    "revision": "fdd929a15027c564ee31691f773d47509f6c6cb7",
+    "stop": "Stop after full unless grounded. Check four distinct in-input IDs on their restored bodies, without headers.",
+    "checkTemplate": "b6cee1fb327bdcf0fcceeb93343eeefbcd5d557995194866bbf8c527f72b3d9d",
+    "arms": [
+      {
+        "method": "full",
+        "digest": "d4155fdd240c27aa194f247f3ecee866ee401b38477091a56de003dbdbe30d71"
+      },
+      {
+        "method": "openings",
+        "digest": "1706a4822ad8a4bcb2b6cff24a130f489641ae77a2bb90ca0d5696ad9feeebdc"
+      },
+      {
+        "method": "neighbors",
+        "digest": "57b4a0d15a36605545b5e48199649d433c923bd3ce7541088b8b0e18e8f29bd1"
+      }
+    ]
+  },
+  "runs": [
+    {
+      "method": "full",
+      "selection": {
+        "digest": "d4155fdd240c27aa194f247f3ecee866ee401b38477091a56de003dbdbe30d71",
+        "status": "answered",
+        "answer": {
+          "a": 93,
+          "b": 249,
+          "c": 614,
+          "d": 653
+        },
+        "usage": {
+          "input": 2880599,
+          "output": 1733
+        },
+        "ms": 39903
+      },
+      "score": {
+        "ids": [
+          241,
+          314,
+          345,
+          566
+        ],
+        "spans": [
+          {
+            "line": 60,
+            "at": 1613,
+            "repeated": false
+          },
+          {
+            "line": 62,
+            "at": 1550,
+            "repeated": false
+          },
+          {
+            "line": 53,
+            "at": 1202,
+            "repeated": false
+          },
+          {
+            "line": 62,
+            "at": 1486,
+            "repeated": false
+          }
+        ],
+        "lines": [
+          11,
+          11,
+          12
+        ],
+        "complete": true,
+        "grounded": true
+      },
+      "check": {
+        "digest": "7b57d972b9acc714b98f8d28ff940b50d2dd30c6adbd6811685f4a90c2ec3822",
+        "status": "answered",
+        "answer": {
+          "qa": "currently \"#.#\" is the only legal value here.",
+          "qb": "currently \"#.#\" and \"#.#\" are the only legal values here.",
+          "qc": "Version of the file format; \"#.#\" is the only legal value.",
+          "qd": "Provides-Extra (optional, multiple use)",
+          "ab": "Metadata-Version's legal values expanded from only \"#.#\" to both \"#.#\" and \"#.#\".",
+          "bc": "The Author-email field changed from required to optional.",
+          "cd": "Two fields were added: Description-Content-Type and Provides-Extra."
+        },
+        "usage": {
+          "input": 7955,
+          "output": 1317
+        },
+        "ms": 12887
+      }
+    },
+    {
+      "method": "openings",
+      "selection": {
+        "digest": "1706a4822ad8a4bcb2b6cff24a130f489641ae77a2bb90ca0d5696ad9feeebdc",
+        "status": "length",
+        "usage": {
+          "input": 74420,
+          "output": 12000
+        },
+        "ms": 103411
+      },
+      "score": null
+    },
+    {
+      "method": "neighbors",
+      "selection": {
+        "digest": "57b4a0d15a36605545b5e48199649d433c923bd3ce7541088b8b0e18e8f29bd1",
+        "status": "answered",
+        "answer": {
+          "a": 93,
+          "b": 249,
+          "c": 614,
+          "d": 653
+        },
+        "usage": {
+          "input": 66978,
+          "output": 4042
+        },
+        "ms": 30623
+      },
+      "score": {
+        "ids": [
+          241,
+          314,
+          345,
+          566
+        ],
+        "spans": [
+          {
+            "line": 40,
+            "at": 1031,
+            "repeated": false
+          },
+          {
+            "line": 308,
+            "at": 7843,
+            "repeated": false
+          },
+          {
+            "line": 32,
+            "at": 606,
+            "repeated": false
+          },
+          {
+            "line": 151,
+            "at": 4794,
+            "repeated": false
+          }
+        ],
+        "lines": [
+          11,
+          11,
+          12
+        ],
+        "complete": true,
+        "grounded": true
+      },
+      "check": {
+        "digest": "7b57d972b9acc714b98f8d28ff940b50d2dd30c6adbd6811685f4a90c2ec3822",
+        "status": "answered",
+        "answer": {
+          "qa": "There's no extension mechanism in this simple format",
+          "qb": "Added fields: Download-URL, Requires, Provides, Obsoletes.",
+          "qc": "This version also changes the \"Platform\" field.",
+          "qd": "Added two new fields: ``Description-Content-Type`` and ``Provides-Extra``",
+          "ab": "B allows both #.# and #.# as Metadata-Version values, while A states that #.# is the only legal value.",
+          "bc": "C adds the Maintainer and Maintainer-email fields, which B does not list.",
+          "cd": "D adds the Description-Content-Type and Provides-Extra fields, which C does not define."
+        },
+        "usage": {
+          "input": 7955,
+          "output": 1713
+        },
+        "ms": 13270
+      }
+    }
+  ]
+}

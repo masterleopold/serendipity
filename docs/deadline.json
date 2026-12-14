@@ -1,0 +1,697 @@
+{
+  "experiment": {
+    "plan": {
+      "pilot": "9392ca7284ef7f75aa80d407fa555524d2f9a44eb3c555db720f643f13542b43",
+      "releases": [
+        "7727515b9a6dbd309145c764e3a5331d4d1af3cf1b58220d0fe3cf79ad156b77",
+        "4abadca184802c5a79cd65561c289de1e782d591d5a22bfb307c9a31f11ac1a5",
+        "99d4b1cea8e6c2cbb5f7403b4ce252af935f420ca4df3cc67c84340c736b85dc",
+        "1b7073e479f24f61243e96332574f90e2646d2d23f3b4ac730fbef489647d1ca",
+        "cd907e497002a556b58291c8bbb6025b62d51b24eb4fcd8d488e7e9f84b86835",
+        "68bbb96f841bd9201657f1d1709005d141f1d7e4a59a7bad0c6bc7ec813a0449",
+        "574d623b185ca8c314dc3de7f0e453a9bedb23c765aa28a80327c03f5989f84f",
+        "ec2c5e1b63b1b502337e037680ccee8cae2bbe1e1a2ad2881007526a7e9f7c57",
+        "9289fb320746f2d9324f2cc0f2deb39408efd7de38336263fe5dd3d67a5bb4a4",
+        "e113aa3ef537f6b3987af78f554d7c809e2288b06b2619257fa39cdd9e4fadf4",
+        "fbd8db92f21fadb387666b1734a9b0af6ad833e11a86334f7ad7a00350f6b6b8",
+        "c38f861ad360bf38d9ff8c51a666bb12db3064110fcd91ad99bcd982b3e33093"
+      ],
+      "methods": [
+        "all",
+        "bm25",
+        "expanded",
+        "repeat"
+      ],
+      "counts": [
+        4269,
+        90,
+        1284,
+        4269
+      ],
+      "requests": [
+        "bf1c89ac4ab6e7e1f0d84eb82d3a854a21fb11fa4b33d2c5b4e374e4d1892307",
+        "014fafbc1ff278e8e8b1e15d88e9e2e375a50edc811033e6d22e94d053fbef34",
+        "5295def1160d3415124dd34f9e058779a65d7fb4640ad1c1a095bc1e96d6bdab",
+        "bf1c89ac4ab6e7e1f0d84eb82d3a854a21fb11fa4b33d2c5b4e374e4d1892307"
+      ],
+      "stop": "Inspect first full response before continuing. Stop unless an earlier deadline and later deferral or late removal can be verified for at least one nomination. No automatic resend."
+    },
+    "pilot": {
+      "digest": "9392ca7284ef7f75aa80d407fa555524d2f9a44eb3c555db720f643f13542b43",
+      "status": "length",
+      "usage": {
+        "input": 235288,
+        "output": 12000
+      },
+      "ms": 188587
+    },
+    "runs": [
+      {
+        "digest": "bf1c89ac4ab6e7e1f0d84eb82d3a854a21fb11fa4b33d2c5b4e374e4d1892307",
+        "status": "answered",
+        "answer": {
+          "earlier": 269,
+          "later": 617
+        },
+        "usage": {
+          "input": 235198,
+          "output": 13781
+        },
+        "ms": 208614
+      },
+      {
+        "digest": "014fafbc1ff278e8e8b1e15d88e9e2e375a50edc811033e6d22e94d053fbef34",
+        "status": "answered",
+        "answer": {
+          "earlier": 1334,
+          "later": 1641
+        },
+        "usage": {
+          "input": 4740,
+          "output": 13447
+        },
+        "ms": 118274
+      },
+      {
+        "digest": "5295def1160d3415124dd34f9e058779a65d7fb4640ad1c1a095bc1e96d6bdab",
+        "status": "answered",
+        "answer": {
+          "earlier": 97,
+          "later": 2143
+        },
+        "usage": {
+          "input": 85421,
+          "output": 6106
+        },
+        "ms": 37782
+      },
+      {
+        "digest": "bf1c89ac4ab6e7e1f0d84eb82d3a854a21fb11fa4b33d2c5b4e374e4d1892307",
+        "status": "answered",
+        "answer": {
+          "earlier": 1581,
+          "later": 3014
+        },
+        "usage": {
+          "input": 235198,
+          "output": 10448
+        },
+        "ms": 147320
+      }
+    ],
+    "trials": [
+      {
+        "method": "all",
+        "count": 4269,
+        "pairs": {
+          "earlier": 269,
+          "later": 617
+        }
+      },
+      {
+        "method": "bm25",
+        "count": 90,
+        "pairs": {
+          "earlier": 1334,
+          "later": 1641
+        }
+      },
+      {
+        "method": "expanded",
+        "count": 1284,
+        "pairs": {
+          "earlier": 97,
+          "later": 2143
+        }
+      },
+      {
+        "method": "repeat",
+        "count": 4269,
+        "pairs": {
+          "earlier": 1581,
+          "later": 3014
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": 33,
+        "minor": 7,
+        "first": 1930,
+        "last": 1934,
+        "end": 1933,
+        "hash": "e4dd88d8372ad442e5a3f78f076581294cb25f1677b7bf8998c796d2306167aa",
+        "inPools": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "restored": [
+          true,
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "id": 43,
+        "minor": 10,
+        "first": 1823,
+        "last": 1825,
+        "end": 1824,
+        "hash": "590e739c69e2f0786a4985576225157214c442c56cecba9bc09c718d3939fccd",
+        "inPools": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "restored": [
+          true,
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "id": 97,
+        "minor": 12,
+        "first": 1168,
+        "last": 1172,
+        "end": 1171,
+        "hash": "615deadb6808ca0c932cae4f1f6c123662d136b43e8680791f68707c89bc6a24",
+        "inPools": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "restored": [
+          true,
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "id": 269,
+        "minor": 10,
+        "first": 412,
+        "last": 413,
+        "end": 412,
+        "hash": "1a83e43aeac7f3a79e983cf4d74e1b457aba24465e63066710d749b380c057b7",
+        "inPools": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "restored": [
+          true,
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "id": 356,
+        "minor": 11,
+        "first": 1620,
+        "last": 1624,
+        "end": 1623,
+        "hash": "ca6f1ae355939350b5cd18cea39c8baaac52acfe57c13c79407860cde7a88d3b",
+        "inPools": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "restored": [
+          true,
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "id": 617,
+        "minor": 12,
+        "first": 1323,
+        "last": 1326,
+        "end": 1325,
+        "hash": "a3c9a36978208314e5cba0331c5ce6430137ca264cdd65ff2bdd0aa9f11cbb37",
+        "inPools": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "restored": [
+          true,
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "id": 823,
+        "minor": 9,
+        "first": 129,
+        "last": 132,
+        "end": 131,
+        "hash": "21a139342ba82f47c113c2bc01378b6674c1e7d4ad5bf0c706f4925e2c350657",
+        "inPools": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "restored": [
+          true,
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "id": 1334,
+        "minor": 11,
+        "first": 1578,
+        "last": 1579,
+        "end": 1578,
+        "hash": "8df3252f9b0cb4bc9b10fc575c71e822663b10e7399f5ee53354f38ee2c70e33",
+        "inPools": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "restored": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": 1581,
+        "minor": 10,
+        "first": 1742,
+        "last": 1743,
+        "end": 1742,
+        "hash": "cca549e0f2cd5b9e9021ded3ff77ce136bef85dca3ef0f0162c9336709274dd6",
+        "inPools": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "restored": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": 1586,
+        "minor": 4,
+        "first": 2097,
+        "last": 2098,
+        "end": 2097,
+        "hash": "b554df4e2e09d8a4e6f00f9c671e22aafc0c1f86e52826777de588c31869b9d0",
+        "inPools": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "restored": [
+          true,
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "id": 1641,
+        "minor": 13,
+        "first": 920,
+        "last": 921,
+        "end": 920,
+        "hash": "7d95352e8129647de84635b5907318efa7e5b917fbd66ca1e0a56547b2d88386",
+        "inPools": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "restored": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": 2143,
+        "minor": 14,
+        "first": 2593,
+        "last": 2595,
+        "end": 2594,
+        "hash": "9732e89bf97dcae8cce36ec9d7c6170c7c96f6b50c2724ff17d54d0a1ca267d2",
+        "inPools": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "restored": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": 2275,
+        "minor": 5,
+        "first": 1785,
+        "last": 1786,
+        "end": 1785,
+        "hash": "8706a593ea0114c20d247e92a29807c2ae375b57278bb7550e3d169171b17e53",
+        "inPools": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "restored": [
+          true,
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "id": 3014,
+        "minor": 13,
+        "first": 182,
+        "last": 193,
+        "end": 192,
+        "hash": "bcd033933663a8c6ba5d9fb4f5b0645d981c75970328a81cbce2e9ee834ba046",
+        "inPools": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "restored": [
+          true,
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "id": 3468,
+        "minor": 13,
+        "first": 1627,
+        "last": 1629,
+        "end": 1628,
+        "hash": "60c78394e9a50fed0ae55ccfd9a52e0fa98aa1034c4b3f72e8690c75032f2605",
+        "inPools": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "restored": [
+          true,
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "id": 3919,
+        "minor": 10,
+        "first": 1812,
+        "last": 1817,
+        "end": 1816,
+        "hash": "a6b8ebbe9a74e1ef32d4008bacb761181d9c5a933a02aa3a39e1f3e7be80907a",
+        "inPools": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "restored": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": 4219,
+        "minor": 11,
+        "first": 1626,
+        "last": 1628,
+        "end": 1627,
+        "hash": "64df840e87dfb2b98a77fea8c8eeae289b574dd79841abe863c0a8f9c1519a6f",
+        "inPools": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "restored": [
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    ],
+    "named": [
+      [
+        [
+          10,
+          412
+        ],
+        [
+          6,
+          2105
+        ],
+        [
+          12,
+          1323
+        ]
+      ],
+      [
+        [
+          12,
+          1430
+        ],
+        [
+          10,
+          412
+        ],
+        [
+          6,
+          2105
+        ],
+        [
+          12,
+          1323
+        ]
+      ]
+    ],
+    "restoredCounts": [
+      5194,
+      88,
+      1483,
+      5194
+    ]
+  },
+  "runtimes": [
+    {
+      "python": "3.8.20",
+      "present": {
+        "formatter": true,
+        "collections.Mapping": true,
+        "locale.resetlocale": true,
+        "locale.getdefaultlocale": true,
+        "co_lnotab": true
+      }
+    },
+    {
+      "python": "3.9.6",
+      "present": {
+        "formatter": true,
+        "collections.Mapping": true,
+        "locale.resetlocale": true,
+        "locale.getdefaultlocale": true,
+        "co_lnotab": true
+      }
+    },
+    {
+      "python": "3.10.18",
+      "present": {
+        "formatter": false,
+        "collections.Mapping": false,
+        "locale.resetlocale": true,
+        "locale.getdefaultlocale": true,
+        "co_lnotab": true
+      }
+    },
+    {
+      "python": "3.11.12",
+      "present": {
+        "formatter": false,
+        "collections.Mapping": false,
+        "locale.resetlocale": true,
+        "locale.getdefaultlocale": true,
+        "co_lnotab": true
+      }
+    },
+    {
+      "python": "3.12.10",
+      "present": {
+        "formatter": false,
+        "collections.Mapping": false,
+        "locale.resetlocale": true,
+        "locale.getdefaultlocale": true,
+        "co_lnotab": true
+      }
+    },
+    {
+      "python": "3.13.2",
+      "present": {
+        "formatter": false,
+        "collections.Mapping": false,
+        "locale.resetlocale": false,
+        "locale.getdefaultlocale": true,
+        "co_lnotab": true
+      }
+    },
+    {
+      "python": "3.14.5",
+      "present": {
+        "formatter": false,
+        "collections.Mapping": false,
+        "locale.resetlocale": false,
+        "locale.getdefaultlocale": true,
+        "co_lnotab": true
+      }
+    }
+  ],
+  "restored": {
+    "plan": {
+      "pilot": "89242134c7f5256c331552b73bf474b4407381efa8cb434199a9e7f86d7da901",
+      "releases": [
+        "7727515b9a6dbd309145c764e3a5331d4d1af3cf1b58220d0fe3cf79ad156b77",
+        "4abadca184802c5a79cd65561c289de1e782d591d5a22bfb307c9a31f11ac1a5",
+        "99d4b1cea8e6c2cbb5f7403b4ce252af935f420ca4df3cc67c84340c736b85dc",
+        "1b7073e479f24f61243e96332574f90e2646d2d23f3b4ac730fbef489647d1ca",
+        "cd907e497002a556b58291c8bbb6025b62d51b24eb4fcd8d488e7e9f84b86835",
+        "68bbb96f841bd9201657f1d1709005d141f1d7e4a59a7bad0c6bc7ec813a0449",
+        "574d623b185ca8c314dc3de7f0e453a9bedb23c765aa28a80327c03f5989f84f",
+        "ec2c5e1b63b1b502337e037680ccee8cae2bbe1e1a2ad2881007526a7e9f7c57",
+        "9289fb320746f2d9324f2cc0f2deb39408efd7de38336263fe5dd3d67a5bb4a4",
+        "e113aa3ef537f6b3987af78f554d7c809e2288b06b2619257fa39cdd9e4fadf4",
+        "fbd8db92f21fadb387666b1734a9b0af6ad833e11a86334f7ad7a00350f6b6b8",
+        "c38f861ad360bf38d9ff8c51a666bb12db3064110fcd91ad99bcd982b3e33093"
+      ],
+      "methods": [
+        "all",
+        "bm25",
+        "expanded",
+        "repeat"
+      ],
+      "counts": [
+        5194,
+        88,
+        1483,
+        5194
+      ],
+      "requests": [
+        "c56d51a4e43e503ad86adbd11bb1f7c802c012937fe4811a36e9a329460876b7",
+        "44faa06d1e332399af72142e42aa33be683c099932dd3f7d3dfb2ccae08195ff",
+        "0ac742b4d709d449fa83a15de751e53f2ddb2a985ea9a1046797334d342533c0",
+        "c56d51a4e43e503ad86adbd11bb1f7c802c012937fe4811a36e9a329460876b7"
+      ],
+      "stop": "Inspect first full response before continuing. Stop unless an earlier deadline and later deferral or late removal can be verified for at least one nomination. No automatic resend."
+    },
+    "run": {
+      "digest": "c56d51a4e43e503ad86adbd11bb1f7c802c012937fe4811a36e9a329460876b7",
+      "status": "answered",
+      "answer": {
+        "earlier": 113,
+        "later": 2704
+      },
+      "usage": {
+        "input": 310351,
+        "output": 4734
+      },
+      "ms": 83522
+    },
+    "sources": [
+      {
+        "id": 113,
+        "minor": 12,
+        "first": 1168,
+        "last": 1172,
+        "hash": "f629be6a44eca567f3bbedb83949ccc7e028ee4bdcda8ec0cdbac7dea7fa78c8",
+        "present": [
+          true,
+          false,
+          true,
+          false,
+          true
+        ]
+      },
+      {
+        "id": 2663,
+        "minor": 14,
+        "first": 2352,
+        "last": 2353,
+        "hash": "40325889df4534ea5a62d733e81bf0d9d60ef2d411e3aa13488261fd8718880d",
+        "present": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": 2704,
+        "minor": 14,
+        "first": 2355,
+        "last": 2364,
+        "hash": "ecc5bbd5c02f1dc6cbfaf48f4129cffd3078f2f3a2bcb6cbef3603f836fee24a",
+        "present": [
+          true,
+          false,
+          false,
+          true,
+          true
+        ]
+      }
+    ],
+    "counts": [
+      5194,
+      88,
+      1483,
+      99,
+      1532
+    ],
+    "name": "set_child_watcher",
+    "due": 14,
+    "removed": 14,
+    "late": false
+  }
+}
