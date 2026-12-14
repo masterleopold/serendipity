@@ -51,13 +51,11 @@ export function hostedRoute(route) {
   return route.replaceAll('/?demo=', '/app?demo=')
     .replaceAll('/?benchmark', '/benchmark')
     .replaceAll('/demo#', '/methodology#')
-    .replaceAll("online ? '/'", "online ? '/app'")
 }
 
 function publicReplay(html, fonts) {
   html = html
     .replace('<a hidden class="backLink"', '<a class="backLink"')
-    .replace("routes.workspace : online ? '/'", "routes.workspace : online ? '/app'")
     .replaceAll('/?demo=', '/app?demo=')
     .replace('Run <code>bun app.mjs</code> in the project folder. At the printed address, open <code>/app?demo=chances</code>. ', '')
     .replace('<p id="sample-link" hidden>', '<p id="sample-link">')

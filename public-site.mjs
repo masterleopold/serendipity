@@ -1157,7 +1157,7 @@ if (import.meta.main) {
   write('review-test.html',reviewPage(fonts))
   for (const file of ['tour.jpg','serendipity-tour.mp4']) copyFileSync(import.meta.dir+'/docs/'+file,out+'/'+file)
   write('quick.html',workspaceHTML(fonts))
-  write('demo.html',trialHTML({site:true,fonts,workspacePath:'/app'}))
+  write('demo.html',trialHTML({site:true,fonts,workspacePath:'/'}))
   write('trial-links.html',trialHTML())
   copyFileSync(import.meta.dir+'/docs/search-replay.mp4',out+'/search-replay.mp4')
   mkdirSync(out+'/api')
