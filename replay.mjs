@@ -222,7 +222,7 @@ export async function buildReplay(sets, controls, replies = [], destination = 'd
 
 export function demoTemplate(template=readFileSync(import.meta.dir + '/index.html','utf8')) {
   const css = template.match(/<style>([\s\S]*?)<\/style>/)[1]
-  const navigation = template.match(/function demoHeader\([\s\S]*?\n      }/)[0]
+  const navigation = template.match(/function installDotLight\([\s\S]*?function demoHeader\([\s\S]*?\n      }/)[0]
   return {css, navigation}
 }
 
