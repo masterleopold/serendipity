@@ -3415,7 +3415,8 @@
         const brand = document.createElement('strong')
         brand.textContent = 'Serendipity'
         const workspaceUrl = routes ? routes.workspace : online ? '/' : null
-        const home = workspaceUrl ? link('', workspaceUrl) : document.createElement('span')
+        const homeUrl = routes ? routes.home : online && '/'
+        const home = homeUrl ? link('', homeUrl) : document.createElement('span')
         home.className = 'wordmark'
         home.append(brand)
         const pages = [
