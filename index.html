@@ -2089,7 +2089,23 @@
         min-height:calc(100svh - var(--bar));justify-content:center;
         padding-block:var(--xl) clamp(4rem,9vh,8rem);text-align:center;
       }
-      /* Keep the grid still. Only the light behind the mask moves. */
+      .dotLight {
+        position:fixed;inset:0 auto auto 0;z-index:-1;pointer-events:none;
+        width:var(--tile-size);height:var(--tile-size);color:light-dark(#234baf,#fff);
+        mask-image:radial-gradient(closest-side,black 38%,transparent);
+      }
+      .dotLight.repel {
+        background:var(--dot-wave) no-repeat;background-size:200vw 100vh;
+        animation:var(--dot-motion);animation-name:tile-wave;filter:brightness(1.35)
+      }
+      @keyframes tile-wave {
+        from {background-position-x:calc(var(--tile-x) - 100vw)}
+        to {background-position-x:var(--tile-x)}
+      }
+      body:has(#welcome:focus-within) .dotLight.repel {animation-play-state:paused}
+      @media (prefers-reduced-motion:reduce),(hover:none),(pointer:coarse) {
+        .dotLight {display:none}
+      }
       .dotWave {
         position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:clip;
         mask-image:var(--dot-stencil),var(--dot-top),var(--dot-shade);
@@ -3261,6 +3277,126 @@
         )
         return lens + ':' + Array.from(new Uint8Array(digest)).join('.')
       }
+
+      function installDotLight() {
+        const motion = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)')
+        const radius = 140
+        const size = radius * 2
+        const patch = document.createElement('canvas')
+        patch.className = 'dotLight'
+        patch.style.setProperty('--tile-size',size+'px')
+        patch.setAttribute('aria-hidden','true')
+        const ctx = patch.getContext('2d')
+        if (!ctx) return
+        let frame = 0, last = 0, strength = 0, goal = 0
+        let x = 0, y = 0, targetX = 0, targetY = 0
+        function clear() {
+          cancelAnimationFrame(frame)
+          frame = strength = goal = 0
+          patch.classList.remove('repel')
+          patch.remove()
+        }
+        function start() {
+          if (frame) return
+          last = performance.now()
+          frame = requestAnimationFrame(draw)
+        }
+        function leave() {
+          goal = 0
+          if (strength) start()
+          else clear()
+        }
+        function move(event) {
+          if (!motion.matches || event.pointerType !== 'mouse') return
+          if (event.buttons) return leave()
+          if (event.target.closest('input,textarea,select,button,a,dialog,[contenteditable],#welcome h1,#welcome p')) return leave()
+          targetX = event.clientX
+          targetY = event.clientY
+          if (!patch.isConnected) {
+            x = targetX
+            y = targetY
+            const scale = Math.min(devicePixelRatio,2)
+            patch.width = patch.height = Math.round(size * scale)
+            ctx.scale(scale,scale)
+            document.body.append(patch)
+          }
+          goal = event.target.closest('h1,h2,p,article,section,header,form,table') ? .22 : 1
+          start()
+        }
+        function draw(now) {
+          frame = 0
+          const dt = Math.max(1,now-last)
+          last = now
+          const follow = 1-Math.exp(-dt/48)
+          x += (targetX-x)*follow
+          y += (targetY-y)*follow
+          strength += (goal-strength)*(goal ? follow : 1-Math.exp(-dt/108))
+          if (!goal && strength < .01) return clear()
+          const wave = document.querySelector('#welcome .dotWave')
+          const hero = document.body.classList.contains('landing') && wave && !wave.hidden && !wave.parentElement.hidden
+          const style = getComputedStyle(patch)
+          const step = parseFloat(style.getPropertyValue('--point'))
+          const color = style.color
+          const canvas = getComputedStyle(document.documentElement).backgroundColor
+          const width = document.documentElement.clientWidth, height = innerHeight
+          const left = Math.round(x)-radius, top = Math.round(y)-radius
+          patch.style.transform = 'translate('+left+'px,'+top+'px)'
+          patch.style.opacity = strength
+          ctx.clearRect(0,0,size,size)
+          // Cut holes in a canvas-colored tile to reveal the same moving gradient.
+          // The original grid stays intact outside the feathered tile.
+          if (hero) {
+            patch.style.setProperty('--tile-x',-left+'px')
+            patch.style.backgroundPositionY = -top+'px'
+            if (!patch.classList.contains('repel')) {
+              patch.classList.add('repel')
+              const source = wave.getAnimations({subtree:true}).find(a=>a.animationName==='dot-wave')
+              const [tile] = patch.getAnimations()
+              if (source && tile) tile.currentTime = source.currentTime
+            }
+            ctx.fillStyle = canvas
+            ctx.fillRect(0,0,size,size)
+            ctx.globalCompositeOperation = 'destination-out'
+          } else patch.classList.remove('repel')
+          const dot = ctx.createRadialGradient(0,0,0,0,0,8)
+          dot.addColorStop(0,color)
+          dot.addColorStop(.16,color)
+          dot.addColorStop(.26,'color-mix(in srgb,'+color+' 50%,transparent)')
+          dot.addColorStop(.55,'color-mix(in srgb,'+color+' 12%,transparent)')
+          dot.addColorStop(1,'transparent')
+          ctx.fillStyle = dot
+          // CSS centers one repeating tile at the viewport midpoint.
+          const first = (center,offset) => ((center-offset)%step+step)%step
+          for (let i=first(width/2,left);i<size;i+=step) {
+            for (let j=first(height/2,top);j<size;j+=step) {
+              const dx = i-radius, dy = j-radius, distance = Math.hypot(dx,dy)
+              if (distance >= radius) continue
+              const falloff = 1-distance/radius
+              const push = hero ? 8*strength*falloff**2/Math.max(distance,14) : 0
+              ctx.globalAlpha = hero ? 1 : .26*falloff
+              ctx.save()
+              ctx.translate(i+dx*push,j+dy*push)
+              ctx.fillRect(-8,-8,16,16)
+              ctx.restore()
+            }
+          }
+          ctx.globalAlpha = 1
+          ctx.globalCompositeOperation = 'source-over'
+          if (Math.abs(goal-strength)>.002 || Math.hypot(x-targetX,y-targetY)>.1) frame = requestAnimationFrame(draw)
+        }
+        motion.addEventListener('change',clear)
+        window.addEventListener('pointermove',move,{passive:true})
+        document.documentElement.addEventListener('pointerleave',leave)
+        window.addEventListener('pointerdown',clear)
+        window.addEventListener('keydown',leave)
+        window.addEventListener('pointercancel',clear)
+        window.addEventListener('hashchange',clear)
+        window.addEventListener('blur',clear)
+        window.addEventListener('resize',clear)
+        window.addEventListener('scroll',leave,{passive:true})
+        document.addEventListener('visibilitychange',clear)
+      }
+      installDotLight()
 
       function demoHeader(header, page, ja, switchLanguage, routes) {
         const tr = (en, jp) => ja ? jp : en
