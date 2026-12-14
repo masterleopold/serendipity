@@ -2471,6 +2471,17 @@
       }
       /* Opaque wrappers prevent the card filters from sampling the dot field. */
       .replayPage #decisionExample.decisionChanges:not(:empty) {background:transparent}
+      /* Soften the field behind controls without obscuring its color on the cards. */
+      .replayPage #decisionExample.decisionChanges:has(> .tourPanel, > #comparisonLab, > #discoveryChallenge) {
+        background:light-dark(#ffffff50,#0b102550);
+        -webkit-backdrop-filter:blur(6px) saturate(1.6);
+        backdrop-filter:blur(6px) saturate(1.6);
+      }
+      @supports (-webkit-nbsp-mode:space) or (not (backdrop-filter:blur(1px))) {
+        .replayPage #decisionExample.decisionChanges:has(> .tourPanel, > #comparisonLab, > #discoveryChallenge) {
+          background:linear-gradient(light-dark(#ffffffa8,#090c19a8),light-dark(#ffffffa8,#090c19a8)),var(--glass-surface)
+        }
+      }
       .replayPage #fiveChoices .groups .wordResults > a[href] {justify-self:start;min-height:var(--touch)}
       @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)) {
         .replayPage #replay :is(.strip>div,.sheet,.compareExtras details,.rankControls,.rankList p,.question p),
@@ -2606,9 +2617,9 @@
       </a>
       </div>
       <nav class="exploreLinks" id="exploreLinks" aria-label="Examples">
-        <a href="/?demo=trials#lab">Comparison Lab</a>
-        <a href="/?demo=trials#samples">Sample results</a>
-        <a href="/?demo=trials#visuals">Visualizations</a>
+        <a href="/?demo=trials#lab" data-ja="比較ラボ">Comparison Lab</a>
+        <a href="/?demo=trials#samples" data-ja="結果サンプル">Sample results</a>
+        <a href="/?demo=trials#visuals" data-ja="可視化ギャラリー">Visualizations</a>
       </nav>
     </div>
     <section id="archiveFlow" class="archiveStack" translate="no" hidden></section>
@@ -14338,11 +14349,11 @@
         $('prompt').oninput = syncDraft
         const selectedFiles = () => library ? selected().map(n=>n.file) : []
         const explore=installArchive($('archiveFlow'),{node,t:localReview,language:()=>$('language').value,graph:evidenceGraph,selection:selectedFiles})
+        const links=$('exploreLinks')
+        const examples=Array.from(links.children,link=>[link,link.textContent])
         function localizeLinks(){
-          const links=$('exploreLinks')
           links.setAttribute('aria-label',localReview('Examples','サンプル'))
-          const names=localReview(['Comparison Lab','Sample results','Visualizations'],['比較ラボ','結果サンプル','可視化ギャラリー'])
-          names.forEach((name,i)=>links.children[i].textContent=name)
+          for(const [link,en] of examples) link.textContent=localReview(en,link.dataset.ja)
         }
         localizeLinks()
         $('language').addEventListener('change',localizeLinks)

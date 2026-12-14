@@ -48,6 +48,18 @@ test('no direct requests without authorization and keys stay scoped to the messa
   expect(calls).toEqual(keys.map(k=>['https://api.subq.ai/v1/models','Bearer '+k,'omit','no-referrer']))
 })
 
+test('home shortcuts keep their own English and Japanese labels after hosted links are inserted',()=>{
+  const nav = fullHTML().split('id="exploreLinks"')[1].split('</nav>')[0]
+  const shortcuts = [...nav.matchAll(/<a href="([^"]+)" data-ja="([^"]+)">([^<]+)<\/a>/g)]
+  expect(shortcuts.map(([,href,ja,en])=>[href,ja,en])).toEqual([
+    ['/film','動画を見る（1分53秒）','Watch 1:53'],
+    ['/demo#gallery','18件のデモを見る','Explore 18 demos'],
+    ['/app?demo=trials#lab','比較ラボ','Comparison Lab'],
+    ['/app?demo=trials#samples','結果サンプル','Sample results'],
+    ['/app?demo=trials#visuals','可視化ギャラリー','Visualizations'],
+  ])
+})
+
 test('hosted app retains the local controls and points to public routes',()=>{
   const html = fullHTML()
   const local = readFileSync(import.meta.dir+'/index.html','utf8')

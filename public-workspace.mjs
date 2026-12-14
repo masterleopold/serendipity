@@ -167,7 +167,7 @@ export function fullHTML(fonts='') {
   const template = hostedRoute(read('index.html'))
   const html = template
     .replace('href="/app?demo=trials#challenge"', 'href="/demo#tour"')
-    .replace('id="exploreLinks" aria-label="Examples">','id="exploreLinks" aria-label="Examples"><a href="/film">Watch 1:53</a><a href="/demo#gallery">Explore 18 demos</a>')
+    .replace('id="exploreLinks" aria-label="Examples">','id="exploreLinks" aria-label="Examples"><a href="/film" data-ja="動画を見る（1分53秒）">Watch 1:53</a><a href="/demo#gallery" data-ja="18件のデモを見る">Explore 18 demos</a>')
     .replace('Try a demo</b><span>Explore 1,201 papers without an API key', 'Take the 60-second tour</b><span>No API key needed')
     .replace("if (!demoPage && !location.search && !location.hash) {", `
       if (location.pathname==='/' && location.hash==='#usage') location.replace('/?monitor')

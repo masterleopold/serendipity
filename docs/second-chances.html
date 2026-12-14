@@ -2466,6 +2466,17 @@
       }
       /* Opaque wrappers prevent the card filters from sampling the dot field. */
       .replayPage #decisionExample.decisionChanges:not(:empty) {background:transparent}
+      /* Soften the field behind controls without obscuring its color on the cards. */
+      .replayPage #decisionExample.decisionChanges:has(> .tourPanel, > #comparisonLab, > #discoveryChallenge) {
+        background:light-dark(#ffffff50,#0b102550);
+        -webkit-backdrop-filter:blur(6px) saturate(1.6);
+        backdrop-filter:blur(6px) saturate(1.6);
+      }
+      @supports (-webkit-nbsp-mode:space) or (not (backdrop-filter:blur(1px))) {
+        .replayPage #decisionExample.decisionChanges:has(> .tourPanel, > #comparisonLab, > #discoveryChallenge) {
+          background:linear-gradient(light-dark(#ffffffa8,#090c19a8),light-dark(#ffffffa8,#090c19a8)),var(--glass-surface)
+        }
+      }
       .replayPage #fiveChoices .groups .wordResults > a[href] {justify-self:start;min-height:var(--touch)}
       @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)) {
         .replayPage #replay :is(.strip>div,.sheet,.compareExtras details,.rankControls,.rankList p,.question p),
