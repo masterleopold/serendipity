@@ -679,6 +679,7 @@ ${fonts}${style}
 
 body.replayPage:has(.viewer) {
   --reading-grid-opacity:.13;
+  --reading-dots:linear-gradient(90deg,#000a,#0003 clamp(6%,50% - 33rem,14%),#0003 clamp(86%,50% + 33rem,94%),#000a);
 }
 .viewerTools {display:flex;align-items:center;gap:var(--sm);border-block:var(--rule);padding-block:var(--sm);margin-block:var(--tiny) var(--gap)}
 .viewerTools #sectionName {font:var(--meta);color:var(--brand);margin-inline-end:auto;font-variant-numeric:tabular-nums}
@@ -692,6 +693,7 @@ body.replayPage:has(.viewer) {
 .guided.viewer #decisionExample {margin-block:var(--gap);font-variant-numeric:tabular-nums}
 .viewer #decisionExample :is(button,select,input):not([type=range],[type=checkbox],[type=radio]) {border-radius:var(--sm)}
 .viewer #decisionExample :is(.leadBody,.choices.groups,.methodTrace,.samplesGrid) {gap:var(--gap)}
+.viewer #decisionExample #reviewLeads .leadBody {row-gap:var(--review-space)}
 .viewer #decisionExample :is(.leadBar,.paperChoices,.visualTools,.wordFields) {row-gap:var(--sm)}
 .viewer #decisionExample :is(.sampleNav,.paperChoices,.leadBar,.sampleBar) button {min-height:var(--touch)}
 .viewer #decisionExample :is(.leadBody,.wordResults,.methodTrace,.samplesGrid) > * {min-width:0}
