@@ -479,31 +479,49 @@ function guidedTour(periods,state){
   }
   const steps=bar(),panel=box('tourPanel'),footer=bar()
   steps.classList.add('tourSteps')
-  const labels=[t('Find','発見'),t('Check','照合'),t('Compare','比較')]
+  const labels=[t('1  Find','1  発見'),t('2  Check','2  照合'),t('3  Compare','3  比較')]
   labels.forEach((label,i)=>{
     const tab=button(label,()=>jump(i))
     if(i===state.step)tab.setAttribute('aria-current','step')
     steps.append(tab)
   })
   host.replaceChildren(steps,panel,footer)
+  const sample=()=>link(t('/sample.html','/sample-ja.html'),t('Open a sample report','分析結果を試す'))
   if(state.step===0){
     const members=proposal(4).members
     const rank=m=>m.positions.tfidf
     const last=Math.max(...members.map(rank))
-    title.textContent=t('Three papers. How many trial IDs?','論文3本に、試験登録番号はいくつ？')
-    $('intro').textContent=t('SubQ Savant read '+fmt(size)+' records in one request, with trial IDs hidden and no starting paper. Try 610, then 611. Reveal the IDs to check proposal 04.',
-      'SubQ Savantは試験登録番号を伏せた'+fmt(size)+'件を一度に読みました。起点の論文は指定していません。610件、611件の順に切り替え、登録番号で候補04を確認してください。')
+    const tokens=fmt(periods.comparison.rows.find(r=>r.name==='all').input)
+    title.textContent=t('What if the missing paper ranked '+last+'th?', '見落とした論文が'+last+'位にあったら？')
+    $('intro').textContent=t('SubQ Savant read '+fmt(size)+' PubMed records in one request without trial IDs or a starting paper. It linked these three. Can a search shortlist keep them together?',
+      '試験登録番号を伏せ、起点の論文を指定せず、SubQ SavantがPubMedの'+fmt(size)+'件を一度に読んで関連付けた3本です。検索でも3本がそろうか試せます。')
     const controls=bar(),cards=box('tourCards'),status=node('strong','')
     status.role='status'
     const range=Object.assign(node('input',''),{type:'range',min:1,max:size,value:state.limit})
     range.setAttribute('aria-label',t('TF-IDF cutoff','TF-IDFの上限'))
     const presets=[128,last-1,last]
+    const ordered=[...members].sort((a,b)=>rank(a)-rank(b))
+    const result=box('rankGrid'),hint=node('small','')
+    const col=(label)=>result.append(node('small',label))
+    col(t('Input','入力範囲'))
+    for(const m of ordered)col('#'+rank(m))
+    const inputCells=ordered.map(()=>node('span',''))
+    result.append(node('b','TF-IDF'),...inputCells,node('b',t('Full input','全件入力')))
+    for(const m of ordered)result.append(node('span',t('In','対象')))
+    const fixed=node('small',t('Saved Savant proposal 04 · '+tokens+' input tokens. The slider changes only TF-IDF coverage.',
+      '保存済みの候補04。入力は'+tokens+'トークン。スライダーで変わるのはTF-IDFの検索範囲だけです。'))
     const update=()=>{
       state.limit=Number(range.value)
       const count=members.filter(m=>rank(m)<=state.limit).length
       status.textContent='TF-IDF · '+fmt(state.limit)+t(' records','件')+' → '+count+' / '+members.length+t(' papers present','本が対象')
       cards.replaceChildren()
-      for(const m of [...members].sort((a,b)=>rank(a)-rank(b))){
+      hint.textContent=count===members.length
+        ? t('All three are now in the shortlist. Would you give them the same trial ID?', '3本が検索対象に入りました。登録番号は同じでしょうか？')
+        : t('Try '+(last-1)+', then '+last+'. Watch the last column.',(last-1)+'件、'+last+'件の順に選び、最後の列を確認してください。')
+      for(const [i,m] of ordered.entries()){
+        const missing=rank(m)>state.limit
+        inputCells[i].textContent=missing?t('Out','対象外'):t('In','対象')
+        inputCells[i].classList.toggle('absent',missing)
         const card=box('tourCard'),inside=rank(m)<=state.limit
         card.dataset.in=inside
         card.append(node('b','#'+rank(m)+' · '+(inside?t('In','対象'):t('Out','対象外'))),paper(m.pmid),
@@ -512,36 +530,20 @@ function guidedTour(periods,state){
       }
       presets.forEach((k,i)=>controls.children[i].setAttribute('aria-pressed',String(k===state.limit)))
     }
-    for(const n of presets)controls.append(button(t('Top '+n,'上位'+n+'件'),()=>{range.value=n;update()}))
-    range.oninput=update
-    const reveal=button('',()=>{state.ids=!state.ids;guess.textContent='';refresh()})
+    for(const n of presets)controls.append(button(t('Top '+n,'上位'+n+'件'),()=>{range.value=n;refresh()}))
+    range.oninput=()=>refresh()
+    const reveal=button('',()=>{state.ids=!state.ids;refresh()})
     function refresh(){
+      reveal.setAttribute('aria-pressed',String(state.ids))
       reveal.textContent=state.ids?t('Hide IDs','登録番号を隠す'):t('Reveal trial IDs','登録番号を表示')
       update()
+      if(state.ids)hint.textContent=t('All three mention the same registration. Check participant overlap separately.','3本とも同じ試験登録番号を記載しています。参加者の重複は別途確認が必要です。')
     }
     refresh()
-    panel.append(status,range,controls,cards,node('small',t('Try '+(last-1)+' → '+last+'. Only the shortlist changes. The saved answer stays fixed.',
-      (last-1)+'件から'+last+'件に切り替えてみましょう。変わるのは検索範囲だけです。保存済みの回答は変わりません。')))
-    const predict=bar()
-    const guess=node('span','')
-    guess.role='status'
-    predict.append(node('b',t('Your prediction','予想する')))
-    for(const n of [1,2,3]){
-      const option=button(String(n),()=>{
-
-        state.ids=true
-        refresh()
-        const actual=new Set(members.map(m=>m.code)).size
-        guess.textContent=(n===actual?t('Correct. ','正解です。'):t('Check the IDs. ','番号を確認してください。'))+t('All three cite the same registration.','3本とも同じ登録番号です。')
-        for(const b of predict.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===option))
-      })
-      predict.append(option)
-    }
-    predict.append(guess)
-    predict.append(reveal)
-    panel.insertBefore(predict,cards)
+    reveal.className='primary'
+    panel.append(result,fixed,status,range,controls,hint,reveal,cards)
     footer.append(button(t('Fix proposal 05 →','候補05を修正 →'),()=>jump(1),true))
-    if(routes.home==='/')footer.append(link('/film',t('Watch the film','動画を見る')))
+    if(routes.home==='/')footer.append(sample())
   }else if(state.step===1){
     title.textContent=t('Which paper belongs in proposal 05?','候補05のどの論文を入れ替える？')
     $('intro').textContent=t('Savant grouped three papers. Check the withheld IDs, remove the outlier and include the paper it missed.',
@@ -594,10 +596,17 @@ function guidedTour(periods,state){
       rows.append(row)
     }
     verify()
-    const hint=node('details','')
-    hint.append(node('summary',t('Show the correction','訂正のヒントを見る')),
+    const hint=box('correctionHint')
+    const showHint=button(t('Show the correction','訂正のヒントを見る'),()=>{
+      hint.hidden=!hint.hidden
+      showHint.setAttribute('aria-expanded',String(!hint.hidden))
+      showHint.textContent=hint.hidden?t('Show the correction','訂正のヒントを見る'):t('Hide correction','ヒントを閉じる')
+    })
+    hint.hidden=true
+    showHint.setAttribute('aria-expanded','false')
+    hint.append(
       node('p',t('Remove PMID ','外す論文 · ')+original.filter(id=>!ref.includes(id)).join(', ')+t(' · Include PMID ',' ／ 加える論文 · ')+ref.filter(id=>!original.includes(id)).join(', ')))
-    panel.append(status,rows,hint,next,node('small',t('The CSV records the ID check separately from your decision. Matching IDs alone cannot establish participant overlap.',
+    panel.append(status,rows,showHint,hint,next,node('small',t('The CSV records the ID check separately from your decision. Matching IDs alone cannot establish participant overlap.',
       'CSVには登録番号の照合結果と担当者の判断を別々に記録します。番号の一致だけでは参加者の重複は確定できません。')))
     footer.append(save,button(t('Compare saved runs →','保存済みの結果を比較 →'),()=>jump(2),true))
   }else{
@@ -606,7 +615,18 @@ function guidedTour(periods,state){
     const full=run('all'),split=run('reduce'),hops=run('hops'),pilot=run('pilot')
     const exact=r=>r.result.picks.filter(p=>p.status==='exact').map(p=>p.members[0].code)
     const union=new Set([...exact(full),...exact(hops)])
-    title.textContent=t('Different searches found different trials','検索方法が変わると、見つかる試験も変わる')
+    title.textContent=t('Which groups did each method find?','各方式でどの組が見つかったか')
+    const contribution=box('contribution')
+    for(const [r,label] of [[full,t('Full input','全件入力')],[hops,t('Two rounds of retrieval','2段階検索')]]){
+      const line=box('contributionRow')
+      line.append(node('b',label))
+      for(const id of exact(r))line.append(node('span',id))
+      contribution.append(line)
+    }
+    const common=exact(full).filter(id=>exact(hops).includes(id)).length
+    contribution.append(node('strong',t(union.size+' distinct matches out of '+eligible+' eligible groups · '+common+' in common',
+      '対象'+eligible+'組のうち合わせて'+union.size+'組が完全一致。共通は'+common+'組です。')))
+    panel.append(contribution)
     $('intro').textContent=t('Five slots per saved run. An exact match requires every paper for a registration in the correct period, with no extras.',
       '各方式とも提案は5枠です。同じ登録番号の論文が過不足なくそろい、年代も正しい場合に完全一致とします。')
     const cards=box('tourCards'),estimates=[]
@@ -662,8 +682,8 @@ function guidedTour(periods,state){
         if(count===targets[i].members.length)cell.className='complete'
       })
     }
-    const audit=node('details','')
-    audit.append(node('summary',t('How many papers from each group reached the final input?','各候補の論文は最終入力に何本残った？')),
+    const overview=box('resultsSummary'),audit=box('resultsSummary')
+    audit.append(node('strong',t('How many papers from each group reached the final input?','各候補の論文は最終入力に何本残った？')),
       node('p',t('Columns follow the three exact full-input proposals. The last row uses 214 records chosen after seeing the answers. These counts measure availability.','列は全件入力で一致した3組の候補番号です。最終行は正解を見て選んだ214件です。各セルは入力に残った件数を示します。')),matrix)
     const comparison=node('strong',t('None of the eight other final inputs kept even one of these three groups intact.','比較した8通りの最終入力では、この3組はいずれも一部または全部が欠けていました。'))
     const mix=blend[0]
@@ -671,7 +691,7 @@ function guidedTour(periods,state){
     const combinedCost=node('span','')
     combinedCost.hidden=true
     estimates.push({r:total,amount:combinedCost})
-    panel.append(cards,comparison,node('small',t('This comparison excludes the 214 records selected after seeing the answer. Two rounds of retrieval found two different groups.','正解を見てから選んだ214件は比較から除きました。2段階検索は別の2組を発見しました。')),audit,
+    overview.append(cards,comparison,node('small',t('This comparison excludes the 214 records selected after seeing the answer. Two rounds of retrieval found two different groups.','正解を見てから選んだ214件は比較から除きました。2段階検索は別の2組を発見しました。')),
       node('strong',t('Full + two hops · ','全件入力と2段階検索の合計 · ')+union.size+' / '+eligible+t(' distinct registrations in 10 slots','組が10枠で一致')),
       node('small',t('Input and output tokens and seconds sum all calls, including parallel ones. Four batches covered 1,201 records. One hit the output limit. Only '+split.count+' papers reached the merge.',
         '入出力トークン数と秒数は並列分を含む全呼び出しの合計です。1,201件を4分割し、うち1回は出力上限に達しました。統合に進んだのは'+split.count+'件です。')),
@@ -681,16 +701,34 @@ function guidedTour(periods,state){
       node('small',t('Both runs · ','2回の合計 · ')+fmt(total.input)+t(' in · ',' 入力 · ')+fmt(total.output)+t(' out · ',' 出力 · ')+((full.ms+hops.ms)/1000).toFixed(1)+t(' s','秒')),combinedCost,
       cost,node('p',t('We chose the '+pilot.count+' papers after seeing the answers. They contained all three targets. Only '+pilot.result.exact+' passed the period check. Correcting the period labels locally gives '+pilot.result.byPaper.exact+' matches. In another collection, all '+fmt(large.size)+' records yielded '+failed.result.exact+' exact matches out of '+large.eligible+' eligible trials in either order. Searches were developed after seeing the first results. One run per method cannot establish a general advantage.',
         '正解を見てから選んだ'+pilot.count+'件には対象の3組がそろいました。年代まで正しかったのは'+pilot.result.exact+'組です。年代を補正すると'+pilot.result.byPaper.exact+'組が一致します。別の資料群では全'+fmt(large.size)+'件を読み、順序を変えても対象'+large.eligible+'組中'+failed.result.exact+'組の完全一致にとどまりました。最初の結果を見てから検索方法を工夫しました。各方式1回の結果から一般的な優劣は判断できません。')))
-    const more=node('details','')
+    const more=box('resultsSummary')
     const source='https://github.com/masterleopold/serendipity/blob/main/'
-    more.append(node('summary',t('Did this repeat in other collections?','別の資料群でも再現した？')),
+    more.append(node('strong',t('Did this repeat in other collections?','別の資料群でも再現した？')),
       node('p',t('On 393 new records the full read and the top 128 found the same one of five eligible groups. On 1,002 other records the full read matched one of eight and both searches matched zero.',
         '新しい393件では、全件と上位128件がともに対象5組のうち同じ1組に一致しました。別の1,002件では全件が8組中1組、検索2方式はいずれも0組でした。')),
       link(source+'docs/holdout-results.md',t('393 records · fixed protocol ↗','393件・事前計画 ↗')),
       link(source+'GUIDE.md#test-another-collection',t('1,002 records · separate test ↗','1,002件・別の検証 ↗')),
       link(source+'GUIDE.md#compare-five-collections',t('Five collections · different baselines ↗','5資料群・比較対象の違い ↗')))
-    panel.append(more)
-    if(routes.home==='/')footer.append(link('/film#evidence',t('Explore the three workflows','3分野の事例を見る')))
+    const summaryTabs=bar()
+    summaryTabs.classList.add('resultModes')
+    more.append(node('p',t('At 11,822 records neither input order recovered any of 81 groups. More context alone did not solve the task.', '11,822件では、順序を変えても81組中0組でした。資料を増やすだけでは正解は増えませんでした。')))
+    const methods=[overview,audit,more]
+    summaryTabs.setAttribute('role','group')
+    summaryTabs.setAttribute('aria-label',t('Comparison views','比較内容'))
+    const labels=[t('Saved runs','実行結果'),t('Input coverage','入力の比較'),t('Other datasets','別の資料群')]
+    methods.forEach((view,i)=>{
+      const tab=button(labels[i],()=>{
+        methods.forEach((entry,j)=>{
+          entry.hidden=i!==j
+          summaryTabs.children[j].setAttribute('aria-pressed',String(i===j))
+        })
+      })
+      tab.setAttribute('aria-pressed',String(i===0))
+      view.hidden=i!==0
+      summaryTabs.append(tab)
+    })
+    panel.append(summaryTabs,...methods)
+    if(routes.home==='/')footer.append(sample(),link('/film#evidence',t('Explore the three workflows','3分野の事例を見る')))
     footer.append(link('#lab',t('Open Comparison Lab →','比較ラボを開く →')),button(t('Replay 214 papers','214件を再現'),()=>openScene('challenge',214)),
       button(t('Start again','最初から'),()=>{Object.assign(state,{limit:128,ids:false,edits:[],decision:'pending'});jump(0)}))
   }
@@ -821,7 +859,31 @@ summary {font:var(--font)}
 .viewerTools #galleryLink:hover {color:var(--ink)}
 .viewerTools:has(#galleryLink[hidden]) .choice {display:none}
 #decisionExample:has(> .demoGrid) {background:none;border:0;padding:0}
-.replayPage:has(.tourPanel) .dotWave {--dot-shade:radial-gradient(ellipse at 50% 30%,#0002 20%,#0006 63%,#000b)}
+.replayPage:has(.tourPanel) .dotWave,.viewer:has(.tourPanel) .viewerTools {display:none}
+.replayPage:has(.tourPanel)::before {display:none}
+.replayPage .viewer:has(.tourPanel) h1 {font-size:clamp(1.55rem,3.4vw,2.6rem);line-height:1.18;text-wrap:balance;margin-block:var(--gap) var(--sm)}
+.viewer:has(.tourPanel) #intro {max-width:80ch;line-height:1.55;margin-bottom:var(--gap)}
+.viewer #decisionExample:has(.tourPanel) {background:var(--panel);padding:var(--gap);border-radius:var(--sm);box-shadow:none}
+.viewer #decisionExample:has(.tourPanel) :is(a,button[type=button]) {border-radius:.4rem;text-decoration:none;box-shadow:none}
+.viewer #decisionExample .tourPanel > button {justify-self:start;margin:0}
+.rankGrid {display:grid;grid-template-columns:1.2fr repeat(3,1fr);gap:5px;align-items:center;font:var(--meta)}
+.rankGrid > :not(:nth-child(4n+1)) {text-align:center}
+.rankGrid span {padding:.45rem .1rem;border-radius:.25rem;background:var(--accent-wash);color:var(--ink)}
+.rankGrid span.absent {background:var(--paper);color:var(--warn);outline:1px dashed currentColor;outline-offset:-1px}
+.resultsSummary,.contribution {display:grid;gap:var(--sm);min-width:0}
+.viewer #decisionExample .contributionRow {display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;font:var(--meta)}
+.contributionRow b {flex:0 0 12rem}
+.viewer #decisionExample .contributionRow span {width:auto;flex:0 1 auto;font:var(--meta)}
+.contributionRow span {padding:.45rem .6rem;border-left:3px solid var(--brand);background:var(--accent-wash)}
+.contributionRow:nth-child(2) span {border-color:var(--muted)}
+.viewer #decisionExample .resultModes button[aria-pressed=true] {border-color:var(--brand);background:var(--accent-wash)}
+@media(max-width:42rem){
+  .viewer #decisionExample:has(.tourPanel) {padding:var(--sm)}
+  .contributionRow b {flex-basis:100%}
+  .viewer #decisionExample .tourBar button[type=button] {flex:auto}
+  .viewer #decisionExample .tourCard[data-in] {padding:.45rem;gap:.25rem}
+  .viewer #decisionExample .tourPanel {gap:.6rem;margin-block:var(--sm)}
+}
 .replayPage #decisionExample :is(.tourCard,.tourRow) {
   background:var(--glass-surface);
   -webkit-backdrop-filter:var(--composer-filter);
@@ -835,7 +897,7 @@ summary {font:var(--font)}
   color:var(--muted);font:var(--meta);min-height:var(--touch);-webkit-backdrop-filter:none;backdrop-filter:none
 }
 .replayPage #decisionExample .tourSteps button[type=button]:is(:hover,[aria-current]) {
-  color:var(--ink);box-shadow:inset 0 -2px var(--brand)
+  color:var(--ink);background:var(--accent-wash);font-weight:650
 }
 .replayPage #decisionExample .tourCard[data-in] {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}
 .tourCard[data-in] span {flex-basis:100%;color:var(--muted)}

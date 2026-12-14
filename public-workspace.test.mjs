@@ -5,6 +5,19 @@ import {model} from './subq.mjs'
 import {browserEngine, fullHTML} from './public-workspace.mjs'
 import {hostedRoute} from './public-pages.mjs'
 
+import {sampleReport} from './report-sample.mjs'
+import {readExplorer} from './vault.mjs'
+
+test('both fictional samples reopen with three hypotheses and ten citations', async () => {
+  for (const language of ['en', 'ja']) {
+    const {caption, profiles, report} = readExplorer(await sampleReport('', language))
+    expect(caption).toContain(language === 'ja' ? '架空' : 'Fictional')
+    expect(profiles).toHaveLength(3)
+    expect(report.match(/^  [−+]/gm)).toHaveLength(10)
+    expect(report.match(/^  −/gm)).toHaveLength(3)
+  }
+})
+
 const script = await browserEngine()
 function worker(send) {
   const self = {}

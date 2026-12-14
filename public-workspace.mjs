@@ -141,6 +141,7 @@ function landingIcons() {
   const paths = {
     '#startWorkspace': 'M3 4h18v16H3zM3 9h18M9 9v11',
     '#exploreLinks a[href="/demo#gallery"]': 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+    '#exploreLinks a[data-report-sample]': 'M4 3h16v18H4zM8 8h8M8 12h8M8 16h5',
     '#exploreLinks a[href="/film"]': 'M8 6l10 6-10 6z',
     '.tryReplay': 'M8 6l10 6-10 6z',
     '#exploreLinks a[href$="#lab"]': 'M9 3h6M10 3v7L4 20q0 1 1 1h14q1 0 1-1l-6-10V3M8 14h8',
@@ -167,7 +168,7 @@ export function fullHTML(fonts='') {
   const template = hostedRoute(read('index.html'))
   const html = template
     .replace('href="/app?demo=trials#challenge"', 'href="/demo#tour"')
-    .replace('id="exploreLinks" aria-label="Examples">','id="exploreLinks" aria-label="Examples"><a href="/film" data-ja="動画を見る（1分53秒）">Watch 1:53</a><a href="/demo#gallery" data-ja="18件のデモを見る">Explore 18 demos</a>')
+    .replace('id="exploreLinks" aria-label="Examples">','id="exploreLinks" aria-label="Examples"><a href="/sample.html" data-report-sample="true" data-ja="分析結果を試す">Open a sample report</a><a href="/film" data-ja="動画を見る（1分53秒）">Watch 1:53</a><a href="/demo#gallery" data-ja="18件のデモを見る">Explore 18 demos</a>')
     .replace('Try a demo</b><span>Explore 1,201 papers without an API key', 'Take the 60-second tour</b><span>No API key needed')
     .replace("if (!demoPage && !location.search && !location.hash) {", `
       if (location.pathname==='/' && location.hash==='#usage') location.replace('/?monitor')
@@ -185,6 +186,10 @@ export function fullHTML(fonts='') {
         $('hostedHome').hidden = true
         $('moreExamples').hidden = false
         $('moreExamples').append($('entryLinks'),$('allBenchmarks'))
+        const secondary = document.createElement('div')
+        secondary.className = 'extraDemos'
+        secondary.append(...$('exploreLinks').querySelectorAll('a[href*="#"]'))
+        $('moreExamples').append(secondary)
         $('fullNav').append($('openArchive'))
         $('startWorkspace').onclick = () => openWorkspace()
         const questions = ${JSON.stringify(applicationPrompts)}
@@ -278,11 +283,7 @@ export function fullHTML(fonts='') {
       .setup #workspaceTools > details > summary:focus-visible {outline-offset:2px}
       .setup.analyzing :is(#workspaceTools,#entryLinks,#selectionGuide,#goToSources,#alertControl,#withoutQuestion,#patentReview,#literatureMode,#studyLink,#savedExplorer,#archiveFlow,#revisit),
       .setup.analyzing #analysis > label:has(#revisit) {display:none}
-      .setup #results .resultViews {justify-content:flex-start}
-      .setup #results .resultViews strong {margin-inline-end:auto}
       @media(max-width:44rem){
-        .setup #results .resultViews strong {width:100%}
-        .setup #results .resultViews button {flex:auto;padding-inline:var(--sm)}
         #fullNav {justify-content:center}
         .setup #analysis > h2 {margin-bottom:var(--sm)}
         .setup #analysis #revisit {min-height:5rem;height:5.5rem}
@@ -316,11 +317,16 @@ export function fullHTML(fonts='') {
         display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:.55rem;
         color:var(--ink);text-decoration:none;font:var(--meta);text-align:center;
         min-height:2.85rem;max-width:100%;padding:.55rem 1rem;margin:0;
-        border:1px solid var(--edge);border-radius:999px;background:var(--glass);
-        box-shadow:inset 0 1px 0 #ffffff19,0 4px 12px #0000000d
+        border:1px solid var(--edge);border-radius:.5rem;background:var(--glass);
+        box-shadow:none
       }
       .landing #welcome .heroActions :is(button,a) {padding:.75rem 1.25rem}
-      .landing #welcome .heroActions .tryReplay {border-color:var(--key-edge)}
+      .landing #welcome .heroActions a.tryReplay {border-color:var(--key-edge);background:var(--key);color:var(--on-key);order:-1}
+      .landing #welcome .heroActions a.tryReplay:hover {background:var(--key);filter:brightness(1.1)}
+      .landing .extraDemos {display:flex;flex-wrap:wrap;gap:var(--sm);margin-block:var(--sm)}
+      .landing .extraDemos a::before {display:none}
+      .landing #welcome .heroActions .tryReplay::before {background:currentColor}
+      .landing #welcome .heroActions .tryReplay span {color:inherit}
       .landing #welcome .tryReplay span:last-child {display:none}
       .landing #fullNav #entryLinks a::after {content:none}
       .landing :is(#welcome .heroActions,#welcome #exploreLinks,#fullNav) :is(a,button,#moreTitle)::before {
@@ -341,8 +347,8 @@ export function fullHTML(fonts='') {
       .landing :is(#welcome .heroActions,#welcome #exploreLinks,#fullNav) :is(a,button,#moreTitle):is(:hover,:focus-visible),
       .landing #fields button:hover {border-color:var(--brand);background-color:var(--selected-surface)}
       @media(max-width:40rem){
-        .landing #welcome .heroActions .tryReplay {flex-wrap:wrap;border-radius:1.6rem;gap:.3rem .55rem}
-        .landing #welcome .tryReplay span:first-of-type {flex-basis:100%;text-align:center;color:var(--muted)}
+        .landing #welcome .heroActions .tryReplay {flex-wrap:wrap;border-radius:.5rem;gap:.3rem .55rem}
+        .landing #welcome .tryReplay span:first-of-type {flex-basis:100%;text-align:center;color:inherit}
         .landing #welcome #exploreLinks,.landing #fullNav {gap:.55rem}
         .landing :is(#welcome #exploreLinks,#fullNav) :is(a,button,#moreTitle) {padding-inline:.8rem}
       }
