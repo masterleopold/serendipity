@@ -4344,6 +4344,21 @@ export function displayPlan(value, ja) {
   return planSections(value, ja)?.map(section => section.join('\n')).join('\n\n') ?? value
 }
 
+export function reportSearchText(lines) {
+  // Index both labels so changing the display language never changes the result set.
+  const fields = []
+  for (const line of lines) {
+    if (line.startsWith('Assessment · ')) {
+      const value = line.slice(13)
+      fields.push(displayAssessment(value, false), displayAssessment(value, true))
+    } else if (line.startsWith('Test · ')) {
+      const value = line.slice(7)
+      fields.push(displayPlan(value, false), displayPlan(value, true))
+    }
+  }
+  return fields
+}
+
 export function exploreFindings(
   root,
   report,
@@ -4528,7 +4543,7 @@ export function exploreFindings(
         (claim.length > 90
           ? claim.slice(0, 87).replace(/\s+\S*$/, '') + '…'
           : claim)
-      return { claim, lines, profile, citations, sources, title, index }
+      return { claim, lines, profile, citations, sources, title, index, searchText: reportSearchText(lines) }
     })
   }
   const cards = parseCards(blocks, profiles)
@@ -5689,10 +5704,13 @@ export function exploreFindings(
   function moveColumn(step = 0) {
     const cells = matrix.querySelector('thead tr')?.cells
     if (!cells || !matrix.clientWidth) return
-    const width = cells[1].getBoundingClientRect().width
     const last = cells.length - 2
-    const index = Math.max(0, Math.min(last, Math.round(matrix.scrollLeft / width) + step))
-    if (step) matrix.scrollLeft = index * width
+    const edge = cells[0].getBoundingClientRect().right
+    const offsets = Array.from(cells).slice(1).map(cell => cell.getBoundingClientRect().left - edge)
+    const nearest = offsets.reduce((best, offset, i) =>
+      Math.abs(offset) < Math.abs(offsets[best]) ? i : best, 0)
+    const index = Math.max(0, Math.min(last, nearest + step))
+    if (step) matrix.scrollLeft += offsets[index]
     const count = (index + 1) + ' / ' + (last + 1)
     if (columnPosition.textContent !== count) columnPosition.textContent = count
     previousColumn.disabled = index === 0
@@ -9987,7 +10005,6 @@ export function exploreFindings(
         : sort.value === '1'
           ? c.sources.length
           : 0
-    const ja = document.documentElement.lang === 'ja'
     const matches = searchTerms(search.value)
     const ratings = ratingFilters()
     return cards
@@ -10003,11 +10020,7 @@ export function exploreFindings(
           c.title,
           c.claim,
           ...c.lines,
-          ...(!search.value.trim() ? [] : c.lines.map(line => {
-            if (line.startsWith('Assessment · ')) return displayAssessment(line.slice(13), ja)
-            if (line.startsWith('Test · ')) return displayPlan(line.slice(7), ja)
-            return ''
-          })),
+          ...c.searchText,
           c.profile.rationale,
           c.profile.question,
           c.profile.bridge,
@@ -11743,7 +11756,7 @@ export async function offlineExplorer(
     patentRows.toString() + '\n' +
     atlasStatus.toString() + '\n' +
     recordYear.toString() + '\n' +
-    assessmentFields.toString() + '\n' + displayAssessment.toString() + '\n' + planSections.toString() + '\n' + displayPlan.toString() + '\n' + exploreFindings.toString() +
+    assessmentFields.toString() + '\n' + displayAssessment.toString() + '\n' + planSections.toString() + '\n' + displayPlan.toString() + '\n' + reportSearchText.toString() + '\n' + exploreFindings.toString() +
     '\n' +
     'const [report, profiles, restore, pending, constraints] = JSON.parse(document.getElementById("payload").textContent); exploreFindings(document.getElementById("results"), report, profiles, undefined, restore, pending, true, undefined, undefined, undefined, undefined, undefined, undefined, undefined, constraints)'
   // Bun can emit literal closing script tags when serializing the exporter itself.

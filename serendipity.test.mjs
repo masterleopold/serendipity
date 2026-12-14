@@ -3794,3 +3794,15 @@ test('legacy structured assessments and named plans render as readable escaped t
   expect(html).not.toContain('Compare <script>')
   expect(html).not.toContain('"rationale"')
 })
+
+test('report search keeps assessment and plan labels in both languages', async () => {
+  const {reportSearchText, searchTerms} = await import('./vault.mjs')
+  const lines = [
+    'Assessment · {"rationale":"A","confirmRule":"Support"}',
+    'Test · {"design":"Study","rejection":"Reject"}',
+  ]
+  const fields = reportSearchText(lines)
+  expect(searchTerms('Confirmation criteria 検証の設計')(fields)).toBe(true)
+  expect(searchTerms('支持する条件 Rejection criteria')(fields)).toBe(true)
+  expect(searchTerms('支持する条件 missing')(fields)).toBe(false)
+})

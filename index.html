@@ -1663,7 +1663,7 @@
       #output #retentionStats:empty {margin:0}
       #output #exclusions:empty {display:none}
       #results:has(> .firstReview) > :not(.firstReview),
-      #output:has(#results > .firstReview) > :not(#results) {display:none}
+      #output:has(#results > .firstReview) > :not(#results,#retentionStats,#exclusions[data-counts]) {display:none}
       .firstReview {display:grid;gap:var(--sm);overflow-wrap:anywhere}
       .firstReview strong {font:var(--font);font-weight:bold}
       .firstReview .row {justify-content:flex-start;gap:var(--sm)}
@@ -14593,6 +14593,8 @@
           $('retentionStats').textContent = !evaluated || demo ? '' : 'Included ' + accepted + ' / ' + evaluated + ' · ' + Math.round(100*accepted/(evaluated||1)) + '%' +
             (partial ? ' · Partial evidence ' + partial : '') +
             (restored ? ' · Recovered quotations ' + restored : '')
+          // During first review, only show counts, never reasons for individual exclusions.
+          $('exclusions').toggleAttribute('data-counts', unverified.length > 0)
           if (unverified.length)
             $('exclusions').textContent = 'Evidence checks · ' + accepted + ' reviewed · ' + unverified.length + ' need review'
           if (prepared.coverage)

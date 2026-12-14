@@ -1657,7 +1657,7 @@
       #output #retentionStats:empty {margin:0}
       #output #exclusions:empty {display:none}
       #results:has(> .firstReview) > :not(.firstReview),
-      #output:has(#results > .firstReview) > :not(#results) {display:none}
+      #output:has(#results > .firstReview) > :not(#results,#retentionStats,#exclusions[data-counts]) {display:none}
       .firstReview {display:grid;gap:var(--sm);overflow-wrap:anywhere}
       .firstReview strong {font:var(--font);font-weight:bold}
       .firstReview .row {justify-content:flex-start;gap:var(--sm)}
