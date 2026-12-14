@@ -327,7 +327,7 @@ export function fullHTML(fonts='') {
         .landing #fields button {
           background:var(--glass-surface);
           -webkit-backdrop-filter:var(--composer-filter);backdrop-filter:var(--composer-filter);
-          border-color:light-dark(#3b409d40,#e2e5ef59)
+          border-color:light-dark(#3b409d40,#e2e5ef38)
         }
         .landing #fields button {box-shadow:inset 0 1px 0 #ffffff20,0 8px 28px #00000012}
         .landing #fields button[aria-pressed=true] {background-color:var(--selected-surface);border-color:var(--brand)}
