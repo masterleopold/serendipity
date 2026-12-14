@@ -23,6 +23,7 @@
         --surface: light-dark(#eef2fb, #202124);
         --glass: light-dark(#ffffffce, #121521cc);
         --composer-surface: light-dark(#ffffff42,#35344536);
+        --glass-surface: linear-gradient(125deg,light-dark(#daeaffd9,#8086ff26),light-dark(#f5efffc7,#1e244b42)),var(--composer-surface);
         --composer-filter: blur(16px) saturate(4);
         --drop: 0 1.25rem 4rem #06051d24;
         --circle: 999px;
@@ -1124,7 +1125,17 @@
       .timeline select {width:100%;min-width:0}
       .timeline blockquote {margin:var(--gap) 0;padding:var(--sm);border-inline-start:var(--selected)}
       .timeline blockquote div {font:var(--meta);margin-block:var(--sm)}
-      .crossMap {min-width:0;max-width:100%}
+      .portfolioPanel :is(input,select),.crossMap {min-width:0;max-width:100%;box-sizing:border-box}
+      .resultViews {margin-block:var(--gap);gap:var(--sm);flex-wrap:wrap}
+      .resultViews button {font:var(--meta);color:var(--brand)}
+      :is(#results,#savedResults) details {scroll-margin-top:var(--gap)}
+      .crossMap > section:empty {display:none}
+      .crossMap:has(.findingSources) h3 {padding:var(--sm);background:var(--panel);border:var(--rule);border-radius:var(--rad);margin-bottom:0;overflow-wrap:anywhere}
+      .crossMap .findingSources {margin-top:0;padding:var(--sm) 0 0 var(--gap);margin-left:var(--sm);border-left:2px solid var(--brand);grid-template-columns:1fr}
+      .crossMap .findingSources button {position:relative;min-width:0;border-radius:var(--sm);grid-template-columns:minmax(0,1fr) auto;align-items:center}
+      .crossMap .findingSources button::before {content:"";position:absolute;top:50%;right:100%;width:calc(var(--gap) + 2px);border-top:2px solid var(--brand)}
+      .crossMap .findingSources button[data-role=against]::before {border-color:var(--warn)}
+      @media(max-width:44rem){.crossMap .findingSources button {grid-template-columns:1fr}}
       #results:has(> .firstReview) > :not(.firstReview),
       #output:has(#results > .firstReview) > :not(#results) {display:none}
       .firstReview {display:grid;gap:var(--sm);overflow-wrap:anywhere}
@@ -1492,7 +1503,6 @@
       #oneTrial .fieldKey {margin-top:var(--sm);font:var(--meta);color:var(--muted)}
       #oneTrial .casePapers a {display:grid;gap:var(--tiny);text-decoration:none;border-top:var(--rule);padding-top:var(--sm)}
       #oneTrial .casePapers b {color:var(--ink)}
-      #oneTrial .casePapers a:is(:hover,:focus-visible) b {text-decoration:underline}
       #oneTrial .casePapers span {font:var(--meta)}
       #oneTrial .caseOutcome {display:grid;gap:var(--tiny)}
       #oneTrial .caseFoot {border-top:var(--rule);padding-top:var(--sm);justify-content:flex-start}
@@ -1620,7 +1630,6 @@
       body:has(#reviewLeads) :is(#intro,h1) {max-width:var(--prose);text-wrap:pretty}
       #reviewLeads > .leadBar {gap:var(--tiny)}
       #reviewLeads > .leadBar a {font:var(--meta);text-decoration:none;padding:var(--tiny)}
-      #reviewLeads > .leadBar a:hover {text-decoration:underline}
       #reviewLeads .pairWork section {border-color:var(--edge)}
       #reviewLeads .pairWork section > small:first-child {color:var(--brand)}
       #reviewLeads .pairWork section > a {width:fit-content}
@@ -1751,7 +1760,6 @@
       #sampleResults dt[data-series="2"]::before {color:var(--warn)}
       #sampleResults.visualGallery .sampleScroll {background:var(--panel);min-height:0}
       #sampleResults tr[data-active=true] {background:var(--selected-surface)}
-      #sampleResults td button {background:none;border:0;color:var(--brand);padding:0;font:inherit;text-align:start;text-decoration:underline;text-underline-offset:var(--focus-gap)}
       @media(max-width:44rem) {
         #sampleResults .visualDetail {grid-template-columns:minmax(0,1fr);padding:var(--sm)}
         #sampleResults .visualTools input {width:100%}
@@ -2290,13 +2298,21 @@
       /* The dots stay brighter in the margins, away from the reading column. */
       .replayPage {
         --reading-grid-opacity:.24;
-        --reading-dots:linear-gradient(90deg,#0006,#0002 12%,#0002 88%,#0006);
+        --reading-dots:linear-gradient(90deg,#000a,#0007 24%,#0007 76%,#000a);
+        --glass-surface:linear-gradient(135deg,light-dark(#ffffff93,#a2c6ff13),light-dark(#e1ebff68,#23366020)),light-dark(#f8faff55,#20274533);
+        --composer-filter:blur(10px) saturate(5);
       }
       .replayPage::before {opacity:var(--reading-grid-opacity)}
       .replayPage .dotWave {--dot-shade:var(--reading-dots)}
-      @media (max-width:44rem) {
-        .replayPage {--reading-dots:linear-gradient(#0002,#0002)}
+      /* WebKit can accept backdrop-filter yet leave fixed masked dots sharp.
+         Reuse the same viewport-wide color field under a translucent veil. */
+      @supports (-webkit-nbsp-mode:space) or (not (backdrop-filter:blur(1px))) {
+        :is(.replayPage,.landing,.setup) {
+          --veil:light-dark(#f9faffdc,#0d101ee3);
+          --glass-surface:linear-gradient(var(--veil),var(--veil)),var(--dot-wave) center / 200vw 100vh fixed;
+        }
       }
+
       header.demoHeader {border:0;gap:var(--tiny)}
       header .wordmark {font:var(--logo);color:var(--ink);padding:0}
       header .wordmark:hover {background:transparent}
@@ -2425,6 +2441,95 @@
         .composeBar #attachNote {grid-column:1/-1}
         .composeBar .choice {margin-left:0;min-width:0}
         .composeBar .choice select {width:100%;padding-inline:var(--sm) var(--lg);text-overflow:ellipsis}
+      }
+      /* Opaque wrappers prevent the card filters from sampling the dot field. */
+      .replayPage #decisionExample.decisionChanges:not(:empty) {background:transparent}
+      .replayPage #fiveChoices .groups .wordResults > a[href] {justify-self:start;min-height:var(--touch)}
+      @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)) {
+        .replayPage #replay :is(.strip>div,.sheet,.compareExtras details,.rankControls,.rankList p,.question p),
+        .replayPage.study :is(main,article,aside,footer,.reading),
+        .replayPage.benchmarkPage :is(.benchGroup,#benchmark),
+        .setup .workspace > :is(#sources,#analysis),
+        .setup #fields button[aria-pressed=false],
+        .landing .workspaceTools,.landing #welcome .exploreLinks a,
+        .replayPage .demoHeader :is(nav a,button,#demoLink),
+        .replayPage :is(.viewerTools,#film) :is(button,select),
+        .replayPage #decisionExample :is(
+          .demoGrid a,.samplesGrid article,#comparisonLab details,#reviewLeads > details,.sourceDetails,.samplesGrid .visualCard,.visualDetail,.compareEvidence,
+          #discoveryChallenge > div:not(.leadBar,.shortlistPicks),#reviewLeads section,
+          .runCards > div,.reviewSources section,.wordResults,.methodTrace section,
+          .choices section,.choices label,.casePapers a,.rankField,.caseFoot a,.pairLinks a,
+          button:not(.matchPaper,[data-match])
+        ) {
+          background:var(--demo-fill,var(--glass-surface));
+          -webkit-backdrop-filter:var(--composer-filter);
+          backdrop-filter:var(--composer-filter);
+          box-shadow:inset 0 1px 0 #ffffff20,0 4px 14px #0000000d;
+        }
+        .replayPage #decisionExample .demoGrid a {
+          border-color:light-dark(#3b409d40,#d5ddff47);
+          box-shadow:inset 0 1px 0 #ffffff20,0 8px 28px #00000012;
+        }
+        .replayPage #decisionExample .demoGrid a:is(:hover,:focus-visible) {
+          border-color:var(--tint);
+          background-color:color-mix(in srgb,var(--tint) 12%,transparent);
+        }
+        .replayPage .demoHeader nav a[aria-current],
+        .replayPage #decisionExample .choices label:has(:checked) {
+          --demo-fill:linear-gradient(#7441e42b,#7441e42b),var(--glass-surface);border-color:var(--brand);color:var(--ink)
+        }
+        .replayPage .demoHeader nav #demoLink,
+        .replayPage :is(.viewerTools,#film) button.primary,
+        .replayPage #decisionExample button:is(.primary,[aria-pressed=true],[aria-current=true]) {
+          --demo-fill:linear-gradient(125deg,#425bebdc,#5924e8eb),#30138999;
+          color:white;border-color:#b2bbff;
+        }
+        .replayPage #decisionExample .caseSwitch button[aria-pressed=true] :is(b,span) {color:white}
+        .replayPage :is(.demoHeader,.viewer,#film) button:enabled:hover {border-color:var(--brand)}
+      }
+
+      /* Keep native link behavior while sharing controls across demo views. */
+      #decisionExample .sampleNav {
+        display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+        gap:var(--sm);margin:0;padding:0
+      }
+      #decisionExample #comparisonLab .sampleNav {border-top:var(--rule);padding-top:var(--gap)}
+      #decisionExample a,#film a {text-decoration:none}
+      #decisionExample a[href]:not(:where(.demoGrid a,.casePapers a,.recordStrip a)),
+      #film a[href],#decisionExample #sampleResults td button {
+        display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+        max-width:100%;min-width:0;min-height:2rem;box-sizing:border-box;
+        padding:.3rem .72rem;border:var(--rule);border-radius:var(--circle);
+        background:var(--glass-surface);color:var(--brand);font:var(--meta);
+        line-height:1.4;text-decoration:none;text-align:center;vertical-align:middle;
+        white-space:normal;overflow-wrap:anywhere
+      }
+      #decisionExample :is(p,li,td,th,small) a[href] {margin-block:.15rem;padding:.2rem .55rem}
+      #decisionExample a[href].warn {color:var(--warn)}
+      #decisionExample #comparisonLab .sampleNav a[href],
+      #decisionExample #sampleResults .sampleNav a[href],
+      #decisionExample :is(.leadBar,.caseFoot,.pairLinks,.sampleBar,.depthLegend) a[href],
+      #film a[href] {
+        min-height:var(--touch);padding:.55rem 1rem;gap:.55rem;
+        border-radius:var(--circle);color:var(--ink);
+        -webkit-backdrop-filter:var(--composer-filter);backdrop-filter:var(--composer-filter)
+      }
+      #decisionExample .sampleNav svg {flex:none;width:1.15rem;height:1.15rem;stroke:var(--brand);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none}
+      #decisionExample #comparisonLab .sampleNav a[aria-current],
+      #decisionExample #sampleResults .sampleNav a[aria-current] {
+        background:linear-gradient(125deg,#425bebdc,#5924e8eb),#30138999;
+        border-color:#b2bbff;color:white
+      }
+      #decisionExample .sampleNav a[aria-current] svg {stroke:currentColor}
+      #decisionExample a[href]:not(:where(.demoGrid a)):is(:hover,:focus-visible),
+      #decisionExample #sampleResults td button:hover,#film a[href]:hover {
+        border-color:var(--brand);background-color:var(--selected-surface)
+      }
+      @media(max-width:36rem){
+        #decisionExample #comparisonLab .sampleNav,#decisionExample #sampleResults .sampleNav {
+          display:grid;grid-template-columns:1fr;gap:var(--tiny)
+        }
+        #decisionExample .sampleNav a[href] {width:100%}
       }
     
   #replay {

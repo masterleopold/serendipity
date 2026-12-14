@@ -1,0 +1,101 @@
+import {expect, test} from 'bun:test'
+import {readFileSync} from 'node:fs'
+import {examples, extract} from './app.mjs'
+import {model} from './subq.mjs'
+import {browserEngine, fullHTML} from './public-workspace.mjs'
+import {hostedRoute} from './public-pages.mjs'
+
+const script = await browserEngine()
+function worker(send) {
+  const self = {}
+  Function('self','fetch','caches',script)(self,send,{has:async()=>false})
+  return async (path,params,key='')=>{
+    let result
+    const port = {postMessage:r=>{result=r},close(){}}
+    await self.onmessage({data:{path,body:JSON.stringify(params),key,keys:{}},ports:[port]})
+    return {status:result.status,data:JSON.parse(result.body)}
+  }
+}
+
+test('all full workspace examples render offline in both languages',async()=>{
+  let calls = 0
+  const request = worker(()=>{calls++;throw Error('Unexpected transfer')})
+  expect(Object.keys(examples)).toHaveLength(16)
+  for (const lens of Object.keys(examples)) {
+    for (const language of ['en','ja']) {
+      const {status,data} = await request('/run',{lens,demo:true,count:1,language})
+      expect([lens,language,status]).toEqual([lens,language,200])
+      expect(data.html).toContain('</html>')
+    }
+  }
+  expect(calls).toBe(0)
+})
+
+test('no direct requests without authorization and keys stay scoped to the message',async()=>{
+  const calls = []
+  const request = worker(async(url,init)=>{
+    calls.push([url,init.headers.Authorization,init.credentials,init.referrerPolicy])
+    return Response.json({data:[{id:model}]})
+  })
+  const key = 'sample-key-for-test'
+  expect((await request('/run',{lens:'business'},key)).status).toBe(400)
+  expect((await request('/models',{})).status).toBe(400)
+  expect((await request('/unknown',{},key)).status).toBe(400)
+  expect(calls).toHaveLength(0)
+  const keys = [key+'1',key+'2']
+  const responses = await Promise.all(keys.map(k=>request('/models',{},k)))
+  expect(responses.map(r=>r.data.savant)).toEqual([true,true])
+  expect(calls).toEqual(keys.map(k=>['https://api.subq.ai/v1/models','Bearer '+k,'omit','no-referrer']))
+})
+
+test('hosted app retains the local controls and points to public routes',()=>{
+  const html = fullHTML()
+  const local = readFileSync(import.meta.dir+'/index.html','utf8')
+  const ids = source=>new Set([...source.matchAll(/\bid="([\w-]+)"/g)].map(m=>m[1]))
+  const actual = ids(html)
+  expect([...ids(local)].filter(id=>!actual.has(id))).toEqual([])
+  expect(html).toContain("import {workspaceFetch as fetch, requestKey, arrangeWorkspace}")
+  expect(html).toContain("Object.hasOwn(fields,exampleKey)")
+  expect(html).toContain("!accepted || !(await requestKey())")
+  expect(html).toContain("window.addEventListener('beforeunload', warn)")
+  expect(html).toContain('Notification.requestPermission()')
+  expect(hostedRoute('/?demo=business')).toBe('/app?demo=business')
+  expect(hostedRoute('/demo#example')).toBe('/methodology#example')
+  expect(hostedRoute('/?benchmark')).toBe('/benchmark')
+})
+
+test('business extraction accepts an empty first pass and checks later excerpts against the original',async()=>{
+  const notes = [{path:'sales.md',line:5,text:'Approval was delayed for a month.'}]
+  for (const leads of [[],['Check the approval date']]) {
+    const result = await extract({lens:'business',notes,consent:true,leads},undefined,undefined,{},async(task,body)=>{
+      expect(task).toContain('business review')
+      expect(task).toContain('multiple batches')
+      expect(task).toContain('Return an empty list if irrelevant')
+      if (leads.length) expect(JSON.parse(body).leads).toEqual(leads)
+      return {indices:leads.length ? [1] : [],exceptions:[]}
+    })
+    expect(result).toEqual(leads.length ? notes : [])
+  }
+})
+
+test('hosted landing uses full controls and reserves the quick flow for invite links', () => {
+  const html = fullHTML()
+  expect(html).toContain('id="startWorkspace"')
+  expect(html).toContain('id="hostedReports"')
+  expect(html).toContain('id="chooseFindings"')
+  expect(html).toContain('href="/quick?invite=1"')
+  expect(html).toContain("if (landing) buttons.forEach(b=>b.setAttribute('aria-pressed','false'))")
+  expect(html).toContain("$('prompt').oninput = syncDraft")
+  expect(html).toContain("$('startWorkspace').onclick = () => openWorkspace()")
+  expect(html).not.toContain("!$('prompt').value.trim())$('openArchive').click()")
+})
+
+test('hosted workspace keeps the main question outside optional tools and preserves the selection guide', () => {
+  const html = fullHTML()
+  expect(html).toContain("else if (lens !== 'patent') $('scope').after(questionBox)")
+  expect(html).not.toContain("target.value.trim()) $('contextLab').open = true")
+  expect(html).toContain("$('selectedCount').dataset.count = picked.length")
+  expect(html).toContain('aria-describedby="keyFeedback"')
+  expect(html).toContain('id="editSources"')
+  expect(html).toContain('id="moreExamples"')
+})

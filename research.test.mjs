@@ -5777,6 +5777,8 @@ test('hosted and offline trial chapters share demo navigation without linking to
   for(const html of [trialHTML(),trialHTML({site:true}),trialHTML({site:true,workspacePort:47185})]){
     expect(html.includes(css)).toBe(true)
     expect(html.includes(navigation)).toBe(true)
+    const viewer=html.slice(html.lastIndexOf('<script>')+8,html.lastIndexOf('</script>'))
+    expect(()=>new Function(viewer)).not.toThrow()
     expect(html).toContain('<header class="demoHeader"></header>')
     expect(html).not.toContain('id="showTools"')
     const routes=JSON.parse(html.split('const routes=')[1].split('\n')[0])
@@ -5784,7 +5786,7 @@ test('hosted and offline trial chapters share demo navigation without linking to
     if(routes.workspace){
       expect(routes.study).toBe('http://127.0.0.1:47185/study')
       expect(routes.benchmark).toBe('http://127.0.0.1:47185/benchmark')
-    }else expect(routes).toEqual({demo:'#challenge',samples:'#samples'})
+    }else expect(routes).toEqual({demo:'#gallery',samples:'#samples'})
   }
 })
 

@@ -1,8 +1,41 @@
 # Serendipity
 
-**Would you count three papers as three trials?** Serendipity helps reviewers spot papers that may describe the same trial, check a proposed link against the original registrations and save their decision.
+**Would you count three papers as three trials?** Look for reports from the same trial, check the original registrations and correct a mistaken suggestion. SubQ Savant reads the collection in one request before a reviewer has to choose search terms.
 
-[Open the interactive demo](docs/trial-links.html) · [Watch the video separately](docs/search-replay.mp4)
+[Start the 60-second tour](https://serendipity.modelina.ai/demo#tour) · [Watch the 1:53 film](https://serendipity.modelina.ai/film) · [Compare saved responses](https://serendipity.modelina.ai/demo#lab) · [Time a review](https://serendipity.modelina.ai/review-test)
+
+No sign-in, upload or API key is needed for the tour. Move the search cutoff from **610 to 611**, reveal the trial IDs, then correct proposal 05 and download your review. The film follows a real saved literature run with three clearly marked synthetic workflows. [Public records for the three fields](https://serendipity.modelina.ai/film#evidence) give you separate examples to check.
+
+## What did one long read change?
+
+We masked registration IDs in 1,201 PubMed records. Savant 1.4 proposed five groups through the SubQ API. Three matched the withheld registration sets exactly and two mixed trials. The sample had 16 eligible groups. A match is a reason to check participant overlap, never proof of it.
+
+| Saved method | Exact groups | Mixed | Input tokens | Output tokens | Summed call time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Full collection | 3 | 2 | 280,245 | 20,621 | 335.7 s |
+| Four parts and a merge | 1 | 1 | 285,408 | 100,827 | 867.6 s |
+| Two rounds of retrieval | 2 | 0 | 35,414 | 7,847 | 50.5 s |
+
+The full read and two-round retrieval found **different groups**. The split route had a similar input total but used more output and one part hit its length limit. Each method ran once. Times sum individual calls, including concurrent ones. The comparisons are exploratory. The 214-paper counterexample and the [11,822-paper failure](GUIDE.md#inspect-the-larger-collection) show where a long read alone falls short.
+
+[Fresh 393-paper test](docs/holdout-results.md) · [Browser recovery and 280 MB stress test](docs/reliability.md) · [Usability protocol](docs/reviewer-study.md) · [Download the film](docs/serendipity-tour.mp4)
+
+## Run and inspect
+
+Use Bun. The first three commands score saved evidence or run local tests without sending documents to an API. The final command builds the hosted app in a new folder using system fonts.
+
+```sh
+bun discovery-check.mjs --summary
+bun holdout-study.mjs
+bun test --timeout 20000
+bun public-site.mjs public-build
+```
+
+The hosted build uses a browser worker for analysis and isolated server endpoints for invitation and provider flows. The optional licensed webfonts and production credentials are excluded. See [the guide](GUIDE.md) for live runs, privacy controls and data dependencies. Re-scoring stored responses does not recreate the original API calls.
+
+## Offline replay
+
+[Download the standalone demo](docs/trial-links.html) · [54-second short film](docs/search-replay.mp4)
 
 On GitHub, choose **Download raw file** on the demo page and open the saved HTML in your browser. It includes the 54-second video, all five proposals and a sample review. No server or API key required.
 
@@ -28,7 +61,7 @@ We hid trial IDs and sent 1,201 PubMed records to SubQ Savant 1.4 through the Su
 
 ![All 11 papers from three complete groups in the full collection.](docs/shortlist-comparison.png)
 
-Each request allowed five proposals. The full input gave **3 exact groups out of 16 eligible groups** and two proposals that mixed trials. Both shortlists scored zero. The hybrid input contained no complete group. TF-IDF contained four, but Savant proposed none of those four exactly.
+Each request allowed five proposals. The full input gave **3 exact groups out of 16 eligible groups** and two proposals that mixed trials. The TF-IDF and hybrid shortlists scored zero. The hybrid input contained no complete group. TF-IDF contained four, but Savant proposed none of those four exactly.
 
 Across [five collections](GUIDE.md#compare-five-collections), the full runs added four exact groups beyond the 16 found by other methods. All four came from two collections.
 
