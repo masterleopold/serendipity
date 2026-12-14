@@ -5955,6 +5955,9 @@ test('the published review sheet reproduces the two decisions in the demo video'
     [5,{revealed:true,decision:'separate',note:'Two IDs. Review separately.'}],
   ])
   const csv=replayReviewCsv(seedReplay().groups.scope.followup,notes)
+  expect(csv).toContain('registration_check')
+  expect(csv).toContain('reference_set_matched')
+  expect(csv).toContain('reference_set_differs')
   expect(Buffer.from(csv)).toEqual(await Bun.file(import.meta.dir+'/docs/review-example.csv').bytes())
 })
 

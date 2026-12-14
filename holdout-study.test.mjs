@@ -64,7 +64,9 @@ test('the recorded model calls remain bound to the fixed inputs',async()=>{
   const {replaySavant}=await import('./holdout-study.mjs')
   const runs=replaySavant()
   expect(runs.map(r=>r.method)).toEqual(['all','top','expanded','split'])
-  expect(runs.map(r=>r.exact)).toEqual([1,1,1,0])
+  expect(runs.map(r=>[r.exact,r.partial,r.mixed,r.excluded,r.empty])).toEqual([
+    [1,0,0,1,3],[1,1,2,0,1],[1,0,0,1,3],[0,1,2,1,1]
+  ])
   const exact=runs.slice(0,3).map(r=>r.slots.find(s=>s.status==='exact').pmids.slice().sort())
   expect(exact[0]).toEqual(exact[1])
   expect(exact[0]).toEqual(exact[2])
@@ -85,6 +87,8 @@ test('reranking checks pair order separately and rejects altered rankings',async
   expect(rows.map(r=>r.method)).toEqual(['bm25','dense','hybrid','forward','reverse'])
   expect(rows.map(r=>r.depth.count)).toEqual([37,47,43,24,24])
   expect(rows.every(r=>r.mixed===5 && !r.depth.exact.length && !r.available)).toBe(true)
+  expect(rows[3].slots[0].pmids).toEqual(['28465311','38970587','30912838','38910557'])
+  expect(rows[4].slots[0].pmids).toEqual(['40935414','39553845','33454896'])
   const graph=read('neighbors')
   graph.forward[0].reverse()
   await expect(replayNeighbors(graph)).rejects.toThrow()

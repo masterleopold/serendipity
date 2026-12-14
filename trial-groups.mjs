@@ -494,7 +494,9 @@ export function paperReviewCsv(runs) {
     'run', 'method', 'input_size', 'proposal', 'group_status', 'group_decision', 'review_note',
     'role', 'in_input', 'work', 'source_url', 'registrations', 'registry_urls', 'followup_decision',
   ]]
-  if(amended)rows[0].push('reviewed_membership','membership_changes','registration_check')
+  const checked=runs.some(r=>r.groups.some(g=>g.check))
+  if(amended)rows[0].push('reviewed_membership','membership_changes')
+  if(checked)rows[0].push('registration_check')
   for (const [i, run] of runs.entries()) {
     const input = new Set(run.works)
     for (const group of run.groups) {
@@ -507,7 +509,8 @@ export function paperReviewCsv(runs) {
           role, input.has(paper.work) ? 'yes' : 'no', paper.work, paper.url || '', paper.codes.join(' '),
           paper.codes.map(code => 'https://clinicaltrials.gov/study/' + code).join(' '),
           group.followup?.work === paper.work ? group.followup.decision : '',
-          ...(amended?[group.edits?.length?(group.edits.at(-1).includes(paper.work)?'included':'separate'):'unchanged',String(group.edits?.length||0),group.check||'not_checked']:[]),
+          ...(amended?[group.edits?.length?(group.edits.at(-1).includes(paper.work)?'included':'separate'):'unchanged',String(group.edits?.length||0)]:[]),
+          ...(checked?[group.check||'not_checked']:[]),
         ])
       }
       for (const paper of group.members) append(paper, 'proposed')

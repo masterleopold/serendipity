@@ -2478,11 +2478,15 @@
       }
       .replayPage #fiveChoices .groups .wordResults > a[href] {justify-self:start;min-height:var(--touch)}
       @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)) {
+        body.analyzing #options.running > #meter {
+          background:transparent;
+          -webkit-backdrop-filter:blur(16px);
+          backdrop-filter:blur(16px);
+        }
         .replayPage #replay :is(.strip>div,.sheet,.compareExtras details,.rankControls,.rankList p,.question p),
         .replayPage.study :is(main,article,aside,footer,.reading),
         .replayPage.benchmarkPage :is(.benchGroup,#benchmark),
         .setup:not(.analyzing) .workspace > :is(#sources,#analysis),
-        body.analyzing #options.running > #meter,
         .setup #fields button[aria-pressed=false],
         .landing .workspaceTools,.landing #welcome .exploreLinks a,
         .replayPage .demoHeader :is(nav a,button,#demoLink),

@@ -1,5 +1,5 @@
-import {readFileSync, writeFileSync, readdirSync, mkdirSync} from 'node:fs'
-import {createHash} from 'node:crypto'
+import {readFileSync, writeFileSync, readdirSync, mkdirSync, linkSync, unlinkSync} from 'node:fs'
+import {createHash, randomUUID} from 'node:crypto'
 import {fingerprint} from './dispatch-study.mjs'
 import {prepareGroups, score} from './group-study.mjs'
 import {localGroups, tripleLists, splitPapers, periodGroupInput, decodePeriodGroups} from './trial-groups.mjs'
@@ -10,7 +10,16 @@ import {estimateTokens} from './vault.mjs'
 const docs = import.meta.dir + '/docs/'
 const lab = import.meta.dir + '/.lab/'
 const read = path => JSON.parse(readFileSync(path, 'utf8'))
-const save = (file, data) => writeFileSync(file, JSON.stringify(data) + '\n', {flag:'wx', mode:0o600})
+function save(file, data) {
+  // Publish complete records only. Never overwrite an existing paid attempt.
+  const temp = file + '.' + randomUUID() + '.tmp'
+  try {
+    writeFileSync(temp, JSON.stringify(data) + '\n', {flag:'wx', mode:0o600})
+    linkSync(temp,file)
+  } finally {
+    try { unlinkSync(temp) } catch (error) { if (error.code !== 'ENOENT') throw error }
+  }
+}
 const protocol = '0a4fdfecb7903906662b36547fb330c6b7d7c6c2b3508d34ccd576c7cc6fca7a'
 const lock = '170cdb8dc0e601fc0c096638ff8223e813d38287c5e7884764067a5a28a35ad9'
 const archive = '6518a7d79156949d90b9916b24cdd633feb26de942c31ddbafa92032340dd5fd'

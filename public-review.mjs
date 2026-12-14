@@ -213,7 +213,9 @@ export function summarizeReviews(records,abandoned=0) {
     if(!x||x.version!==1||!choice(x.prior)||!choice(x.reuse)||!Array.isArray(x.results)||
         x.results.length!==2||!x.results.every(valid)||x.results[0].slot===x.results[1].slot||
         x.results[0].assisted===x.results[1].assisted)throw Error('Invalid review')
-    const fingerprint=JSON.stringify([x.prior,x.reuse,x.results.map(r=>[r.slot,r.assisted,r.seconds,r.clicks,r.missed,r.extra])])
+    // Keep task order for analysis, but do not let reordered copies count twice.
+    const fingerprint=JSON.stringify(x.results.slice().sort((a,b)=>a.slot-b.slot)
+      .map(r=>[r.slot,r.assisted,r.seconds,r.clicks,r.missed,r.extra]))
     if(seen.has(fingerprint))throw Error('Duplicate review')
     seen.add(fingerprint)
   }
@@ -244,8 +246,8 @@ export function summarizeReviews(records,abandoned=0) {
     medianManualMinusAssistedSeconds:median(pairs.map(({results:r})=>r.find(v=>!v.assisted).seconds-r.find(v=>v.assisted).seconds)),reuse}
 }
 
-function setupSummary(summarize,t) {
-  const get=id=>document.getElementById(id)
+export function setupSummary(summarize,t,doc=document) {
+  const get=id=>doc.getElementById(id)
   const files=get('sessions'), output=get('aggregate'), abandoned=get('abandoned')
   const download=get('saveSummary')
   let serial=0
@@ -276,7 +278,7 @@ function setupSummary(summarize,t) {
       download.hidden=false
       download.onclick=()=>{
         const url=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}))
-        Object.assign(document.createElement('a'),{href:url,download:'review-summary.json'}).click()
+        Object.assign(doc.createElement('a'),{href:url,download:'review-summary.json'}).click()
         setTimeout(()=>URL.revokeObjectURL(url),30000)
       }
       output.textContent=lines.join('\n')
@@ -285,8 +287,8 @@ function setupSummary(summarize,t) {
     }
   }
   files.onchange=abandoned.oninput=update
-  document.addEventListener('reviewlanguage',update)
-  get('begin').addEventListener('click',()=>document.removeEventListener('reviewlanguage',update))
+  doc.addEventListener('reviewlanguage',update)
+  get('begin').addEventListener('click',()=>doc.removeEventListener('reviewlanguage',update))
 }
 
 export function reviewPage(fonts){

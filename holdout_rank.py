@@ -3,6 +3,7 @@
 import hashlib
 import json
 import sys
+import tempfile
 from pathlib import Path
 
 import torch
@@ -50,5 +51,8 @@ def rerank(masked, neighbors, weights):
 
 if __name__ == "__main__":
     result = rerank(*map(Path, sys.argv[1:4]))
-    with Path(sys.argv[4]).open("x") as out:
+    dest = Path(sys.argv[4])
+    with tempfile.NamedTemporaryFile(mode="w", dir=dest.parent) as out:
         json.dump(result, out, separators=(",", ":"))
+        out.flush()
+        dest.hardlink_to(out.name)
