@@ -1330,6 +1330,10 @@ export function installLanguage(reportLanguage) {
       )
       .replace(/^Unverified ideas \((\d+)\)$/, '要確認の仮説（$1件）')
       .replace(
+        /^(Low|Medium|High|Unknown) \(from explanation\)$/,
+        (_, rating) => lookup(rating) + '（評価文より）',
+      )
+      .replace(
         /^(.+) · (Low|Medium|High|Unknown) \(from explanation\)$/,
         (_, label, rating) =>
           lookup(label) + '・' + lookup(rating) + '（説明から判定）',
@@ -1537,6 +1541,8 @@ export function installLanguage(reportLanguage) {
     observer.disconnect()
     document.documentElement.lang = menu.value
     render(document.body)
+    for (const tab of document.querySelectorAll('[data-report-en]'))
+      tab.textContent = menu.value === 'ja' ? tab.dataset.reportJa : tab.dataset.reportEn
     watch()
   }
   menu.onchange = () => {
@@ -4229,6 +4235,10 @@ function planSections(value, ja) {
     return null
   }
   const labels = new Map([
+    ['name', ja ? '検証項目' : 'Test'],
+    ['description', ja ? '検証の概要' : 'Description'],
+    ['confirmRule', ja ? '支持する条件' : 'Confirmation criteria'],
+    ['rejectRule', ja ? '棄却する条件' : 'Rejection criteria'],
     ['design', ja ? '検証の設計' : 'Study design'],
     ['rejection', ja ? '仮説を棄却する条件' : 'Rejection criteria'],
   ])
@@ -4236,6 +4246,37 @@ function planSections(value, ja) {
   if (!entries.length || entries.some(([key, text]) =>
     !labels.has(key) || typeof text !== 'string' || !text.trim())) return null
   return entries.map(([key, text]) => [labels.get(key), text.trim()])
+}
+
+// The model sometimes serializes its assessment inside a text field.
+// Keep the report payload unchanged for replay and evidence checks.
+function assessmentFields(value) {
+  if (!value?.trimStart().startsWith('{')) return
+  try {
+    const fields = JSON.parse(value)
+    if (typeof fields.rationale === 'string' && fields.rationale.trim()) return fields
+  } catch {
+    // Older exports may contain free text starting with a brace.
+  }
+}
+
+export function displayAssessment(value, ja, assessment = assessmentFields(value)) {
+  if (!assessment) return value
+  const rationale = assessment.rationale.trim()
+  const axes = {impact:'期待される効果', feasibility:'実現可能性', originality:'資料内での独自性', evidence:'根拠'}
+  const levels = {Low:'低', Medium:'中', High:'高', Unknown:'不明'}
+  const lines = [ja ? rationale.replace(
+    /(^|、\s*)(impact|feasibility|originality|evidence)=(Low|Medium|High|Unknown)(?=（)/g,
+    (_, separator, axis, level) => (separator ? '\n' : '') + axes[axis] + ' · ' + levels[level],
+  ) : rationale]
+  for (const [field, label] of [
+    ['confirmRule', ja ? '支持する条件' : 'Confirmation criteria'],
+    ['rejectRule', ja ? '棄却する条件' : 'Rejection criteria'],
+  ]) {
+    const rule = assessment[field]
+    if (typeof rule === 'string' && rule.trim()) lines.push(label + ' · ' + rule.trim())
+  }
+  return lines.join('\n\n')
 }
 
 export function displayPlan(value, ja) {
@@ -4357,6 +4398,13 @@ export function exploreFindings(
     return blocks.map((block, index) => {
       const [claim, ...lines] = block.split('\n')
       const profile = { ...profiles[index] }
+      const assessmentIndex = lines.findIndex(line => line.startsWith('Assessment · '))
+      let fields
+      if (assessmentIndex >= 0) {
+        const raw = lines[assessmentIndex].slice(13)
+        fields = assessmentFields(raw)
+        lines[assessmentIndex] = 'Assessment · ' + displayAssessment(raw, document.documentElement.lang === 'ja', fields)
+      }
       const recovered = []
       // Earlier exports sometimes retained the rating only in its explanation.
       const statements = String(profile.rationale || '').split(
@@ -4373,8 +4421,10 @@ export function exploreFindings(
               ),
           )
           .filter((m) => m && m[1].toLowerCase() === axis)
-        if (matches.length !== 1) continue
-        const value = matches[0][2].toLowerCase()
+        const saved = fields?.[axis]
+        const explicit = ['Low', 'Medium', 'High'].includes(saved)
+        if (!explicit && matches.length !== 1) continue
+        const value = (explicit ? saved : matches[0][2]).toLowerCase()
         const rating = value[0].toUpperCase() + value.slice(1)
         if (axis === 'originality' && profile.prior?.length) continue
         if (axis === 'evidence' && rating !== 'Low') continue
@@ -6959,6 +7009,7 @@ export function exploreFindings(
     if (planner.open && !planRows.size) orderPlan()
   }
   function planFor(card) {
+    activate('review', false)
     planner.open = true
     orderPlan()
     const { row, area } = planRows.get(card)
@@ -8348,6 +8399,7 @@ export function exploreFindings(
     form.append(query,run)
     if (context.method==='sample' && context.sampleLens==='business') {
       const sampleDecision = button(local('Try a decision with two quotes','2件の引用で判断を試す'),()=>{
+        activate('review',false)
         if (run.disabled) return
         reset.click()
         first = searchEvidence(context.notes,cards,'vendor')
@@ -8386,6 +8438,7 @@ export function exploreFindings(
       const review = context.reviewFirst ? el('section','','firstReview') : null
       const exitReview = () => {
         review.remove()
+        activate('review', false)
         if (comparisons.length) log.open = true
         const target = comparisons.length ? log : panel
         target.querySelector('summary').focus({preventScroll:true})
@@ -9600,11 +9653,12 @@ export function exploreFindings(
   const progressRow = reportRow(progress, reviewed, noteCount)
   progressRow.classList.add('reviewProgress')
   const openStory = button('Open story', () => {
+    activate('review',false)
     story.open = true
     moveTo(storySummary)
   })
   const shortcuts = reportRow(nextReview, openStory,
-    button('Review tools', () => moveTo(views.hidden ? storySummary : views)))
+    button('Save full HTML', () => saveAll.click()))
   const help = el('details', '', 'reportHelp')
   help.append(
     el('summary', 'What gets saved?'),
@@ -9616,7 +9670,7 @@ export function exploreFindings(
   const reviewStart = el('div', '', 'reviewStart')
   const overview = el('div')
   overview.append(heading, progressRow, shortcuts)
-  reviewStart.append(overview, saveGroup)
+  reviewStart.append(overview)
   controls.className = 'row findingControls'
   controls.append(el('h3', 'Compare hypotheses'), choice)
   controls.hidden = cards.length === 1
@@ -9635,38 +9689,181 @@ export function exploreFindings(
     }
   } else views.hidden = true
   const backToList = () => button('Browse hypotheses', () => {
+    activate('findings',false)
     const selected = list.querySelector('[aria-pressed="true"]')
     if (selected) selected.focus({preventScroll:true})
     else search.focus({preventScroll:true})
-    const destination = controls.hidden ? reviewStart : controls
+    const destination = controls.hidden ? list : controls
     destination.scrollIntoView({block:'start'})
     selected?.scrollIntoView({block:'nearest'})
   })
-  const toolsReturn = reportRow(backToList())
   storyTools.append(backToList())
-  root.append(
-    reviewStart, notice, controls, searchPanel, list, toolbar, reviewList, sharedView, matrix,
-    detail, views,
-    network,
-    story,
-    impact,
-    log,
-    ...(context?.notes?.length && cards.some(c=>c.citations.length) ? [beyondSearch()] : []),
-    atlas,
-    portfolio,
-    crossMap,
-    buildTimeline(),
-    planner,
-    toolsReturn,
-  )
-  controls.after(
-    el(
-      'p',
-      rated
-        ? 'Ratings are judgments from the supplied material. Originality concerns only the material reviewed. External novelty is unverified. File counts do not establish independent evidence.'
-        : 'This run has no comparative ratings. File counts measure coverage only. External novelty has not been checked.',
-    ),
-  )
+  const activeTools = [...root.children]
+  const tabs = el('nav', '', 'reportTabs')
+  tabs.setAttribute('role', 'tablist')
+  tabs.setAttribute('aria-label', local('Report sections','レポートのセクション'))
+  const pages = new Map()
+  const split = el('div', '', 'findingSplit')
+  const rail = el('div', '', 'findingRail')
+  detail.className = 'findingDetail'
+  const overviewPage = page('overview', 'Overview', '概要')
+  const findingsPage = page('findings', 'Hypotheses', '仮説')
+  const evidencePage = page('evidence', 'Evidence', '根拠')
+  const visualsPage = page('visuals', 'Visualizations', '可視化')
+  const reviewPage = page('review', 'Review', 'レビュー')
+  const exportPage = page('export', 'Export', '保存')
+  let currentPage = ''
+  let visitedReview = false
+  function page(key, en, ja) {
+    const pane = el('div', '', 'reportPage')
+    const tab = button(local(en, ja), () => activate(key))
+    tab.translate = false
+    tab.dataset.reportEn = en
+    tab.dataset.reportJa = ja
+    const id = root.id + '-report-' + key
+    pane.id = id
+    pane.setAttribute('role', 'tabpanel')
+    pane.setAttribute('aria-labelledby', id + '-tab')
+    pane.tabIndex = 0
+    tab.id = id + '-tab'
+    tab.dataset.page = key
+    tab.setAttribute('role', 'tab')
+    tab.setAttribute('aria-controls', id)
+    tab.onkeydown = event => {
+      const keys = [...pages.keys()]
+      const i = keys.indexOf(key)
+      const next = {ArrowRight:i+1, ArrowLeft:i-1, Home:0, End:keys.length-1}[event.key]
+      if (next === undefined) return
+      event.preventDefault()
+      activate(keys[(next + keys.length) % keys.length])
+    }
+    pages.set(key, {pane, tab})
+    tabs.append(tab)
+    return pane
+  }
+  function activate(key, focus = true) {
+    currentPage = key
+    const {pane, tab} = pages.get(key)
+    for (const [name, item] of pages) {
+      item.pane.hidden = name !== key
+      item.tab.tabIndex = name === key ? 0 : -1
+      item.tab.setAttribute('aria-selected', String(name === key))
+    }
+    if (key === 'review' && !visitedReview) {
+      visitedReview = true
+      if (!planner.open && !log.open && !context?.priorQueries?.length) story.open = true
+    }
+    // Keep the same opt-in control and its live warning in both save contexts.
+    if (include.parentElement && (key === 'overview' || key === 'export')) {
+      if (key === 'export') saveGroup.before(include.parentElement, selectionNotice)
+      else overviewPage.append(include.parentElement, selectionNotice)
+    }
+    if (key === 'findings' || key === 'evidence') {
+      if (split.parentElement !== pane) pane.prepend(split)
+      split.classList.toggle('evidenceOnly', key === 'evidence')
+      if (key === 'evidence' && !detailOpen && reviewScope.length) {
+        detailOpen = true
+        rank()
+      }
+    }
+    if (focus) {
+      tab.focus({preventScroll:true})
+      tabs.scrollIntoView({block:'start'})
+      tab.scrollIntoView({block:'nearest',inline:'nearest'})
+    }
+  }
+  function openFinding(card, evidence = false) {
+    if (!reviewScope.includes(card)) resetForSource()
+    activate(evidence ? 'evidence' : 'findings', false)
+    openCard(card)
+  }
+  const summaryStats = el('dl', '', 'reportStats')
+  const cited = new Set(cards.flatMap(card => card.sources))
+  const allQuotes = cards.flatMap(card => card.citations)
+  const inputFiles = context?.notes?.length ? new Set(context.notes.map(n => n.path)).size : 0
+  const stats = [
+    ...(inputFiles ? [[local('Input files','入力資料'),inputFiles]] : []),
+    [local('Hypotheses in report','掲載仮説'),cards.length],
+    [local('Cited files','引用資料'),cited.size],
+    [local('Citations','引用箇所'),allQuotes.length],
+    ...(pending.length ? [[local('Need review','要確認'),pending.length]] : []),
+  ]
+  for (const [name, value] of stats) {
+    const item = el('div')
+    item.append(el('dt',name),el('dd',String(value)))
+    summaryStats.append(item)
+  }
+  const featured = cards.reduce((best,c) => c.sources.length > best.sources.length ? c : best)
+  const lead = el('div','','reportLead')
+  const titleBlock = el('div')
+  titleBlock.append(el('small', local('Start here','最初に読む仮説') + '  /  ' + String(featured.index+1).padStart(2,'0')),
+    sourceText('h3',featured.title))
+  if (featured.claim !== featured.title) titleBlock.append(sourceText('p',featured.claim))
+  if (cards.length > 1 && featured.sources.length) titleBlock.append(el('small',
+    local('Selected for citing the most files. File count alone does not establish a claim.',
+      '引用資料数が最も多い仮説です。資料数だけでは仮説の正しさは判断できません。')))
+  const inspect = button(local('Inspect hypothesis','仮説を確認'),()=>openFinding(featured))
+  inspect.className = 'reportPrimary'
+  const startActions = reportRow(inspect)
+  if (featured.citations.length) startActions.append(button('Read citations',()=>openFinding(featured,true)))
+  titleBlock.append(quoteCounts(featured),startActions)
+  lead.append(titleBlock)
+  const contextBlock = el('div')
+  const proof = featured.profile.bridge
+  const limit = featured.lines.find(line => line.startsWith('Assessment · '))?.slice(13)
+  if (proof) contextBlock.append(el('h4',local('Connection across sources','資料のつながり')),sourceText('p',proof))
+  if (limit) contextBlock.append(el('h4',local('Assessment and limits','評価と限界')),sourceText('p',limit.split('\n\n')[0]))
+  if (featured.profile.question) contextBlock.append(el('h4',local('What to check next','次に確かめる問い')),sourceText('p',featured.profile.question))
+  if (contextBlock.childElementCount) lead.append(contextBlock)
+  overviewPage.append(summaryStats,lead)
+  if (cards.length > 1) {
+    const directory = el('div','','findingDirectory')
+    directory.append(el('h3',local('All hypotheses','仮説一覧')))
+    for (const card of cards) {
+      const pick = button('',()=>openFinding(card))
+      pick.append(el('small',String(card.index+1).padStart(2,'0')),sourceText('b',card.title),quoteCounts(card))
+      directory.append(pick)
+    }
+    overviewPage.append(directory)
+  }
+  overviewPage.append(...activeTools)
+  function ratingGrid(c) {
+    const ratings = el('span','','ratingGrid')
+    axes.forEach((key, i) => {
+      const item = el('span')
+      const level = ['Low','Medium','High'].indexOf(c.profile[key]) + 1
+      item.dataset.level = String(level)
+      item.append(el('span',labels[i]), el('em',rating(c,key,i)))
+      ratings.append(item)
+    })
+    return ratings
+  }
+  function quoteCounts(card) {
+    const counts = el('span','','quoteCounts')
+    const opposing = card.citations.filter(c => c.sign === '−').length
+    counts.append(el('small',local('Cited','引用')+' '+card.citations.length),
+      el('small',local('Possible counterevidence','反証候補')+' '+opposing,opposing?'warn':''))
+    return counts
+  }
+  const caution = el('p', rated
+    ? 'Ratings are judgments from the supplied material. Originality concerns only the material reviewed. External novelty is unverified. File counts do not establish independent evidence.'
+    : 'This run has no comparative ratings. File counts measure coverage only. External novelty has not been checked.')
+  rail.append(controls,searchPanel,list)
+  split.append(rail,detail)
+  findingsPage.append(split,toolbar,sharedView,matrix,caution)
+  visualsPage.append(views,network,atlas,portfolio,crossMap,buildTimeline())
+  reviewPage.append(reviewStart,story,reviewList,planner,log)
+  if (context?.notes?.length && allQuotes.length) reviewPage.append(beyondSearch())
+  exportPage.append(el('h3',local('Keep your review','レビューを保存')),saveGroup)
+  if (root.id === 'results' && root.closest('#output')) {
+    const formats = reportRow()
+    for (const id of ['save','interactive']) {
+      const original = document.getElementById(id)
+      if (original) formats.append(button(original.textContent,()=>original.click()))
+    }
+    exportPage.append(formats)
+  }
+  root.append(tabs,notice,impact,...[...pages.values()].map(item=>item.pane))
   let active = cards[restoreFavorites?.active] ?? cards[0]
   let detailOpen = restoreFavorites?.detailOpen !== false
   function ordered(anchor, ignoreSource = false) {
@@ -9705,10 +9902,17 @@ export function exploreFindings(
     return ordered().filter((c) => favorites.has(c))
   }
   function openCard(card, editNote = false) {
+    if (currentPage !== 'evidence' || editNote) activate('findings',false)
+    if (!reviewScope.includes(card) && !orderedCardsVisible(card)) resetForSource()
     active = card
     detailOpen = true
     detail.replaceChildren()
     rank()
+    const selected = list.querySelector('button[aria-pressed=true]')
+    if (selected && rail.scrollHeight > rail.clientHeight)
+      rail.scrollTop += selected.getBoundingClientRect().top - rail.getBoundingClientRect().top
+    if (selected && list.scrollWidth > list.clientWidth)
+      list.scrollLeft += selected.getBoundingClientRect().left - list.getBoundingClientRect().left
     const target = editNote ? detail.querySelector('.reviewEntry') : detail
     target.focus({ preventScroll: true })
     target.scrollIntoView({ block: editNote ? 'center' : 'start' })
@@ -9880,23 +10084,14 @@ export function exploreFindings(
       const marker = el('small', 'Review note', 'review-note-marker')
       marker.hidden = !notes[c.index].trim()
       b.append(marker)
-      if (rated)
-        axes.forEach((key, i) =>
-          b.append(el('span', labels[i] + ' · ' + rating(c, key, i))),
-        )
-      if (patent) b.append(el('strong',patent.verdict))
-      if (!rated && !patent) {
-        const supporting = c.citations.filter((ref) => ref.sign === '+').length
-        b.append(
-          el(
-            'span',
-            supporting +
-              ' supporting · ' +
-              (c.citations.length - supporting) +
-              ' opposing citations',
-          ),
-        )
+      if (c.title !== c.claim) {
+        const preview = sourceText('span', c.claim)
+        preview.className = 'claimPreview'
+        b.append(preview)
       }
+      b.append(quoteCounts(c))
+      if (rated) b.append(ratingGrid(c))
+      if (patent) b.append(el('strong',patent.verdict))
       const markerLabel = el('small', '', 'decisionMarker')
       markers.set(c, markerLabel)
       b.append(markerLabel)
@@ -9954,13 +10149,23 @@ export function exploreFindings(
     )
     const links = reportRow(backToList())
     links.classList.add('detailLinks')
-    if (citations.length) links.append(button('Read citations', () => moveTo(quotes)))
+    if (citations.length) {
+      const read = button('Read citations', () => activate('evidence'))
+      read.className = 'readEvidence'
+      links.append(read)
+    }
     links.append(button('Write a note', () => {
+      activate('findings',false)
       note.focus({preventScroll:true})
       note.scrollIntoView({block:'center'})
     }))
     article.insertBefore(links, article.firstChild)
-    if (title !== claim) article.append(el('p', claim))
+    if (title !== claim) article.append(sourceText('p', claim))
+    if (rated) {
+      const ratings = ratingGrid(active)
+      ratings.classList.add('mobileRatings')
+      article.append(ratings)
+    }
     let traceControls
     if (p.approach === 'discover' || p.approach === 'chains' || p.approach === 'chances') {
       const panel = el('details')
@@ -10545,7 +10750,20 @@ export function exploreFindings(
     query.type = 'search'
     query.placeholder = 'Filter citations by text or file name'
     query.setAttribute('aria-label', query.placeholder)
+    let quoteRole = ''
+    const roleBar = reportRow()
+    roleBar.classList.add('quoteRoles')
+    for (const [role,name] of [['',local('All','すべて')],['+',local('Cited support','支持側')],['−',local('Possible counterevidence','反証候補')]]) {
+      const option = button(name, () => {
+        quoteRole = role
+        filter(currentPath)
+      })
+      option.value = role
+      option.disabled = !!role && !citations.some(c => c.sign === role)
+      roleBar.append(option)
+    }
     const resetQuotes = button('Reset citations', () => {
+      quoteRole = ''
       query.value = ''
       filter('')
       query.focus()
@@ -10597,14 +10815,19 @@ export function exploreFindings(
       related.hidden = total < 2
       related.textContent = 'Show all ' + total + ' hypotheses citing this file'
       const term = fold(query.value.trim())
-      resetQuotes.hidden = !term && path === ''
+      resetQuotes.hidden = !term && path === '' && !quoteRole
+      for (const option of roleBar.children)
+        option.setAttribute('aria-pressed',String(option.value === quoteRole))
       quotes.replaceChildren()
       for (const b of tree.children)
         b.setAttribute(
           'aria-pressed',
           String((b.dataset.path ?? null) === path),
         )
-      for (const c of citations) {
+      const sourceOrder = new Map(sources.map((source,i) => [source,i]))
+      const grouped = [...citations].sort((a,b) => sourceOrder.get(a.path) - sourceOrder.get(b.path) || a.num - b.num)
+      for (const c of grouped) {
+        if (quoteRole && quoteRole !== c.sign) continue
         if (path === null) {
           if (appliedFile && c.path !== appliedFile) continue
           if (
@@ -10622,10 +10845,20 @@ export function exploreFindings(
           continue
         const box = el('blockquote', '', '' + (c.sign === '−' ? 'warn' : ''))
         const label = citationLabel(c)
+        const parts = c.path.split('/')
+        const location = sourceText('b', parts.pop() + ':' + c.num)
+        const citationHead = el('div', '', 'citationHead')
+        citationHead.append(el('small',label),location)
+        if (parts.length) citationHead.append(sourceText('small',parts.join('/')))
         box.append(
-          el('small', label + ' · ' + c.path + ':' + c.num),
+          citationHead,
           excerpt('“' + c.quote + '”'),
         )
+        if (c.concept) {
+          const interpretation = el('p','','interpretation')
+          interpretation.append(el('small',local('Model interpretation','モデルの解釈')),sourceText('span',c.concept))
+          box.append(interpretation)
+        }
         if (context?.notes?.length) {
           const detail = el('details')
           detail.append(el('summary',local('Read surrounding text','引用の前後を読む')))
@@ -11083,9 +11316,15 @@ export function exploreFindings(
     const confidence=el('details')
     confidence.append(el('summary',local('Evidence confidence','根拠の信頼性')))
     for(const row of conditionLabels(p,citations,document.documentElement.lang==='ja'))confidence.append(el('p',row))
-    article.append(confidence,tree, related)
-    if (citations.length > 1) article.append(reportRow(query, resetQuotes, count))
-    article.append(quotes)
+    const evidence = el('div','','evidenceReader')
+    evidence.append(quoteCounts(active),confidence)
+    const bySource = el('details')
+    bySource.append(el('summary',local('Filter by cited file','引用元ファイルで絞り込む')),tree)
+    evidence.append(bySource,related)
+    if (citations.length > 1) evidence.append(roleBar, reportRow(query, resetQuotes, count))
+    if (!citations.length) evidence.append(el('p',local('No citations in this hypothesis.','この仮説には引用がありません。')))
+    evidence.append(quotes)
+    article.append(evidence)
     if (
       !p.sourceNote?.startsWith('Partial evidence') &&
       !citations.some((c) => c.sign === '−') &&
@@ -11265,6 +11504,7 @@ export function exploreFindings(
     )
     article.append(
       button('Back to comparison', () => {
+        activate('findings',false)
         detailOpen = false
         detail.replaceChildren()
         detail.hidden = true
@@ -11272,7 +11512,7 @@ export function exploreFindings(
         const selected =
           list.querySelector('[aria-pressed="true"]') ?? resetNotes
         selected.focus({ preventScroll: true })
-        const destination = controls.hidden ? reviewStart : controls
+        const destination = controls.hidden ? list : controls
         destination.scrollIntoView({ block: 'start' })
         selected.scrollIntoView({ block: 'nearest' })
       }),
@@ -11285,6 +11525,7 @@ export function exploreFindings(
     matrix.hidden = false
   sort.onchange = rank
   story.open = !!restoredStory?.open
+  activate(context?.priorQueries?.length ? 'review' : 'overview', false)
   rank()
   if (globalThis.location?.hash==='#impact') {
     const ref = passageIndex(cards).shared()[0]
@@ -11293,6 +11534,7 @@ export function exploreFindings(
   if (globalThis.location?.hash==='#network') {
     const panel = root.querySelector('.discoveryNetwork')
     if (panel) {
+      activate('visuals',false)
       panel.open = true
       requestAnimationFrame(()=>panel.scrollIntoView({block:'start'}))
     }
@@ -11385,7 +11627,7 @@ export async function offlineExplorer(
     patentRows.toString() + '\n' +
     atlasStatus.toString() + '\n' +
     recordYear.toString() + '\n' +
-    planSections.toString() + '\n' + displayPlan.toString() + '\n' + exploreFindings.toString() +
+    assessmentFields.toString() + '\n' + displayAssessment.toString() + '\n' + planSections.toString() + '\n' + displayPlan.toString() + '\n' + exploreFindings.toString() +
     '\n' +
     'const [report, profiles, restore, pending, constraints] = JSON.parse(document.getElementById("payload").textContent); exploreFindings(document.getElementById("results"), report, profiles, undefined, restore, pending, true, undefined, undefined, undefined, undefined, undefined, undefined, undefined, constraints)'
   // Bun can emit literal closing script tags when serializing the exporter itself.
