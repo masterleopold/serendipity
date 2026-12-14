@@ -1210,6 +1210,177 @@
           & .atlasPanel > div > details[open] {padding-inline: var(--tiny) 0}
         }
       }
+      :is(#results,#savedResults):has(.reportTabs) {
+        --tab-offset: 4.5rem;
+        & .reportTabs {
+          margin: 0;
+          display: flex;
+          position: sticky;
+          top: 0;
+          z-index: 4;
+          overflow-x: auto;
+          gap: var(--tiny);
+          padding-block: var(--tiny);
+          border-bottom: var(--rule);
+          background: var(--panel);
+          scrollbar-width: thin;
+        }
+        & .reportTabs button {
+          flex: 1 0 auto;
+          border: 0;
+          border-radius: 0;
+          background: transparent;
+          color: var(--muted);
+          white-space: nowrap;
+          padding-inline: var(--sm);
+        }
+        & .reportTabs button:focus-visible {outline-offset: -3px}
+        & .reportTabs button:hover {background: var(--accent-wash)}
+        & .reportTabs button[aria-selected=true] {
+          color: var(--brand);
+          box-shadow: inset 0 -3px var(--brand);
+          font-weight: 650;
+        }
+        & .reportTabs + small {display: block; padding: var(--sm); color: var(--warn)}
+        & .reportPage {min-width: 0; padding-block: var(--gap)}
+        & .reportPage :is(details,button,textarea,summary,.findingDetail,.findingControls,.comparison,.row) {scroll-margin-block-start: var(--tab-offset)}
+        & .reportStats {
+          display: grid;
+          grid-template-columns: repeat(auto-fit,minmax(min(100%,8rem),1fr));
+          gap: var(--sm);
+          margin: 0 0 var(--gap);
+        }
+        & .reportStats > div {padding-inline: var(--sm); border-inline-start: var(--rule)}
+        & .reportStats dt {font: var(--meta); color: var(--muted)}
+        & .reportStats dd {font: var(--heading); font-size: 1.85rem; margin: var(--tiny) 0 0; font-variant-numeric: tabular-nums}
+        & .reportLead {
+          display: grid;
+          grid-template-columns: repeat(auto-fit,minmax(min(100%,25rem),1fr));
+          gap: var(--lg);
+          padding: clamp(1rem,2.5vw,2rem);
+          background: var(--paper);
+          border: var(--rule);
+          border-radius: var(--rad);
+        }
+        & .reportLead h3 {font-size: clamp(1.35rem,2vw,2rem); line-height: 1.35; text-wrap: pretty}
+        & .reportLead h4 {margin: 0 0 var(--tiny); font: var(--meta); color: var(--brand)}
+        & .reportLead p {margin: 0 0 var(--gap); line-height: 1.75; color: var(--ink)}
+        & .reportLead :last-child {margin-bottom: 0}
+        & .reportLead p + small {color: var(--muted)}
+        & .reportLead .quoteCounts {margin-block: var(--gap)}
+        & .reportLead p, & .findingDetail article > p, & .storyBody details > p {white-space: pre-line}
+        & .findingDetail article > p {line-height: 1.75}
+        & .reportPage > .reviewStart {margin-block: 0 var(--sm)}
+        & .quoteRoles button[aria-pressed=true] {box-shadow: inset 0 0 0 1px var(--brand)}
+        & .quoteRoles button[aria-pressed=true]::before {content:"✓ "}
+        & .evidenceReader .citationHead > small:first-child {color: var(--brand)}
+        & .evidenceReader blockquote.warn .citationHead > small:first-child {color: var(--warn)}
+        & .evidenceReader blockquote {white-space: normal}
+        & .evidenceReader blockquote > div:not(.citationHead) {white-space: pre-wrap}
+        & .findingDetail .mobileRatings {display:none}
+        & button.reportPrimary {color: var(--on-key); background: var(--key)}
+        & .findingDirectory {margin-block: var(--lg)}
+        & .findingDirectory > button {
+          display: grid;
+          grid-template-columns: auto minmax(0,1fr) auto;
+          text-align: start;
+          align-items: center;
+          gap: var(--sm);
+          width: 100%;
+          padding-block: var(--sm);
+          background: var(--panel);
+          border: none;
+          border-top: var(--rule);
+          border-radius: 0;
+        }
+        & .findingDirectory b {font: var(--font); font-weight: 550}
+        & .findingDirectory > button:hover {background: var(--accent-wash)}
+        & .quoteCounts {display:flex; flex-wrap:wrap; gap:var(--tiny) var(--sm)}
+        & .findingSplit {
+          display: grid;
+          grid-template-columns: minmax(18rem,31%) minmax(0,1fr);
+          align-items: start;
+          gap: var(--gap);
+        }
+        & .findingRail {
+          position: sticky;
+          top: var(--tab-offset);
+          max-height: calc(100dvh - var(--tab-offset) - var(--gap));
+          overflow-y: auto;
+          padding: 3px var(--tiny) 3px 3px;
+          scrollbar-width: thin;
+        }
+        & .findingRail :is(.filterGrid, .comparison) {grid-template-columns:minmax(0,1fr); gap:var(--tiny)}
+        & .findingRail .filterToggle {display:block; width:100%; margin-bottom:var(--tiny)}
+        & .findingRail .filterToggle[aria-expanded=false] + .filterGrid {display:none}
+        & .findingRail .findingControls h3 {font-size:1.1rem}
+        & .findingRail .findingControls .choice {flex:1 1 9rem}
+        & .findingRail .comparison {margin-block:var(--sm)}
+        & .findingRail .comparison button {padding:var(--sm); grid-template-rows:auto; gap:var(--tiny)}
+        & .findingRail .comparison button b {margin:0; line-height:1.35}
+        & .claimPreview {display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+        & .ratingGrid {display:grid; gap:var(--tiny)}
+        & .ratingGrid > span {display:flex; align-items:center; gap:var(--tiny)}
+        & .ratingGrid em {font-style:normal; margin-inline-start:auto; color:var(--ink)}
+        & .ratingGrid > span::before {
+          content:"";
+          width:1.65rem;
+          height:0.35rem;
+          border-radius:1rem;
+          background:var(--line);
+          flex:none;
+        }
+        & .ratingGrid [data-level="1"]::before {box-shadow:inset 0.55rem 0 var(--brand)}
+        & .ratingGrid [data-level="2"]::before {box-shadow:inset 1.1rem 0 var(--brand)}
+        & .ratingGrid [data-level="3"]::before {background:var(--brand)}
+        & .findingRail button[aria-pressed=false] :is(.ratingGrid,.claimPreview) {display:none}
+        & .findingDetail article {margin:0; min-width:0; padding:var(--gap)}
+        & .findingDetail article > :first-child {margin-top:0}
+        & .findingSplit:has(.findingDetail[hidden]) {grid-template-columns:minmax(0,1fr)}
+        & .findingSplit:has(.findingDetail[hidden]) .findingRail {position:static; max-height:none}
+        & .findingSplit:has(.findingDetail[hidden]) .comparison {grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
+        & .evidenceOnly article > :not(.detailLinks, h3, .evidenceReader, .detailLinks + small, h3 + label) {display:none}
+        & .evidenceOnly .readEvidence {display:none}
+        & .evidenceReader {min-width:0; margin-block:var(--gap)}
+        & .evidenceReader > .quoteCounts {margin-bottom:var(--sm)}
+        & .citationHead {display:grid; gap:0.15rem; margin-bottom:var(--sm); white-space:normal}
+        & .citationHead b {font:var(--meta); color:var(--ink); font-weight:600}
+        & .citationHead small:last-child {color:var(--muted)}
+        & .interpretation {display:grid; gap:var(--tiny); border-top:var(--rule); padding-top:var(--sm); white-space:normal}
+        & .reviewStart {grid-template-columns:minmax(0,1fr); margin-top:0; border-top:none}
+        & .reportPage > .reviewSave {max-width:var(--prose)}
+        & .reportPage > .reviewSave > button {justify-self:start}
+        & .reportPage > details[open] > summary {background:var(--accent-wash); padding:var(--sm); margin-bottom:var(--sm)}
+        @media(max-width: 55rem) {
+          & .findingSplit {grid-template-columns:minmax(0,1fr)}
+          & .findingRail {position:static; max-height:none; padding:0}
+          & .findingSplit:not(:has(.findingDetail[hidden])) .comparison {
+            display:flex; overflow-x:auto; scroll-snap-type:x proximity; align-items:stretch; padding:3px;
+          }
+          & .comparison > .candidate {flex:0 0 min(88%,20rem); scroll-snap-align:start}
+          & .findingRail .comparison button :is(.ratingGrid,.claimPreview) {display:none}
+          & .reportTabs {gap:0}
+          & .reportTabs button {padding-inline:0.35rem; font-size:0.8125rem}
+          & .findingDetail .mobileRatings {display:grid; margin-block:var(--sm)}
+          & .reportStats {margin-top:0}
+          & .findingRail .comparison button {gap:0.2rem}
+          & .findingRail .comparison .decisionMarker {margin-top:0}
+          & .findingRail .comparison {margin-bottom:0}
+          & .evidenceOnly .findingRail {display:none}
+          & .evidenceOnly:has(.findingDetail[hidden]) .findingRail {display:block}
+          & .quoteRoles button {flex:auto; padding-inline:var(--tiny)}
+          & .reportPage {padding-block:var(--sm)}
+          & .findingSplit {gap:var(--sm)}
+          & .reportLead {gap:var(--gap)}
+          & .findingDirectory > button {grid-template-columns:auto minmax(0,1fr); padding-inline:var(--tiny)}
+          & .findingDirectory .quoteCounts {grid-column:2}
+          & .findingDetail article {padding:var(--sm)}
+          & .reportStats {grid-template-columns:repeat(auto-fit,minmax(min(100%,5.25rem),1fr)); gap:var(--tiny)}
+          & .reportStats > div {padding-inline:var(--tiny)}
+          & .reportStats dt {font-size:0.8125rem}
+          & .reportStats dd {font-size:1.45rem}
+        }
+      }
       @media (min-width: 44rem) {
         body.analyzing #meter dl {
           grid-template-columns: repeat(3, minmax(0, 1fr));
