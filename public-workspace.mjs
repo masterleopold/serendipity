@@ -201,6 +201,12 @@ export function fullHTML(fonts='') {
     `)
     .replace("      let connected\n      busy(true)", `
       else if (!demoPage && !location.search.startsWith('?watch=') && location.search!=='?monitor') {
+        const brand = document.querySelector('header > strong')
+        const home = node('a','')
+        home.className = 'wordmark'
+        home.href = '/'
+        brand.replaceWith(home)
+        home.append(brand)
         $('fullNav').append($('openArchive'))
         const selectedFiles = () => library ? selected().map(n=>n.file) : []
         const explore = installArchive($('archiveFlow'), {node,t:localReview,language:()=>$('language').value,graph:evidenceGraph,selection:selectedFiles})
@@ -353,7 +359,6 @@ export function fullHTML(fonts='') {
     .replace("picked.length + ' / ' + library.length + ' FILES'", "picked.length.toLocaleString('en') + ' / ' + library.length.toLocaleString('en') + ' FILES'")
     .replace('if (stats.preview || !accepted) {','if (stats.preview || !accepted || !(await requestKey())) {')
     .replace("workspace.href='/'","workspace.href='/app'")
-    .replace("home.href = '/'","home.href = '/app'")
     .replace("else if (!library && lens !== 'patent')", "else if (lens !== 'patent')")
     .replace(/(id="inputRate"\s+value=")0"/,'$1'+'0.10"')
     .replace(/(id="outputRate"\s+value=")0"/,'$1'+'0.50"')

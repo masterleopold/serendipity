@@ -540,7 +540,7 @@ function guidedTour(periods,state){
     predict.append(guess)
     panel.append(predict)
     footer.append(reveal,button(t('Fix proposal 05 →','候補05を修正 →'),()=>jump(1),true))
-    if(routes.workspace==='/')footer.append(link('/film',t('Watch the film','動画を見る')))
+    if(routes.home==='/')footer.append(link('/film',t('Watch the film','動画を見る')))
   }else if(state.step===1){
     title.textContent=t('Which paper belongs in proposal 05?','候補05のどの論文を入れ替える？')
     $('intro').textContent=t('Savant grouped three papers. Check the withheld IDs, remove the outlier and include the paper it missed.',
@@ -632,7 +632,7 @@ function guidedTour(periods,state){
         '入出力トークン数と秒数は並列分を含む全呼び出しの合計です。1,201件を4分割し、うち1回は出力上限に達しました。統合に進んだのは'+split.count+'件です。')),
       cost,node('p',t('We chose the '+pilot.count+' papers after seeing the answers. They contained all three targets. Only '+pilot.result.exact+' passed the period check. Correcting the period labels locally gives '+pilot.result.byPaper.exact+' matches. In another collection, all '+fmt(large.size)+' records yielded '+failed.result.exact+' exact matches out of '+large.eligible+' eligible trials in either order. Searches were developed after seeing the first results. One run per method cannot establish a general advantage.',
         '正解を見てから選んだ'+pilot.count+'件には対象の3組がそろいました。年代まで正しかったのは'+pilot.result.exact+'組です。年代を補正すると'+pilot.result.byPaper.exact+'組が一致します。別の資料群では全'+fmt(large.size)+'件を読み、順序を変えても対象'+large.eligible+'組中'+failed.result.exact+'組の完全一致にとどまりました。最初の結果を見てから検索方法を工夫しました。各方式1回の結果から一般的な優劣は判断できません。')))
-    if(routes.workspace==='/')footer.append(link('/film#evidence',t('Explore the three workflows','3分野の事例を見る')))
+    if(routes.home==='/')footer.append(link('/film#evidence',t('Explore the three workflows','3分野の事例を見る')))
     footer.append(link('#lab',t('Open Comparison Lab →','比較ラボを開く →')),button(t('Replay 214 papers','214件を再現'),()=>openScene('challenge',214)),
       button(t('Start again','最初から'),()=>{Object.assign(state,{limit:128,ids:false,edits:[]});jump(0)}))
   }
@@ -648,10 +648,10 @@ export function trialHTML({site=false, fonts='', workspacePort, workspacePath}={
   const {css:style,navigation}=demoTemplate(page)
   // The three-file site and downloaded viewer cannot assume app routes exist.
   const routes={demo:'#gallery',samples:'#samples'}
-  if(site && workspacePath) routes.workspace=workspacePath
+  if(site && workspacePath) Object.assign(routes,{home:'/',workspace:workspacePath})
   if(site && workspacePort){
     const base=new URL('http://127.0.0.1:'+Number(workspacePort)+'/').href
-    Object.assign(routes,{workspace:base,demo:base+'demo#gallery',study:base+'study',benchmark:base+'benchmark'})
+    Object.assign(routes,{home:base,workspace:base,demo:base+'demo#gallery',study:base+'study',benchmark:base+'benchmark'})
   }
   const script=between('      function compareTrialPairs(', '      async function paperExample(')
   const periods=JSON.stringify(trialStudies()).replaceAll('<','\\u003c')
@@ -668,7 +668,7 @@ ${license}-->
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src ${site?"'self'":"blob:"}; ${fonts?"font-src 'self'; ":''}script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Serendipity · Which papers share a trial?</title>
-${workspacePath==='/'?`<meta property="og:title" content="Serendipity · Three papers. How many trials?">
+${routes.home==='/'?`<meta property="og:title" content="Serendipity · Three papers. How many trials?">
 <meta property="og:description" content="Test the search cutoff, reveal the hidden IDs and correct a saved Savant proposal in one minute.">
 <meta property="og:image" content="https://serendipity.modelina.ai/tour.jpg">
 <meta property="og:image:alt" content="Three trial groups linked across 1,201 PubMed records">
@@ -903,7 +903,7 @@ body:has(#film[open]) {overflow:hidden}
 </div>
 <h1></h1>
 <p id="intro"></p>
-<div id="tourLinks" hidden><a href="#tour"></a>${workspacePath==='/'?'<a href="/film"></a>':''}</div>
+<div id="tourLinks" hidden><a href="#tour"></a>${routes.home==='/'?'<a href="/film"></a>':''}</div>
 <div id="decisionExample" class="decisionChanges"></div>
 </main>
 <script type="application/json" id="periods">${periods}</script>

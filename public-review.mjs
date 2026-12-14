@@ -84,7 +84,7 @@ function frame(fonts,title,body,script='') {
   function renderLanguage(next){
     ja=next
     document.documentElement.lang=ja?'ja':'en'
-    demoHeader(document.querySelector('header'),'review',ja,renderLanguage,{workspace:'/',demo:'/demo#gallery',samples:'/demo#samples'})
+    demoHeader(document.querySelector('header'),'review',ja,renderLanguage,{home:'/',workspace:'/app',demo:'/demo#gallery',samples:'/demo#samples'})
     translate()
     document.dispatchEvent(new Event('reviewlanguage'))
   }
