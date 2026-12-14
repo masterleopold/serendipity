@@ -864,6 +864,13 @@
         top: 0;
         z-index: 1;
       }
+      .favorite-comparison .scrollTitles thead th {top:auto}
+      /* Keep each label beside its own text until the next row replaces it. */
+      .favorite-comparison tbody th > span {
+        display:block;
+        position:sticky;
+        top:calc(var(--row-offset, 0px) + var(--tiny));
+      }
       .favorite-comparison thead th:first-child {
         z-index: 2;
       }
@@ -1284,7 +1291,7 @@
         }
         & .reportTabs + small {display: block; padding: var(--sm); color: var(--warn)}
         & .reportPage {min-width: 0; padding-block: var(--gap)}
-        & .reportPage :is(details,button,textarea,summary,.findingDetail,.findingControls,.comparison,.comparisonPaging,.favorite-comparison,.row) {scroll-margin-block-start: var(--tab-offset)}
+        & .reportPage, & .reportPage :is(details,button,textarea,summary,input,select,a,[tabindex],.findingDetail,.findingControls,.comparison,.comparisonPaging,.favorite-comparison,.row) {scroll-margin-block-start: var(--tab-offset)}
         & .reportStats {
           display:flex; flex-wrap:wrap; gap:var(--sm) var(--lg); margin-block:0 var(--gap);
         }
@@ -1453,7 +1460,7 @@
           & .findingSplit:not(:has(.findingDetail[hidden])) .comparison {
             display:flex; overflow-x:auto; scroll-snap-type:x proximity; align-items:stretch; padding:3px;
           }
-          & .comparison > .candidate {flex:0 0 min(88%,20rem); scroll-snap-align:start}
+          & .comparison > .candidate {flex:0 0 min(88%,20rem); max-width:100%; min-width:0; scroll-snap-align:start}
           & .findingRail .comparison button :is(.ratingGrid,.claimPreview) {display:none}
           & .reportTabs {gap:0}
           & .reportTabs button {padding-inline:0.35rem; font-size:0.8125rem}
