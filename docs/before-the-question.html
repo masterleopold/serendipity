@@ -248,7 +248,7 @@ body {
 }
 body::before {
   content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:var(--dot-wave);opacity:.3;
+  background:var(--dot-wave);opacity:.56;
   mask-image:var(--dot-stencil),var(--grid-fade);
   mask-size:var(--point) var(--point),cover;mask-composite:intersect;
 }
@@ -262,7 +262,27 @@ body > header > :is(strong,b) {margin-right:auto}
 body > header > :is(strong,b) + :is(span,small) {margin-right:auto}
 body > header :is(nav,.btns) {display:flex;flex-wrap:wrap;gap:var(--tiny);align-items:center;margin:0}
 body > header a {font:var(--meta);color:var(--brand);text-decoration:none}
-body > header a:hover {text-decoration:underline}
+body > header a:hover {border-color:var(--brand)}
+body > header a {
+  display:inline-flex;align-items:center;min-height:var(--touch);padding:var(--tiny) var(--sm);
+  border-radius:var(--circle);border:var(--rule)
+}
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)) {
+  body :is(article,aside,.case,.dashboardGrid section,header a,header button),
+  body #predict,body #versions > div {
+    background:linear-gradient(135deg,light-dark(#ffffff93,#a2c6ff13),light-dark(#e1ebff68,#23366020)),light-dark(#f8faff55,#20274533);
+    -webkit-backdrop-filter:blur(10px) saturate(5);
+    backdrop-filter:blur(10px) saturate(5);
+    box-shadow:inset 0 1px 0 #ffffff20,0 4px 14px #0000000d
+  }
+  @supports (-webkit-nbsp-mode:space) {
+    body :is(article,aside,.case,.dashboardGrid section,header a,header button),
+    body #predict,body #versions > div {
+      --veil:light-dark(#f9faffdc,#0d101ee3);
+      background:linear-gradient(var(--veil),var(--veil)),var(--dot-wave) center/100vw 100vh fixed
+    }
+  }
+}
 a {text-underline-offset:var(--focus-gap)}
 body :is(button,select) {
   border-radius:var(--circle);font:var(--meta);min-height:var(--touch);
@@ -283,7 +303,7 @@ body main > small:first-child,.kicker {font:var(--meta);letter-spacing:normal;co
   body > header :is(nav,.btns) {flex:auto;justify-content:flex-end}
   body :is(button,select) {padding-inline:var(--sm)}
   body h1 + p {font:var(--font)}
-  body::before {opacity:.15}
+  body::before {opacity:.38}
 }
 body > header .backLink {display:inline-flex;margin-left:auto;align-items:center;min-height:var(--touch)}
 @media(max-width:44rem) {

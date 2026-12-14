@@ -3707,3 +3707,59 @@ test('a length stop preserves usage but never accepts a partial plan or retries'
     expect(attempts).toBe(1)
   } finally { gate.close() }
 })
+
+test('new batches cannot bypass a sleeping reservation and cancelled waiters release their turn', async () => {
+  for (const cancel of [false, true]) {
+    let busy = true
+    const waiters = new Map()
+    const sent = []
+    const gate = {
+      take: () => busy ? { wait: 750, reason: 'inflight' } : { id: crypto.randomUUID() },
+      finish() {},
+    }
+    const first = new AbortController()
+    function run(id, signal = new AbortController().signal) {
+      return complete({
+        key: 'fake',
+        body: payload('task', 'content', 'plan'),
+        gate,
+        signal,
+        delay: () => new Promise(resolve => waiters.set(id, resolve)),
+        send: async () => {
+          sent.push(id)
+          return Response.json({ choices: [{ message: { content: '{"ideas":[]}' } }] })
+        },
+      })
+    }
+    const pending = run('first', first.signal)
+    busy = false
+    const later = run('later')
+    expect(sent).toEqual([])
+    if (cancel) first.abort()
+    waiters.get('first')()
+    if (cancel) await expect(pending).rejects.toBe(first.signal.reason)
+    else await pending
+    waiters.get('later')()
+    await later
+    expect(sent).toEqual(cancel ? ['later'] : ['first', 'later'])
+  }
+})
+
+test('saved findings map shows partial and complete exports without treating text as HTML', async () => {
+  const {savedEvidence} = await import('./vault.mjs')
+  const ref = '1 · test/<img src=x>.md\n<script>bad()</script>\nQuote role'
+  const legacy = 'Business · Question\n2 / 38 completed\nNotice\n\n3 / 38\nClaim\nAssessment\nHow to test it\nTest\n\n'+ref
+  const {html} = savedEvidence(legacy)
+  expect(html).toContain('Batch 3 / 38')
+  expect(html).toContain('2 / 38 completed')
+  expect(html).not.toContain('<script>')
+  expect(html).not.toContain('<img')
+  const current = 'Demo\n1 / 1 回完了\n注意\n\n\n提案\ncontradicted\n説明\n検証方法\n手順\n\n'+ref+'\n\n'+ref+'\n\n送信履歴\nprivate'
+  const {body} = savedEvidence(current.replaceAll('\n','\r\n'),true)
+  expect(body).toContain('反証あり')
+  expect(body).not.toContain('private')
+  expect(body.match(/class="mapQuote"/g)).toHaveLength(2)
+  expect(savedEvidence(legacy+'\n\n4 / 38\nIdea\nuncertain\nContext\nHow to test it\nTry\n\n'+ref).body).toContain('Finding 2')
+  expect(() => savedEvidence('A note')).toThrow()
+  expect(() => savedEvidence(legacy.split(ref)[0])).toThrow()
+})

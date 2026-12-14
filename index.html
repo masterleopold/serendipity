@@ -29,6 +29,7 @@
         --surface: light-dark(#eef2fb, #202124);
         --glass: light-dark(#ffffffce, #121521cc);
         --composer-surface: light-dark(#ffffff42,#35344536);
+        --glass-surface: linear-gradient(125deg,light-dark(#daeaffd9,#8086ff26),light-dark(#f5efffc7,#1e244b42)),var(--composer-surface);
         --composer-filter: blur(16px) saturate(4);
         --drop: 0 1.25rem 4rem #06051d24;
         --circle: 999px;
@@ -1130,7 +1131,17 @@
       .timeline select {width:100%;min-width:0}
       .timeline blockquote {margin:var(--gap) 0;padding:var(--sm);border-inline-start:var(--selected)}
       .timeline blockquote div {font:var(--meta);margin-block:var(--sm)}
-      .crossMap {min-width:0;max-width:100%}
+      .portfolioPanel :is(input,select),.crossMap {min-width:0;max-width:100%;box-sizing:border-box}
+      .resultViews {margin-block:var(--gap);gap:var(--sm);flex-wrap:wrap}
+      .resultViews button {font:var(--meta);color:var(--brand)}
+      :is(#results,#savedResults) details {scroll-margin-top:var(--gap)}
+      .crossMap > section:empty {display:none}
+      .crossMap:has(.findingSources) h3 {padding:var(--sm);background:var(--panel);border:var(--rule);border-radius:var(--rad);margin-bottom:0;overflow-wrap:anywhere}
+      .crossMap .findingSources {margin-top:0;padding:var(--sm) 0 0 var(--gap);margin-left:var(--sm);border-left:2px solid var(--brand);grid-template-columns:1fr}
+      .crossMap .findingSources button {position:relative;min-width:0;border-radius:var(--sm);grid-template-columns:minmax(0,1fr) auto;align-items:center}
+      .crossMap .findingSources button::before {content:"";position:absolute;top:50%;right:100%;width:calc(var(--gap) + 2px);border-top:2px solid var(--brand)}
+      .crossMap .findingSources button[data-role=against]::before {border-color:var(--warn)}
+      @media(max-width:44rem){.crossMap .findingSources button {grid-template-columns:1fr}}
       #results:has(> .firstReview) > :not(.firstReview),
       #output:has(#results > .firstReview) > :not(#results) {display:none}
       .firstReview {display:grid;gap:var(--sm);overflow-wrap:anywhere}
@@ -1498,7 +1509,6 @@
       #oneTrial .fieldKey {margin-top:var(--sm);font:var(--meta);color:var(--muted)}
       #oneTrial .casePapers a {display:grid;gap:var(--tiny);text-decoration:none;border-top:var(--rule);padding-top:var(--sm)}
       #oneTrial .casePapers b {color:var(--ink)}
-      #oneTrial .casePapers a:is(:hover,:focus-visible) b {text-decoration:underline}
       #oneTrial .casePapers span {font:var(--meta)}
       #oneTrial .caseOutcome {display:grid;gap:var(--tiny)}
       #oneTrial .caseFoot {border-top:var(--rule);padding-top:var(--sm);justify-content:flex-start}
@@ -1626,7 +1636,6 @@
       body:has(#reviewLeads) :is(#intro,h1) {max-width:var(--prose);text-wrap:pretty}
       #reviewLeads > .leadBar {gap:var(--tiny)}
       #reviewLeads > .leadBar a {font:var(--meta);text-decoration:none;padding:var(--tiny)}
-      #reviewLeads > .leadBar a:hover {text-decoration:underline}
       #reviewLeads .pairWork section {border-color:var(--edge)}
       #reviewLeads .pairWork section > small:first-child {color:var(--brand)}
       #reviewLeads .pairWork section > a {width:fit-content}
@@ -1757,7 +1766,6 @@
       #sampleResults dt[data-series="2"]::before {color:var(--warn)}
       #sampleResults.visualGallery .sampleScroll {background:var(--panel);min-height:0}
       #sampleResults tr[data-active=true] {background:var(--selected-surface)}
-      #sampleResults td button {background:none;border:0;color:var(--brand);padding:0;font:inherit;text-align:start;text-decoration:underline;text-underline-offset:var(--focus-gap)}
       @media(max-width:44rem) {
         #sampleResults .visualDetail {grid-template-columns:minmax(0,1fr);padding:var(--sm)}
         #sampleResults .visualTools input {width:100%}
@@ -2296,13 +2304,21 @@
       /* The dots stay brighter in the margins, away from the reading column. */
       .replayPage {
         --reading-grid-opacity:.24;
-        --reading-dots:linear-gradient(90deg,#0006,#0002 12%,#0002 88%,#0006);
+        --reading-dots:linear-gradient(90deg,#000a,#0007 24%,#0007 76%,#000a);
+        --glass-surface:linear-gradient(135deg,light-dark(#ffffff93,#a2c6ff13),light-dark(#e1ebff68,#23366020)),light-dark(#f8faff55,#20274533);
+        --composer-filter:blur(10px) saturate(5);
       }
       .replayPage::before {opacity:var(--reading-grid-opacity)}
       .replayPage .dotWave {--dot-shade:var(--reading-dots)}
-      @media (max-width:44rem) {
-        .replayPage {--reading-dots:linear-gradient(#0002,#0002)}
+      /* WebKit can accept backdrop-filter yet leave fixed masked dots sharp.
+         Reuse the same viewport-wide color field under a translucent veil. */
+      @supports (-webkit-nbsp-mode:space) or (not (backdrop-filter:blur(1px))) {
+        :is(.replayPage,.landing,.setup) {
+          --veil:light-dark(#f9faffdc,#0d101ee3);
+          --glass-surface:linear-gradient(var(--veil),var(--veil)),var(--dot-wave) center / 200vw 100vh fixed;
+        }
       }
+
       header.demoHeader {border:0;gap:var(--tiny)}
       header .wordmark {font:var(--logo);color:var(--ink);padding:0}
       header .wordmark:hover {background:transparent}
@@ -2431,6 +2447,95 @@
         .composeBar #attachNote {grid-column:1/-1}
         .composeBar .choice {margin-left:0;min-width:0}
         .composeBar .choice select {width:100%;padding-inline:var(--sm) var(--lg);text-overflow:ellipsis}
+      }
+      /* Opaque wrappers prevent the card filters from sampling the dot field. */
+      .replayPage #decisionExample.decisionChanges:not(:empty) {background:transparent}
+      .replayPage #fiveChoices .groups .wordResults > a[href] {justify-self:start;min-height:var(--touch)}
+      @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)) {
+        .replayPage #replay :is(.strip>div,.sheet,.compareExtras details,.rankControls,.rankList p,.question p),
+        .replayPage.study :is(main,article,aside,footer,.reading),
+        .replayPage.benchmarkPage :is(.benchGroup,#benchmark),
+        .setup .workspace > :is(#sources,#analysis),
+        .setup #fields button[aria-pressed=false],
+        .landing .workspaceTools,.landing #welcome .exploreLinks a,
+        .replayPage .demoHeader :is(nav a,button,#demoLink),
+        .replayPage :is(.viewerTools,#film) :is(button,select),
+        .replayPage #decisionExample :is(
+          .demoGrid a,.samplesGrid article,#comparisonLab details,#reviewLeads > details,.sourceDetails,.samplesGrid .visualCard,.visualDetail,.compareEvidence,
+          #discoveryChallenge > div:not(.leadBar,.shortlistPicks),#reviewLeads section,
+          .runCards > div,.reviewSources section,.wordResults,.methodTrace section,
+          .choices section,.choices label,.casePapers a,.rankField,.caseFoot a,.pairLinks a,
+          button:not(.matchPaper,[data-match])
+        ) {
+          background:var(--demo-fill,var(--glass-surface));
+          -webkit-backdrop-filter:var(--composer-filter);
+          backdrop-filter:var(--composer-filter);
+          box-shadow:inset 0 1px 0 #ffffff20,0 4px 14px #0000000d;
+        }
+        .replayPage #decisionExample .demoGrid a {
+          border-color:light-dark(#3b409d40,#d5ddff47);
+          box-shadow:inset 0 1px 0 #ffffff20,0 8px 28px #00000012;
+        }
+        .replayPage #decisionExample .demoGrid a:is(:hover,:focus-visible) {
+          border-color:var(--tint);
+          background-color:color-mix(in srgb,var(--tint) 12%,transparent);
+        }
+        .replayPage .demoHeader nav a[aria-current],
+        .replayPage #decisionExample .choices label:has(:checked) {
+          --demo-fill:linear-gradient(#7441e42b,#7441e42b),var(--glass-surface);border-color:var(--brand);color:var(--ink)
+        }
+        .replayPage .demoHeader nav #demoLink,
+        .replayPage :is(.viewerTools,#film) button.primary,
+        .replayPage #decisionExample button:is(.primary,[aria-pressed=true],[aria-current=true]) {
+          --demo-fill:linear-gradient(125deg,#425bebdc,#5924e8eb),#30138999;
+          color:white;border-color:#b2bbff;
+        }
+        .replayPage #decisionExample .caseSwitch button[aria-pressed=true] :is(b,span) {color:white}
+        .replayPage :is(.demoHeader,.viewer,#film) button:enabled:hover {border-color:var(--brand)}
+      }
+
+      /* Keep native link behavior while sharing controls across demo views. */
+      #decisionExample .sampleNav {
+        display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+        gap:var(--sm);margin:0;padding:0
+      }
+      #decisionExample #comparisonLab .sampleNav {border-top:var(--rule);padding-top:var(--gap)}
+      #decisionExample a,#film a {text-decoration:none}
+      #decisionExample a[href]:not(:where(.demoGrid a,.casePapers a,.recordStrip a)),
+      #film a[href],#decisionExample #sampleResults td button {
+        display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+        max-width:100%;min-width:0;min-height:2rem;box-sizing:border-box;
+        padding:.3rem .72rem;border:var(--rule);border-radius:var(--circle);
+        background:var(--glass-surface);color:var(--brand);font:var(--meta);
+        line-height:1.4;text-decoration:none;text-align:center;vertical-align:middle;
+        white-space:normal;overflow-wrap:anywhere
+      }
+      #decisionExample :is(p,li,td,th,small) a[href] {margin-block:.15rem;padding:.2rem .55rem}
+      #decisionExample a[href].warn {color:var(--warn)}
+      #decisionExample #comparisonLab .sampleNav a[href],
+      #decisionExample #sampleResults .sampleNav a[href],
+      #decisionExample :is(.leadBar,.caseFoot,.pairLinks,.sampleBar,.depthLegend) a[href],
+      #film a[href] {
+        min-height:var(--touch);padding:.55rem 1rem;gap:.55rem;
+        border-radius:var(--circle);color:var(--ink);
+        -webkit-backdrop-filter:var(--composer-filter);backdrop-filter:var(--composer-filter)
+      }
+      #decisionExample .sampleNav svg {flex:none;width:1.15rem;height:1.15rem;stroke:var(--brand);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none}
+      #decisionExample #comparisonLab .sampleNav a[aria-current],
+      #decisionExample #sampleResults .sampleNav a[aria-current] {
+        background:linear-gradient(125deg,#425bebdc,#5924e8eb),#30138999;
+        border-color:#b2bbff;color:white
+      }
+      #decisionExample .sampleNav a[aria-current] svg {stroke:currentColor}
+      #decisionExample a[href]:not(:where(.demoGrid a)):is(:hover,:focus-visible),
+      #decisionExample #sampleResults td button:hover,#film a[href]:hover {
+        border-color:var(--brand);background-color:var(--selected-surface)
+      }
+      @media(max-width:36rem){
+        #decisionExample #comparisonLab .sampleNav,#decisionExample #sampleResults .sampleNav {
+          display:grid;grid-template-columns:1fr;gap:var(--tiny)
+        }
+        #decisionExample .sampleNav a[href] {width:100%}
       }
     </style>
   </head>
@@ -2737,6 +2842,7 @@
             <div class="row">
               <small id="steps"></small><small id="reuse"></small>
             </div>
+            <small id="evidenceProgress" translate="no" hidden></small>
             <ol id="phases" aria-label="Analysis stages"></ol>
             <dl>
               <div>
@@ -2962,7 +3068,9 @@
       </p>
       <div class="row">
         <button id="chooseReport">Choose interactive HTML</button>
+        <button id="chooseFindings" translate="no">Open findings (.txt)</button>
         <input type="file" id="reportFile" accept=".html,.htm" hidden />
+        <button id="saveMap" hidden translate="no">Download evidence map</button>
         <button id="saveCopy" hidden>Download updated copy</button>
         <button id="closeReport" hidden>Close report</button>
       </div>
@@ -3118,6 +3226,7 @@
         exploreFindings,
         offlineExplorer,
         readExplorer,
+        savedEvidence,
         validateExtractions,
         validateRevisits,
         pollRetained,
@@ -3592,7 +3701,7 @@
             $('queueState').hidden = !messages.length
             $('queueState').textContent = [...new Set(messages)].join(' / ')
             run.waiting =
-              current.length > 0 && current.every((r) => r.state !== 'running')
+              current.length > 0 && current.every((r) => r.state !== 'running' && r.state !== 'receiving')
           }
           $('headroom').textContent =
             fmt(Math.max(0, limits.inflight - used.inflight)) +
@@ -3928,6 +4037,19 @@
             (completed === 1 ? ' new call' : ' new calls') +
             (end ? '' : ' · up to ' + remaining + ' left')
           : ''
+        const evidence = $('evidenceProgress')
+        evidence.hidden = !m.batchCount
+        if (m.batchCount) {
+          const checked = m.checkedBatches.size
+          const supported = m.evidenceBatches.size
+          const empty = checked - supported
+          const progress = localReview(
+            'Batches with verified excerpts · ' + supported + ' of ' + checked + ' checked',
+            '原文と照合できた引用あり · 確認した' + checked + '組のうち' + supported + '組',
+          )
+          const message = progress + (empty ? localReview(' · ' + empty + ' without excerpts', '・引用なし ' + empty + '組') : '')
+          if (evidence.textContent !== message) evidence.textContent = message
+        }
         $('elapsed').textContent = duration((now - m.start) / 1000)
         $('current').textContent = m.since !== null ? duration(active) : '—'
         $('average').textContent = completed ? duration(mean) : '—'
@@ -5954,7 +6076,7 @@
         box.append(detail)
         return box
       }
-      function drawTrials(data,offline,periods,loadPairs){
+      function drawTrials(data,offline,periods,loadPairs,showGallery){
         const host=$('decisionExample'),t=localReview
         let topic=location.hash==='#miss'?2:0,method=0,pair=topic===2?4:1
         const external=(url,title)=>{
@@ -6270,9 +6392,17 @@
           return area
         }
         function showChoices(){
-          document.querySelector('h1').textContent=t('What changes without the full input?','全件入力を外すと何が変わる？')
-          $('intro').textContent=t('Five slots per method. Uncheck a method to see which complete groups disappear. This replays saved results without sending anything.',
-            '各方式の回答は最大5組です。チェックを外して、どの組が見つからなくなるか確認してください。保存済みの結果を使い、追加送信はしません。')
+          const [pageHeading,pageGuide]={
+            '#secondLook':[t('Which methods found the same trials?','同じ試験を見つけたのはどの方式？'),
+              t('Compare saved results on 1,201 records. Turn methods off to see which groups only they found.','1,201件の保存結果を比較します。方式を外すと、その方式だけが見つけた組を確認できます。')],
+            '#searchDepth':[t('How far down the rankings should you look?','何位まで探せば論文がそろう？'),
+              t('Pick a trial and move the cutoff to see which searches include every paper in the group.','試験を選び、検索上限を動かして、各方式で論文がすべてそろうか確認します。')],
+            '#equalRecords':[t('Which search finds more at the same limit?','同じ件数でより多くの組を拾えるのは？'),
+              t('Set one record limit for all methods. Compare complete groups and inspect the differences.','全方式に同じ検索上限を設定し、論文がそろった組数と方式ごとの差を比べます。')]
+          }[location.hash]||[t('What changes without the full input?','全件入力を外すと何が変わる？'),
+            t('Each method has five answer slots. Turn a method off to see which groups disappear from the saved results.','各方式の回答は最大5組です。チェックを外すと保存結果からどの組が消えるか確認できます。')]
+          document.querySelector('h1').textContent=pageHeading
+          $('intro').textContent=pageGuide
           const root=node('article',''),sample=node('select',''),controls=node('div',''),out=node('div',''),list=node('div',''),audit=node('details','')
           root.id='fiveChoices'
           const label=node('label',t('Collection','対象資料'))
@@ -6517,8 +6647,20 @@
           const nav=node('nav','')
           nav.className='sampleBar sampleNav'
           nav.setAttribute('aria-label',t('Sample views','サンプルの種類'))
+          const icons={
+            samples:'M3 4h18v16H3zM3 10h18M3 15h18M10 10v10',
+            visuals:'M3 3v18h18M8 16v-5M13 16V5M18 16V9',
+            lab:'M9 3h6M10 3v7L4 20q0 1 1 1h14q1 0 1-1l-6-10V3M8 14h8'
+          }
           for(const [route,label] of [['samples',t('Result tables','結果表')],['visuals',t('Visualizations','可視化ギャラリー')],['lab',t('Comparison Lab','比較ラボ')]]){
             const a=node('a',label)
+            const icon=document.createElementNS('http://www.w3.org/2000/svg','svg')
+            icon.setAttribute('viewBox','0 0 24 24')
+            icon.setAttribute('aria-hidden','true')
+            const path=document.createElementNS(icon.namespaceURI,'path')
+            path.setAttribute('d',icons[route])
+            icon.append(path)
+            a.prepend(icon)
             a.href='#'+route
             if(route===active)a.setAttribute('aria-current','page')
             nav.append(a)
@@ -8750,8 +8892,8 @@
             status.replaceChildren(title,result,dots)
           }
           update()
-          const rules=node('p',t('Green dots show the three papers, followed by other matches. Word order and distance do not matter. This is a local search on the masked input. No new request.',
-            '緑の点が候補の3本で、その後ろがほかの一致です。伏せ字処理後の入力を端末内で検索します。語順や語の間隔は問いません。追加送信はありません。'))
+          const rules=node('p',t('Outlined dots mark the three papers. The remaining dots show other matches. Word order and distance do not matter. This is a local search on the masked input. No new request.',
+            '縁取りのある点が候補の3本で、その後ろがほかの一致です。伏せ字処理後の入力を端末内で検索します。語順や語の間隔は問いません。追加送信はありません。'))
           examplesBox.className='methodTrace'
           for(const e of examples){
             const card=node('section','')
@@ -8856,10 +8998,14 @@
               a.title=p.title
               a.append(node('b',labels[p.pmid]+' · '+p.date.slice(0,4)+' ↗'),
                 node('span','#'+p.rank+' · '+(p.present[idx]?t('In input','入力に含む'):t('Left out','対象外'))))
+              if(!p.present[idx])a.lastElementChild.className='omitted'
               detail.append(a)
             }
+            const sent=node('span',t('In input','入力に含む')),excluded=node('span',t('Left out','対象外'))
+            sent.className='sent'
+            excluded.className='excluded'
             key.append(node('span',t('TF-IDF rank 1 → 1,136','TF-IDF順位 1 → 1,136')),
-              node('span',t('Green = sent · '+m.usage.input.toLocaleString('en-US')+' input tokens','緑が送信対象 · 入力'+m.usage.input.toLocaleString('en-US')+'トークン')))
+              sent,excluded,node('span',t(m.usage.input.toLocaleString('en-US')+' input tokens','入力'+m.usage.input.toLocaleString('en-US')+'トークン')))
             field.replaceChildren(pins,plot(false),plot(true),key)
             const copy=[
               t('All three papers share one trial registration.','Savantが結び付けた3本は、同じ登録番号を持っています。'),
@@ -9250,6 +9396,7 @@
           thirdLink.href='#thirdReview'
           const introLink=node('a',t('Three papers. How many trials?','論文3本、試験は何件？'))
           introLink.href='#oneTrial'
+          nav.classList.add('pairLinks')
           nav.append(introLink,groupLink,blindLink,thirdLink,registryLink,yearLink,trace,blockLink,auditLink)
           const context=node('p',isLocal?t('Local ranking across all '+all.ids.length+' papers. No model call.','全'+all.ids.length+'件を端末で並べました。モデルは使っていません。'):
             t('Savant 1.4 read '+run.ids.length+' of '+all.ids.length+' masked abstracts in one request.','Savant 1.4が番号を隠した全'+all.ids.length+'件のうち'+run.ids.length+'件を1回で読みました。'))
@@ -9547,7 +9694,7 @@
           },jump)
           const blocks=trialBlocks(data,t,names,external,blockState)
           const period=periodDemo(periods,t,external,years)
-          host.replaceChildren(nav,tabs,arms,context,selection,groupDemo(second?next:periods.groups,t,external,second?replicationState:groupState,numberCases,openNumberCase),blindDemo(),thirdReview(),registryDemo(),period,board,tradeoff,blocks,audit,stages,fair,results,more)
+          host.replaceChildren(tabs,arms,context,selection,nav,groupDemo(second?next:periods.groups,t,external,second?replicationState:groupState,numberCases,openNumberCase),blindDemo(),thirdReview(),registryDemo(),period,board,tradeoff,blocks,audit,stages,fair,results,more)
           if(!offline)host.append(
             external('/app#literature',t('Check your own literature search ↗','自分の検索結果で確認 ↗')),
             node('p',''),external('/?demo=papers',t('Compare trial estimates ↗','試験の数値を比較 ↗')))
@@ -9577,6 +9724,7 @@
           if(needsPairs())navigate()
         }
         function openNumberCase(){
+          if(showGallery?.())return true
           if(!offline&&$('sampleResults'))document.title='Serendipity · '+t('Demos','デモ')
           const visuals=location.hash==='#visuals'||location.hash.startsWith('#visual-')
           const samples=location.hash==='#samples'||visuals
@@ -13142,6 +13290,9 @@
         paintMeter()
         if (first) return { notes: first }
         const revisited = []
+        // A second pass can add evidence to a previously empty batch or return no new evidence.
+        stats.checkedBatches = new Set()
+        stats.evidenceBatches = new Set()
         for (let pass = 1; pass <= passes; pass++) {
           stats.pass = pass === 1 ? 'Extracting' : 'Revisiting'
           stats.passDone = stats.passCalls = stats.passTime = 0
@@ -13200,18 +13351,13 @@
                 await save(key, result)
                 await clearPending(key)
               }
-              if (!result.length)
-                $('runNote').textContent =
-                  'No verified excerpts for batch ' +
-                  (i + 1) +
-                  ' on pass ' +
-                  pass +
-                  '. Continuing with verified evidence only.'
-              stepDone(reused)
+              stats.checkedBatches.add(i)
+              if (result.length) stats.evidenceBatches.add(i)
               if (pass === 1) groups[i] = result
               else revisited[i] = result
               stats.finishedBatches.add(i + 1)
               stats.passDone++
+              stepDone(reused)
             },
           )
           stats.pass = null
@@ -13298,7 +13444,18 @@
         a.click()
         setTimeout(() => URL.revokeObjectURL(a.href), 3000)
       }
-      $('chooseReport').onclick = () => $('reportFile').click()
+      function pickReport(types) {
+        $('reportFile').accept = types
+        $('reportFile').click()
+      }
+      $('chooseReport').onclick = () => pickReport('.html,.htm')
+      $('chooseFindings').onclick = () => pickReport('.txt')
+      function reportLabels() {
+        $('chooseFindings').textContent = localReview('Open findings (.txt)','結果を開く（.txt）')
+        $('saveMap').textContent = localReview('Download evidence map','根拠マップを保存')
+      }
+      reportLabels()
+      $('language').addEventListener('change',reportLabels)
       function evolutionPanel(earlier,current,onResult) {
         const pair=[earlier,current].map(c=>({
           claim:c.claim,
@@ -13398,6 +13555,8 @@
         savedView = undefined
         $('savedResults').replaceChildren()
         $('reportStatus').textContent = ''
+        $('saveMap').hidden = true
+        $('saveMap').onclick = null
         $('saveCopy').onclick = null
         $('saveCopy').hidden = $('closeReport').hidden = true
       }
@@ -13413,8 +13572,18 @@
         $('reportFile').value = ''
         if (!canDiscardNotes(savedView)) return
         clearSavedView()
-        $('chooseReport').disabled = true
+        $('chooseReport').disabled = $('chooseFindings').disabled = true
+        const legacy = /\.txt$/i.test(file.name)
         try {
+          if (legacy) {
+            if (file.size > 8_000_000) throw Error('Oversized findings export')
+            const map = savedEvidence(await file.text(), $('language').value === 'ja')
+            $('savedResults').innerHTML = map.body
+            $('closeReport').hidden = $('saveMap').hidden = false
+            $('saveMap').onclick = () => download('serendipity-evidence.html', map.html, 'text/html')
+            $('savedResults').scrollIntoView({block:'start'})
+            return
+          }
           const { caption, report, profiles, restoreFavorites, pending, constraints } = readExplorer(
             await file.text(),
           )
@@ -13467,9 +13636,10 @@
         } catch {
           clearSavedView()
           $('reportStatus').textContent =
+            legacy ? localReview('Choose a Serendipity findings export (.txt) under 8 MB.','Serendipityで保存した8 MB以下の結果ファイル（.txt）を選んでください。') :
             'Could not read this file. Choose a report saved with Download interactive HTML.'
         } finally {
-          $('chooseReport').disabled = false
+          $('chooseReport').disabled = $('chooseFindings').disabled = false
         }
       }
       $('save').onclick = () =>
@@ -13987,7 +14157,7 @@
       function chooseField(key) {
         const text = $('prompt').value
         select(key)
-        if (!$('welcome').hidden && text) {
+        if (!demoPage && text) {
           $('prompt').value = text
           syncDraft()
         }
@@ -14166,19 +14336,24 @@
             $('reset').hidden = !demoPage || previewPage
             $('benchmark').open = previewPage
             const exampleKey=new URLSearchParams(location.search).get('demo')
-            select(Object.hasOwn(discoveryModes,exampleKey)&&samples[exampleKey]?exampleKey:'business')
-            if (!demoPage && location.hash.startsWith('#target-patents=')) {
-              const phrase=new URLSearchParams(location.hash.slice(1)).get('target-patents')
-              history.replaceState(null,'',location.pathname)
-              if (phrase && phrase.length<=300 && !/[\x00-\x1f]/.test(phrase)) {
-                select('patent')
-                $('externalResearch').dispatchEvent(new CustomEvent('patentfollowup',{detail:{query:phrase}}))
+            select(Object.hasOwn(fields,exampleKey)&&samples[exampleKey]?exampleKey:'business')
+            function openResearchLink() {
+              if (controller || scan || currentView) return
+              if (location.hash.startsWith('#target-patents=')) {
+                const phrase = new URLSearchParams(location.hash.slice(1)).get('target-patents')
+                history.replaceState(null, '', location.pathname + location.search)
+                if (!phrase?.trim() || phrase.length > 300 || /[\x00-\x1f]/.test(phrase)) return
+                if (lens !== 'patent') chooseField('patent')
+                $('externalResearch').dispatchEvent(new CustomEvent('patentfollowup', {detail:{query:phrase}}))
+              } else if (location.hash === '#literature') {
+                if (lens !== 'drug') chooseField('drug')
+                $('externalResearch').open = true
+                $('externalResearch').scrollIntoView({block:'start'})
               }
             }
-            if (!demoPage && location.hash==='#literature') {
-              select('drug')
-              $('externalResearch').open=true
-              $('externalResearch').scrollIntoView({block:'start'})
+            if (!demoPage) {
+              openResearchLink()
+              window.addEventListener('hashchange', openResearchLink)
             }
             if (exampleKey === 'business' && location.hash === '#first' && demoPage && !previewPage) {
               $('priorSearch').open = true

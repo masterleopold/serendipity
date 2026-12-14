@@ -458,7 +458,186 @@ export function trialStudies(){
   return {...periods,visualizations:gallery,visualFiles}
 }
 
-export function trialHTML({site=false, fonts='', workspacePort}={}) {
+// Embedded in the offline viewer alongside the same review and CSV helpers.
+function guidedTour(periods,state){
+  const t=localReview,fmt=n=>n.toLocaleString('en-US')
+  const study=periods.groups.scope.followup
+  const {picks,size}=study.methods[0]
+  const proposal=slot=>picks.find(p=>p.slot===slot)
+  const host=$('decisionExample'),title=document.querySelector('h1')
+  const button=(text,onclick,primary=false)=>Object.assign(node('button',text),{type:'button',onclick,className:primary?'primary':''})
+  const link=(href,text)=>Object.assign(node('a',text),{href})
+  const box=className=>Object.assign(node('div',''),{className})
+  const bar=()=>box('tourBar')
+  const paper=id=>Object.assign(link('https://pubmed.ncbi.nlm.nih.gov/'+id+'/','PMID '+id+' ↗'),{target:'_blank',rel:'noopener noreferrer'})
+  const jump=step=>{
+    state.step=step
+    guidedTour(periods,state)
+    title.tabIndex=-1
+    title.focus({preventScroll:true})
+    window.scrollTo(0,0)
+  }
+  const steps=bar(),panel=box('tourPanel'),footer=bar()
+  const labels=[t('Find','発見'),t('Check','照合'),t('Compare','比較')]
+  labels.forEach((label,i)=>{
+    const tab=button('0'+(i+1)+' · '+label,()=>jump(i))
+    if(i===state.step)tab.setAttribute('aria-current','step')
+    steps.append(tab)
+  })
+  host.replaceChildren(steps,panel,footer)
+  if(state.step===0){
+    const members=proposal(4).members
+    const rank=m=>m.positions.tfidf
+    const last=Math.max(...members.map(rank))
+    title.textContent=t('Three papers. How many trial IDs?','論文3本に、試験登録番号はいくつ？')
+    $('intro').textContent=t('SubQ Savant read '+fmt(size)+' records in one request, with trial IDs hidden and no starting paper. Try finding its proposal 04 by TF-IDF rank.',
+      'SubQ Savantは試験登録番号を伏せた'+fmt(size)+'件を一度に読みました。起点の論文は指定していません。候補04の3本をTF-IDFの順位で探してみましょう。')
+    const controls=bar(),cards=box('tourCards'),status=node('strong','')
+    status.role='status'
+    const range=Object.assign(node('input',''),{type:'range',min:1,max:size,value:state.limit})
+    range.setAttribute('aria-label',t('TF-IDF cutoff','TF-IDFの上限'))
+    const presets=[128,last-1,last]
+    const update=()=>{
+      state.limit=Number(range.value)
+      const count=members.filter(m=>rank(m)<=state.limit).length
+      status.textContent='TF-IDF · '+fmt(state.limit)+t(' records','件')+' → '+count+' / '+members.length+t(' papers present','本が対象')
+      cards.replaceChildren()
+      for(const m of [...members].sort((a,b)=>rank(a)-rank(b))){
+        const card=box('tourCard'),inside=rank(m)<=state.limit
+        card.dataset.in=inside
+        card.append(node('b','#'+rank(m)+' · '+(inside?t('In','対象'):t('Out','対象外'))),paper(m.pmid),
+          node('span',state.ids?m.code:t('Trial ID hidden','登録番号は非表示')))
+        cards.append(card)
+      }
+      presets.forEach((k,i)=>controls.children[i].setAttribute('aria-pressed',String(k===state.limit)))
+    }
+    for(const n of presets)controls.append(button(t('Top '+n,'上位'+n+'件'),()=>{range.value=n;update()}))
+    range.oninput=update
+    const reveal=button('',()=>{state.ids=!state.ids;guess.textContent='';refresh()})
+    function refresh(){
+      reveal.textContent=state.ids?t('Hide IDs','登録番号を隠す'):t('Reveal trial IDs','登録番号を表示')
+      update()
+    }
+    refresh()
+    panel.append(status,range,controls,cards,node('small',t('Try '+(last-1)+' → '+last+'. Only the shortlist changes. The saved answer stays fixed.',
+      (last-1)+'件から'+last+'件に切り替えてみましょう。変わるのは検索範囲だけです。保存済みの回答は変わりません。')))
+    const predict=bar()
+    const guess=node('span','')
+    guess.role='status'
+    predict.append(node('b',t('Your prediction','予想する')))
+    for(const n of [1,2,3]){
+      const option=button(String(n),()=>{
+
+        state.ids=true
+        refresh()
+        const actual=new Set(members.map(m=>m.code)).size
+        guess.textContent=(n===actual?t('Correct. ','正解です。'):t('Check the IDs. ','番号を確認してください。'))+t('All three cite the same registration.','3本とも同じ登録番号です。')
+        for(const b of predict.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===option))
+      })
+      predict.append(option)
+    }
+    predict.append(guess)
+    panel.append(predict)
+    footer.append(reveal,button(t('Fix proposal 05 →','候補05を修正 →'),()=>jump(1),true))
+    if(routes.workspace==='/')footer.append(link('/film',t('Watch the film','動画を見る')))
+  }else if(state.step===1){
+    title.textContent=t('Which paper belongs in proposal 05?','候補05のどの論文を入れ替える？')
+    $('intro').textContent=t('Savant grouped three papers. Check the withheld IDs, remove the outlier and include the paper it missed.',
+      'Savantがまとめた3本を登録番号で照合します。別の試験の論文を外し、見落とした1本を加えてください。')
+    const pick=proposal(5),original=pick.members.map(m=>m.pmid)
+    const query=study.queries.proposals.find(q=>q.slot===5)
+    const ref=query.pair.reference.map(i=>study.queries.pmids[i])
+    const code=pick.members.find(m=>ref.includes(m.pmid)).code
+    const ids=new Set(state.edits.at(-1)||original)
+    const rows=box('tourRows'),status=node('strong','')
+    status.role='status'
+    const save=button(t('Export review CSV','照合結果をCSVで保存'),()=>{
+      const notes=new Map([[5,{revealed:true,edits:state.edits,decision:'pending',note:''}]])
+      const url=URL.createObjectURL(new Blob([replayReviewCsv(study,notes)],{type:'text/csv;charset=utf-8'}))
+      Object.assign(link(url,''),{download:'serendipity-review-05.csv'}).click()
+      setTimeout(()=>URL.revokeObjectURL(url),30000)
+    })
+    function verify(){
+      const wrong=[...ids].filter(id=>!ref.includes(id)),missing=ref.filter(id=>!ids.has(id))
+      save.disabled=!!(wrong.length||missing.length)
+      status.textContent=wrong.length?t('Remove PMID ','外す論文はPMID ')+wrong[0]:
+        missing.length?t('Include PMID ','加える論文はPMID ')+missing[0]:
+        t('Verified · All three match ','照合完了 · 3本とも ')+code
+    }
+    for(const id of new Set([...original,...ref])){
+      const row=box('tourRow')
+      const toggle=button('',()=>{
+        if(ids.has(id))ids.delete(id)
+        else ids.add(id)
+        state.edits.push([...ids])
+        refresh()
+        verify()
+      })
+      function refresh(){
+        toggle.textContent=ids.has(id)?t('Remove','外す'):t('Include','加える')
+        toggle.setAttribute('aria-label',toggle.textContent+' PMID '+id)
+        row.dataset.in=ids.has(id)
+      }
+      refresh()
+      row.append(paper(id),node('span',pick.members.find(m=>m.pmid===id)?.code||code),
+        node('small',original.includes(id)?t('Proposed','元の候補'):t('Missed','候補外')),toggle)
+      rows.append(row)
+    }
+    verify()
+    panel.append(status,rows,node('small',t('The CSV preserves the original proposal and your edits. A shared trial ID cannot establish participant overlap.',
+      'CSVには元の候補と修正結果が残ります。登録番号だけでは参加者の重複は分かりません。')))
+    footer.append(save,button(t('Compare saved runs →','保存済みの結果を比較 →'),()=>jump(2),true))
+  }else{
+    const {rows,eligible}=periods.comparison
+    const run=name=>rows.find(r=>r.name===name)
+    const full=run('all'),split=run('reduce'),hops=run('hops'),pilot=run('pilot')
+    const exact=r=>r.result.picks.filter(p=>p.status==='exact').map(p=>p.members[0].code)
+    const union=new Set([...exact(full),...exact(hops)])
+    title.textContent=t('Different searches found different trials','検索方法が変わると、見つかる試験も変わる')
+    $('intro').textContent=t('Five slots per saved run. An exact match requires every paper for a registration in the correct period, with no extras.',
+      '各方式とも提案は5枠です。同じ登録番号の論文が過不足なくそろい、年代も正しい場合に完全一致とします。')
+    const cards=box('tourCards'),estimates=[]
+    const cost=node('details',''),fields=bar()
+    cost.append(node('summary',t('Estimate cost · USD per million tokens','料金を試算 · 100万トークンあたりの米ドル単価')),fields)
+    const rates=[t('Input','入力'),t('Output','出力')].map(name=>{
+      const label=node('label',name)
+      const rate=Object.assign(node('input',''),{type:'number',min:0,max:1e6,step:'any',placeholder:'USD / 1M'})
+      rate.oninput=()=>{
+        const valid=rates.every(input=>input.value!==''&&input.validity.valid)
+        for(const {r,amount} of estimates){
+          const usd=(r.input*rates[0].valueAsNumber+r.output*rates[1].valueAsNumber)/1e6
+          amount.hidden=!valid
+          amount.textContent=valid?t('Estimate · $','概算 · $')+usd.toFixed(4):''
+        }
+      }
+      label.append(rate)
+      fields.append(label)
+      return rate
+    })
+    for(const [r,label] of [[full,t('Full input','全件入力')],[split,t('Split + merge','分割して統合')],[hops,t('Two hops','2段階検索')]]){
+      const card=box('tourCard')
+      const amount=Object.assign(node('b',''),{hidden:true})
+      estimates.push({r,amount})
+      card.append(node('b',label+' · '+fmt(r.count)+t(' records','件')),node('strong',r.result.exact+t(' exact','組一致')+' · '+r.result.mixed+t(' mixed','組混在')),
+        node('span',t('Complete groups in final input','最終入力にそろった組')+' '+r.result.available+' / '+eligible),
+        node('small',t('Tokens · ','トークン · ')+fmt(r.input)+t(' in · ',' 入力 · ')+fmt(r.output)+t(' out',' 出力')+' · '+(r.ms/1000).toFixed(1)+t(' s','秒')),
+        amount,node('span',exact(r).join(' · ')))
+      cards.append(card)
+    }
+    const large=periods.large,failed=large.rows.find(r=>r.name==='full')
+    panel.append(cards,
+      node('strong',t('Full + two hops · ','全件入力と2段階検索の合計 · ')+union.size+' / '+eligible+t(' distinct registrations in 10 slots','組が10枠で一致')),
+      node('small',t('Input and output tokens and seconds sum all calls, including parallel ones. Four batches covered 1,201 records. One hit the output limit. Only '+split.count+' papers reached the merge.',
+        '入出力トークン数と秒数は並列分を含む全呼び出しの合計です。1,201件を4分割し、うち1回は出力上限に達しました。統合に進んだのは'+split.count+'件です。')),
+      cost,node('p',t('We chose the '+pilot.count+' papers after seeing the answers. They contained all three targets. Only '+pilot.result.exact+' passed the period check. Correcting the period labels locally gives '+pilot.result.byPaper.exact+' matches. In another collection, all '+fmt(large.size)+' records yielded '+failed.result.exact+' exact matches out of '+large.eligible+' eligible trials in either order. Searches were developed after seeing the first results. One run per method cannot establish a general advantage.',
+        '正解を見てから選んだ'+pilot.count+'件には対象の3組がそろいました。年代まで正しかったのは'+pilot.result.exact+'組です。年代を補正すると'+pilot.result.byPaper.exact+'組が一致します。別の資料群では全'+fmt(large.size)+'件を読み、順序を変えても対象'+large.eligible+'組中'+failed.result.exact+'組の完全一致にとどまりました。最初の結果を見てから検索方法を工夫しました。各方式1回の結果から一般的な優劣は判断できません。')))
+    if(routes.workspace==='/')footer.append(link('/film#evidence',t('Explore the three workflows','3分野の事例を見る')))
+    footer.append(link('#lab',t('Open Comparison Lab →','比較ラボを開く →')),button(t('Replay 214 papers','214件を再現'),()=>openScene('challenge',214)),
+      button(t('Start again','最初から'),()=>{Object.assign(state,{limit:128,ids:false,edits:[]});jump(0)}))
+  }
+}
+
+export function trialHTML({site=false, fonts='', workspacePort, workspacePath}={}) {
   const page = readFileSync(import.meta.dir+'/index.html','utf8')
   function between(start,end) {
     const i=page.indexOf(start), j=page.indexOf(end,i+start.length)
@@ -467,10 +646,11 @@ export function trialHTML({site=false, fonts='', workspacePort}={}) {
   }
   const {css:style,navigation}=demoTemplate(page)
   // The three-file site and downloaded viewer cannot assume app routes exist.
-  const routes={demo:'#challenge',samples:'#samples'}
+  const routes={demo:'#gallery',samples:'#samples'}
+  if(site && workspacePath) routes.workspace=workspacePath
   if(site && workspacePort){
     const base=new URL('http://127.0.0.1:'+Number(workspacePort)+'/').href
-    Object.assign(routes,{workspace:base,demo:base+'demo',study:base+'study',benchmark:base+'benchmark'})
+    Object.assign(routes,{workspace:base,demo:base+'demo#gallery',study:base+'study',benchmark:base+'benchmark'})
   }
   const script=between('      function compareTrialPairs(', '      async function paperExample(')
   const periods=JSON.stringify(trialStudies()).replaceAll('<','\\u003c')
@@ -487,26 +667,156 @@ ${license}-->
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src ${site?"'self'":"blob:"}; ${fonts?"font-src 'self'; ":''}script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Serendipity · Which papers share a trial?</title>
+${workspacePath==='/'?`<meta property="og:title" content="Serendipity · Three papers. How many trials?">
+<meta property="og:description" content="Test the search cutoff, reveal the hidden IDs and correct a saved Savant proposal in one minute.">
+<meta property="og:image" content="https://serendipity.modelina.ai/tour.jpg">
+<meta property="og:image:alt" content="Three trial groups linked across 1,201 PubMed records">
+<meta name="twitter:card" content="summary_large_image">`:''}
 <meta name="description" content="Explore 1,201 records with SubQ Savant. Try a search, compare saved answers and check the hidden trial IDs. No API key needed.">
 <style>
 ${fonts}${style}
 
-.viewerTools {display:flex;align-items:center;gap:var(--sm);flex-wrap:wrap;justify-content:flex-end}
-.viewerTools .choice {flex:0 1 auto;min-width:0;max-width:100%}
-.viewerTools .choice select {font:var(--meta);min-height:var(--touch);padding-inline-end:var(--xl);width:100%;text-overflow:ellipsis}
-.viewerTools #watch {font:var(--meta);min-height:var(--touch);white-space:nowrap}
-.guided.viewer {display:flex;align-items:center;flex-wrap:wrap;column-gap:var(--gap)}
-.guided.viewer > :is(h1,#decisionExample) {width:100%;min-width:0}
-.guided.viewer > #intro {flex:1 1 var(--col);margin:0}
-.guided.viewer .viewerTools {margin-inline-start:auto}
+body.replayPage:has(.viewer) {
+  --reading-grid-opacity:.13;
+}
+.viewerTools {display:flex;align-items:center;gap:var(--sm);border-block:var(--rule);padding-block:var(--sm);margin-block:var(--tiny) var(--gap)}
+.viewerTools #sectionName {font:var(--meta);color:var(--brand);margin-inline-end:auto;font-variant-numeric:tabular-nums}
+.viewerTools .choice {flex:0 1 17rem}
+.viewerTools .choice select,.viewerTools #watch {font:var(--meta);min-height:var(--touch);margin:0;white-space:nowrap}
+.viewerTools .choice select {text-overflow:ellipsis;background:var(--panel);cursor:pointer;border-radius:var(--sm)}
+.viewerTools #watch {padding:var(--tiny) var(--gap)}
+.guided.viewer > h1 {max-width:none;font:var(--display);font-size:clamp(2rem,4vw,3.25rem);margin:0 0 var(--tiny);text-wrap:balance}
+.guided.viewer > h1:lang(ja) {line-height:1.3;letter-spacing:normal}
+.guided.viewer > #intro {max-width:80ch;margin:0;color:var(--muted);font-size:clamp(1rem,1.23vw,1.125rem)}
+.guided.viewer #decisionExample {margin-block:var(--gap);font-variant-numeric:tabular-nums}
+.viewer #decisionExample :is(button,select,input):not([type=range],[type=checkbox],[type=radio]) {border-radius:var(--sm)}
+.viewer #decisionExample :is(.leadBody,.choices.groups,.methodTrace,.samplesGrid) {gap:var(--gap)}
+.viewer #decisionExample :is(.leadBar,.paperChoices,.visualTools,.wordFields) {row-gap:var(--sm)}
+.viewer #decisionExample :is(.sampleNav,.paperChoices,.leadBar,.sampleBar) button {min-height:var(--touch)}
+.viewer #decisionExample :is(.leadBody,.wordResults,.methodTrace,.samplesGrid) > * {min-width:0}
+.viewer #decisionExample > .pairLinks,.viewer #oneTrial .caseFoot {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));align-items:stretch;
+  gap:var(--tiny);padding-block:var(--sm);border-block:var(--rule);font:var(--meta)
+}
+.viewer #decisionExample :is(.caseFoot,.pairLinks) > a {
+  display:flex;align-items:center;text-decoration:none;min-height:var(--touch);padding:var(--tiny) var(--sm);
+  border-radius:var(--sm);background:var(--panel);line-height:1.35
+}
+.viewer #decisionExample :is(.caseFoot,.pairLinks) > a:hover {background:var(--selected-surface);color:var(--ink)}
+.viewer #fiveChoices .choices label:has(:checked) {background:var(--selected-surface);border-color:var(--brand)}
+.viewer #fiveChoices .choices label:not(:has(:checked)) {background:var(--panel)}
+.viewer #oneTrial .caseSwitch button {margin:0;align-content:space-between;padding:var(--sm) var(--gap);background:var(--panel)}
+.viewer #oneTrial .caseSwitch button[aria-pressed=true] {border:var(--rule);border-color:var(--brand);background:var(--selected-surface);box-shadow:none}
+.viewer #oneTrial .caseSwitch button[aria-pressed=true] b::after {content:" ✓";white-space:nowrap}
+.viewer #oneTrial .caseSwitch button:hover {border-color:var(--brand)}
+.viewer #oneTrial .rankField {padding:var(--gap)}
+.viewer #oneTrial .fieldKey {justify-content:flex-start;align-items:center}
+.viewer #oneTrial .fieldKey span:first-child {margin-inline-end:auto}
+.viewer .fieldKey .sent::before,.viewer .fieldKey .excluded::before {
+  content:"";display:inline-block;width:.65em;height:.65em;border-radius:50%;background:var(--brand);margin-inline-end:.4em
+}
+.viewer .fieldKey .excluded::before {background:var(--line)}
+.viewer #oneTrial .caseOutcome {padding-block:var(--tiny)}
+.viewer #oneTrial .caseOutcome h2 {margin:0;text-wrap:pretty}
+.viewer #oneTrial .casePapers a {border:var(--rule);border-radius:var(--sm);padding:var(--sm);background:var(--panel)}
+.viewer #oneTrial .casePapers a:hover {border-color:var(--brand)}
+.viewer #decisionExample #oneTrial .casePapers .omitted {color:var(--warn)}
+.viewer #decisionExample :is(a,button,summary,select):focus-visible {outline:var(--ring);outline-offset:var(--focus-gap)}
 @media(max-width:48rem){
-  .guided.viewer > #intro {flex-basis:100%;margin-bottom:var(--sm)}
-  .viewerTools {width:100%;gap:var(--tiny)}
+  .viewerTools {gap:var(--tiny);flex-wrap:wrap;margin-bottom:var(--sm)}
+  .viewerTools #sectionName {flex-basis:100%}
   .viewerTools .choice {flex:1 1 0}
+  .viewerTools .choice select {padding-inline:var(--sm) var(--lg)}
+  .viewerTools .choice::after {right:var(--sm)}
   .viewerTools #watch {padding-inline:var(--sm)}
+  .guided.viewer > h1 {font-size:clamp(1.65rem,6.8vw,2.25rem)}
+  .guided.viewer #decisionExample {margin-block:var(--sm)}
+  .viewer #decisionExample :is(.leadBody,.choices.groups,.methodTrace,.samplesGrid) {gap:var(--sm)}
+  .viewer #oneTrial .rankField {padding:var(--sm)}
+  .viewer #oneTrial .fieldKey {gap:var(--tiny) var(--sm)}
+  .viewer #oneTrial .fieldKey span:first-child {flex-basis:100%}
+  .viewer #oneTrial .caseSwitch button {padding:var(--tiny);overflow-wrap:anywhere;line-height:1.3}
+  .viewer #oneTrial .casePapers {gap:var(--tiny)}
+}
+@media(max-width:30rem){
+  .viewerTools {display:grid;grid-template-columns:1fr auto}
+  .viewerTools .choice {grid-column:1/-1;grid-row:2}
+  .viewerTools #watch {grid-column:2;grid-row:1}
+  .viewerTools #sectionName {min-width:0}
+  .viewer #oneTrial .caseSwitch button {font-size:.84rem}
+  .viewer #oneTrial .caseSwitch span {font-size:.78rem}
+  .viewer #oneTrial .caseSwitch button[aria-pressed=true] b::after {content:none}
+  .viewer #decisionExample .paperChoices {gap:var(--tiny);margin-block:var(--sm)}
+  .viewer #decisionExample :is(#trialTopic,#trialInput) button {font:var(--meta);padding:var(--tiny);min-height:var(--touch)}
+  .viewer #decisionExample #trialTopic {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .viewer #decisionExample #trialTopic button:first-child {grid-column:1/-1}
+  .viewer #decisionExample #trialPair {grid-template-columns:repeat(auto-fit,minmax(3rem,1fr))}
+  .viewer #decisionExample #trialPair button {padding-inline:var(--tiny);font:var(--meta)}
 }
 .reviewSources section {background:var(--panel);border:var(--rule)}
 summary {font:var(--font)}
+.viewerTools #galleryLink {display:inline-flex;align-items:center;gap:.5rem;min-height:var(--touch);font:var(--meta);color:var(--brand);text-decoration:none}
+#galleryLink::before {content:"";width:.4rem;height:.4rem;margin:0 .55rem .55rem 0;background:currentColor;box-shadow:.55rem 0,0 .55rem,.55rem .55rem}
+.viewerTools #galleryLink:hover {color:var(--ink)}
+.viewerTools:has(#galleryLink[hidden]) .choice {display:none}
+#decisionExample:has(> .demoGrid) {background:none;border:0;padding:0}
+#decisionExample:has(> .tourPanel) {background:var(--glass)}
+.viewer #decisionExample .tourBar button[type=button],.viewer #decisionExample .tourRow button[type=button] {margin:0}
+.tourBar,#tourLinks:not([hidden]) {display:flex;align-items:center;gap:var(--sm);flex-wrap:wrap}
+#tourLinks:not([hidden]) {margin-top:var(--sm)}
+#tourLinks a:first-child,.viewer #decisionExample .tourBar a {background:var(--key);color:var(--on-key);padding:.65rem 1rem;border-radius:var(--sm);text-decoration:none}
+.tourBar button[aria-current],.tourBar button[aria-pressed=true] {border-color:var(--brand);color:var(--brand);background:var(--panel)}
+.tourPanel {display:grid;gap:var(--sm);margin-block:var(--gap);font-variant-numeric:tabular-nums}
+.tourPanel input[type=range] {width:100%;accent-color:var(--brand)}
+.tourPanel strong {font-size:1.25rem;color:var(--brand)}
+.tourCards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sm)}
+.tourCard,.tourRow {padding:var(--gap);background:var(--panel);border:var(--rule);border-radius:var(--sm);display:grid;align-content:start;gap:var(--tiny)}
+.tourCard[data-in=true],.tourRow[data-in=true] {border-inline-start:.25rem solid var(--brand)}
+.tourCard[data-in=false] b {color:var(--warn)}
+.tourRow {align-items:center;grid-template-columns:1.5fr 1fr 1fr 7rem;padding:var(--tiny) var(--sm)}
+.tourRows {display:grid;gap:var(--tiny)}
+@media(max-width:46rem){
+  .tourCards {grid-template-columns:1fr}
+  .tourCard {padding:var(--sm)}
+  .tourCard[data-in],.tourRow {grid-template-columns:1fr auto;font-size:.9rem}
+  .tourCard[data-in] span {grid-column:1/-1}
+  .viewer #decisionExample .tourRow a {padding:0;border:0;background:none}
+  .viewer #decisionExample .tourRow button[type=button] {padding:.3rem}
+  .tourRow {padding:var(--tiny)}
+  .viewer #decisionExample .tourBar button[type=button] {font:var(--meta);padding-inline:var(--sm)}
+  .tourBar {gap:var(--tiny)}
+}
+.demoFilters {display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:var(--gap)}
+.viewer #decisionExample .demoFilters button[type=button] {font:var(--meta);min-height:var(--touch);border-radius:var(--circle);margin:0;padding:.5rem .95rem}
+.demoFilters button[aria-pressed=true] {background:var(--key);color:var(--on-key);border-color:var(--key-edge)}
+.demoGrid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+#decisionExample .demoGrid a:not([hidden]) {
+  --tint:var(--brand);display:flex;flex-direction:column;gap:var(--tiny);padding:var(--gap);
+  background:var(--glass);border:var(--rule);
+  border-radius:var(--rad);color:var(--ink);text-decoration:none;overflow-wrap:anywhere
+}
+#decisionExample .demoGrid a[data-category="1"] {--tint:light-dark(#076387,#7cdaff)}
+#decisionExample .demoGrid a[data-category="2"] {--tint:light-dark(#006755,#75e1bf)}
+#decisionExample .demoGrid a[data-category="3"] {--tint:var(--warn)}
+#decisionExample .demoGrid a:is(:hover,:focus-visible) {border-color:var(--tint);background:var(--panel)}
+.demoGrid small {font:var(--meta);color:var(--tint)}
+.demoGrid svg {width:100%;height:4.5rem;stroke:var(--tint);stroke-width:1;fill:none;margin-block:var(--tiny)}
+.demoGrid strong {font-size:1.25rem;line-height:1.25;display:flex;justify-content:space-between;gap:var(--tiny)}
+.demoGrid strong::after {content:"→";color:var(--tint)}
+.demoGrid span {color:var(--muted);line-height:1.5}
+@media(max-width:60rem){
+  .demoGrid {grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sm)}
+  .viewerTools #sectionName:not(:only-child) {flex-basis:auto}
+  .viewerTools #galleryLink {margin-inline-end:auto}
+}
+@media(max-width:48rem){
+  .viewerTools:not(:has(#galleryLink[hidden])) #sectionName {display:none}
+}
+@media(max-width:36rem){
+  .demoGrid {grid-template-columns:minmax(0,1fr)}
+  .demoGrid svg {height:3rem}
+  .viewer #decisionExample .demoFilters button[type=button] {padding-inline:.65rem}
+}
 #film {width:min(var(--dialog-width),100%);max-height:var(--dialog-height);padding:var(--sm);color:var(--ink)}
 #film video {
   width:100%;max-height:max(var(--scroll),calc(var(--dialog-height) - 3 * var(--bar)));
@@ -553,12 +863,14 @@ body:has(#film[open]) {overflow:hidden}
 <details><summary id="filmText"></summary><p id="filmSummary"></p></details>
 </dialog>
 <main class="guided viewer">
-<h1></h1>
-<p id="intro"></p>
 <div class="viewerTools">
+<a id="galleryLink" href="#gallery"></a><span id="sectionName"></span>
 <span class="choice"><select id="chapter"></select></span>
 <button id="watch" type="button" class="primary" aria-haspopup="dialog"></button>
 </div>
+<h1></h1>
+<p id="intro"></p>
+<div id="tourLinks" hidden><a href="#tour"></a>${workspacePath==='/'?'<a href="/film"></a>':''}</div>
 <div id="decisionExample" class="decisionChanges"></div>
 </main>
 <script type="application/json" id="periods">${periods}</script>
@@ -676,6 +988,93 @@ ${navigation}
 const routes=${JSON.stringify(routes)}
 const language=$('language')
 try { if(localStorage.getItem('serendipity-language')==='ja') language.value='ja' } catch {}
+  const sections=[
+    [0,5,'Get started','はじめに'],
+    [5,9,'Search collections','資料を検索・比較'],
+    [9,13,'Evaluate results','検索結果を検証'],
+    [13,18,'Trial examples','試験の照合例']
+  ]
+const descriptions={
+  challenge:['Can a shortlist of 128 papers keep three trials intact?','128本に絞っても、3試験の論文をすべて残せますか？'],
+  lab:['Compare two searches and see which papers only one found.','検索方式を2つ選んで、片方だけが拾った論文を確認します。'],
+  samples:['Inspect saved findings and follow the evidence back to its source.','保存済みの結果から、根拠となる原文をたどります。'],
+  visuals:['Explore interactive charts and inspect the data behind them.','図を操作して、元の数値や資料を確かめます。'],
+  libraryExample:['Practice checking trial IDs with six fictional references.','架空の文献6件を使って試験登録番号を照合します。'],
+  searchFirst:['Start with two papers and build a search from shared words.','2本の論文に共通する言葉から検索を始めます。'],
+  addedGroups:['See which trial groups each search method adds.','検索方式を追加すると、新たにどの組が見つかるか調べます。'],
+  prefixCoverage:['Split a fixed reading budget across four search methods.','読める件数を4つの検索方式に振り分けます。'],
+  compareRuns:['Check which shortlists kept all the papers in a proposal.','各候補の論文をすべて残した検索方式を確認します。'],
+  reviewLeads:['Reveal hidden registrations and check each proposed match.','伏せていた登録番号を開いて、候補を1組ずつ確認します。'],
+  secondLook:['Remove a method to see which matches disappear.','方式を1つ外して、どの組が見つからなくなるか比べます。'],
+  searchDepth:['Move the cutoff until every paper in a trial is included.','検索上限を動かして、試験の論文がそろう順位を探します。'],
+  equalRecords:['Give each search the same limit and compare coverage.','検索件数をそろえて、論文がそろった組数を比べます。'],
+  oneTrial:['Follow three papers on back pain and sleep to their trial ID.','腰痛と睡眠の論文3本から、試験登録番号をたどります。'],
+  wordCheck:['Try finding the same papers with just two keywords.','キーワード2語だけで同じ論文を探してみます。'],
+  fiveChoices:['Compare methods when each can propose only five groups.','回答を各方式5組に制限して結果を比べます。'],
+  match:['Read a pair of abstracts and verify a shared registration.','抄録2件を読み、共通の登録番号を確かめます。'],
+  miss:['See why two similar papers can come from different trials.','よく似た論文が異なる試験を扱う例を確認します。']
+}
+let filter=-1,returnToCard
+function gallery(){
+  const t=localReview,grid=node('div',''),filters=node('div','')
+  document.querySelector('h1').textContent=t('Demo gallery','デモギャラリー')
+  $('intro').textContent=t('Explore '+chapters.length+' interactive demos with saved data. No API key required.','保存済みのデータを使った'+chapters.length+'件のデモを、APIキーなしで試せます。')
+  grid.className='demoGrid'
+  filters.className='demoFilters'
+  filters.role='group'
+  filters.setAttribute('aria-label',t('Filter demos','カテゴリーで絞り込み'))
+  const categories=sections.map(([, ,en,ja])=>t(en,ja))
+  for(const [i,[id,en,ja]] of chapters.entries()){
+    const category=sections.findIndex(([start,end])=>i>=start&&i<end)
+    const card=node('a','')
+    card.href='#'+id
+    card.onclick=event=>{
+      if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey)returnToCard={id,y:window.scrollY}
+    }
+    card.dataset.category=category
+    const label=node('small',String(i+1).padStart(2,'0')+'  /  '+categories[category])
+    const art=document.createElementNS('http://www.w3.org/2000/svg','svg')
+    art.setAttribute('viewBox','0 0 288 68')
+    art.setAttribute('aria-hidden','true')
+    // Decorative linework echoes the discovery cards without implying measured values.
+    for(let j=0;j<15;j++){
+      const path=document.createElementNS(art.namespaceURI,'path')
+      const y=6+j*4,z=34+28*Math.sin(i+j*.23)
+      path.setAttribute('d',[
+        'M0 '+y+' Q72 '+z+' 144 34 T288 '+(68-y),
+        'M0 '+y+' L96 '+(68-y)+' 192 '+z+' 288 '+y,
+        'M0 34 C72 '+(y*2-34)+' 216 '+(z*2-34)+' 288 34',
+        'M0 '+z+' C120 '+y+' 168 '+(68-y)+' 288 '+(68-z)
+      ][category])
+      art.append(path)
+    }
+    card.append(label,art,node('strong',t(en,ja)),node('span',t(...descriptions[id])))
+    grid.append(card)
+  }
+  function select(value){
+    filter=value
+    for(const [i,b] of [...filters.children].entries())b.setAttribute('aria-pressed',String(i-1===value))
+    for(const card of grid.children)card.hidden=value!==-1&&Number(card.dataset.category)!==value
+  }
+  for(const [i,name] of [t('All','すべて'),...categories].entries()){
+    const count=i?sections[i-1][1]-sections[i-1][0]:chapters.length
+    const button=node('button',name+' · '+count)
+    button.type='button'
+    button.onclick=()=>select(i-1)
+    filters.append(button)
+  }
+  select(filter)
+  $('decisionExample').replaceChildren(filters,grid)
+  if(returnToCard){
+    const {id,y}=returnToCard
+    returnToCard=null
+    const card=grid.querySelector('a[href="#'+id+'"]')
+    card.focus({preventScroll:true})
+    window.scrollTo(0,y)
+    card.scrollIntoView({block:'nearest'})
+  }else window.scrollTo(0,0)
+}
+const showingGallery=()=>location.hash==='#gallery'||!location.hash
 function toolbar(){
   const header=document.querySelector('header')
   const samples=location.hash==='#samples'||location.hash.startsWith('#visual')
@@ -702,17 +1101,46 @@ function toolbar(){
     'Savant proposed five groups after reading 1,201 records with registration IDs hidden. Three matched exactly. Two mixed trials. Each of 2,073 tested 128-record sets contained at most one of those three complete groups. Using the answers, we found a 214-paper union that included all three. Savant found all three sets but assigned one paper to the wrong period. In proposal 05 a reviewer separates one paper and adds another. Try the same workflow on six fictional references.',
     '登録番号を隠した1,201件からSavantが5組を提案し、3組が完全一致、2組には異なる試験が混じりました。128件ずつ選んだ2,073通りの候補に、この3組がそろったのは同時に最大1組です。正解を見て選んだ214件には3組すべてが含まれ、Savantは3組を特定し、1件の年代欄を誤りました。候補05では1件を外し、別の1件を加えます。架空文献6件でも照合を試せます。')
   $('filmError').textContent=localReview('Could not play the video. Try saving it or read the summary below.','動画を再生できません。動画を保存するか、下の要約をお読みください。')
-  const route=location.hash.startsWith('#visual-')?'visuals':location.hash.slice(1)||'challenge'
-  chapter.replaceChildren(...chapters.map(([id,en,ja])=>new Option(localReview(en,ja),id)))
-  if(!chapters.some(([id])=>id===route))chapter.add(new Option(localReview('Trial studies','試験の検証'),route))
-  chapter.value=route
-  document.title='Serendipity · '+chapter.selectedOptions[0].text
+  const route=location.hash.startsWith('#visual-')?'visuals':location.hash.slice(1)||'gallery'
+  const overview=route==='gallery'
+  const links=$('tourLinks')
+  links.hidden=!overview&&route!=='challenge'
+  links.firstElementChild.textContent=localReview('Start the 60-second tour →','60秒ツアーを始める →')
+  if(links.children[1])links.children[1].textContent=localReview('Watch the film','動画を見る')
+  $('galleryLink').textContent=localReview('All demos','デモ一覧')
+  $('galleryLink').hidden=overview
+  chapter.replaceChildren(...sections.map(([start,end,en,ja])=>{
+    const group=document.createElement('optgroup')
+    group.label=localReview(en,ja)
+    for(const [id,title,jp] of chapters.slice(start,end))group.append(new Option(localReview(title,jp),id))
+    return group
+  }))
+  chapter.add(new Option(localReview('60-second tour','60秒ツアー'),'tour'))
+  if(!overview&&route!=='tour'&&!chapters.some(([id])=>id===route))chapter.add(new Option(localReview('Trial studies','試験の検証'),route))
+  chapter.value=overview?'challenge':route
+  const current=chapter.selectedOptions[0]
+  $('sectionName').textContent=current.parentElement.label
+    ? current.parentElement.label+' · '+String(chapter.selectedIndex+1).padStart(2,'0')+' / '+chapters.length
+    : localReview('Trial studies','試験の検証')
+  if(route==='tour')$('sectionName').textContent=current.text
+  if(overview)$('sectionName').textContent=localReview('All demos','デモ一覧')+' · '+chapters.length
+  document.title='Serendipity · '+(overview?localReview('Demo gallery','デモギャラリー'):current.text)
   document.documentElement.lang=$('language').value
 }
 language.addEventListener('change',toolbar)
 window.addEventListener('hashchange',toolbar)
 toolbar()
-const openScene=drawTrials(JSON.parse($('records').textContent),true,JSON.parse($('periods').textContent))
+const guidedTour=${guidedTour.toString()}
+const tourState={step:0,limit:128,ids:false,edits:[]}
+const savedStudies=JSON.parse($('periods').textContent)
+const openScene=drawTrials(JSON.parse($('records').textContent),true,savedStudies,null,()=>{
+  if(showingGallery()){gallery();return true}
+  if(location.hash==='#tour'){
+    guidedTour(savedStudies,tourState)
+    window.scrollTo(0,0)
+    return true
+  }
+})
 </script>
 </body>
 </html>

@@ -886,6 +886,10 @@ export function installLanguage(reportLanguage) {
     'Ask a question or just add your files': '問いを入力するか、資料を追加してください',
     'Continue to sources': '資料の選択へ',
     'Discover without a question · Files, folders or Zotero →': '問いを決めずに探索 · ファイル、フォルダ、Zotero →',
+    'Take the 60-second tour': '60秒ツアーを始める',
+    'Watch 1:53': '動画を見る（1分53秒）',
+    'Explore 18 demos': '18件のデモを見る',
+    'No API key needed': 'APIキー不要',
     'Try a demo': 'デモを試す',
     'Explore 1,201 papers without an API key': 'APIキーなしで1,201件の論文を探索',
     'What would you like to discover?': '何を発見したいですか？',
@@ -906,6 +910,8 @@ export function installLanguage(reportLanguage) {
       '分析を承認するまでファイルは端末内に留まります。',
     Example: 'サンプル',
     'Load example': 'サンプルを読み込む',
+    'Filter paths': '資料のパスを絞り込む',
+    'Filter by folder or file name': 'フォルダ名・ファイル名で絞り込む',
     'Review and edit selection': '選択内容を確認・編集',
     'Filtering does not change your selection. Expand a file to preview it.':
       '絞り込んでも選択は変わりません。ファイルを展開すると内容を確認できます。',
@@ -1413,6 +1419,10 @@ export function installLanguage(reportLanguage) {
       .replace(/^(\d+) min$/, '$1分')
       .replace(/^(\d+) s \/ call$/, '$1秒 / 回')
       .replace(/^([\d, /]+) FILES$/, '$1 ファイル')
+      .replace(/^([\d,]+) match(?:es)?$/, '$1件が一致')
+      .replace(/^Selected files · (\d+) skipped$/, '選択したファイル・$1件を除外')
+      .replace(/^(.*) · (\d+) skipped$/, '$1・$2件を除外')
+      .replace(/^([\d,.]+ (?:B|KB|MB)) · 1 GB limit$/, '$1・上限1 GB')
       .replace(/^([\d,]+) files? selected$/, '$1件を選択中')
       .replace(
         /^Review and edit selection \(([\d,]+) files?\)$/,
@@ -1527,7 +1537,7 @@ export const maxBytes = 1_000_000_000
 export const contextBytes = 7_600_000
 export const size = (value) =>
   new TextEncoder().encode(JSON.stringify(value)).length
-const newlines = (text) => text.split('\n').length - 1
+export const newlines = (text) => text.split('\n').length - 1
 // Replay only checked bytes. A folder can change while remote calls are running.
 export async function* checkedBatches(snapshots, signal) {
   for (const snapshot of snapshots) {
@@ -2300,7 +2310,7 @@ export function estimateTokens(json) {
   const ascii = json.replace(/[^\x00-\x7f]/g, '').length
   return tokenCount(json.length, json.length - ascii)
 }
-function tokenCount(length, unicode) {
+export function tokenCount(length, unicode) {
   return Math.ceil((length - unicode) / 3.5 + unicode * 1.2)
 }
 export function isSynthesis(revisit) {
@@ -9066,7 +9076,7 @@ export function exploreFindings(
     return panel
   }
   function portfolioPanel() {
-    const panel = el('details')
+    const panel = el('details', '', 'portfolioPanel')
     panel.append(el('summary', local('Discovery portfolio · team review', '仮説の一覧・チームレビュー')))
     panel.ontoggle = () => {
       if (!panel.open || panel.children.length > 1) return
@@ -9177,13 +9187,15 @@ export function exploreFindings(
   function discoveryPanel() {
     const panel = el('details', '', 'crossMap')
     const { frontier, sets } = evidenceNetwork(cards)
+    const single = cards.length === 1 && frontier.length > 0
     const rows = el('div'),
       info = el('section')
     panel.append(
       el('summary', cards.length>1 ? local('Discovery Network · Trace shared sources','仮説ネットワーク・共有資料をたどる') : 'Discovery Graph · Frontier'),
       el(
         'p',
-        'Ranked by number of affected hypotheses. Opposing uses of the same passage need review. A shared source does not establish a shared cause.',
+        single ? local('Select a source to inspect its quotes and how they relate to this finding.','資料を選ぶと、引用と仮説の関係を確認できます。') :
+          'Ranked by number of affected hypotheses. Opposing uses of the same passage need review. A shared source does not establish a shared cause.',
       ),
       rows,
       info,
@@ -9193,7 +9205,7 @@ export function exploreFindings(
     filters.add(new Option('Discovery Frontier', 'all'))
     for (const c of cards)
       filters.add(new Option(c.index + 1 + ' · ' + c.title, String(c.index)))
-    panel.insertBefore(filters, rows)
+    if (!single) panel.insertBefore(filters, rows)
     if (cards.length > 1 && frontier.some(f => f.links.size > 1)) {
       panel.classList.add('discoveryNetwork')
       const trail = el('section','','citationTrail')
@@ -9390,6 +9402,10 @@ export function exploreFindings(
       const index = Number(filters.value)
       if (!all) rows.append(describe(index))
       const grid = el('div', '', 'evidenceMap')
+      if (single) {
+        rows.append(text('h3',cards[0].title))
+        grid.classList.add('findingSources')
+      }
       rows.append(grid)
       const subset = all ? frontier : frontier.filter((f) => f.links.has(index))
       for (const f of subset) {
@@ -9442,7 +9458,16 @@ export function exploreFindings(
           }
           info.scrollIntoView({ block: 'nearest' })
         })
-        node.append(
+        if (single) {
+          const refs = f.links.get(cards[0].index)
+          const support = refs.filter(r=>r.sign==='+').length
+          const against = refs.length - support
+          if (against) node.dataset.role = 'against'
+          node.append(text('b',f.path),el('small',[
+            support && local('Supporting quotes · ','支持する引用 · ')+support,
+            against && local('Opposing quotes · ','反証となる引用 · ')+against,
+          ].filter(Boolean).join(' / ')))
+        } else node.append(
           text('b', f.path),
           text(
             'span',
@@ -9462,19 +9487,35 @@ export function exploreFindings(
     }
     filters.onchange = drawGraph
     panel.ontoggle = () => {
-      if (panel.open) drawGraph()
+      if (panel.open && !rows.childElementCount) drawGraph()
     }
+    panel.open = single && frontier.length <= 6
     return panel
   }
   controls.append(el('h3', 'Compare hypotheses'), choice)
+  const atlas = atlasPanel(), network = discoveryPanel(), portfolio = portfolioPanel()
+  const views = el('nav', '', 'row resultViews')
+  if (cards.some(c=>c.citations.length)) {
+    const label = local('Visualizations','可視化')
+    views.setAttribute('aria-label', label)
+    views.append(el('strong',label))
+    for (const [panel,name] of [[network,local('Evidence graph','根拠グラフ')],[atlas,local('Source map','資料マップ')],[portfolio,local('Compare findings','仮説を比較')]]) {
+      views.append(button(name, () => {
+        panel.open = true
+        panel.querySelector('summary').focus({preventScroll:true})
+        panel.scrollIntoView({block:'start'})
+      }))
+    }
+  } else views.hidden = true
   root.append(
+    views,
+    network,
     story,
     impact,
     log,
     ...(context?.notes?.length && cards.some(c=>c.citations.length) ? [beyondSearch()] : []),
-    atlasPanel(),
-    portfolioPanel(),
-    discoveryPanel(),
+    atlas,
+    portfolio,
     crossMap,
     buildTimeline(),
     planner,
@@ -11204,6 +11245,79 @@ export async function offlineExplorer(
 }
 
 // Read only the embedded data. Never mount or execute the supplied HTML.
+// Legacy live exports contain quotes but no line offsets, full notes or review state.
+// Keep them out of the verified-report parser and reject ambiguous record boundaries.
+export function savedEvidence(text, ja = false) {
+  const t = (en, jp) => ja ? jp : en
+  const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+  const invalid = () => { throw Error('Invalid findings export') }
+  const [header, ...blocks] = text.replace(/\r\n?/g, '\n').trim()
+    .split(/\n\n(?:Request log|送信履歴)(?:\n|$)/, 1)[0].split(/\n{2,}/)
+  const [context, counts] = header.split('\n')
+  if (!/^\d+ \/ \d+(?: completed| 回完了)$/.test(counts)) invalid()
+  const findings = []
+  const statuses = {supported:'支持あり',weakened:'根拠が弱まった',contradicted:'反証あり',uncertain:'判断保留'}
+  for (const block of blocks) {
+    const lines = block.split('\n')
+    if (/^\d+ · .+/.test(lines[0])) {
+      const finding = findings.at(-1)
+      if (!finding || lines.length < 3) invalid()
+      const name = lines.shift()
+      if (['Original spacing restored','原文の空白を復元'].includes(lines.at(-1))) lines.pop()
+      const role = lines.pop()
+      const quote = lines.join('\n').trim()
+      if (!quote || !role) invalid()
+      finding.refs.push({name, quote, role})
+    } else {
+      const batch = /^\d+ \/ \d+$/.test(lines[0]) ? lines.shift() : ''
+      const claim = lines.shift()
+      const status = Object.hasOwn(statuses, lines[0]) ? lines.shift() : ''
+      const divider = lines.findIndex(line => ['How to test it','検証方法'].includes(line))
+      if (!claim || divider < 1 || divider === lines.length - 1) invalid()
+      findings.push({batch, claim, status, assessment:lines.slice(0,divider).join('\n'), test:lines.slice(divider+1).join('\n'), refs:[]})
+    }
+  }
+  if (!findings.length || findings.some(f=>!f.refs.length)) invalid()
+  const title = t('Evidence map','根拠マップ')
+  const style = `<style>
+    .quoteMap {font:1rem/1.6 system-ui,sans-serif;overflow-wrap:anywhere;max-width:64rem;margin:auto}
+    .quoteMap .mapLabel {font-size:.9rem;font-weight:650;color:var(--brand,#bba6ff)}
+    .quoteMap .mapFinding {margin:1.8rem 0;border-top:1px solid #8886;padding-top:1.4rem}
+    .quoteMap .mapClaim {font-size:1.22rem;line-height:1.5;margin:.6rem 0}
+    .quoteMap .mapBranch {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;position:relative;padding-top:1.5rem}
+    .quoteMap .mapBranch::before {content:"";position:absolute;top:0;left:50%;height:1.5rem;border-left:2px solid var(--brand,#bba6ff)}
+    .quoteMap .mapQuote {border:1px solid #8886;border-top:2px solid var(--brand,#bba6ff);border-radius:.8rem;padding:1rem;background:var(--panel,#1a1b22);min-width:0}
+    .quoteMap .mapQuote p {white-space:pre-line;font-size:1.08rem;margin:.6rem 0}
+    .quoteMap details {margin:.7rem 0;padding:0;border:none;background:none}
+    .quoteMap summary {cursor:pointer;font-weight:600;color:var(--brand,#bba6ff)}
+    .quoteMap .mapReason {padding:.6rem 0;font-size:.94rem}
+    .quoteMap .mapTest {margin-top:1.2rem}
+    @media print {.quoteMap details > * {display:block}}
+  </style>`
+  const body = `<div class="quoteMap" translate="no">
+    <div class="mapLabel">Serendipity · ${title} · ${escape(counts)}</div>
+    <div>${escape(context)}</div>
+    <small>${t('Saved excerpts only. The original files have not been checked again.','保存した抜粋を表示しています。原本との再照合は行っていません。')}</small>
+    ${findings.map((f,i)=>`<section class="mapFinding">
+      <div class="mapLabel">${t('Finding','発見')} ${i+1}${f.batch?' · '+t('Batch ','分割 ')+f.batch:''}${f.status?' · '+t(f.status,statuses[f.status]):''}</div>
+      <h3 class="mapClaim">${escape(f.claim)}</h3>
+      <div>${escape(f.assessment)}</div>
+      <div class="mapBranch">${f.refs.map(ref=>`<div class="mapQuote">
+        <div class="mapLabel">${escape(ref.name.split('/').at(-1))}</div>
+        <p>“${escape(ref.quote)}”</p>
+        <details><summary>${t('Source and reasoning','出典と解釈')}</summary>
+          <div class="mapReason">${escape(ref.role)}</div><small>${escape(ref.name)}</small>
+        </details>
+      </div>`).join('')}</div>
+      <div class="mapTest"><strong>${t('How to test it','検証方法')}</strong><div>${escape(f.test)}</div></div>
+    </section>`).join('')}</div>`
+  const html = `<!doctype html><html lang="${ja?'ja':'en'}"><meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width,initial-scale=1"><title>Serendipity · ${title}</title>
+    <style>body{background:#111218;color:#f4f3fb;padding:clamp(.5rem,3vw,3rem)}</style>${style}<main>${body}</main></html>`
+  return {body:style+body, html}
+}
+
 export function readExplorer(source) {
   const payload = source.match(
     /<script id="payload" type="application\/json">([\s\S]*?)<\/script>/,

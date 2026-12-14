@@ -1,0 +1,154 @@
+[
+  {
+    "start": 0,
+    "end": 5,
+    "mode": 0,
+    "title": "Three papers. One trial?",
+    "body": "A study can lead to several papers. How do you spot a link when the trial ID is missing?",
+    "foot": "1,201 PubMed records"
+  },
+  {
+    "start": 5,
+    "end": 12,
+    "mode": 0,
+    "title": "Hide the trial IDs.",
+    "body": "SubQ Savant read all 1,201 records in one request, with no starting paper or keywords.",
+    "foot": "280,245 input tokens"
+  },
+  {
+    "start": 12,
+    "end": 19,
+    "mode": 0,
+    "title": "Three groups matched exactly.",
+    "body": "After we revealed the IDs, three of five proposals matched complete groups. Two mixed trials.",
+    "foot": "16 eligible groups"
+  },
+  {
+    "start": 19,
+    "end": 26,
+    "mode": 0,
+    "title": "What did search leave out?",
+    "body": "In the top 128 TF-IDF results, Group 04 lost its primary care paper. That paper ranked 611th.",
+    "foot": "Crosses mark excluded papers"
+  },
+  {
+    "start": 26,
+    "end": 34,
+    "mode": 0,
+    "title": "2,073 shortlists.",
+    "body": "We checked 128 papers per list. Each held at most one of the three groups we picked after seeing the answer.",
+    "foot": "Input coverage across tested searches"
+  },
+  {
+    "start": 34,
+    "end": 41,
+    "mode": 0,
+    "title": "One pass or four chunks?",
+    "body": "With similar total input, one long read found three complete groups. Splitting and merging found one.",
+    "foot": "Five final slots per method"
+  },
+  {
+    "start": 41,
+    "end": 48,
+    "mode": 0,
+    "title": "Search helped, too.",
+    "body": "Two rounds of search found two different groups. The full read missed both.",
+    "foot": "One recorded run per method"
+  },
+  {
+    "start": 48,
+    "end": 54,
+    "mode": 0,
+    "title": "Now catch a mistake.",
+    "body": "Proposal 05 mixed two trial IDs. Check the registration of each paper before you count it.",
+    "foot": "Original proposal preserved"
+  },
+  {
+    "start": 54,
+    "end": 60,
+    "mode": 0,
+    "title": "Separate the odd paper.",
+    "body": "Paper 39225258 belongs to another trial. Set it aside for a separate review.",
+    "foot": "Two matching papers remain"
+  },
+  {
+    "start": 60,
+    "end": 66,
+    "mode": 0,
+    "title": "Add the paper Savant missed.",
+    "body": "Include 35697255. All three now share a registration. Check participant overlap separately.",
+    "foot": "Membership history retains both edits"
+  },
+  {
+    "start": 66,
+    "end": 73,
+    "mode": 0,
+    "title": "Keep the audit trail.",
+    "body": "Export the review as CSV. Compare the original proposal with the corrected group.",
+    "foot": "Original and corrected membership"
+  },
+  {
+    "start": 73,
+    "end": 77,
+    "mode": 1,
+    "title": "Paperwork or price?",
+    "body": "Two files point to paperwork delays. The loss report complicates the story.",
+    "foot": "Follow the opposing source"
+  },
+  {
+    "start": 77,
+    "end": 82,
+    "mode": 1,
+    "title": "Read the full passage.",
+    "body": "Five of seven buyers with complete paperwork still chose a cheaper supplier.",
+    "foot": "Price still mattered for some buyers"
+  },
+  {
+    "start": 82,
+    "end": 86,
+    "mode": 2,
+    "title": "Can a shelf tag do two jobs?",
+    "body": "The retailer wants a shelf label that switches to return instructions after checkout.",
+    "foot": "Trace the idea to earlier products"
+  },
+  {
+    "start": 86,
+    "end": 91,
+    "mode": 2,
+    "title": "What changes at checkout?",
+    "body": "Dual-mode labels already exist. Check earlier claims for the checkout trigger.",
+    "foot": "Patentability remains unassessed"
+  },
+  {
+    "start": 91,
+    "end": 95,
+    "mode": 3,
+    "title": "One registry. Two reports.",
+    "body": "Two papers link marker Q to arthritis. Their participants may overlap.",
+    "foot": "Check the independent population"
+  },
+  {
+    "start": 95,
+    "end": 100,
+    "mode": 3,
+    "title": "What held up?",
+    "body": "In an independent population the link disappeared after age adjustment.",
+    "foot": "Fictional research example"
+  },
+  {
+    "start": 100,
+    "end": 106,
+    "mode": 0,
+    "title": "What if search knows the answer?",
+    "body": "We picked 214 papers after seeing the answers. Four groups matched after we corrected period labels.",
+    "foot": "Two exact before period correction"
+  },
+  {
+    "start": 106,
+    "end": 113,
+    "mode": 0,
+    "title": "Which link would you question?",
+    "body": "Open the one-minute tour. Compare the searches and fix the mixed group yourself.",
+    "foot": "No API key required"
+  }
+]

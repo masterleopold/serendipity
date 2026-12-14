@@ -502,6 +502,13 @@ export function parseReply(data, limit = outputBudget) {
     throw Error('Invalid JSON from Savant. Retry from saved progress.')
   }
 }
+export function retryAfterMs(header, now = Date.now()) {
+  if (!header) return 0
+  const seconds = /^\d+$/.test(header.trim())
+  const wait = seconds ? Number(header) * 1000 : Date.parse(header) - now
+  return Number.isSafeInteger(wait) && wait > 0 && wait <= 86400000 ? wait : 0
+}
+
 const errors = {
   invalid_api_key: 'Check the SubQ API key.',
   insufficient_credits: 'Check your SubQ balance.',
@@ -570,6 +577,10 @@ export async function readSavantStream(response, onChunk) {
   throw Error('Stream closed before completion')
 }
 
+// A freshly prepared batch can otherwise win every slot while older calls are sleeping.
+// Queue only reservation attempts, never model responses or caller data.
+const admissionQueues = new WeakMap()
+
 export async function complete({
   key,
   body,
@@ -598,16 +609,26 @@ export async function complete({
   for (let attempt = 0; ; attempt++) {
     let slot
     const queueDeadline = Date.now() + deadline + minute
-    do {
-      signal.throwIfAborted()
-      if (Date.now() >= queueDeadline)
-        throw Error(
-          'Timed out waiting for capacity. This attempt was not sent.',
-        )
-      slot = gate.take(estimate, deadline)
-      onState?.(slot.reason || 'running', attempt)
-      if (slot.wait) await delay(slot.wait, undefined, { signal })
-    } while (!slot.id)
+    const queue = admissionQueues.get(gate) ?? new Set()
+    admissionQueues.set(gate, queue)
+    const ticket = Symbol()
+    queue.add(ticket)
+    try {
+      do {
+        signal.throwIfAborted()
+        if (Date.now() >= queueDeadline)
+          throw Error(
+            'Timed out waiting for capacity. This attempt was not sent.',
+          )
+        slot = queue.values().next().value === ticket
+          ? gate.take(estimate, deadline)
+          : { wait: 750, reason: 'slots' }
+        onState?.(slot.reason || 'running', attempt)
+        if (slot.wait) await delay(slot.wait, undefined, { signal })
+      } while (!slot.id)
+    } finally {
+      queue.delete(ticket)
+    }
     const requestSignal = AbortSignal.any([
       signal,
       AbortSignal.timeout(deadline),
@@ -663,8 +684,9 @@ export async function complete({
       : retryTransient && [502, 503, 504, 529].includes(res.status)
         ? 1
         : 0
+    const requestedWait = limited ? retryAfterMs(res.headers?.get('retry-after')) : 0
     if (attempt >= retry) {
-      if (limited) gate.pause(minute)
+      if (limited) gate.pause(Math.max(minute, requestedWait))
       throw Error(
         'SubQ HTTP ' +
           res.status +
@@ -678,8 +700,8 @@ export async function complete({
     }
     const jitter = Math.floor(Math.random() * 1200)
     const backoff = 2000 * 2 ** attempt + jitter
-    const wait =
-      limited && code !== 'model_rejected_request' ? minute + jitter : backoff
+    const wait = Math.max(requestedWait,
+      limited && code !== 'model_rejected_request' ? minute + jitter : backoff)
     if (res.status === 429) gate.pause(wait)
     onState?.(limited ? 'cooldown' : 'retry', attempt + 1)
     onRetry?.()
