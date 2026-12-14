@@ -969,6 +969,102 @@
         min-width: 0;
         overflow-wrap: anywhere;
 
+        & .reviewStart {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(15rem, 30%);
+          align-items: start;
+          gap: var(--gap);
+          padding-block: var(--gap);
+          border-block: var(--rule);
+          margin-block: var(--gap);
+        }
+        & .reviewStart h3, & .findingControls h3 {margin: 0}
+        & .reviewStart .row:last-child {margin-bottom: 0}
+        & .reviewProgress progress {
+          width: min(9rem,100%);
+          accent-color: var(--key);
+          height: var(--sm);
+        }
+        & .reviewProgress small:last-child, & .reviewSave small, & .findingControls + p {
+          color: var(--muted);
+          font: var(--meta);
+        }
+        & .reviewSave {
+          display: grid;
+          grid-template-columns: minmax(0,1fr);
+          gap: var(--tiny);
+        }
+        & .reviewSave > button {
+          background: var(--key);
+          color: var(--on-key);
+          border: 1px solid transparent;
+        }
+        & .reviewSave > button:hover {border-color: var(--ink)}
+        & .reportHelp {border: 0; padding: 0; font: var(--meta)}
+        & .reportHelp summary {padding-block: var(--tiny)}
+        & .reviewStart + small {display: block; margin-bottom: var(--sm)}
+        & .findingControls .choice {max-width: 100%}
+        & .findingSearch {margin-block: var(--sm)}
+        & .findingSearch > input {min-height: var(--touch); padding: var(--sm)}
+        & .filterToggle {display: none}
+        & .filterGrid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+          gap: var(--sm);
+          align-items: start;
+        }
+        & .filterGrid details {
+          min-width: 0;
+          border: var(--rule);
+          border-radius: var(--sm);
+          padding: 0 var(--sm);
+          background: var(--paper);
+        }
+        & .filterGrid summary {
+          padding-block: var(--tiny);
+          line-height: 1.8;
+          min-height: var(--touch);
+          align-content: center;
+        }
+        & .filterGrid .choice {flex-basis: 100%}
+        & .findingSearch > .row {margin-top: var(--sm)}
+        & .comparison button {grid-template-rows: auto minmax(min-content, 1fr)}
+        & .comparison .decisionMarker {
+          border-top: var(--rule);
+          padding-top: var(--tiny);
+          margin-top: var(--tiny);
+          color: var(--muted);
+        }
+        & .decisionMarker em {font-style: normal}
+        & .decisionMarker[data-reviewed=true] em {color: var(--brand); font-weight: 650}
+        & .detailDecision {margin-block: var(--sm) var(--gap)}
+        & .detailDecision button[aria-pressed=true], & .storyBody button[aria-pressed=true] {
+          border-color: var(--brand);
+          box-shadow: inset 0 0 0 1px var(--brand);
+          font-weight: 650;
+        }
+        & :is(.detailDecision, .storyBody) button[aria-pressed=true]::before {content: '✓ '}
+        & .resultViews {border-top: var(--rule); padding-top: var(--gap)}
+        & :is(.resultViews, .branches, .findingControls, .reviewStart, .reviewEntry) {
+          scroll-margin-block: var(--gap);
+        }
+        @media (max-width: 48rem) {
+          & .reviewStart {grid-template-columns: minmax(0,1fr); gap: var(--sm)}
+          & .reviewStart .row {gap: var(--tiny)}
+          & .reviewStart button {flex: 1 1 auto}
+          & .reviewProgress progress {width: 100%}
+          & .filterToggle {display: block; width: 100%; margin-bottom: var(--tiny)}
+          & .filterToggle[aria-expanded=false] + .filterGrid {display: none}
+          & .filterToggle::before {content: '+ '; color: var(--brand)}
+          & .filterToggle[aria-expanded=true]::before {content: '− '}
+          & .filterGrid {gap: var(--tiny)}
+          & .reviewStart {margin-block: var(--sm); padding-block: var(--sm)}
+          & .reportRow.detailLinks {gap: var(--tiny)}
+          & .reportRow.detailLinks button {flex: auto}
+
+          & .findingControls .choice {flex: 1 1 10rem}
+          & .comparison button {padding: var(--sm)}
+        }
         & button {
           min-height: var(--touch);
           max-width: 100%;

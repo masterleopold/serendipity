@@ -749,7 +749,6 @@ export function installLanguage(reportLanguage) {
     'Show favorites': 'お気に入りを表示',
     'Compare favorites': 'お気に入りを比較',
     'Download favorites HTML': 'お気に入りをHTMLで保存',
-    'Save all with favorites HTML': 'お気に入りを含めてすべてHTMLで保存',
     Favorite: 'お気に入り',
     'Go to hypothesis': '仮説に移動',
     'Select a source to inspect its role in the hypothesis.':
@@ -1110,6 +1109,22 @@ export function installLanguage(reportLanguage) {
     Complete: '完了',
     'Awaiting approval': '承認待ち',
     'Compare hypotheses': '仮説を比較',
+    'Review hypotheses': '仮説のレビュー',
+    'Next unreviewed': '未確認の仮説を開く',
+    'Review tools': '分析ツール',
+    'What gets saved?': '保存形式の違い',
+    'Standard HTML is for reading. Interactive HTML lets you explore citations. Only full HTML restores your decisions and review notes.': '通常のHTMLは閲覧用、対話型HTMLは引用の確認用です。判断や検討メモを復元するには完全版HTMLを保存してください。',
+    'Save full HTML': '完全版HTMLを保存',
+    'Includes notes, decisions, hidden hypotheses, cited paths and excerpts.': '検討メモ、判断、非表示の仮説、引用元のパスと抜粋を含みます。',
+    'Browse hypotheses': '仮説一覧へ',
+    'Read citations': '引用を読む',
+    'Write a note': 'メモを書く',
+    'Reset citations': '引用の絞り込みを解除',
+    'Open story': 'ストーリーを読む',
+    'Not reviewed yet': '未確認',
+    'Review progress': '判断の進捗',
+    'Filter hypotheses': '条件で絞り込む',
+    'Context dependency · input coverage': '長文脈への依存度・入力に残る引用',
     'Original order': '元の順序',
     Evidence: '根拠',
     'Originality in these notes': '資料内での独自性',
@@ -1371,6 +1386,7 @@ export function installLanguage(reportLanguage) {
         /^(\d+) of (\d+) hypotheses have review notes$/,
         'メモ記入済み $1 / $2件',
       )
+      .replace(/^Reviewed in view · (\d+) \/ (\d+)$/, '判断済み $1 / $2件')
       .replace(/^(\d+) of (\d+) favorites$/, 'お気に入り $1 / $2件')
       .replace(
         /^Add shown to favorites \(\+(\d+)\)$/,
@@ -5049,7 +5065,7 @@ export function exploreFindings(
     sort.selectedIndex = restoreFavorites.sort
   const choice = el('div', '', 'choice')
   choice.append(sort)
-  const searchPanel = el('div')
+  const searchPanel = el('div', '', 'findingSearch')
   searchPanel.hidden = cards.length < 2
   const search = el('input')
   search.type = 'search'
@@ -5094,8 +5110,14 @@ export function exploreFindings(
     ratingTitle.focus()
   })
   searchActions.append(resetRatings)
-  searchPanel.append(search)
-  if (rated) searchPanel.append(ratingPanel)
+  const filterGrid = el('div', '', 'filterGrid')
+  const filterToggle = button('Filter hypotheses', () => {
+    filterToggle.setAttribute('aria-expanded', String(filterToggle.getAttribute('aria-expanded') !== 'true'))
+  })
+  filterToggle.className = 'filterToggle'
+  filterToggle.setAttribute('aria-expanded', 'false')
+  searchPanel.append(search, filterToggle, filterGrid)
+  if (rated) filterGrid.append(ratingPanel)
   const sourcePanel = el('details')
   const sourceTitle = el('summary')
   sourcePanel.append(sourceTitle)
@@ -5131,7 +5153,7 @@ export function exploreFindings(
   const coverage = el('small')
   coverage.setAttribute('role', 'status')
   sourcePanel.append(coverage)
-  if (paths.length) searchPanel.append(sourcePanel)
+  if (paths.length) filterGrid.append(sourcePanel)
   function updateSourceCounts(scope) {
     for (const option of fileChoice.options) {
       const path = option.value
@@ -5169,9 +5191,9 @@ export function exploreFindings(
   const noteCount = el('small')
   function updateNoteCount() {
     noteCount.textContent =
-      notes.filter((value) => value.trim()).length +
+      reviewScope.filter(card => notes[card.index].trim()).length +
       ' of ' +
-      cards.length +
+      reviewScope.length +
       ' hypotheses have review notes'
   }
   const noted = el('select')
@@ -5243,7 +5265,8 @@ export function exploreFindings(
     search.focus()
   })
   searchActions.append(resetNotes, resetAll, undoReset)
-  searchPanel.append(notePanel, noteCount, searchActions)
+  filterGrid.append(notePanel)
+  searchPanel.append(searchActions)
   function ratingFilters() {
     return ratingInputs
       .filter(([, input]) => input.value)
@@ -5271,6 +5294,11 @@ export function exploreFindings(
   const atlasChoices=new Map()
   function decide(card,value){
     decisions[card.index]=value
+    refreshReview()
+    if (card === active) {
+      for (const option of detail.querySelectorAll('.detailDecision button'))
+        option.setAttribute('aria-pressed', String(option.value === value))
+    }
     const assessment=atlasChoices.get(card)
     if(assessment)assessment.value=value
     const record=context?.claims?.find(c=>c.index===card.index && c.claim===card.claim)
@@ -5475,7 +5503,7 @@ export function exploreFindings(
   const saveDrafts = button('Save full HTML with drafts', saveReport)
   const saveStory = button('Save full HTML with decisions', saveReport)
   const saveNotes = button('Download full HTML with notes', saveReport)
-  const saveAll = button('Save all with favorites HTML', saveReport)
+  const saveAll = button('Save full HTML', saveReport)
   async function saveReport() {
     const snapshot = selectionState()
     const included = pendingForExport()
@@ -5753,7 +5781,7 @@ export function exploreFindings(
     filter,
     compare,
     summary,
-    reportRow(saveFavorites, saveAll, saveCsv),
+    reportRow(saveFavorites, saveCsv),
   )
   function setFavorite(card, checked) {
     lastAdded = []
@@ -5918,7 +5946,7 @@ export function exploreFindings(
     const pick = el('select')
     pick.setAttribute('aria-label', 'Story chapter')
     sequence.forEach((c, i) => {
-      const option = new Option(String(i + 1) + ' · ' + c.title, String(i))
+      const option = new Option(String(c.index + 1).padStart(2, '0') + ' · ' + c.title, String(i))
       option.translate = false
       pick.add(option)
     })
@@ -5940,7 +5968,7 @@ export function exploreFindings(
       storyBody.append(el('h4', 'Review decisions'))
       for (const c of sequence) {
         const entry = el('div', '', 'storyEntry')
-        const back = button(c.title, () => selectChapter(c))
+        const back = button(String(c.index + 1).padStart(2, '0') + ' · ' + c.title, () => selectChapter(c))
         back.translate = false
         entry.append(back, el('strong', decisions[c.index] || 'Not reviewed'))
         if (test(c))
@@ -9028,7 +9056,7 @@ export function exploreFindings(
             verified:local('Quotes located','引用箇所を確認'),
             saved:local('Saved citations','保存済みの引用'),
           }[state]
-          row.append(el('summary',card.title+' · '+status+' · +'+support.size+' / −'+against.size))
+          row.append(el('summary',String(card.index + 1).padStart(2, '0')+' · '+card.title+' · '+status+' · +'+support.size+' / −'+against.size))
           const meter=el('meter')
           meter.max=Math.max(1,paths.length-1)
           meter.value=span
@@ -9541,7 +9569,57 @@ export function exploreFindings(
     panel.open = single && frontier.length <= 6
     return panel
   }
+  function moveTo(target) {
+    if (target.tabIndex < 0) target.tabIndex = -1
+    target.focus({ preventScroll: true })
+    target.scrollIntoView({ block: 'start' })
+  }
+  const heading = el('h3', 'Review hypotheses')
+  const progress = el('progress')
+  progress.setAttribute('aria-label', 'Review progress')
+  const reviewed = el('small')
+  reviewed.setAttribute('role', 'status')
+  const nextReview = button('Next unreviewed', () => {
+    const next = reviewScope.find(c => !decisions[c.index])
+    if (next) openCard(next)
+  })
+  const markers = new Map()
+  function refreshReview() {
+    const total = reviewScope.length
+    const done = reviewScope.filter(c => decisions[c.index]).length
+    reviewed.textContent = 'Reviewed in view · ' + done + ' / ' + total
+    progress.max = Math.max(1, total)
+    progress.value = done
+    nextReview.disabled = done === total
+    openStory.disabled = !total
+    for (const [card, marker] of markers) {
+      marker.replaceChildren(el('span', 'Your judgment'), ' · ', el('em', decisions[card.index] || 'Not reviewed yet'))
+      marker.dataset.reviewed = String(Boolean(decisions[card.index]))
+    }
+  }
+  const progressRow = reportRow(progress, reviewed, noteCount)
+  progressRow.classList.add('reviewProgress')
+  const openStory = button('Open story', () => {
+    story.open = true
+    moveTo(storySummary)
+  })
+  const shortcuts = reportRow(nextReview, openStory,
+    button('Review tools', () => moveTo(views.hidden ? storySummary : views)))
+  const help = el('details', '', 'reportHelp')
+  help.append(
+    el('summary', 'What gets saved?'),
+    el('p', 'Standard HTML is for reading. Interactive HTML lets you explore citations. Only full HTML restores your decisions and review notes.'),
+    exportNotice,
+  )
+  const saveGroup = el('div', '', 'reviewSave')
+  saveGroup.append(saveAll, el('small', 'Includes notes, decisions, hidden hypotheses, cited paths and excerpts.'), help)
+  const reviewStart = el('div', '', 'reviewStart')
+  const overview = el('div')
+  overview.append(heading, progressRow, shortcuts)
+  reviewStart.append(overview, saveGroup)
+  controls.className = 'row findingControls'
   controls.append(el('h3', 'Compare hypotheses'), choice)
+  controls.hidden = cards.length === 1
   const atlas = atlasPanel(), network = discoveryPanel(), portfolio = portfolioPanel()
   const views = el('nav', '', 'row resultViews')
   if (cards.some(c=>c.citations.length)) {
@@ -9556,8 +9634,19 @@ export function exploreFindings(
       }))
     }
   } else views.hidden = true
+  const backToList = () => button('Browse hypotheses', () => {
+    const selected = list.querySelector('[aria-pressed="true"]')
+    if (selected) selected.focus({preventScroll:true})
+    else search.focus({preventScroll:true})
+    const destination = controls.hidden ? reviewStart : controls
+    destination.scrollIntoView({block:'start'})
+    selected?.scrollIntoView({block:'nearest'})
+  })
+  const toolsReturn = reportRow(backToList())
+  storyTools.append(backToList())
   root.append(
-    views,
+    reviewStart, notice, controls, searchPanel, list, toolbar, reviewList, sharedView, matrix,
+    detail, views,
     network,
     story,
     impact,
@@ -9568,22 +9657,15 @@ export function exploreFindings(
     crossMap,
     buildTimeline(),
     planner,
-    controls,
+    toolsReturn,
+  )
+  controls.after(
     el(
       'p',
       rated
         ? 'Ratings are judgments from the supplied material. Originality concerns only the material reviewed. External novelty is unverified. File counts do not establish independent evidence.'
         : 'This run has no comparative ratings. File counts measure coverage only. External novelty has not been checked.',
     ),
-    searchPanel,
-    toolbar,
-    notice,
-    exportNotice,
-    reviewList,
-    sharedView,
-    matrix,
-    list,
-    detail,
   )
   let active = cards[restoreFavorites?.active] ?? cards[0]
   let detailOpen = restoreFavorites?.detailOpen !== false
@@ -9641,7 +9723,7 @@ export function exploreFindings(
     if (jump.value !== '') openCard(cards[Number(jump.value)])
   }
   const navigation = el('nav', '', 'row')
-  navigation.setAttribute('aria-label', 'Browse hypotheses')
+  navigation.setAttribute('aria-label', local('Hypothesis navigation', '仮説の移動'))
   navigation.hidden = cards.length < 2
   const positionLabel = el('small')
   positionLabel.setAttribute('role', 'status')
@@ -9713,7 +9795,6 @@ export function exploreFindings(
             .join(' · ')
         : '')
     resetRatings.hidden = !applied.length
-    updateNoteCount()
     const filteringNotes = !!noted.value || !!noteQuery.value.trim()
     noteTitle.textContent =
       'Filter by review note' +
@@ -9740,7 +9821,7 @@ export function exploreFindings(
       filteringSources,
       filtered,
     ].filter(Boolean).length
-    resetAll.hidden = groups < 2 && visible.length > 0
+    resetAll.hidden = !groups || (groups === 1 && searching && visible.length > 0)
     if (
       previousFilters &&
       (filtered ||
@@ -9776,6 +9857,8 @@ export function exploreFindings(
     updateNavigation(visible)
     updateNextNote(visible)
     reviewScope = visible
+    updateNoteCount()
+    markers.clear()
     updateReviewList()
     for (const c of visible) {
       const patent=c.profile.lens==='patent' ? patentAssessment(c.profile,patentRows(c.profile,c.citations)) : null
@@ -9814,6 +9897,9 @@ export function exploreFindings(
           ),
         )
       }
+      const markerLabel = el('small', '', 'decisionMarker')
+      markers.set(c, markerLabel)
+      b.append(markerLabel)
       if (cards.length === 1) {
         list.append(b)
         continue
@@ -9845,6 +9931,7 @@ export function exploreFindings(
       item.append(b, label)
       list.append(item)
     }
+    refreshReview()
   }
   function show() {
     redrawJoint.clear()
@@ -9865,6 +9952,14 @@ export function exploreFindings(
       el('h3', title),
       jumpLabel,
     )
+    const links = reportRow(backToList())
+    links.classList.add('detailLinks')
+    if (citations.length) links.append(button('Read citations', () => moveTo(quotes)))
+    links.append(button('Write a note', () => {
+      note.focus({preventScroll:true})
+      note.scrollIntoView({block:'center'})
+    }))
+    article.insertBefore(links, article.firstChild)
     if (title !== claim) article.append(el('p', claim))
     let traceControls
     if (p.approach === 'discover' || p.approach === 'chains' || p.approach === 'chances') {
@@ -10450,6 +10545,11 @@ export function exploreFindings(
     query.type = 'search'
     query.placeholder = 'Filter citations by text or file name'
     query.setAttribute('aria-label', query.placeholder)
+    const resetQuotes = button('Reset citations', () => {
+      query.value = ''
+      filter('')
+      query.focus()
+    })
     let currentPath = ''
     let appliedFile, appliedRole
     const related = button('', () => {
@@ -10463,6 +10563,7 @@ export function exploreFindings(
         !noted.value &&
         !noteQuery.value.trim()
       if (!alreadyShowing) resetForSource(path)
+      filterToggle.setAttribute('aria-expanded', 'true')
       sourcePanel.open = true
       fileChoice.focus({ preventScroll: true })
       sourcePanel.scrollIntoView({ block: 'start' })
@@ -10496,6 +10597,7 @@ export function exploreFindings(
       related.hidden = total < 2
       related.textContent = 'Show all ' + total + ' hypotheses citing this file'
       const term = fold(query.value.trim())
+      resetQuotes.hidden = !term && path === ''
       quotes.replaceChildren()
       for (const b of tree.children)
         b.setAttribute(
@@ -10982,7 +11084,7 @@ export function exploreFindings(
     confidence.append(el('summary',local('Evidence confidence','根拠の信頼性')))
     for(const row of conditionLabels(p,citations,document.documentElement.lang==='ja'))confidence.append(el('p',row))
     article.append(confidence,tree, related)
-    if (citations.length > 1) article.append(reportRow(query, count))
+    if (citations.length > 1) article.append(reportRow(query, resetQuotes, count))
     article.append(quotes)
     if (
       !p.sourceNote?.startsWith('Partial evidence') &&
@@ -11108,6 +11210,19 @@ export function exploreFindings(
       constellation,
       reportRow(brief, el('small', 'The brief includes quoted text and paths.')),
     )
+    const assessmentRow = el('div', '', 'row detailDecision')
+    assessmentRow.setAttribute('role', 'group')
+    assessmentRow.setAttribute('aria-label', 'Your judgment')
+    for (const choice of choices) {
+      const option = button(choice, () => {
+        decide(active, decisions[index] === choice ? '' : choice)
+        if (story.open) tellStory()
+      })
+      option.value = choice
+      option.setAttribute('aria-pressed', String(decisions[index] === choice))
+      assessmentRow.append(option)
+    }
+    article.append(el('h4', 'Your judgment'), assessmentRow)
     const noteLabel = el('label', 'Your review note')
     const note = el('textarea')
     note.className = 'reviewEntry'
@@ -11157,7 +11272,8 @@ export function exploreFindings(
         const selected =
           list.querySelector('[aria-pressed="true"]') ?? resetNotes
         selected.focus({ preventScroll: true })
-        controls.scrollIntoView({ block: 'start' })
+        const destination = controls.hidden ? reviewStart : controls
+        destination.scrollIntoView({ block: 'start' })
         selected.scrollIntoView({ block: 'nearest' })
       }),
     )
