@@ -8,13 +8,14 @@
         --key-hover: #4710c5;
         --key-edge: light-dark(var(--key),#9975ff);
         --brand: light-dark(var(--key),#c1adff);
+        --control-ink: light-dark(var(--ink), #fff);
         --selected-surface: light-dark(#eee9ff,#2a2145);
         --art-business: light-dark(#066990,#68d8ff);
         --art-patent: light-dark(#305be4,#88aaff);
         --art-drug: var(--brand);
         --canvas: light-dark(#f5f7fc, #111216);
         --chrome: light-dark(#ffffffdc, #1c1d21dc);
-        --edge: light-dark(#14245332, #e2ebff38);
+        --edge: light-dark(#14245332, #e2e5ef59);
         --grid: light-dark(#293d7552, #ebf1ff50);
         --grid-fade: radial-gradient(ellipse 48% 68% at 50% 44%, #0004, #0009 62%, black);
         --grid-top: linear-gradient(#0003,black calc(var(--bar) + var(--lg)));
@@ -22,8 +23,8 @@
         --grid-work: linear-gradient(#0004,black 20%);
         --surface: light-dark(#eef2fb, #202124);
         --glass: light-dark(#ffffffce, #121521cc);
-        --composer-surface: light-dark(#ffffff42,#35344536);
-        --glass-surface: linear-gradient(125deg,light-dark(#daeaffd9,#8086ff26),light-dark(#f5efffc7,#1e244b42)),var(--composer-surface);
+        --composer-surface: light-dark(#ffffff42,#10122842);
+        --glass-surface: linear-gradient(125deg,light-dark(#daeaffd9,#414a9a22),light-dark(#f5efffc7,#1e244b42)),var(--composer-surface);
         --composer-filter: blur(16px) saturate(4);
         --drop: 0 1.25rem 4rem #06051d24;
         --circle: 999px;
@@ -57,7 +58,7 @@
         --panel: light-dark(#ffffff, #191a1e);
         --ink: light-dark(#171722, #f6f7fc);
         --muted: light-dark(#565864, #bfc1cb);
-        --line: light-dark(#d9dae4, #393a42);
+        --line: light-dark(#d9dae4, #626570);
         --warn: light-dark(#923e17, #ffb788);
         --rule: 1px solid var(--line);
         --tiny: 0.4rem;
@@ -342,7 +343,7 @@
       }
       #reset {
         border: none;
-        color: var(--brand);
+        color:var(--control-ink);
         text-decoration: underline;
       }
       #sourceName {
@@ -482,7 +483,7 @@
       }
       button:enabled:hover,
       summary:hover {
-        color: var(--brand);
+        color:var(--control-ink);
       }
       button.primary:enabled:hover, header #demoLink:hover, #continueSetup:hover {
         background: var(--key-hover);
@@ -512,7 +513,7 @@
       }
       #fields button[aria-pressed='true'] b::after {
         content: ' ✓';
-        color: var(--brand);
+        color:var(--control-ink);
       }
       #fields button:focus-visible {
         outline-offset: var(--focus-gap);
@@ -1039,7 +1040,7 @@
       }
       #monitorLink {
         font: var(--meta);
-        color: var(--brand);
+        color:var(--control-ink);
       }
       #quota label {
         display: block;
@@ -1102,7 +1103,7 @@
       .timeline .mapPair label {min-width:0;display:grid;gap:var(--sm)}
       .timeline .accent {color:var(--brand)}
       .timeline li button {padding:var(--sm)}
-      .timeline li button[aria-pressed="true"] {border-color:var(--brand);color:var(--brand)}
+      .timeline li button[aria-pressed="true"] {border-color:var(--brand);color:var(--control-ink)}
       .timeline .suggestions button {text-align:left;max-width:100%;white-space:normal;overflow-wrap:anywhere}
       .historySummary .accent {display:block}
       .actionPlanner .feedback pre,.evolution pre {white-space:pre-wrap;overflow-wrap:anywhere;max-height:32vh;overflow:auto;padding:var(--sm);border:var(--rule)}
@@ -1127,7 +1128,7 @@
       .timeline blockquote div {font:var(--meta);margin-block:var(--sm)}
       .portfolioPanel :is(input,select),.crossMap {min-width:0;max-width:100%;box-sizing:border-box}
       .resultViews {margin-block:var(--gap);gap:var(--sm);flex-wrap:wrap}
-      .resultViews button {font:var(--meta);color:var(--brand)}
+      .resultViews button {font:var(--meta);color:var(--control-ink)}
       :is(#results,#savedResults) details {scroll-margin-top:var(--gap)}
       .crossMap > section:empty {display:none}
       .crossMap:has(.findingSources) h3 {padding:var(--sm);background:var(--panel);border:var(--rule);border-radius:var(--rad);margin-bottom:0;overflow-wrap:anywhere}
@@ -1173,7 +1174,7 @@
       .priorResults .evidenceMap strong {display:block;margin-top:var(--tiny);font:var(--heading)}
       .priorResults li {overflow-wrap:anywhere}
       .priorResults li b {min-width:0}
-      #decisionExample a, #demoLink {color:var(--brand)}
+      #decisionExample a, #demoLink {color:var(--control-ink)}
       #decisionExample input {flex:1;min-width:min(100%,var(--col))}
       .paperControls:not(:empty) {display:grid;gap:var(--sm);padding:var(--gap);background:var(--paper);border-radius:var(--rad)}
       #decisionExample .paperControls input {width:100%;min-width:0;margin:0;accent-color: var(--key)}
@@ -1492,7 +1493,7 @@
       #oneTrial :is(.caseSwitch,.casePapers,.casePins) {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sm)}
       #oneTrial .caseSwitch button {display:grid;align-content:start;text-align:left;white-space:normal;gap:var(--tiny);padding:var(--sm);min-width:0}
       #oneTrial .caseSwitch button[aria-pressed=true] {border:var(--selected);box-shadow:inset 0 var(--focus-gap) var(--brand)}
-      #oneTrial .caseSwitch button[aria-pressed=true] b {color:var(--brand)}
+      #oneTrial .caseSwitch button[aria-pressed=true] b {color:var(--control-ink)}
       #oneTrial .caseSwitch span {font:var(--meta);color:var(--muted)}
       #oneTrial .rankField {background:var(--panel);padding:var(--sm);border-radius:var(--rad);border:var(--rule)}
       #oneTrial .casePins {text-align:center;font:var(--meta);color:var(--brand)}
@@ -1652,7 +1653,7 @@
       #trialDepth input[type=range] {flex:1 1 var(--col);min-width:0;max-width:100%;padding:0;accent-color: var(--key)}
       #trialDepth > button {margin:var(--tiny) var(--sm) var(--tiny) 0}
       #trialPairReview textarea {min-height:var(--art)}
-      #trialPairReview a {color:var(--brand)}
+      #trialPairReview a {color:var(--control-ink)}
       #externalResearch input[type=file] {width:100%;max-width:100%;min-width:0;overflow:hidden}
       #externalResearch label:has(input[type=file]) {min-width:0;max-width:100%}
       #pairLookup [hidden] {display:none}
@@ -1698,7 +1699,7 @@
       #sampleResults > .sampleBar {justify-content:flex-start}
       #sampleResults .sampleBar :is(button,a) {display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:var(--touch);font:var(--meta);padding:var(--tiny) var(--sm);border-radius:var(--circle)}
       #sampleResults .sampleBar button {border:var(--rule);background:var(--panel);color:var(--ink)}
-      #sampleResults .sampleBar a {color:var(--brand);text-decoration:none}
+      #sampleResults .sampleBar a {color:var(--control-ink);text-decoration:none}
       #sampleResults .sampleBar :is(a,button):hover {background:var(--accent-wash)}
       #sampleResults .sampleBar :is([aria-pressed=true],.primary) {background:var(--key);color:var(--on-key);border-color:transparent}
       #sampleResults .samplesGrid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--col)),1fr));gap:var(--gap)}
@@ -1779,7 +1780,7 @@
       #sampleResults .sourceDetails summary small {display:inline-block;margin-inline-start:var(--sm)}
       #sampleResults .sourceDetails > div {display:grid;gap:var(--sm);padding:var(--tiny) 0 var(--gap);font:var(--meta)}
       #sampleResults .sourceFile {display:flex;gap:var(--sm);align-items:center;flex-wrap:wrap;min-width:0}
-      #sampleResults .sourceFile button {min-height:var(--touch);border:var(--rule);border-radius:var(--circle);padding:var(--tiny) var(--sm);font:var(--meta);color:var(--brand);background:var(--canvas);overflow-wrap:anywhere;width:fit-content;max-width:100%}
+      #sampleResults .sourceFile button {min-height:var(--touch);border:var(--rule);border-radius:var(--circle);padding:var(--tiny) var(--sm);font:var(--meta);color:var(--control-ink);background:var(--canvas);overflow-wrap:anywhere;width:fit-content;max-width:100%}
       #sampleResults .sourceFile button:hover {background:var(--accent-wash)}
       #sampleResults .sourceFile small {overflow-wrap:anywhere;user-select:all}
       #sampleResults .runList {max-height:var(--col);overflow:auto;font-variant-numeric:tabular-nums}
@@ -1998,7 +1999,7 @@
       h1 {letter-spacing:-0.04em;text-wrap:balance}
       h2 {letter-spacing:-0.025em}
       :lang(ja):is(h1,h2),:lang(ja) h1,:lang(ja) h2 {letter-spacing:0}
-      button {border-radius:var(--circle)}
+      button {border-radius:var(--circle);color:var(--control-ink)}
       button,header a,summary,.tryReplay {
         transition:background-color var(--fade),border-color var(--fade),color var(--fade),transform var(--fade);
       }
@@ -2096,7 +2097,7 @@
       .heroActions {display:flex;gap:var(--sm);flex-wrap:wrap;align-items:stretch;justify-content:center;
         width:min(100%,52rem);margin-top:var(--gap)}
       #welcome .heroActions > * {margin:0;max-width:100%;font:var(--meta);white-space:normal;text-wrap:balance;justify-content:center}
-      #openArchive {color:var(--brand);background:var(--glass);backdrop-filter:blur(var(--haze))}
+      #openArchive {color:var(--control-ink);background:var(--glass);backdrop-filter:blur(var(--haze))}
       #openArchive:hover {border-color:var(--brand)}
       @media(max-width:48rem){.heroActions>* {width:100%}}
       #archiveFlow {margin-block:var(--lg);padding:clamp(var(--sm),3vw,var(--lg));border-radius:var(--curve);
@@ -2299,7 +2300,7 @@
       .replayPage {
         --reading-grid-opacity:.24;
         --reading-dots:linear-gradient(90deg,#000a,#0007 24%,#0007 76%,#000a);
-        --glass-surface:linear-gradient(135deg,light-dark(#ffffff93,#a2c6ff13),light-dark(#e1ebff68,#23366020)),light-dark(#f8faff55,#20274533);
+        --glass-surface:linear-gradient(135deg,light-dark(#ffffff93,#779aff0b),light-dark(#e1ebff68,#070a1624)),light-dark(#f8faff55,#070c2038);
         --composer-filter:blur(10px) saturate(5);
       }
       .replayPage::before {opacity:var(--reading-grid-opacity)}
@@ -2308,7 +2309,7 @@
          Reuse the same viewport-wide color field under a translucent veil. */
       @supports (-webkit-nbsp-mode:space) or (not (backdrop-filter:blur(1px))) {
         :is(.replayPage,.landing,.setup) {
-          --veil:light-dark(#f9faffdc,#0d101ee3);
+          --veil:light-dark(#f9faffdc,#070a14e8);
           --glass-surface:linear-gradient(var(--veil),var(--veil)),var(--dot-wave) center / 200vw 100vh fixed;
         }
       }
@@ -2317,8 +2318,8 @@
       header .wordmark {font:var(--logo);color:var(--ink);padding:0}
       header .wordmark:hover {background:transparent}
       .demoHeader nav {margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--tiny)}
-      .demoHeader nav a {color:var(--brand)}
-      .demoHeader nav [aria-current] {color:var(--ink);background:var(--chrome)}
+      .demoHeader nav a {color:var(--control-ink)}
+      .demoHeader nav [aria-current] {color:var(--control-ink);background:var(--chrome)}
       .demoHeader nav button {display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:var(--tiny);min-height:var(--touch);padding:var(--tiny) var(--sm);font:var(--meta)}
       .benchGroup {display:contents}
       .benchGroup h2 {display:none}
@@ -2336,7 +2337,7 @@
       .benchmarkPage .benchGroup a {
         display:flex;align-items:center;justify-content:space-between;gap:var(--tiny);
         border-top:var(--rule);min-height:var(--touch);padding-block:var(--tiny);
-        font:var(--meta);color:var(--brand);text-decoration:none;
+        font:var(--meta);color:var(--control-ink);text-decoration:none;
       }
       .benchmarkPage .benchGroup a::after {content:"→";color:var(--muted)}
       .benchmarkPage .benchGroup a:hover {color:var(--ink);background:var(--accent-wash)}
@@ -2374,7 +2375,7 @@
           grid-column:1/-1;display:flex;justify-content:center;gap:var(--tiny);padding-top:var(--tiny);
         }
         .demoHeader nav > a {padding-inline:var(--tiny);justify-content:center}
-        .demoHeader:has([aria-expanded=true]) .menuToggle {background:var(--selected-surface);color:var(--brand)}
+        .demoHeader:has([aria-expanded=true]) .menuToggle {background:var(--selected-surface);color:var(--control-ink)}
       }
       @media(max-width:24rem) {
         .demoHeader .wordmark strong::after {display:none}
@@ -2405,8 +2406,8 @@
         color:var(--brand);margin-bottom:var(--sm);font-variant-numeric:tabular-nums;
       }
       .benchmarkPage .benchGroup a {padding-block:var(--sm);color:var(--ink)}
-      .benchmarkPage .benchGroup a::after {color:var(--brand)}
-      .benchmarkPage .benchGroup a:hover {color:var(--brand)}
+      .benchmarkPage .benchGroup a::after {color:var(--control-ink)}
+      .benchmarkPage .benchGroup a:hover {color:var(--control-ink)}
       .benchmarkPage .benchGroup a:focus-visible {position:relative}
       .benchmarkPage #benchmark summary {font:var(--heading);color:var(--ink)}
       .guided > h1 {font:var(--page-title);letter-spacing:var(--tight);margin:var(--lg) 0 var(--sm)}
@@ -2428,7 +2429,7 @@
         text-align:center;padding:var(--tiny) var(--sm);text-decoration:none;border-radius:var(--rad);color:var(--muted);
       }
       .landing #entryLinks a:hover {background:var(--accent-wash);color:var(--ink)}
-      .landing #entryLinks a[target]::after {content:"↗";color:var(--brand)}
+      .landing #entryLinks a[target]::after {content:"↗";color:var(--control-ink)}
       .workspace > section > h2 {text-wrap:balance}
       @media(max-width:44rem) {
         .landing #entryLinks {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:var(--gap)}
@@ -2467,7 +2468,7 @@
           box-shadow:inset 0 1px 0 #ffffff20,0 4px 14px #0000000d;
         }
         .replayPage #decisionExample .demoGrid a {
-          border-color:light-dark(#3b409d40,#d5ddff47);
+          border-color:light-dark(#3b409d40,#e2e5ef59);
           box-shadow:inset 0 1px 0 #ffffff20,0 8px 28px #00000012;
         }
         .replayPage #decisionExample .demoGrid a:is(:hover,:focus-visible) {
@@ -2500,7 +2501,7 @@
         display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
         max-width:100%;min-width:0;min-height:2rem;box-sizing:border-box;
         padding:.3rem .72rem;border:var(--rule);border-radius:var(--circle);
-        background:var(--glass-surface);color:var(--brand);font:var(--meta);
+        background:var(--glass-surface);color:var(--control-ink);font:var(--meta);
         line-height:1.4;text-decoration:none;text-align:center;vertical-align:middle;
         white-space:normal;overflow-wrap:anywhere
       }
@@ -2636,7 +2637,7 @@
   #replay .challengeBox .query {display:flex;gap:var(--sm)}
   #replay .challengeBox input {min-width:0;flex:1}
   #replay .challengeBox .primary {border-radius:var(--circle)}
-  #replay .challengeBox > button {justify-self:center;color:var(--brand);background:var(--surface)}
+  #replay .challengeBox > button {justify-self:center;color:var(--control-ink);background:var(--surface)}
   #replay .challengeBox details {margin-top:var(--sm)}
   #replay .challengeBox small {color:var(--muted)}
   #replay .forecast blockquote {font:var(--deck);padding:var(--gap);background:var(--surface);border-radius:var(--rad);color:var(--ink)}

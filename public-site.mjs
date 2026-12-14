@@ -981,10 +981,10 @@ export function workspaceHTML(fonts = '') {
         #applications b {font-size:var(--metric)}
       }
       #fullAccess {display:grid;gap:var(--tiny);margin-block:var(--sm)}
-      #advanced,#transferWork {font:var(--meta);color:var(--brand)}
+      #advanced,#transferWork {font:var(--meta);color:var(--control-ink)}
       #workTop {margin-top:var(--gap)}
       #workTitle {font:var(--heading);margin:0;outline:none}
-      #workTop button,#workActions button,#workInstall {font:var(--meta);color:var(--brand)}
+      #workTop button,#workActions button,#workInstall {font:var(--meta);color:var(--control-ink)}
       #workbench #fields button:disabled {opacity:1}
       #workbench #fields button:disabled:hover {transform:none}
       #workbench #sources {background:var(--panel)}
@@ -1010,7 +1010,7 @@ export function workspaceHTML(fonts = '') {
       #workResults .failedRequests > div {display:flex;align-items:center;flex-wrap:wrap;gap:var(--sm);padding-block:var(--sm);border-top:var(--rule)}
       #workResults .failedRequests span {flex:1 1 15rem;font:var(--meta);color:var(--muted)}
       #workbench #workResults .row {flex-wrap:wrap;gap:var(--sm)}
-      #workbench #workResults .row button {font:var(--meta);color:var(--brand)}
+      #workbench #workResults .row button {font:var(--meta);color:var(--control-ink)}
       #workbench #workResults :is(.warn,.paused) p {margin-top:var(--sm)}
       #workbench #workResults article {border-top:var(--rule);padding-top:var(--gap)}
       #workbench #workResults {scroll-margin-block:var(--gap)}
@@ -1058,7 +1058,7 @@ export function workspaceHTML(fonts = '') {
       #dropHint:not([hidden]),#sourceFeedback:not(:empty) {display:block;margin-top:var(--sm);font:var(--meta)}
       #sourceFeedback {color:var(--brand)}
       @media(pointer:coarse) {#dropHint:not([hidden]) {display:none}}
-      #archiveFlow a, #install {color:var(--brand);font:var(--meta)}
+      #archiveFlow a, #install {color:var(--control-ink);font:var(--meta)}
       .workspaceTools {width:100%;background:var(--panel);border:var(--rule);border-radius:var(--rad);padding:var(--sm) var(--gap)}
       .workspaceRow,.workspaceHelp,.liveActions {display:flex;align-items:center;flex-wrap:wrap;gap:var(--tiny);justify-content:space-between}
       .workspaceHelp {border-top:var(--rule);margin-top:var(--sm);padding-top:var(--sm)}
@@ -1066,8 +1066,8 @@ export function workspaceHTML(fonts = '') {
       #install {white-space:nowrap;text-underline-offset:var(--tiny)}
       #welcome .exploreLinks {margin:0;gap:var(--tiny)}
       #welcome .exploreLinks a {display:flex;align-items:center;min-height:var(--touch);color:var(--ink);text-decoration:none;padding:var(--tiny)}
-      #welcome .exploreLinks a:is(:hover,:focus-visible) {color:var(--brand);text-decoration:underline;text-underline-offset:var(--tiny)}
-      .workspaceTools .liveActions button {font:var(--meta);background:var(--panel);color:var(--brand);margin:0;padding:var(--tiny) var(--sm);min-height:var(--touch)}
+      #welcome .exploreLinks a:is(:hover,:focus-visible) {color:var(--control-ink);text-decoration:underline;text-underline-offset:var(--tiny)}
+      .workspaceTools .liveActions button {font:var(--meta);background:var(--panel);color:var(--control-ink);margin:0;padding:var(--tiny) var(--sm);min-height:var(--touch)}
       .workspaceTools #tryLive {background:var(--key);color:var(--on-key)}
       .workspaceTools .liveActions button:hover {border-color:var(--brand)}
       @media(max-width:54rem) {
@@ -1087,8 +1087,8 @@ export function workspaceHTML(fonts = '') {
       #liveDialog #alertInfo:empty {display:none}
       #liveDialog #credentialField {margin:0;font:var(--meta)}
       #liveDialog #liveKey:focus {outline:var(--ring);outline-offset:var(--focus-gap)}
-      #liveDialog #pickLive {justify-self:stretch;color:var(--brand);background:var(--panel);border:var(--rule)}
-      #liveDialog #editWorkspace {font:var(--meta);padding:var(--tiny);color:var(--brand);border:none;background:transparent;text-decoration:underline;text-underline-offset:var(--tiny)}
+      #liveDialog #pickLive {justify-self:stretch;color:var(--control-ink);background:var(--panel);border:var(--rule)}
+      #liveDialog #editWorkspace {font:var(--meta);padding:var(--tiny);color:var(--control-ink);border:none;background:transparent;text-decoration:underline;text-underline-offset:var(--tiny)}
       #liveDialog #liveCost {font:var(--meta);color:var(--muted)}
       #liveDialog #liveCost:empty,#liveDialog .sourceActions:not(:has(button:not([hidden]))) {display:none}
       #liveDialog .sourceActions {display:flex;flex-wrap:wrap;gap:var(--sm);align-items:center}
@@ -1105,7 +1105,7 @@ export function workspaceHTML(fonts = '') {
       #liveDialog #liveStatus li {padding:var(--tiny);border-bottom:var(--rule)}
       #liveDialog #liveStatus progress {width:100%;accent-color:var(--key)}
       #liveDialog #liveSources[open] {max-height:var(--scroll);overflow:auto}
-      #liveDialog #sendFirst {justify-self:stretch;color:var(--brand)}
+      #liveDialog #sendFirst {justify-self:stretch;color:var(--control-ink)}
       #liveDialog #sendFirst[hidden],#liveDialog #sendLive[hidden],#workbench [hidden] {display:none!important}
       #liveDialog .byok #liveQuestion {font:var(--meta);color:var(--brand)}
       #liveDialog .byok #liveCopy {font:var(--meta)}

@@ -80,6 +80,7 @@ function publicReplay(html, fonts) {
       .dotWave {--dot-shade:radial-gradient(ellipse at 50% 30%,#0002 20%,#0006 63%,#000b)}
       @media(prefers-reduced-motion:no-preference){.dotWave::before{animation:var(--dot-motion)}}
       body > header {display:flex;align-items:center;flex-wrap:wrap;gap:var(--sm);padding-block:var(--sm);border:0}
+      body > header :is(a,button) {color:var(--control-ink)}
       body > header .wordmark {margin-right:auto;padding:0;border:0;background:none;box-shadow:none;backdrop-filter:none;color:var(--ink);text-decoration:none}
       body > header .wordmark strong {font:var(--logo);letter-spacing:var(--tight)}
       ${badge.replace(':is(.landing,.replayPage) header','body > header .wordmark')}

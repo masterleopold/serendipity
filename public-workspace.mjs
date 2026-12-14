@@ -231,12 +231,12 @@ export function fullHTML(fonts='') {
       #workspaceTools :is(select,input,button,textarea) {min-width:0;max-width:100%;box-sizing:border-box}
       #workspaceTools,#selectionGuide,#budgetDialog {overflow-wrap:anywhere}
       #selectionGuide:not([hidden]) {display:flex;flex-wrap:wrap;align-items:center;gap:var(--sm);margin:var(--sm) 0}
-      #selectionGuide button,#goToSources {font:var(--meta);color:var(--brand)}
+      #selectionGuide button,#goToSources {font:var(--meta);color:var(--control-ink)}
       #guideMessage {font:var(--meta);color:var(--warn)}
       #analysis #goToSources {width:100%;margin-block:var(--sm);background:var(--key);color:var(--on-key)}
       #focusHint {font:var(--meta);color:var(--muted)}
       #guideMessage:empty {display:none}
-      #moreExamples {font:var(--meta);color:var(--brand)}
+      #moreExamples {font:var(--meta);color:var(--control-ink)}
       #moreExamples summary {min-height:var(--touch);align-content:center;cursor:pointer}
       #moreExamples #entryLinks {margin:0}
       #moreExamples[open] {width:100%;background:var(--panel);border:var(--rule);border-radius:var(--rad);padding:var(--sm);text-align:center}
@@ -327,7 +327,7 @@ export function fullHTML(fonts='') {
         .landing #fields button {
           background:var(--glass-surface);
           -webkit-backdrop-filter:var(--composer-filter);backdrop-filter:var(--composer-filter);
-          border-color:light-dark(#3b409d40,#d5ddff47)
+          border-color:light-dark(#3b409d40,#e2e5ef59)
         }
         .landing #fields button {box-shadow:inset 0 1px 0 #ffffff20,0 8px 28px #00000012}
         .landing #fields button[aria-pressed=true] {background-color:var(--selected-surface);border-color:var(--brand)}
@@ -341,8 +341,8 @@ export function fullHTML(fonts='') {
         .landing :is(#welcome #exploreLinks,#fullNav) :is(a,button,#moreTitle) {padding-inline:.8rem}
       }
 
-      #fullNav :is(#hostedReports,#openArchive) {font:var(--meta);padding:var(--tiny) var(--sm);color:var(--brand)}
-      #fullNav a {font:var(--meta);color:var(--brand);min-height:var(--touch);align-content:center;text-underline-offset:.22em}
+      #fullNav :is(#hostedReports,#openArchive) {font:var(--meta);padding:var(--tiny) var(--sm);color:var(--control-ink)}
+      #fullNav a {font:var(--meta);color:var(--control-ink);min-height:var(--touch);align-content:center;text-underline-offset:.22em}
       #fullNav {display:flex;gap:var(--gap);flex-wrap:wrap;align-items:center;margin:var(--gap) auto}
       .replayPage #fullNav,.analyzing #fullNav {display:none}
     </style>`)

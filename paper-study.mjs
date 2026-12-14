@@ -756,7 +756,7 @@ body.replayPage:has(.viewer) {
 }
 .reviewSources section {background:var(--panel);border:var(--rule)}
 summary {font:var(--font)}
-.viewerTools #galleryLink {display:inline-flex;align-items:center;gap:.5rem;min-height:var(--touch);font:var(--meta);color:var(--brand);text-decoration:none}
+.viewerTools #galleryLink {display:inline-flex;align-items:center;gap:.5rem;min-height:var(--touch);font:var(--meta);color:var(--control-ink);text-decoration:none}
 #galleryLink::before {content:"";width:.4rem;height:.4rem;margin:0 .55rem .55rem 0;background:currentColor;box-shadow:.55rem 0,0 .55rem,.55rem .55rem}
 .viewerTools #galleryLink:hover {color:var(--ink)}
 .viewerTools:has(#galleryLink[hidden]) .choice {display:none}
@@ -790,13 +790,13 @@ summary {font:var(--font)}
 }
 .replayPage #decisionExample .tourCard[data-in] {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}
 .tourCard[data-in] span {flex-basis:100%;color:var(--muted)}
-.replayPage #decisionExample > .tourBar:last-child a[href] {background:transparent;color:var(--brand);margin-inline-start:auto}
+.replayPage #decisionExample > .tourBar:last-child a[href] {background:transparent;color:var(--control-ink);margin-inline-start:auto}
 #decisionExample > .tourBar:last-child {border-top:var(--rule);padding-top:var(--sm)}
 .viewer #decisionExample .tourBar button[type=button],.viewer #decisionExample .tourRow button[type=button] {margin:0}
 .tourBar,#tourLinks:not([hidden]) {display:flex;align-items:center;gap:var(--sm);flex-wrap:wrap}
 #tourLinks:not([hidden]) {margin-top:var(--sm)}
 #tourLinks a:first-child,.viewer #decisionExample .tourBar a {background:var(--key);color:var(--on-key);padding:.65rem 1rem;border-radius:var(--sm);text-decoration:none}
-.tourBar button[aria-current],.tourBar button[aria-pressed=true] {border-color:var(--brand);color:var(--brand);background:var(--panel)}
+.tourBar button[aria-current],.tourBar button[aria-pressed=true] {border-color:var(--brand);color:var(--control-ink);background:var(--panel)}
 .tourPanel {display:grid;gap:var(--sm);margin-block:var(--gap);font-variant-numeric:tabular-nums}
 .tourPanel input[type=range] {width:100%;accent-color:var(--brand)}
 .tourPanel strong {font-size:1.125rem;color:var(--ink)}
@@ -871,7 +871,7 @@ summary {font:var(--font)}
   #film .sceneChoice {flex-basis:100%}
 }
 #film .row {font:var(--meta)}
-#film a {color:var(--brand)}
+#film a {color:var(--control-ink)}
 #film summary {cursor:pointer}
 #film #closeFilm {padding:var(--tiny) var(--sm);min-height:var(--touch)}
 body:has(#film[open]) {overflow:hidden}
