@@ -3763,3 +3763,13 @@ test('saved findings map shows partial and complete exports without treating tex
   expect(() => savedEvidence('A note')).toThrow()
   expect(() => savedEvidence(legacy.split(ref)[0])).toThrow()
 })
+
+test('structured validation plans are readable without dropping unknown fields or trusting HTML', async () => {
+  const {displayPlan} = await import('./vault.mjs')
+  const plan = '{"design":"Compare <img>","rejection":"No change"}'
+  expect(displayPlan(plan, true)).toBe('検証の設計\nCompare <img>\n\n仮説を棄却する条件\nNo change')
+  const html = render('Claim\nTest · ' + plan, 1)
+  expect(html).toContain('Study design<br>Compare &lt;img&gt;<br><br>Rejection criteria<br>No change')
+  for (const raw of ['Plain text', '{broken', '{"design":"a","other":"b"}', '{"design":42}'])
+    expect(displayPlan(raw, false)).toBe(raw)
+})

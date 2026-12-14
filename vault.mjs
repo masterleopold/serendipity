@@ -4203,6 +4203,29 @@ export function patentAssessment(profile, rows) {
   return {verdict,links,direct,stability,summary,fixed,agreement}
 }
 
+// Older reports can contain a serialized plan. Keep unfamiliar fields intact.
+function planSections(value, ja) {
+  if (!value?.trimStart().startsWith('{')) return null
+  let plan
+  try {
+    plan = JSON.parse(value)
+  } catch {
+    return null
+  }
+  const labels = new Map([
+    ['design', ja ? '検証の設計' : 'Study design'],
+    ['rejection', ja ? '仮説を棄却する条件' : 'Rejection criteria'],
+  ])
+  const entries = Object.entries(plan)
+  if (!entries.length || entries.some(([key, text]) =>
+    !labels.has(key) || typeof text !== 'string' || !text.trim())) return null
+  return entries.map(([key, text]) => [labels.get(key), text.trim()])
+}
+
+export function displayPlan(value, ja) {
+  return planSections(value, ja)?.map(section => section.join('\n')).join('\n\n') ?? value
+}
+
 export function exploreFindings(
   root,
   report,
@@ -4231,6 +4254,35 @@ export function exploreFindings(
     const b = el('button', label)
     b.onclick = action
     return b
+  }
+  function reportRow(...items) {
+    const row = el('div', '', 'row reportRow')
+    row.append(...items)
+    return row
+  }
+  function planText(value) {
+    return displayPlan(value, document.documentElement.lang === 'ja')
+  }
+  function planView(value) {
+    const sections = planSections(value, document.documentElement.lang === 'ja')
+    const body = sourceText('div', sections ? '' : value)
+    for (const [heading, text] of sections || [])
+      body.append(sourceText('b', heading), sourceText('p', text))
+    body.className = 'planText'
+    return body
+  }
+  function excerpt(value) {
+    const body = sourceText('div', value)
+    if (!value.includes('**')) return body
+    // Preserve the literal passage for verification. Never interpret source HTML.
+    const parts = value.split(/(\*\*[^*\n]+\*\*)/g)
+    if (parts.length === 1) return body
+    body.replaceChildren()
+    parts.forEach((part, i) => body.append(i % 2 ? sourceText('b', part.slice(2, -2)) : part))
+    const raw = el('details')
+    raw.append(el('summary', local('Original text', '原文を表示')), sourceText('div', value))
+    body.append(raw)
+    return body
   }
   function appendSearch(container, support = [], addActions) {
     const input = el('input'),
@@ -4273,8 +4325,7 @@ export function exploreFindings(
         'p',
         'Search current files on this device for supporting or conflicting passages. Files may have changed since analysis. Nothing is sent.',
       ),
-      input,
-      run,
+      reportRow(input, run),
       out,
     )
   }
@@ -5304,7 +5355,7 @@ export function exploreFindings(
   })
   const summary = el('small')
   summary.setAttribute('role', 'status')
-  const toolbar = el('div', '', 'row')
+  const toolbar = el('div', '', 'row reportTools')
   toolbar.hidden = cards.length < 2
   function downloadSelection(name, content, type) {
     const link = el('a')
@@ -5660,7 +5711,7 @@ export function exploreFindings(
     const passages = comparisonPassages(selected, index)
     row('Supporting references', (c) => passages(c, '+'))
     row('Possible counterevidence', (c) => passages(c, '−'))
-    row('How to test it', (c) => line(c, 'Test · '))
+    row('How to test it', (c) => planText(line(c, 'Test · ')))
     if (selected.some((c) => c.profile.question))
       row('Follow-up question', (c) => c.profile.question)
     matrix.replaceChildren(table)
@@ -5702,9 +5753,7 @@ export function exploreFindings(
     filter,
     compare,
     summary,
-    saveFavorites,
-    saveAll,
-    saveCsv,
+    reportRow(saveFavorites, saveAll, saveCsv),
   )
   function setFavorite(card, checked) {
     lastAdded = []
@@ -5895,7 +5944,7 @@ export function exploreFindings(
         back.translate = false
         entry.append(back, el('strong', decisions[c.index] || 'Not reviewed'))
         if (test(c))
-          entry.append(el('h4', 'How to test it'), sourceText('p', test(c)))
+          entry.append(el('h4', 'How to test it'), planView(test(c)))
         storyBody.append(entry)
       }
       const save = button('Save story decisions CSV', () => {
@@ -5964,7 +6013,7 @@ export function exploreFindings(
           )
         block.append(
           sourceText('small', r.path + ':' + r.num),
-          sourceText('div', r.quote),
+          excerpt(r.quote),
         )
         const others = connections.others(card, r)
         if (others.length) {
@@ -6013,7 +6062,7 @@ export function exploreFindings(
     reveal.append(el('summary', 'Assessment and next steps'))
     if (assessment) reveal.append(sourceText('p', assessment))
     if (test(card))
-      reveal.append(el('h4', 'How to test it'), sourceText('p', test(card)))
+      reveal.append(el('h4', 'How to test it'), planView(test(card)))
     if (profile.question)
       reveal.append(
         el('h4', 'Follow-up question'),
@@ -6865,7 +6914,7 @@ export function exploreFindings(
         row.append(title, info, fields)
         if (test) {
           const details = el('details')
-          details.append(el('summary', 'How to test it'), sourceText('p', test))
+          details.append(el('summary', 'How to test it'), planView(test))
           if (test.length <= 4000) details.append(copy)
           row.append(details)
         }
@@ -8295,7 +8344,7 @@ export function exploreFindings(
     panel.append(el('summary',local('Beyond Search · Which evidence survives?', '検索でどの根拠が残るか')),
       el('p',local('Run BM25 on the analysis input across all hypotheses. Check support (+) and counterevidence (−). Each use of a quote counts separately. This checks availability only. No files leave this device.',
         '全仮説について、分析時の入力をBM25で検索します。支持（+）と反証（−）の引用を仮説ごとに数えます。引用が残るかを端末内で確認し、外部には送信しません。')),
-      el('small',context.batches ? local('Combined batch excerpts','バッチの統合抜粋') : local('Analysis input · ','分析時の入力 · ')+(context.method==='sample'?local('Example','サンプル'):context.method)),
+      el('small',context.batches ? local('Combined batch excerpts','バッチの統合抜粋') : local('Analysis input · ','分析時の入力 · ')+(context.method==='sample'?local('Example','サンプル'):context.method==='full'?local('All files','全ファイル'):context.method)),
       form,filters,status,output)
     if (context.priorQueries?.length) {
       panel.open = true
@@ -8881,7 +8930,7 @@ export function exploreFindings(
         body.append(el('h4',local('Reconstruct the evidence','根拠のつながりを確認')),
           el('p',local('Open each passage to check its role. Save the JSON to keep your readings and the source excerpts.',
             '引用を開いて役割を確認してください。判断と原文はJSONに保存できます。')),results,gate,evidence,sensitivity,actions,el('h4',isRevisit?local('Reopen the shelved idea?','保留した案を再検討しますか？'):local('Your decision','判断を記録')))
-        for(const l of card.lines)if(l.startsWith('Test · ')||l.startsWith('Assessment · '))body.append(el('p',l.slice(l.indexOf(' · ')+3)))
+        for(const l of card.lines)if(l.startsWith('Test · ')||l.startsWith('Assessment · '))body.append(l.startsWith('Test · ')?planView(l.slice(7)):el('p',l.slice(13)))
         if(p.confirmRule&&p.rejectRule){
           const study=omissionStudy(p,card.claim,refs)
           if(study.groups.length>1&&(feedbackPanel||study.results.size)){
@@ -8906,7 +8955,7 @@ export function exploreFindings(
     return region
   }
   function atlasPanel() {
-    const panel=el('details')
+    const panel=el('details','','atlasPanel')
     panel.append(el('summary',local('Discovery Atlas · across folders and years','発見マップ・フォルダと年代を横断')))
     panel.ontoggle=()=>{
       if(!panel.open || panel.children.length>1)return
@@ -8990,17 +9039,16 @@ export function exploreFindings(
             const later=card.citations.filter(c=>c.sign==='−'&&!allowed(c.path)).length
             row.append(el('p',local('Supporting sources outside cutoff · ','対象外の裏付け資料 · ')+lost+local(' · Opposing passages outside cutoff · ',' · 対象外の反証箇所 · ')+later))
           }
-          const route=el('div','','row')
+          const route=el('div','','row citationRoute')
           const nodes=[]
           for(const c of [...citations].sort((a,b)=>positions.get(a.path)-positions.get(b.path))){
             if(!positions.has(c.path))continue
-            const jump=button(c.sign+' #'+(positions.get(c.path)+1),()=>{
+            const jump=button(c.sign+' #'+(positions.get(c.path)+1)+':'+c.num,()=>{
               const point=nodes[citations.indexOf(c)]
               point.open=true
               point.scrollIntoView({block:'nearest'})
             })
-            jump.title=c.path
-            if(route.childElementCount)route.append(' → ')
+            jump.title=c.path+':'+c.num
             route.append(jump)
           }
           row.append(route)
@@ -9041,14 +9089,15 @@ export function exploreFindings(
           for(const c of citations){
             const point=el('details')
             nodes.push(point)
-            point.append(el('summary',[c.sign,positions.has(c.path)?'#'+(positions.get(c.path)+1):'',years.get(c.path),c.path+':'+c.num].filter(Boolean).join(' · ')),el('blockquote',c.quote))
+            point.append(el('summary',[c.sign,positions.has(c.path)?'#'+(positions.get(c.path)+1):'',years.get(c.path),c.path+':'+c.num].filter(Boolean).join(' · ')),el('blockquote'))
+            point.lastElementChild.append(excerpt(c.quote))
             if(c.concept)point.append(el('p',local('Model interpretation · ','モデルの解釈 · ')+c.concept))
             row.append(point)
           }
           if(card.profile.approach==='chances'){
             for(const prefix of ['Assessment · ','Test · ']){
               const line=card.lines.find(l=>l.startsWith(prefix))
-              if(line)row.append(el('p',line.slice(prefix.length)))
+              if(line)row.append(prefix==='Test · '?planView(line.slice(prefix.length)):el('p',line.slice(prefix.length)))
             }
           }
           if(!cutoff.value){
@@ -9065,7 +9114,7 @@ export function exploreFindings(
               if(story.open)tellStory()
             }
             field.append(assessment)
-            row.append(field,button(local('Inspect hypothesis','仮説を確認'),()=>openCard(card)))
+            row.append(reportRow(field,button(local('Inspect hypothesis','仮説を確認'),()=>openCard(card))))
           }
           output.append(row)
         }
@@ -9856,7 +9905,7 @@ export function exploreFindings(
         const decision=el('section')
         const steps=[local('Original obstacle','当初の障害'),local('Later change','その後の変化'),local('Remaining question','残る問い'),local('Pilot and stop condition','試行と中止条件')]
         const values=[support[0]?.concept,support[1]?.concept,p.question,lines.find(l=>l.startsWith('Test · '))?.slice(7)]
-        values.forEach((value,i)=>decision.append(el('h4',steps[i]),el('p',value||local('Not supplied','記載なし'))))
+        values.forEach((value,i)=>decision.append(el('h4',steps[i]),i===3 && value ? planView(value) : el('p',value||local('Not supplied','記載なし'))))
         panel.append(decision)
       }
       if (p.bridge) panel.append(el('p',p.bridge))
@@ -10473,7 +10522,7 @@ export function exploreFindings(
         const label = citationLabel(c)
         box.append(
           el('small', label + ' · ' + c.path + ':' + c.num),
-          el('div', '“' + c.quote + '”'),
+          excerpt('“' + c.quote + '”'),
         )
         if (context?.notes?.length) {
           const detail = el('details')
@@ -10933,7 +10982,7 @@ export function exploreFindings(
     confidence.append(el('summary',local('Evidence confidence','根拠の信頼性')))
     for(const row of conditionLabels(p,citations,document.documentElement.lang==='ja'))confidence.append(el('p',row))
     article.append(confidence,tree, related)
-    if (citations.length > 1) article.append(query, count)
+    if (citations.length > 1) article.append(reportRow(query, count))
     article.append(quotes)
     if (
       !p.sourceNote?.startsWith('Partial evidence') &&
@@ -10942,7 +10991,7 @@ export function exploreFindings(
     )
       article.append(el('p', 'No opposing passage was returned.'))
     const test = lines.find((l) => l.startsWith('Test · '))
-    if (test) article.append(el('h4', 'How to test it'), el('p', test.slice(7)))
+    if (test) article.append(el('h4', 'How to test it'), planView(test.slice(7)))
     if (p.approach === 'chances' && reassess && searchNotes && test) {
       article.append(
         button('Prepare a pilot review', () =>
@@ -11028,14 +11077,14 @@ export function exploreFindings(
       doc.head.append(
         el(
           'style',
-          ':root{color-scheme:light dark}body{max-width:46rem;margin:auto;padding:2rem;font:1rem/1.6 system-ui;overflow-wrap:anywhere}blockquote{margin:1rem 0;padding-inline-start:1rem;border:1px solid #8886}h1{line-height:1.2}',
+          ':root{color-scheme:light dark}body{max-width:46rem;margin:auto;padding:2rem;font:1rem/1.6 system-ui;overflow-wrap:anywhere}blockquote{margin:1rem 0;padding-inline-start:1rem;border:1px solid #8886}h1{line-height:1.2}p{white-space:pre-line}',
         ),
       )
       doc.body.append(el('h1', title), el('p', claim))
       for (const [en, ja, value] of [
         ['Connection', '資料のつながり', p.bridge],
         ['Limitations', '評価と制約', assessment?.slice(13)],
-        ['Test', '検証方法', test?.slice(7)],
+        ['Test', '検証方法', planText(test?.slice(7))],
         ['Next question', '次の問い', p.question],
       ]) {
         if (value)
@@ -11057,8 +11106,7 @@ export function exploreFindings(
     })
     article.append(
       constellation,
-      brief,
-      el('small', 'The brief includes quoted text and paths.'),
+      reportRow(brief, el('small', 'The brief includes quoted text and paths.')),
     )
     const noteLabel = el('label', 'Your review note')
     const note = el('textarea')
@@ -11096,9 +11144,7 @@ export function exploreFindings(
       ),
     )
     article.append(
-      detailFavorite,
-      nextNote,
-      saveNotes,
+      reportRow(detailFavorite, nextNote, saveNotes),
       inlineNotice,
       navigation,
     )
@@ -11156,6 +11202,8 @@ export async function offlineExplorer(
   constraints = [],
   language = globalThis.document?.documentElement?.lang,
 ) {
+  // The standalone report has no access to hosted fonts under its offline CSP.
+  css = css.replace(/@font-face\s*\{[^}]*\}/gi, '')
   const lang = language === 'ja' ? 'ja' : 'en'
   const sourceCode =
     installLanguage.toString() +
@@ -11221,7 +11269,7 @@ export async function offlineExplorer(
     patentRows.toString() + '\n' +
     atlasStatus.toString() + '\n' +
     recordYear.toString() + '\n' +
-    exploreFindings.toString() +
+    planSections.toString() + '\n' + displayPlan.toString() + '\n' + exploreFindings.toString() +
     '\n' +
     'const [report, profiles, restore, pending, constraints] = JSON.parse(document.getElementById("payload").textContent); exploreFindings(document.getElementById("results"), report, profiles, undefined, restore, pending, true, undefined, undefined, undefined, undefined, undefined, undefined, undefined, constraints)'
   // Bun can emit literal closing script tags when serializing the exporter itself.
@@ -11291,7 +11339,7 @@ export function savedEvidence(text, ja = false) {
     .quoteMap details {margin:.7rem 0;padding:0;border:none;background:none}
     .quoteMap summary {cursor:pointer;font-weight:600;color:var(--brand,#bba6ff)}
     .quoteMap .mapReason {padding:.6rem 0;font-size:.94rem}
-    .quoteMap .mapTest {margin-top:1.2rem}
+    .quoteMap .mapTest {margin-top:1.2rem;white-space:pre-line}
     @media print {.quoteMap details > * {display:block}}
   </style>`
   const body = `<div class="quoteMap" translate="no">
@@ -11309,7 +11357,7 @@ export function savedEvidence(text, ja = false) {
           <div class="mapReason">${escape(ref.role)}</div><small>${escape(ref.name)}</small>
         </details>
       </div>`).join('')}</div>
-      <div class="mapTest"><strong>${t('How to test it','検証方法')}</strong><div>${escape(f.test)}</div></div>
+      <div class="mapTest"><strong>${t('How to test it','検証方法')}</strong><div>${escape(displayPlan(f.test, ja))}</div></div>
     </section>`).join('')}</div>`
   const html = `<!doctype html><html lang="${ja?'ja':'en'}"><meta charset="utf-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">

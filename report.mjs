@@ -1,4 +1,4 @@
-import { conditionLabels, patentRows, patentAssessment } from './vault.mjs'
+import { displayPlan, conditionLabels, patentRows, patentAssessment } from './vault.mjs'
 
 function confidenceSection(profile,lines,ja){
   if(!profile?.checkedCount)return ''
@@ -121,7 +121,7 @@ export function render(
               '<h3' +
               (ja ? '>検証方法<' : '>How to test it<') +
               '/h3><p>' +
-              safe(line.slice(7)) +
+              safe(displayPlan(line.slice(7), ja)).replaceAll('\n', '<br>') +
               '</p>'
             )
           return '<p>' + safe(line) + '</p>'

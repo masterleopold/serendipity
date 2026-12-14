@@ -970,6 +970,156 @@
       :is(#results, #savedResults) .warn {
         color: var(--warn);
       }
+      :is(#results, #savedResults) {
+        min-width: 0;
+        overflow-wrap: anywhere;
+
+        & button {
+          min-height: var(--touch);
+          max-width: 100%;
+          padding: var(--tiny) var(--sm);
+          border-radius: var(--sm);
+          font: var(--meta);
+          white-space: normal;
+        }
+        & select:not(.choice select) {
+          min-width: 0;
+          max-width: 100%;
+          min-height: var(--touch);
+          padding: var(--tiny) var(--sm);
+          background-color: var(--paper);
+          font: var(--font);
+          text-overflow: ellipsis;
+        }
+        & :is(button, summary, select, input, textarea):focus-visible {
+          outline: var(--ring);
+          outline-offset: 3px;
+        }
+        & > details {
+          padding-block: 0;
+        }
+        & > details > summary {
+          padding: var(--sm);
+          color: var(--ink);
+          font: var(--font);
+          font-weight: 550;
+        }
+        & > details[open] {
+          padding: 0 var(--sm) var(--gap);
+        }
+        & > details[open] > summary {
+          margin: 0 calc(-1 * var(--sm)) var(--sm);
+          color: var(--brand);
+        }
+        & > details[open] > summary, & summary:hover {
+          background-color: var(--accent-wash);
+          border-radius: var(--sm);
+        }
+        & details > select, & label > textarea, & label > select {
+          display: block;
+          margin-block: var(--tiny) var(--sm);
+        }
+        & :is(.row, .branches button) {
+          justify-content: flex-start;
+          gap: var(--sm);
+        }
+        & .resultViews strong {font: var(--heading)}
+        & .row:has(> h3), & .firstReview > .row:first-child {justify-content: space-between}
+        & :is(.reportRow, .reportTools, .citationRoute) {margin-block: var(--sm)}
+        & .reportTools {
+          padding: var(--sm);
+          border: var(--rule);
+          border-radius: var(--rad);
+        }
+        & .reportTools .reportRow {
+          flex-basis: 100%;
+          border-top: var(--rule);
+          margin: 0;
+          padding-top: var(--sm);
+        }
+        & .row > input:is([type=search], [type=text]) {
+          flex: 1 1 16rem;
+          margin: 0;
+          min-height: var(--touch);
+          padding: var(--tiny) var(--sm);
+        }
+        & .row > label:has(> select) {
+          display: flex;
+          flex-wrap: wrap;
+          gap: var(--sm);
+          align-items: center;
+          margin: 0;
+        }
+        & .row > label > select {margin: 0}
+        & .candidate {
+          border: var(--rule);
+          border-radius: var(--rad);
+          background: var(--paper);
+        }
+        & .candidate:has([aria-pressed=true]) {border-color: var(--brand)}
+        & .candidate button {
+          border: 0;
+          border-bottom: var(--rule);
+          border-radius: var(--rad) var(--rad) 0 0;
+        }
+        & .candidate label {gap: var(--tiny); font: var(--meta)}
+        & :is(.comparison, .evidenceMap) button {
+          align-content: start;
+          padding: var(--gap);
+          min-width: 0;
+          grid-template-columns: minmax(0,1fr);
+          gap: var(--tiny);
+        }
+        & :is(.comparison, .evidenceMap) button b {
+          font: var(--font);
+          font-weight: 600;
+          margin-bottom: var(--tiny);
+        }
+        & .evidenceMap:not(.findingSources) {
+          grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem),1fr));
+        }
+        & .evidenceMap:not(.findingSources) > button:has(> span + small) {
+          grid-template-rows: 1fr auto auto;
+          background-color: var(--paper);
+        }
+        & .evidenceMap button[aria-pressed=true] {outline: var(--ring); outline-offset: -2px}
+        & .branches button {
+          display: grid;
+          grid-template-columns: minmax(0,1fr);
+          gap: var(--tiny);
+          padding: var(--sm);
+        }
+        & .storyBody, & article {
+          max-width: calc(var(--reading) + 2 * var(--gap));
+          margin-inline: auto;
+        }
+        & .storyBody {gap: var(--gap)}
+        & .storyBody :is(p, h4), & .planText, & blockquote {line-height: 1.75}
+        & .planText {white-space: pre-line; margin-bottom: var(--gap)}
+        & blockquote {color: var(--brand); overflow-wrap: anywhere}
+        & blockquote > small {display: block; margin-bottom: var(--tiny)}
+        & blockquote details {margin-top: var(--sm); padding-bottom: 0}
+        & blockquote details[open] > summary {margin-bottom: var(--tiny)}
+        & .atlasPanel > div > details[open] {
+          padding-inline: var(--sm);
+          border-inline-start: var(--icon-line) solid var(--brand);
+        }
+        & .atlasPanel button + small {
+          display: block;
+          margin-block: var(--sm);
+        }
+        & .citationRoute {gap: var(--tiny)}
+        & .citationRoute button {font-variant-numeric: tabular-nums}
+        & .atlasPanel meter {display: block; width: min(100%, 20rem); accent-color: var(--key)}
+        @media (max-width: 44rem) {
+          & > details[open], & > details > summary {padding-inline: var(--tiny)}
+          & > details[open] > summary {margin-inline: calc(-1 * var(--tiny))}
+          & :is(.reportTools, .reportRow, .storyBody .row) {gap: var(--tiny)}
+          & .reportTools button, & .reportRow > input:is([type=search], [type=text]) {flex-basis: 100%}
+          & article, & blockquote, & .citationTrail {padding: var(--sm)}
+          & .atlasPanel > div > details[open] {padding-inline: var(--tiny) 0}
+        }
+      }
       @media (min-width: 44rem) {
         body.analyzing #meter dl {
           grid-template-columns: repeat(3, minmax(0, 1fr));
