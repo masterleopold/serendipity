@@ -1046,6 +1046,12 @@ New Business Discovery reviews can be sorted by evidence, originality within the
 
 Discover connections across a folder of notes. Savant 1.4 reads the complete collection to propose hypotheses, then rereads it separately for each challenge. The local verifier requires verbatim supporting quotations from at least two different files. A match confirms wording only.
 
+## Hosted sample limits
+
+The hosted sample accepts only the built-in question and four synthetic sales records. The server reserves an invitation before contacting Savant. A timeout or failed response still consumes the reservation.
+
+The competition guest flow shares the last five entries in `LIVE_CODE_HASHES` with regular invitations. Each reservation uses a private Blob keyed by the invitation hash. Keep the list and its order stable during judging. Rotating the hashes can make fresh slots available. Guest access closes at 08:00 UTC on January 1, 2027. Regular invitations remain valid until used.
+
 ## Try it locally
 
 With Bun installed, run the scripted example and tests. Neither needs a key.
