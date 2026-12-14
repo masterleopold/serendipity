@@ -724,7 +724,7 @@ function publicWorkspace(modes, art, prompts) {
   labels()
   if (location.hash === '#usage') show('usage')
   if (location.hash === '#workspace') enter()
-  if (new URLSearchParams(location.search).get('invite') === '1') $('tryLive').click()
+  if (['1','jury'].includes(new URLSearchParams(location.search).get('invite'))) $('tryLive').click()
   const canDrop = typeof window.DataTransferItem?.prototype.webkitGetAsEntry === 'function'
   $('dropHint').hidden = !canDrop
   sources.onclose = () => { feedback.textContent = '' }

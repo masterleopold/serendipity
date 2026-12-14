@@ -298,3 +298,36 @@ test('a length stop after a citation failure preserves results and separate retr
   expect(rest).toEqual({unsent:[],failed:[second]})
   expect(remainingLive(rest,[second],1,new Set([second]))).toEqual({unsent:[],failed:[]})
 })
+
+test('jury samples share five invite reservations across simultaneous attempts and expire', async () => {
+  const codes = Array.from('abcdef',letter=>letter.repeat(24))
+  const hashes = codes.map(code=>createHash('sha256').update(code).digest('hex'))
+  const env = {SUBQ_API_KEY:'fixture',BLOB_READ_WRITE_TOKEN:'fixture',LIVE_CODE_HASHES:hashes.join(',')}
+  const used = new Set()
+  const put = async (path,value,options) => {
+    if (used.has(path)) throw Error('already exists')
+    expect(options.allowOverwrite).toBe(false)
+    used.add(path)
+  }
+  const calls = []
+  const send = async (url,request) => {
+    calls.push(JSON.parse(request.body))
+    return new Response(null,{status:503})
+  }
+  const clock = {parse:Date.parse,now:()=>Date.parse('2026-12-15T00:00:00Z')}
+  const handler = Function('put','createHash','fetch','process','Date',serverSource().replace(/^import .*$/gm,'').replace('export default','return'))(put,createHash,send,{env},clock)
+  const check = body=>handler({method:'POST',headers:{origin:'https://serendipity.modelina.ai','content-type':'application/json'},body},
+    {setHeader(){},status:n=>({json:()=>n})})
+  const sample = {sample:'jury'}
+  expect(await check({...sample,question:'custom'})).toBe(400)
+  expect(await check({sample:'unknown'})).toBe(400)
+  const statuses = await Promise.all(Array.from({length:9},()=>check(sample)))
+  expect(statuses.filter(n=>n===502)).toHaveLength(5)
+  expect(statuses.filter(n=>n===409)).toHaveLength(4)
+  expect(calls).toHaveLength(5)
+  expect(JSON.parse(calls[0].messages[1].content).sources).toHaveLength(4)
+  expect(await check({code:codes[1]})).toBe(409)
+  clock.now = ()=>Date.parse('2027-01-01T08:00:00Z')
+  expect(await check(sample)).toBe(410)
+  expect(await check({code:codes[0]})).toBe(502)
+})

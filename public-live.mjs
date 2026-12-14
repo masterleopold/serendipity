@@ -162,16 +162,32 @@ export async function sponsored(req,res) {
       !/^application\/json(?:;|$)/i.test(req.headers['content-type'] || '')) return reject(403)
   const {SUBQ_API_KEY,LIVE_CODE_HASHES,BLOB_READ_WRITE_TOKEN} = process.env
   if (!SUBQ_API_KEY || !LIVE_CODE_HASHES || !BLOB_READ_WRITE_TOKEN) return reject(503)
-  if (typeof req.body?.code !== 'string' || !/^[\w-]{24}$/.test(req.body.code) ||
-      Object.keys(req.body).length !== 1) return reject(400)
-  const hash = createHash('sha256').update(req.body.code).digest('hex')
+  const jury = req.body?.sample === 'jury'
+  if (!req.body || Object.keys(req.body).length !== 1) return reject(400)
   const invites = LIVE_CODE_HASHES.trim().split(',')
-  if (invites.length > 21 || !invites.includes(hash)) return reject(403)
-  try {
-    await put('reserved/'+hash+'.txt','used',{access:'private',allowOverwrite:false,addRandomSuffix:false})
-  } catch (err) {
-    return reject(/already exists/i.test(err.message) ? 409 : 503)
+  if (invites.length > 21 || !invites.every(hash=>/^[a-f0-9]{64}$/.test(hash))) return reject(503)
+  let candidates
+  if (jury) {
+    if (Date.now() >= Date.parse('2027-01-01T08:00:00Z')) return reject(410)
+    // Share the original reservations so the jury link never increases the sponsored budget.
+    candidates = invites.slice(-5)
+  } else {
+    if (typeof req.body.code !== 'string' || !/^[\w-]{24}$/.test(req.body.code)) return reject(400)
+    const hash = createHash('sha256').update(req.body.code).digest('hex')
+    if (!invites.includes(hash)) return reject(403)
+    candidates = [hash]
   }
+  let reserved = false
+  for (const hash of candidates) {
+    try {
+      await put('reserved/'+hash+'.txt','used',{access:'private',allowOverwrite:false,addRandomSuffix:false})
+      reserved = true
+      break
+    } catch (err) {
+      if (!/already exists/i.test(err.message)) return reject(503)
+    }
+  }
+  if (!reserved) return reject(409)
   try {
     const reply = await fetch('https://api.subq.ai/v1/chat/completions',{
       method:'POST',redirect:'error',signal:AbortSignal.timeout(105000),
@@ -236,6 +252,12 @@ function installLive({tr,records,field,scope,question,refresh,showWork,lock,excl
   $('saveLog').onclick = () => saveText('serendipity-requests.txt',logLines())
   next.onclick = () => open(true,false,pending)
   let inviteStatus = ''
+  const juryLink = new URLSearchParams(location.search).get('invite') === 'jury'
+  const juryReceipt = 'serendipity.jury.2026'
+  let spent = false
+  if (juryLink) {
+    try { spent = localStorage.getItem(juryReceipt) === 'used' } catch {}
+  }
   let busy = false, saved, workspaceResult, generation = 0, workspaceRun = false
   const warnOnLeave = event => {
     event.preventDefault()
@@ -277,7 +299,7 @@ function installLive({tr,records,field,scope,question,refresh,showWork,lock,excl
   const dollars = amount => '$'+amount.toFixed(amount<1 ? 4 : 2)
   function labels() {
     $('alertLabel').textContent = tr('Notify me when analysis finishes, pauses or fails','分析の完了・一時停止・失敗を通知する')
-    $('tryLive').textContent = tr('Try Live · Invite code','ライブ体験 · 招待コード')
+    $('tryLive').textContent = juryLink ? tr('Live sample','ライブ体験') : tr('Try Live · Invite code','ライブ体験 · 招待コード')
     $('ownKey').textContent = tr('Use my SubQ key','自分のSubQキーを使う')
     $('closeLive').textContent = tr('Close','閉じる')
     $('lastLive').textContent = tr('Last live result','前回の実行結果')
@@ -374,6 +396,12 @@ function installLive({tr,records,field,scope,question,refresh,showWork,lock,excl
   }
   async function open(own, updating = false, continuation, retryPacket) {
     if (busy) return $('lastLive').click()
+    const jury = juryLink && !own
+    const expired = Date.now() >= Date.parse('2027-01-01T08:00:00Z')
+    const unavailable = jury && (spent || expired)
+    $('credentialField').hidden = jury
+    $('juryTour').hidden = !jury
+    $('juryTour').textContent = tr('Explore the saved 1,201-record study','論文1,201件の保存済みデモを見る')
     const items = own ? records() : examples
     const missing = items.length < 2
     const selected = generation
@@ -383,7 +411,7 @@ function installLive({tr,records,field,scope,question,refresh,showWork,lock,excl
     const settings = continuation?.settings || {question:question(),field:field(),language:tr('English','Japanese'),scope:scope(),budget:$('budget').value}
     let plan
     const title = own ? tr('Use my SubQ key','自分のSubQキーを使う') : tr('Try Live','ライブ体験')
-    $('liveTitle').textContent = title
+    $('liveTitle').textContent = jury ? tr('Run Savant on four sales records','商談記録4件をSavantで分析') : title
     $('liveReview').hidden = false
     $('liveReview').classList.toggle('byok', own)
     $('liveReview').insertBefore($('credentialField'),own ? $('liveQuestion') : run)
@@ -402,6 +430,9 @@ function installLive({tr,records,field,scope,question,refresh,showWork,lock,excl
         '実行するとキー、問い、資料の全文をSubQへ直接送り、ご自身のアカウントに課金されます。このサイトにキーは保存しません。')
       : tr('One sponsored call with four synthetic sales records. Only your invite code goes to our server. Your own files and question stay here. The code is spent when the run starts, even if it fails.',
         '架空の商談記録4件を使い、運営負担で1回実行します。サーバーに送るのは招待コードだけです。入力した問いと資料は送りません。実行開始後は失敗した場合もコードを再利用できません。')
+    if (jury) $('liveCopy').textContent = tr(
+      'This live example uses four synthetic records. Only these records and the question shown here go to Savant. Your files stay on this device.',
+      '架空の商談記録4件と表示中の問いだけをSavantに送ります。ご自身のファイルは送信しません。')
     $('liveQuestion').textContent = own ? settings.field+' · '+(settings.question || tr('Open discovery','問いを決めずに探索')) : sampleQuestion
     if (own && !continuation && workspaceResult) {
       $('liveCopy').prepend(tr('A new run replaces these results and may bill previously sent requests again. ','新しく実行すると前の分析を置き換えます。送信済みの資料に再度料金がかかる場合があります。'))
@@ -418,13 +449,16 @@ function installLive({tr,records,field,scope,question,refresh,showWork,lock,excl
     $('liveCost').textContent = missing
       ? tr('Select at least two records together to compare them. Selected now: '+items.length, '比較する資料を2件以上まとめて選んでください。現在の選択は'+items.length+'件です。')
       : own ? '' : tr('No key required · One use per invite','APIキー不要 · 招待コードは1回限り')
+    if (jury) $('liveCost').textContent = unavailable
+      ? tr('Live access has ended for this browser. The saved study is still available.','このブラウザでのライブ体験は終了しました。保存済みデモは引き続きご覧いただけます。')
+      : tr('No key or payment needed. One attempt per browser, subject to availability. Starting a run uses the attempt even if it fails.','キーもお支払いも不要です。先着順で各ブラウザ1回限り。開始後は失敗しても枠を消費します。')
     if (!own) for (const item of items) $('liveSources').append(node('blockquote',item.text))
     $('liveLabel').textContent = own ? 'SubQ API key' : tr('Invite code','招待コード')
     if (!updating) key.value = ''
     key.placeholder = own ? tr('Enter your SubQ API key','SubQのAPIキーを入力') : tr('Enter your invite code','招待コードを入力')
     key.removeAttribute('maxlength')
     run.disabled = true
-    run.hidden = own
+    run.hidden = own || unavailable
     trial.hidden = true
     $('retryLimitRow').hidden = !own
     $('retryLimit').checked = false
@@ -434,6 +468,10 @@ function installLive({tr,records,field,scope,question,refresh,showWork,lock,excl
     $('keepGoingLabel').textContent = tr('If a result fails source checks or hits the output limit, skip it and continue the approved requests.','引用の照合に失敗した場合や回答が出力上限に達した場合は、その回を除いて承認済みの送信を続ける')
     run.textContent = own ? tr('Send to SubQ and run once','SubQに送信して1回実行') : tr('Run the sample once','サンプルを1回実行')
     key.oninput = () => {
+      if (jury) {
+        run.disabled = unavailable
+        return
+      }
       const valid = (own ? /^\S{12,512}$/ : /^[\w-]{24}$/).test(key.value.trim())
       trial.disabled = run.disabled = missing || (own && !plan) || !valid
       const invalid = !!key.value && !valid
@@ -634,7 +672,11 @@ function installLive({tr,records,field,scope,question,refresh,showWork,lock,excl
           phase = 'preparing'
           reason = undefined
           let entry, slot, reported, rejected = false
-          const body = own ? plan.template : {code:credential}
+          const body = own ? plan.template : jury ? {sample:'jury'} : {code:credential}
+          if (jury) {
+            spent = true
+            try { localStorage.setItem(juryReceipt,'used') } catch {}
+          }
           if (own) {
             body.messages[1].content = await packet.snapshot.text()
             if (stop) break
@@ -713,7 +755,8 @@ function installLive({tr,records,field,scope,question,refresh,showWork,lock,excl
                 }
                 throw Error('http')
               }
-              reason = !own && [400,403,409].includes(reply.status) ? tr('Invalid or already used invite code.','招待コードを確認してください。使用済みのコードは使えません。') :
+              reason = jury && [409,410].includes(reply.status) ? tr('The live sample is fully booked or closed. Open the saved study below.','ライブ体験の受付は終了しました。下の保存済みデモをご覧ください。') :
+                !jury && !own && [400,403,409].includes(reply.status) ? tr('Invalid or already used invite code.','招待コードを確認してください。使用済みのコードは使えません。') :
                 own && [401,403].includes(reply.status) ? tr('SubQ rejected the key. Check your account access.','キーが拒否されました。SubQの利用権限をご確認ください。') :
                 reply.status===429 ? tr('Rate limit reached. Wait before starting another run.','利用上限に達しました。時間を置いてください。') :
                 reply.status===413 ? tr('Request too large. Use the smaller context budget.','送信容量を超えました。1回の上限を小さくしてください。') :
@@ -842,6 +885,7 @@ function installLive({tr,records,field,scope,question,refresh,showWork,lock,excl
       }
     }
   }
+  $('juryTour').onclick = () => location.assign('/demo#tour')
   $('tryLive').onclick = () => open(false)
   $('ownKey').onclick = () => open(true)
   $('lastLive').onclick = () => {
@@ -851,6 +895,7 @@ function installLive({tr,records,field,scope,question,refresh,showWork,lock,excl
       target.scrollIntoView({block:'start'})
       return
     }
+    $('juryTour').hidden = !juryLink || workspaceRun
     $('liveTitle').textContent = tr('Live analysis','ライブ分析')
     $('liveReview').hidden = true
     results.replaceChildren()
@@ -937,4 +982,5 @@ export const liveDialog = `<dialog id="liveDialog" translate="no" aria-labelledb
   </div>
   <div id="liveStatus" role="status"></div>
   <div id="liveResults" class="archiveStack" aria-live="polite"></div>
+  <button id="juryTour" type="button" hidden></button>
 </dialog>`
