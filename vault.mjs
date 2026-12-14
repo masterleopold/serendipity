@@ -11028,7 +11028,7 @@ export function exploreFindings(
       doc.head.append(
         el(
           'style',
-          ':root{color-scheme:light dark}body{max-width:46rem;margin:auto;padding:2rem;font:1rem/1.6 system-ui;overflow-wrap:anywhere}blockquote{margin:1rem 0;padding-inline-start:1rem;border-inline-start:2px solid currentColor}h1{line-height:1.2}',
+          ':root{color-scheme:light dark}body{max-width:46rem;margin:auto;padding:2rem;font:1rem/1.6 system-ui;overflow-wrap:anywhere}blockquote{margin:1rem 0;padding-inline-start:1rem;border:1px solid #8886}h1{line-height:1.2}',
         ),
       )
       doc.body.append(el('h1', title), el('p', claim))

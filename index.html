@@ -1129,7 +1129,7 @@
       .actionPlanner .accent {color:var(--brand)}
       .actionPlanner details {margin-block:var(--gap)}
       .timeline select {width:100%;min-width:0}
-      .timeline blockquote {margin:var(--gap) 0;padding:var(--sm);border-inline-start:var(--selected)}
+      .timeline blockquote {margin:var(--gap) 0;padding:var(--sm);border:var(--rule)}
       .timeline blockquote div {font:var(--meta);margin-block:var(--sm)}
       .portfolioPanel :is(input,select),.crossMap {min-width:0;max-width:100%;box-sizing:border-box}
       .resultViews {margin-block:var(--gap);gap:var(--sm);flex-wrap:wrap}
@@ -1137,7 +1137,7 @@
       :is(#results,#savedResults) details {scroll-margin-top:var(--gap)}
       .crossMap > section:empty {display:none}
       .crossMap:has(.findingSources) h3 {padding:var(--sm);background:var(--panel);border:var(--rule);border-radius:var(--rad);margin-bottom:0;overflow-wrap:anywhere}
-      .crossMap .findingSources {margin-top:0;padding:var(--sm) 0 0 var(--gap);margin-left:var(--sm);border-left:2px solid var(--brand);grid-template-columns:1fr}
+      .crossMap .findingSources {margin-top:0;padding:var(--sm) 0 0 var(--gap);margin-left:var(--sm);border-top:var(--rule);grid-template-columns:1fr}
       .crossMap .findingSources button {position:relative;min-width:0;border-radius:var(--sm);grid-template-columns:minmax(0,1fr) auto;align-items:center}
       .crossMap .findingSources button::before {content:"";position:absolute;top:50%;right:100%;width:calc(var(--gap) + 2px);border-top:2px solid var(--brand)}
       .crossMap .findingSources button[data-role=against]::before {border-color:var(--warn)}
@@ -1151,7 +1151,7 @@
       .firstReview .step {color:var(--brand);font:var(--meta)}
       .firstSources {display:grid;gap:var(--gap);grid-template-columns:repeat(auto-fit,minmax(min(var(--col),100%),1fr))}
       .firstSources section {display:grid;gap:var(--sm);min-width:0;align-content:start}
-      .firstReview .more {border-inline-start:var(--selected);padding-inline-start:var(--gap)}
+      .firstReview .more {border:var(--rule);padding-inline-start:var(--gap)}
       .firstReview small {display:block}
       .firstReview :is(p,blockquote,h3) {margin:0}
       .firstReview [aria-pressed=true] {background:var(--key);color:var(--on-key)}
@@ -1166,7 +1166,7 @@
       .decisionLog strong {color:var(--brand)}
       .decisionLog .row,.beyondSearch .row {margin-block:var(--sm);justify-content:flex-start}
       .beyondSearch input {flex:1;min-width:min(100%,var(--col))}
-      .decisionReview {margin-block:var(--gap);padding:var(--gap);border-inline-start:var(--selected);background:var(--paper);overflow-wrap:anywhere}
+      .decisionReview {margin-block:var(--gap);padding:var(--gap);border:var(--rule);background:var(--paper);overflow-wrap:anywhere}
       .decisionReview small,.decisionReview strong {display:block;margin-block:var(--sm)}
       .firstReview mark, .decisionReview mark {color:var(--on-key);background:var(--key)}
       #connectionReview :is(select,input[type=file],input[type=text],button) {max-width:100%;min-width:0;overflow-wrap:anywhere}
@@ -1259,7 +1259,7 @@
       #groupSamples a {display:grid;place-items:center;min-height:var(--field-height);padding:var(--sm);text-align:center;border:var(--rule);border-radius:var(--rad);font:var(--meta)}
       #groupSamples a[aria-current] {background:var(--key);color:var(--on-key);text-decoration:none}
       #groupPapers {display:grid;gap:var(--sm);margin-block:var(--gap)}
-      #groupPapers section {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--tiny);padding:var(--gap);background:var(--panel);border-inline-start:var(--selected)}
+      #groupPapers section {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--tiny);padding:var(--gap);background:var(--panel);border:var(--rule)}
       #groupPapers b {color:var(--ink)}
       #groupCoverage {grid-template-columns:repeat(3,minmax(0,1fr))}
       #decisionExample:has(> :is(#wordCheck,#fiveChoices)) {padding:0;background:none;border:none;margin-block:var(--gap)}
@@ -1368,7 +1368,7 @@
       .evidenceGraph .gapDetail b {font:var(--meta)}
       #reviewLeads .gapPanel .leadBar {margin-block:var(--gap)}
       #reviewLeads .gapPanel button[aria-pressed=true] {background:var(--key);color:var(--on-key)}
-      #reviewLeads .gapPanel blockquote {margin:var(--sm) 0;border-left:var(--ring);padding:var(--sm);background:var(--canvas)}
+      #reviewLeads .gapPanel blockquote {margin:var(--sm) 0;border:var(--rule);padding:var(--sm);background:var(--canvas)}
       .gapPanel :is(select,button),.archiveStack :is(select,button) {
         font:var(--meta);max-width:100%;min-width:0;white-space:normal;justify-self:start;overflow-wrap:anywhere;
       }
@@ -1540,7 +1540,7 @@
       .outcomeFilters button,.methodTrace section {display:grid;text-align:start;align-content:start;gap:var(--tiny);padding:var(--sm);min-width:0}
       .outcomeFilters button b {font:var(--heading)}
       .outcomeFilters button[aria-pressed=true] {color:var(--on-key);background:var(--key)}
-      .methodTrace section {background:var(--panel);border-inline-start:var(--selected)}
+      .methodTrace section {background:var(--panel);border:var(--rule)}
       .methodTrace section span {color:var(--muted)}
       .methodTrace button {justify-self:start}
       .groupTrace > div:last-child a {width:fit-content}
@@ -1552,7 +1552,7 @@
       #groupScores th:first-child {width:24%}
       #trialGroups details {margin-block:var(--gap)}
       #groupVerdict {margin-block:var(--gap)}
-      #extraPaper {border-inline-start:var(--selected)}
+      #extraPaper {border:var(--rule)}
       #extraPaper :is(p,h3,.depthLegend) {margin:0}
       #extraPaper .depthLegend button {white-space:normal;max-width:100%}
       #registryAudit {scroll-margin-block:var(--gap);overflow-wrap:anywhere;border-block:var(--rule);margin-block:var(--xl)}
@@ -1569,7 +1569,7 @@
       :is(#numberTest,#registryAudit) select {width:100%;min-width:0}
       :is(#numberTest,#registryAudit) :is(p,h3,details) {margin:0}
       :is(#numberTest,#registryAudit) .numberMethods {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--col)),1fr));gap:var(--gap)}
-      :is(#numberTest,#registryAudit) .numberMethods > div {display:grid;gap:var(--tiny);align-content:start;padding:var(--sm);background:var(--panel);border-inline-start:var(--selected)}
+      :is(#numberTest,#registryAudit) .numberMethods > div {display:grid;gap:var(--tiny);align-content:start;padding:var(--sm);background:var(--panel);border:var(--rule)}
       :is(#numberTest,#registryAudit) button {justify-self:start;max-width:100%;white-space:normal}
       #groupView > a {display:block;margin-block:var(--sm)}
       #groupSlots {grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -1913,7 +1913,7 @@
       .citationTrail .row,.citationTrail > button {margin-bottom:var(--gap)}
       .citationTrail .evidenceMap > div {min-width:0}
       .citationTrail > div:last-child > button {background:var(--panel);border:var(--selected)}
-      .trailSegment {border-left:var(--selected);margin-block:var(--sm);margin-inline-start:var(--gap);display:grid;gap:var(--sm);padding:var(--gap)}
+      .trailSegment {border:var(--rule);margin-block:var(--sm);margin-inline-start:var(--gap);display:grid;gap:var(--sm);padding:var(--gap)}
       .trailSegment > * {min-width:0}
       .trailSegment > button {width:fit-content}
       .routeImpact:not(:empty) {margin-block:var(--gap);overflow-wrap:anywhere}
@@ -1942,7 +1942,7 @@
       .sourceMatrix tr:has([aria-pressed="true"]) td {border-bottom-color:var(--brand)}
       .sourceBreakdown .row {margin-top:var(--sm);justify-content:flex-start}
       .sourceBreakdown button {max-width:100%;text-align:left;overflow-wrap:anywhere}
-      .sourceBreakdown blockquote {margin:var(--sm) 0;padding:var(--sm);border-inline-start:var(--selected)}
+      .sourceBreakdown blockquote {margin:var(--sm) 0;padding:var(--sm);border:var(--rule)}
       .findingStory > .row {margin-block:var(--sm)}
       .storyBody,.storyEntry,.storyQuotes {display:grid;gap:var(--sm);min-width:0;grid-template-columns:minmax(0,1fr)}
       .storyBody,.storyEntry {padding-block:var(--gap)}
@@ -2119,7 +2119,7 @@
       #archiveFlow .gapActions > button {flex:0 1 auto}
       #archiveFlow .gapActions :is(b,small) {font:var(--meta);color:var(--brand)}
       #archiveFlow .sendArchive {border-color:var(--brand);scroll-margin-top:var(--lg)}
-      #archiveFlow :is(pre,blockquote) {font:var(--font);padding:var(--sm);border-left:var(--ring);white-space:pre-wrap;
+      #archiveFlow :is(pre,blockquote) {font:var(--font);padding:var(--sm);border:var(--rule);white-space:pre-wrap;
         max-height:calc(var(--bar) * 4);overflow:auto;background:var(--canvas);border-radius:var(--tiny)}
       #archiveFlow summary {color:var(--brand);cursor:pointer}
       #archiveFlow details[open] > summary {margin-bottom:var(--sm)}
@@ -2465,7 +2465,7 @@
           #discoveryChallenge > div:not(.leadBar,.shortlistPicks),#reviewLeads section,
           .runCards > div,.reviewSources section,.wordResults,.methodTrace section,
           .choices section,.choices label,.casePapers a,.rankField,.caseFoot a,.pairLinks a,
-          button:not(.matchPaper,[data-match])
+          button:not(.matchPaper,[data-match],.tourSteps button)
         ) {
           background:var(--demo-fill,var(--glass-surface));
           -webkit-backdrop-filter:var(--composer-filter);

@@ -3948,6 +3948,8 @@ test('the static site stages only the replay and downloads and refuses existing 
 test('the self-contained viewer embeds the checked comparison and stays in sync with the app',async()=>{
   const html=trialHTML()
   expect(html).toBe(await Bun.file(import.meta.dir+'/docs/trial-links.html').text())
+  expect(html).toMatch(/:is\(\.tourCard,\.tourRow\)\s*\{[^}]*background:var\(--glass-surface\)[^}]*backdrop-filter:var\(--composer-filter\)/)
+  expect(html).not.toMatch(/\.tour(?:Card|Row)[^{]*\{[^}]*border-(?:inline-start|left):/)
   expect(html).toContain('id="tryScene"')
   expect(html).not.toContain('id="fileCopy"')
   expect(html).toContain("default-src 'none'; media-src blob:;")
