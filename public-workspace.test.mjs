@@ -114,3 +114,22 @@ test('hosted workspace keeps the main question outside optional tools and preser
   expect(html).toContain('id="editSources"')
   expect(html).toContain('id="moreExamples"')
 })
+
+test('parallel calls share wall time and an overdue response cannot freeze the ETA',()=>{
+  for(const html of [readFileSync(import.meta.dir+'/index.html','utf8'),fullHTML()]){
+    const source=html.slice(html.indexOf('function estimateRemaining('),html.indexOf('function paintMeter('))
+    const estimate=Function('return '+source)()
+    const run={active:new Map([[1,0],[2,10000]])}
+    expect(estimate(run,2,90,20000)).toBe(80)
+    expect(estimate(run,2,90,90000)).toBe('overdue')
+    expect(estimate(run,2,90,149000)).toBe('overdue')
+    expect(estimate({...run,waiting:true},2,90,149000)).toBe('waiting')
+    run.active.delete(1)
+    expect(estimate(run,1,90,95000)).toBe(5)
+    expect(estimate(run,1,90,100000)).toBe('overdue')
+    const css=html.match(/body\.analyzing #options\.running > #meter\s*\{([^}]+)\}/)[1]
+    expect(css).toContain('background:transparent')
+    expect(css).toContain('backdrop-filter:blur(16px)')
+    expect(css).not.toMatch(/saturate|gradient/)
+  }
+})

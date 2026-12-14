@@ -1,6 +1,6 @@
 # Serendipity
 
-**Would you count three papers as three trials?** Look for reports from the same trial, check the original registrations and correct a mistaken suggestion. SubQ Savant reads the collection in one request before a reviewer has to choose search terms.
+**Would you count three papers as three trials?** Look for reports from the same trial, check the original registrations and correct a mistaken suggestion. With no starting paper, SubQ Savant read 1,201 masked records in one request. It found three complete groups that two rounds of retrieval left out. Retrieval found two others.
 
 [Start the 60-second tour](https://serendipity.modelina.ai/demo#tour) · [Watch the 1:53 film](https://serendipity.modelina.ai/film) · [Compare saved responses](https://serendipity.modelina.ai/demo#lab) · [Time a review](https://serendipity.modelina.ai/review-test)
 
@@ -16,20 +16,30 @@ We masked registration IDs in 1,201 PubMed records. Savant 1.4 proposed five gro
 | Four parts and a merge | 1 | 1 | 285,408 | 100,827 | 867.6 s |
 | Two rounds of retrieval | 2 | 0 | 35,414 | 7,847 | 50.5 s |
 
-The full read and two-round retrieval found **different groups**. The split route had a similar input total but used more output and one part hit its length limit. Each method ran once. Times sum individual calls, including concurrent ones. The comparisons are exploratory. The 214-paper counterexample and the [11,822-paper failure](GUIDE.md#inspect-the-larger-collection) show where a long read alone falls short.
+Of the five slots in two-round retrieval, two matched and three failed validation. **Each of eight alternative methods dropped at least one paper from each of those three groups** before the final request. This excludes a 214-record selection made with the answers in hand. [Inspect the counts and costs](GUIDE.md#what-reached-the-last-request).
+
+The split route had a similar input total but used more output and one part hit its length limit. Each method ran once. Times sum individual calls, including concurrent ones. The comparisons are exploratory. The 214-paper counterexample and the [11,822-paper failure](GUIDE.md#inspect-the-larger-collection) show where a long read alone falls short.
+
+On [393 new records](docs/holdout-results.md), the full read and TF-IDF top 128 found the same one of five groups. Keeping all five available did not improve the score.
 
 [Fresh 393-paper test](docs/holdout-results.md) · [284 MB live run and offline recovery tests](docs/reliability.md) · [Usability protocol](docs/reviewer-study.md) · [Download the film](docs/serendipity-tour.mp4)
 
+Linking reports has a history, including [Aggregator](https://pubmed.ncbi.nlm.nih.gov/25461812/). Try the whole review process here. Start without a seed, reveal withheld IDs, correct a mixed group and keep the original proposal in the export. The CSV records the registration check separately from your decision. Leave the next step undecided until you have reviewed the evidence.
+
 ## Run and inspect
 
-Use Bun. The first three commands score saved evidence or run local tests without sending documents to an API. The final command builds the hosted app in a new folder using system fonts.
+Use Bun. All commands except the last score saved evidence or run local tests without sending documents to an API. The final command builds the hosted app in a new folder using system fonts.
 
 ```sh
 bun discovery-check.mjs --summary
 bun holdout-study.mjs
+bun holdout-study.mjs --savant
+bun holdout-study.mjs --neighbors
 bun test --timeout 20000
 bun public-site.mjs public-build
 ```
+
+For a live test use an invitation in **Try Live**, or configure your own key locally. Live requests can incur charges. If a request stalls, check the usage monitor before starting another. For saved reviews, [reopen the review file](GUIDE.md#start-with-two-records) instead of repeating inference.
 
 The hosted build uses a browser worker for analysis and isolated server endpoints for invitation and provider flows. The optional licensed webfonts and production credentials are excluded. See [the guide](GUIDE.md) for live runs, privacy controls and data dependencies. Re-scoring stored responses does not recreate the original API calls.
 
@@ -63,7 +73,7 @@ We hid trial IDs and sent 1,201 PubMed records to SubQ Savant 1.4 through the Su
 
 Each request allowed five proposals. The full input gave **3 exact groups out of 16 eligible groups** and two proposals that mixed trials. The TF-IDF and hybrid shortlists scored zero. The hybrid input contained no complete group. TF-IDF contained four, but Savant proposed none of those four exactly.
 
-Across [five collections](GUIDE.md#compare-five-collections), the full runs added four exact groups beyond the 16 found by other methods. All four came from two collections.
+Across [five collections](GUIDE.md#compare-five-collections), the full runs added four exact groups beyond the 16 found by other methods. Three of the four additions came from the 1,201-record collection. Without it the union grew from 11 to 12 of 42. This analysis includes local methods outside Comparison Lab.
 
 We also gave search the answers. Even knowing which 11 papers to keep, we needed at least **730 records** when combining the tops of [four fixed rankings](GUIDE.md#how-small-can-a-combined-shortlist-be). This checks input coverage. A new query can change the ranking.
 

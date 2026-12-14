@@ -61,6 +61,9 @@ function frame(fonts,title,body,script='') {
   .reviewPage main section > :is(label,#items) {width:100%}
   .reviewPage #items label {padding-inline:var(--sm)}
   .reviewPage #items input {flex:none}
+  .reviewPage #aggregate {display:block;white-space:pre-line;line-height:1.8;margin-block:var(--sm)}
+  .reviewPage #abandoned {width:6rem}
+  .reviewPage #sessions {max-width:100%;min-width:0}
   .reviewPage #save {margin-top:var(--tiny)}
   .reviewPage footer {margin-block:var(--section-gap);padding-block:var(--content-gap);border-top:var(--rule)}
   .reviewPage main > .row small {margin-right:auto}
@@ -105,6 +108,8 @@ export function filmPage(fonts) {
   <details><summary data-ja="計算を確認">Check the calculation</summary><p data-ja="単位は百万ドル。2024年度から2023年度を引くと、全体は391,035 − 383,285、サービスは96,169 − 85,200です。両者の差は公開値から求めました。">USD millions, FY2024 less FY2023. Total 391,035 − 383,285. Services 96,169 − 85,200. Subtract the second change from the first. This is a local calculation, not a model prediction.</p></details><a href="${filing}">Apple 10-K · Item 7 ↗</a></article>
   <article><small data-ja="Patent Discovery・判定記録">Patent Discovery · Saved checks</small><h3 data-ja="記述は機能の裏付けになるか？">Does a passage support the feature?</h3><p data-ja="折りたたみ自転車の記録では、取付筒と部品間の接続を個別に確認します。20件の参照例での正解数は${scores[0].correct}件と${scores[1].correct}件。どちらも8番を誤りました。">In a folding bicycle record, a mounting cylinder and the connection between parts require separate checks. Across a 20-item reference set, the two saved classifications scored ${scores[0].correct}/20 and ${scores[1].correct}/20. Both missed item 8.</p><p data-ja="記述の分類だけでは特許性を判断できません。">Passage labels cannot establish patentability.</p><div class="row"><a href="${repo}/blob/main/docs/patent-locked-comparison.csv" data-ja="本文を確認">Inspect passages</a><a href="${repo}/blob/main/examples/patent-holdout.json" data-ja="参照ラベル">Labels</a></div></article>
   <article><small data-ja="Drug Discovery・根拠の照合">Drug Discovery · Evidence review</small><h3 data-ja="各報告の参加者は重複していないか？">Are the reports independent?</h3><p data-ja="候補04は診療、費用、患者体験の報告を関連付けました。うち1本は検索順位611位。集計前に登録番号と参加者の重複を確認してください。">Proposal 04 linked reports on care, costs and patient experience. One ranked 611th. Check the shared registration, then verify participant overlap before counting outcomes.</p><div class="row"><a href="https://clinicaltrials.gov/study/NCT01927367" data-ja="試験登録 ↗">Trial record ↗</a><a href="/demo#tour" data-ja="論文を照合">Review papers</a></div></article></div>
+  <h2 data-ja="別の資料群での検証">Did the result repeat?</h2>
+  <p data-ja="別の393件では全件と上位128件が同じ1組を見つけ、残り4組を逃しました。1,002件では全件で8組中1組、検索2方式ではいずれも0組でした。">On 393 new papers, the full read and the top 128 found the same group and missed four. On 1,002 papers, the full read found one of eight and both searches found zero.</p>
   <h2 data-ja="長文入力の限界">Where the long read fell short</h2><p data-ja="別の11,822本ではどちらの並び順でも対象81組の完全一致はゼロでした。小規模な検証では、正解を見て選んだ214本で2組、期間ラベルの修正後は4組が一致しました。全件入力は修正前後とも3組です。">On 11,822 other papers neither ordering produced a complete match among 81 eligible groups. In the smaller study a 214-paper input selected after seeing the answers matched two groups, or four with period labels corrected. The full read matched three under both rules.</p>
   <div class="row"><a href="/demo#lab" data-ja="結果を見る">Inspect results</a><a href="${repo}/blob/main/docs/holdout-results.md" data-ja="新しい論文群">Fresh collection</a><a href="/review-test" data-ja="照合時間を測る">Time your review</a></div>`,
   `const film=document.querySelector('video')
@@ -195,8 +200,104 @@ export function reviewTasks(){
   return tasks
 }
 
+// Only paired, first-exposure completions belong in the primary descriptive sample.
+export function summarizeReviews(records,abandoned=0) {
+  const choice=x=>['Yes','No','Unsure'].includes(x)
+  const count=x=>Number.isSafeInteger(x)&&x>=0
+  const valid=r=>r&&[4,5].includes(r.slot)&&typeof r.assisted==='boolean'&&
+    Number.isFinite(r.seconds)&&r.seconds>=0&&count(r.clicks)&&count(r.missed)&&r.missed<=3&&
+    count(r.extra)&&r.extra<=9&&r.exact===(r.extra===0&&r.missed===0)
+  if(!count(abandoned))throw Error('Invalid abandonment count')
+  const seen=new Set()
+  for(const x of records){
+    if(!x||x.version!==1||!choice(x.prior)||!choice(x.reuse)||!Array.isArray(x.results)||
+        x.results.length!==2||!x.results.every(valid)||x.results[0].slot===x.results[1].slot||
+        x.results[0].assisted===x.results[1].assisted)throw Error('Invalid review')
+    // Keep task order for analysis, but do not let reordered copies count twice.
+    const fingerprint=JSON.stringify(x.results.slice().sort((a,b)=>a.slot-b.slot)
+      .map(r=>[r.slot,r.assisted,r.seconds,r.clicks,r.missed,r.extra]))
+    if(seen.has(fingerprint))throw Error('Duplicate review')
+    seen.add(fingerprint)
+  }
+  const first=records.filter(x=>x.prior==='No')
+  const median=values=>{
+    if(!values.length)return null
+    const sorted=values.slice().sort((a,b)=>a-b), mid=Math.floor(sorted.length/2)
+    return Number(((sorted[mid]+sorted[sorted.length-1-mid])/2).toFixed(2))
+  }
+  const arm=(assisted,subset=first,include=()=>true)=>{
+    const rows=subset.map(x=>x.results.find(r=>r.assisted===assisted)).filter(include)
+    return {count:rows.length,exact:rows.filter(r=>r.exact).length,missed:rows.reduce((n,r)=>n+r.missed,0),
+      extra:rows.reduce((n,r)=>n+r.extra,0),medianSeconds:median(rows.map(r=>r.seconds)),
+      medianChanges:median(rows.map(r=>r.clicks))}
+  }
+  const pairs=first.filter(x=>x.results.every(r=>r.exact))
+  const assistedFirst=first.filter(x=>x.results[0].assisted).length
+  const reuse=Object.fromEntries(['Yes','No','Unsure'].map(key=>[key,first.filter(x=>x.reuse===key).length]))
+  return {completed:records.length,abandoned,firstTime:first.length,previouslySeen:records.filter(x=>x.prior==='Yes').length,
+    unsure:records.filter(x=>x.prior==='Unsure').length,assistedFirst,case04First:first.filter(x=>x.results[0].slot===4).length,
+    assistedOn05:first.filter(x=>x.results.some(r=>r.assisted&&r.slot===5)).length,
+    byCase:[4,5].map(slot=>({slot,manual:arm(false,first,r=>r.slot===slot),assisted:arm(true,first,r=>r.slot===slot)})),
+    byOrder:[false,true].map(assistedFirst=>{
+      const subset=first.filter(x=>x.results[0].assisted===assistedFirst)
+      return {assistedFirst,manual:arm(false,subset),assisted:arm(true,subset)}
+    }),
+    manual:arm(false),assisted:arm(true),bothCorrect:pairs.length,
+    medianManualMinusAssistedSeconds:median(pairs.map(({results:r})=>r.find(v=>!v.assisted).seconds-r.find(v=>v.assisted).seconds)),reuse}
+}
+
+export function setupSummary(summarize,t,doc=document) {
+  const get=id=>doc.getElementById(id)
+  const files=get('sessions'), output=get('aggregate'), abandoned=get('abandoned')
+  const download=get('saveSummary')
+  let serial=0
+  async function update(){
+    const id=++serial
+    download.hidden=true
+    download.onclick=null
+    output.textContent=''
+    if(!files.files.length)return
+    try{
+      const data=await Promise.all(Array.from(files.files,async file=>{
+        if(file.size>16384)throw Error('Unexpected file')
+        return JSON.parse(await file.text())
+      }))
+      if(id!==serial||!files.isConnected)return
+      const s=summarize(data,abandoned.valueAsNumber)
+      const duration=n=>n===null?'—':n+t(' s','秒')
+      const lines=[t('Completed','完了')+' '+s.completed+' · '+t('Abandoned','中断')+' '+s.abandoned,
+        t('First-time only','初見のみ')+' '+s.firstTime+' / '+s.completed]
+      if(s.firstTime){
+        for(const [label,a] of [[t('Manual','手動'),s.manual],[t('Assisted','候補あり'),s.assisted]]){
+          lines.push(label+' · '+a.exact+'/'+s.firstTime+t(' exact',' 正解')+' · '+a.missed+t(' missed','件の漏れ')+' · '+a.extra+t(' extra','件の余分な選択')+' · '+t('median ','中央値 ')+duration(a.medianSeconds)+' · '+t('median changes ','変更回数の中央値 ')+a.medianChanges)
+        }
+        lines.push(t('Both correct','両方正解')+' '+s.bothCorrect+' · '+t('Median paired difference (manual minus assisted)','時間差の中央値（手動 − 候補あり）')+' '+duration(s.medianManualMinusAssistedSeconds),
+          t('Assisted first','候補ありが先')+' '+s.assistedFirst+' · '+t('04 first','04が先')+' '+s.case04First+' · '+t('Assisted on 05','05で候補あり')+' '+s.assistedOn05,
+          t('Use again (yes / no / unsure)','再利用（はい／いいえ／不明）')+' '+[s.reuse.Yes,s.reuse.No,s.reuse.Unsure].join(' / '))
+      }
+      download.hidden=false
+      download.onclick=()=>{
+        const url=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}))
+        Object.assign(doc.createElement('a'),{href:url,download:'review-summary.json'}).click()
+        setTimeout(()=>URL.revokeObjectURL(url),30000)
+      }
+      output.textContent=lines.join('\n')
+    }catch{
+      if(id===serial)output.textContent=t('Check for duplicate or invalid files and enter a whole number of abandonments.','ファイルの重複や形式を確認し、中断人数を0以上の整数で入力してください。')
+    }
+  }
+  files.onchange=abandoned.oninput=update
+  doc.addEventListener('reviewlanguage',update)
+  get('begin').addEventListener('click',()=>doc.removeEventListener('reviewlanguage',update))
+}
+
 export function reviewPage(fonts){
   const tasks=reviewTasks()
-  return frame(fonts,'Timed review',`<h1 data-ja="候補の提示で照合は速くなるか？">Does a suggested group help?</h1><section><p data-ja="12本ずつの論文を使って、登録番号を手動で照合する課題と、Savantの候補を確認する課題にランダムな順番で取り組みます。候補には誤りが含まれる場合があります。測るのは照合作業の負担です。">Two 12-paper tasks in random order. Match registration IDs by hand on one and check a saved Savant suggestion on the other. A suggestion can be wrong. This tests review effort, not blind discovery.</p><p data-ja="タブを切り替えても回答が確定するまで計測は続きます。再読み込みで記録は消えます。データは送信されません。">Each timer runs until submission, even if you leave the tab. Starting over clears this session. Nothing is uploaded.</p><label><span data-ja="この事例を見たことがありますか？">Have you seen these cases?</span> <span class="choice"><select id="prior"><option value="Unsure" data-ja="わからない">Unsure</option><option value="No" data-ja="いいえ">No</option><option value="Yes" data-ja="はい">Yes</option></select></span></label><button class="primary" id="begin" data-ja="計測を始める">Begin timed review</button></section>`,
-    '('+timedReview.toString()+')('+JSON.stringify(tasks)+', (en,jp)=>ja?jp:en, translate)')
+  return frame(fonts,'Timed review',`<h1 data-ja="候補の提示で照合は速くなるか？">Does a suggested group help?</h1><section><p data-ja="12本ずつの論文を使って、登録番号を手動で照合する課題と、Savantの候補を確認する課題にランダムな順番で取り組みます。候補には誤りが含まれる場合があります。測るのは照合作業の負担です。">Two 12-paper tasks in random order. Match registration IDs by hand on one and check a saved Savant suggestion on the other. A suggestion can be wrong. This tests review effort, not blind discovery.</p><p data-ja="タブを切り替えても回答が確定するまで計測は続きます。再読み込みで記録は消えます。データは送信されません。">Each timer runs until submission, even if you leave the tab. Starting over clears this session. Nothing is uploaded.</p><label><span data-ja="この事例を見たことがありますか？">Have you seen these cases?</span> <span class="choice"><select id="prior"><option value="Unsure" data-ja="わからない">Unsure</option><option value="No" data-ja="いいえ">No</option><option value="Yes" data-ja="はい">Yes</option></select></span></label><button class="primary" id="begin" data-ja="計測を始める">Begin timed review</button></section>
+  <details><summary data-ja="調査担当者向け・計測結果をこの端末で集計">For facilitators · Summarize results locally</summary>
+  <p data-ja="同意を得た完了データを1人1件選びます。初見のみ集計し、時間差は両方正解の人だけで計算します。結果は記述統計で、因果関係を示しません。">Choose one consented JSON per participant. Only first-time participants enter the comparison. Paired times require two correct answers. These results are descriptive.</p>
+  <label><span data-ja="中断人数">Abandonments</span> <input id="abandoned" type="number" min="0" step="1" value="0"></label>
+  <label><span data-ja="計測結果のJSON">Session JSON files</span> <input id="sessions" type="file" accept=".json" multiple></label>
+  <output id="aggregate" role="status"></output><button hidden id="saveSummary" data-ja="集計結果をJSONで保存">Save summary JSON</button></details>`,
+    '('+setupSummary.toString()+')('+summarizeReviews.toString()+', (en,jp)=>ja?jp:en);('+timedReview.toString()+')('+JSON.stringify(tasks)+', (en,jp)=>ja?jp:en, translate)')
 }

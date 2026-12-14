@@ -1,5 +1,5 @@
-import {readFileSync, writeFileSync, readdirSync, mkdirSync} from 'node:fs'
-import {createHash} from 'node:crypto'
+import {readFileSync, writeFileSync, readdirSync, mkdirSync, linkSync, unlinkSync} from 'node:fs'
+import {createHash, randomUUID} from 'node:crypto'
 import {fingerprint} from './dispatch-study.mjs'
 import {prepareGroups, score} from './group-study.mjs'
 import {localGroups, tripleLists, splitPapers, periodGroupInput, decodePeriodGroups} from './trial-groups.mjs'
@@ -10,7 +10,16 @@ import {estimateTokens} from './vault.mjs'
 const docs = import.meta.dir + '/docs/'
 const lab = import.meta.dir + '/.lab/'
 const read = path => JSON.parse(readFileSync(path, 'utf8'))
-const save = (file, data) => writeFileSync(file, JSON.stringify(data) + '\n', {flag:'wx', mode:0o600})
+function save(file, data) {
+  // Publish complete records only. Never overwrite an existing paid attempt.
+  const temp = file + '.' + randomUUID() + '.tmp'
+  try {
+    writeFileSync(temp, JSON.stringify(data) + '\n', {flag:'wx', mode:0o600})
+    linkSync(temp,file)
+  } finally {
+    try { unlinkSync(temp) } catch (error) { if (error.code !== 'ENOENT') throw error }
+  }
+}
 const protocol = '0a4fdfecb7903906662b36547fb330c6b7d7c6c2b3508d34ccd576c7cc6fca7a'
 const lock = '170cdb8dc0e601fc0c096638ff8223e813d38287c5e7884764067a5a28a35ad9'
 const archive = '6518a7d79156949d90b9916b24cdd633feb26de942c31ddbafa92032340dd5fd'
@@ -174,6 +183,30 @@ export function gradeSavant(plan, i, answer) {
   return summary(score(decoded, ids, plan.index))
 }
 
+export function replaySavant(attempts = read(docs + 'holdout-savant.json')) {
+  const plan = read(docs + 'holdout-plan.json')
+  verify(plan)
+  if (fingerprint(attempts) !== 'f30866454c6209a79c14e1f256ce53c73f829ed5ba980752f113f872f385650a') throw Error('Changed Savant recording')
+  return plan.arms.map(({method,digest},i) => {
+    const r = attempts[i]
+    if (!r) return {method,status:'unrun'}
+    if (r.method !== method || r.digest !== digest) throw Error('Different request')
+    const {status,usage,ms} = r
+    return {method,status,usage,ms,...(status === 'answered' ? gradeSavant(plan,i,r.answer) : {})}
+  })
+}
+
+export async function replayNeighbors(graph = read(docs + 'holdout-neighbors.json')) {
+  const {evaluateGraph} = await import('./discovery-check.mjs')
+  const plan = read(docs + 'holdout-plan.json')
+  verify(plan)
+  if (fingerprint(graph) !== 'a5ee56a9ba8b64140a0cef6cc408ac0af7153cb54050ddd978bc8226b1c5a201') throw Error('Changed neighbors')
+  return ['bm25','dense','hybrid','forward','reverse'].map(method => {
+    const result = evaluateGraph(graph[method],plan.index,method)
+    return {method,available:result.available,depth:result.depth,...summary(result)}
+  })
+}
+
 async function sendStudy([count, inputRate, outputRate, budget]) {
   const {plan,requests} = prepare()
   verify(plan)
@@ -221,11 +254,14 @@ async function sendStudy([count, inputRate, outputRate, budget]) {
 if (import.meta.main) {
   const [, , action, ...args] = process.argv
   if (!action) console.log(JSON.stringify(replay(),null,2))
+  else if (action === '--savant') console.log(JSON.stringify(replaySavant(),null,2))
+  else if (action === '--neighbors') console.log(JSON.stringify(await replayNeighbors(),null,2))
   else if (action === '--download') await download()
-  else if (action === '--verify') {
+  else if (action === '--verify' || action === '--masked') {
     const prepared = prepare()
     verify(prepared.plan)
     replay(prepared.plan,predictions(prepared))
+    if (action === '--masked') save(lab + 'holdout-masked.json', prepared.words.map(({text,period}) => ({text,period})))
     console.log('Verified source, masking, rankings, request bodies and predictions')
   } else if (action === '--send' && args.length === 4) await sendStudy(args.map(Number))
   else if (!['--freeze','--local'].includes(action)) throw Error('Unknown command or missing arguments')

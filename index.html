@@ -2484,11 +2484,15 @@
       }
       .replayPage #fiveChoices .groups .wordResults > a[href] {justify-self:start;min-height:var(--touch)}
       @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)) {
+        body.analyzing #options.running > #meter {
+          background:transparent;
+          -webkit-backdrop-filter:blur(16px);
+          backdrop-filter:blur(16px);
+        }
         .replayPage #replay :is(.strip>div,.sheet,.compareExtras details,.rankControls,.rankList p,.question p),
         .replayPage.study :is(main,article,aside,footer,.reading),
         .replayPage.benchmarkPage :is(.benchGroup,#benchmark),
         .setup:not(.analyzing) .workspace > :is(#sources,#analysis),
-        body.analyzing #options.running > #meter,
         .setup #fields button[aria-pressed=false],
         .landing .workspaceTools,.landing #welcome .exploreLinks a,
         .replayPage .demoHeader :is(nav a,button,#demoLink),
@@ -3839,7 +3843,7 @@
           )
           if (!run.monitor && current) {
             const statuses = {
-              running: 'Processing',
+              running: localReview('Processing','処理中'),
               slots: 'Waiting for a request slot',
               inflight: 'Waiting for active requests to release input tokens',
               minute: 'Waiting for the next minute · ' + resetSeconds + ' s',
@@ -3879,16 +3883,12 @@
               $('reservations').append(row)
             }
           }
-          $('load').textContent =
-            (blocked
-              ? 'Rate limit · retry in ' + Math.ceil(blocked / 1000) + ' s · '
-              : '') +
-            used.active +
-            ' / ' +
-            limits.active +
-            ' active · ' +
-            fmt(used.inflight) +
-            ' input tokens in flight'
+          const retrySeconds = Math.ceil(blocked / 1000)
+          const activeCount = used.active + ' / ' + limits.active
+          $('load').textContent = (blocked ? localReview('Rate limit · retry in ' + retrySeconds + ' s · ',
+            '利用制限中・' + retrySeconds + '秒後に再試行・') : '') +
+            localReview(activeCount + ' active · ' + fmt(used.inflight) + ' input tokens in flight',
+              activeCount + ' 件を処理中・入力 ' + fmt(used.inflight) + ' トークン')
           $('quota').replaceChildren()
           for (const [name, key] of [
             ['Requests', 'rpm'],
@@ -4141,6 +4141,17 @@
           .map((v) => String(v).padStart(2, '0'))
           .join(':')
       }
+      function estimateRemaining(m, remaining, mean, now) {
+        if (m.waiting) return 'waiting'
+        const starts = [...m.active.values()]
+        if (!starts.length) return remaining * mean / (m.pass ? Math.max(1, m.effective || 1) : 1)
+        // Once any request exceeds its estimate, its completion time is unknown.
+        const pending = starts.map(start => mean - Math.max(0, now - start) / 1000)
+        if (Math.min(...pending) <= 0) return 'overdue'
+        // Requests in progress overlap. Count the slowest outstanding response once.
+        const batches = Math.ceil(Math.max(0, remaining - starts.length) / starts.length)
+        return Math.max(...pending) + batches * mean
+      }
       function paintMeter(end) {
         const m = stats
         if (!m) return
@@ -4207,45 +4218,29 @@
         $('elapsed').textContent = duration((now - m.start) / 1000)
         $('current').textContent = m.since !== null ? duration(active) : '—'
         $('average').textContent = completed ? duration(mean) : '—'
-        $('eta').textContent =
-          end || !m.total || !remaining
-            ? '—'
-            : m.waiting
-              ? 'Waiting…'
-              : active >= mean && remaining === 1
-                ? 'Updating…'
-                : '~' +
-                  duration(
-                    Math.max(
-                      1,
-                      (remaining * mean) /
-                        (m.pass ? Math.max(1, m.effective || 1) : 1) -
-                        Math.min(active, mean),
-                    ),
-                  )
+        const eta = end || !m.total || !remaining ? null : estimateRemaining(m, remaining, mean, now)
+        $('eta').textContent = eta === null ? '—'
+          : eta === 'waiting' ? localReview('Queued','順番待ち')
+          : eta === 'overdue' ? localReview('Over estimate','見積もり超過')
+          : '~' + duration(Math.max(1, eta))
         $('inTokens').textContent = m.reports
           ? m.input.toLocaleString('en')
           : '—'
         $('outTokens').textContent = m.reports
           ? m.output.toLocaleString('en')
           : '—'
-        $('usageNote').textContent =
-          (m.reports
-            ? 'Usage reported for ' +
-              m.reports +
-              ' of ' +
-              m.responses +
-              (m.responses === 1 ? ' response. ' : ' responses. ')
-            : end
-              ? 'No new token usage reported. '
-              : m.since !== null
-                ? 'Token counts appear after the first response. '
-                : '') +
-          (end
-            ? ''
-            : completed
-              ? 'Time based on completed calls.'
-              : 'Time based on your settings.')
+        const usageText = m.reports
+          ? localReview('Usage reported for ' + m.reports + ' of ' + m.responses + (m.responses === 1 ? ' response.' : ' responses.'),
+              m.responses + '件の応答のうち' + m.reports + '件の使用量を集計しました。')
+          : end ? localReview('No new token usage reported.','新しい使用量の報告はありません。')
+          : m.active.size ? localReview('Token counts appear after the first response.', '最初の応答が完了するとトークン数が表示されます。') : ''
+        const timing = eta === 'overdue'
+          ? localReview('A request is taking longer than estimated. Progress updates when a response finishes.',
+              '応答待ちが見積もりを超えました。応答が完了すると進捗が更新されます。')
+          : typeof eta !== 'number' ? ''
+          : completed ? localReview('Time based on completed calls.','完了した呼び出しから残り時間を推定しています。')
+          : localReview('Time based on your settings.','設定した時間をもとに推定しています。')
+        $('usageNote').textContent = [timing, usageText].filter(Boolean).join(' ')
       }
       function stepDone(cached) {
         stats.done++
@@ -13911,9 +13906,9 @@
           $('runField').textContent = fields[lens][0]
           $('runPlan').textContent =
             $('total').textContent +
-            ' · Savant 1.4 · Up to ' +
-            $('count').value +
-            ($('count').value === '1' ? ' hypothesis' : ' hypotheses')
+            ' · Savant 1.4 · ' +
+            localReview('Up to ' + $('count').value + ($('count').value === '1' ? ' hypothesis' : ' hypotheses'),
+              '仮説は最大' + $('count').value + '件')
           $('runNote').textContent = preview
             ? 'Local preview only. No sources will be sent.'
             : $('retainCall').checked
