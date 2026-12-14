@@ -10151,8 +10151,13 @@ export function exploreFindings(
     if (!card || !event.target.matches(':focus-visible') || list.scrollWidth <= list.clientWidth) return
     const outer = list.getBoundingClientRect()
     const inner = card.getBoundingClientRect()
-    if (inner.left < outer.left || inner.right > outer.right)
-      list.scrollLeft += inner.left - outer.left
+    const inset = parseFloat(getComputedStyle(list).paddingInlineStart) || 0
+    const left = outer.left + inset
+    const right = outer.left + list.clientWidth - inset
+    if (inner.width > right - left || inner.left < left)
+      list.scrollLeft += inner.left - left
+    else if (inner.right > right)
+      list.scrollLeft += inner.right - right
   })
   let syncCitations
   function rank(keepEditor = false) {
