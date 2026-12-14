@@ -1127,7 +1127,37 @@ export function installLanguage(reportLanguage) {
     'View request as JSON': '送信内容をJSONで確認',
     'Your observation': 'あなたの観察内容',
     'Evidence rating': '根拠の評価',
-    'Evidence check details': '根拠の確認内訳',
+    'Shared passages': '複数の仮説に共通する引用',
+    'Favorite hypotheses side by side': 'お気に入りの仮説を比較',
+    'Hide comparison': '比較を閉じる',
+    'Download comparison CSV': '比較表をCSVで保存',
+    'Could not create the comparison CSV. Your selection is unchanged.': '比較表のCSVを作成できませんでした。選択内容は保持されています。',
+    'Passage, path, line or hypothesis': '引用文、パス、行番号、仮説名',
+    'Search shared passages': '共通の引用を検索',
+    'Show only passages used both for and against different claims': '仮説によって裏付けと反証に分かれた引用だけを表示',
+    'Matches require the same path, line and quotation. The same passage can have different roles for different claims.': 'パス、行番号、引用文が一致する箇所を表示します。仮説によって同じ引用の役割が異なる場合があります。',
+    'Clear filters': '絞り込みを解除',
+    'Download shared passages CSV': '共通の引用をCSVで保存',
+    'No matching passages. Change the search or clear filters.': '該当する引用がありません。検索語を変えるか絞り込みを解除してください。',
+    'All shown are favorites': '表示中の仮説はすべて追加済みです',
+    'Add shown to favorites': '表示中の仮説をお気に入りに追加',
+    'Supporting references': '裏付けの引用',
+    'No cited passages': '引用なし',
+    'Citations': '引用',
+    'Claim': '主張',
+    'Not provided': '記載なし',
+    'Edit note': 'メモを編集',
+    'Review note status': 'メモの記入状況',
+    'Search review notes': '検討メモを検索',
+    'No other hypotheses without notes in this view': '表示中のほかの仮説に未記入のメモはありません',
+    'No review notes in this view. Check your filters or add a note below.': '表示中の仮説にメモはありません。絞り込みを変更するか、下でメモを追加してください。',
+    'This CSV includes your notes and hypothesis titles in the order shown. Check for private information before sharing.': 'CSVには表示順に検討メモと仮説名が含まれます。共有前に個人情報が含まれていないか確認してください。',
+    'Download requested. Use full HTML to reopen your notes here.': 'ダウンロードを開始しました。メモを再び開くには完全版HTMLも保存してください。',
+    'Could not create the notes CSV. Try again.': 'メモのCSVを作成できませんでした。もう一度お試しください。',
+    'Download requested. Check the file in Downloads.': 'ダウンロードを開始しました。保存先でファイルを確認してください。',
+    'Could not create the file. Try again.': 'ファイルを作成できませんでした。もう一度お試しください。',
+    'Unsaved decision comparisons': '判断の比較が未保存です',
+    'Unsaved evidence reviews': '引用の再判定が未保存です',
     'Report sections': 'レポートのセクション',
     'Hypothesis navigation': '仮説の移動',
     'Browse hypotheses': '仮説一覧へ',
@@ -1335,8 +1365,11 @@ export function installLanguage(reportLanguage) {
     }
     return key
       .replace(
-        /^Included (\d+) \/ (\d+) · (\d+)% · Partial evidence (\d+) · Recovered quotations (\d+)$/,
-        '採用 $1 / $2件（$3%）・一部の根拠のみ確認 $4件・復元した引用 $5件',
+        /^Included (\d+) \/ (\d+) · (\d+)%(?: · Partial evidence (\d+))?(?: · Recovered quotations (\d+))?$/,
+        (_, count, total, percent, partial, restored) =>
+          '採用 ' + count + ' / ' + total + '件（' + percent + '%）' +
+          (partial ? '・一部の根拠のみ確認 ' + partial + '件' : '') +
+          (restored ? '・復元した引用 ' + restored + '件' : ''),
       )
       .replace(
         /Evidence checks · (\d+) reviewed · (\d+) need review$/,
@@ -1413,6 +1446,13 @@ export function installLanguage(reportLanguage) {
       .replace(/^(\d+) of (\d+) in this view$/, '表示中 $1 / $2件')
       .replace(/^(\d+) supporting · (\d+) opposing$/, '裏付け $1件・反証 $2件')
       .replace(/^(\d+) of (\d+) citations shown$/, '引用 $1 / $2件を表示中')
+      .replace(/^Undo last addition \((\d+)\)$/, '直前の追加を取り消す（$1件）')
+      .replace(/^Review shared passages · (\d+) shared · (\d+) with both roles$/, '共通の引用 $1件・うち裏付けと反証の両方に使われた引用 $2件')
+      .replace(/^(\d+) of (\d+) shared passages shown$/, '共通の引用 $1 / $2件を表示中')
+      .replace(/^Outside filter · (\d+) matching$/, '絞り込み対象外・一致 $1件')
+      .replace(/^Review notes in this view \((\d+)\)$/, '表示中の検討メモ（$1件）')
+      .replace(/^Download review notes CSV \((\d+)\)$/, '検討メモをCSVで保存（$1件）')
+      .replace(/^Unsaved review notes \((\d+)\)$/, '未保存の検討メモ（$1件）')
       .replace(/^Next without a note \((\d+)\)$/, '次の未記入の仮説（$1件）')
       .replace(/^Any cited file \((\d+)\)$/, 'すべての引用元（$1件）')
       .replace(
@@ -1524,10 +1564,12 @@ export function installLanguage(reportLanguage) {
       if (!node.hasAttribute(attr)) continue
       const values = originals.get(node) || {}
       const raw = values[attr] ?? node.getAttribute(attr)
-      if (!Object.hasOwn(labels, raw)) continue
+      const editNote = attr === 'aria-label' && raw.startsWith('Edit note for ')
+      if (!editNote && !Object.hasOwn(labels, raw)) continue
       values[attr] = raw
       originals.set(node, values)
-      node.setAttribute(attr, menu.value === 'ja' ? labels[raw] : raw)
+      const translated = editNote ? 'メモを編集 · ' + raw.slice('Edit note for '.length) : labels[raw]
+      node.setAttribute(attr, menu.value === 'ja' ? translated : raw)
     }
     for (const child of node.childNodes) render(child)
   }
@@ -2702,12 +2744,12 @@ export function reviewNotesCsv(cards, notes) {
   ])
 }
 
-export function citationLabel(ref) {
-  if (ref.sign === '−') return 'Possible counterevidence'
-  if (ref.kind === 'statement') return 'Cited statement'
-  if (ref.kind === 'index') return 'Index or heading'
-  if (ref.kind === 'indirect') return 'Indirect evidence'
-  return 'Supporting reference'
+export function citationLabel(ref, ja = false) {
+  if (ref.sign === '−') return ja ? '反証の候補' : 'Possible counterevidence'
+  if (ref.kind === 'statement') return ja ? '引用した記述' : 'Cited statement'
+  if (ref.kind === 'index') return ja ? '目次または見出し' : 'Index or heading'
+  if (ref.kind === 'indirect') return ja ? '間接的な根拠' : 'Indirect evidence'
+  return ja ? '裏付け' : 'Supporting reference'
 }
 
 export function passageIndex(selected) {
@@ -3151,7 +3193,7 @@ export function filterSharedPassages(groups, query, mixedOnly, name) {
 }
 
 export function comparisonPassages(selected, index = passageIndex(selected)) {
-  return (card, sign) => {
+  return (card, sign, ja = false) => {
     const passages = card.citations
       .filter((ref) => ref.sign === sign)
       .map((ref) => {
@@ -3160,12 +3202,12 @@ export function comparisonPassages(selected, index = passageIndex(selected)) {
           .map(
             ([i, role]) =>
               String(i + 1).padStart(2, '0') +
-              (role === '+' ? ' (supporting)' : ' (opposing)'),
+              (ja ? (role === '+' ? '（裏付け）' : '（反証）') : (role === '+' ? ' (supporting)' : ' (opposing)')),
           )
         const shared = others.length
-          ? ' · Also cited in ' + others.join(', ')
+          ? (ja ? ' · 他の引用先 ' : ' · Also cited in ') + others.join(ja ? '、' : ', ')
           : ''
-        const label = sign === '+' ? citationLabel(ref) + ' · ' : ''
+        const label = sign === '+' ? citationLabel(ref, ja) + ' · ' : ''
         return (
           label + '“' + ref.quote + '” · ' + ref.path + ':' + ref.num + shared
         )
@@ -3174,7 +3216,10 @@ export function comparisonPassages(selected, index = passageIndex(selected)) {
       const overlap = card.lines.find((line) =>
         line.startsWith('  A supporting passage'),
       )
-      if (overlap) passages.push(overlap.trim())
+      if (overlap) passages.push(ja ? '同じ箇所が裏付けと反証の両方に使われています。引用は一度だけ表示します。' : overlap.trim())
+    }
+    if (ja && !passages.length) {
+      return sign === '+' ? '裏付けの引用なし' : '反証の引用なし'
     }
     return (
       passages.join('\n\n') ||
@@ -4299,6 +4344,21 @@ export function displayPlan(value, ja) {
   return planSections(value, ja)?.map(section => section.join('\n')).join('\n\n') ?? value
 }
 
+export function reportSearchText(lines) {
+  // Index both labels so changing the display language never changes the result set.
+  const fields = []
+  for (const line of lines) {
+    if (line.startsWith('Assessment · ')) {
+      const value = line.slice(13)
+      fields.push(displayAssessment(value, false), displayAssessment(value, true))
+    } else if (line.startsWith('Test · ')) {
+      const value = line.slice(7)
+      fields.push(displayPlan(value, false), displayPlan(value, true))
+    }
+  }
+  return fields
+}
+
 export function exploreFindings(
   root,
   report,
@@ -4483,7 +4543,7 @@ export function exploreFindings(
         (claim.length > 90
           ? claim.slice(0, 87).replace(/\s+\S*$/, '') + '…'
           : claim)
-      return { claim, lines, profile, citations, sources, title, index }
+      return { claim, lines, profile, citations, sources, title, index, searchText: reportSearchText(lines) }
     })
   }
   const cards = parseCards(blocks, profiles)
@@ -5555,18 +5615,16 @@ export function exploreFindings(
     const text = [
       message,
       decisionStatus.textContent,
-      comparisonsChanged() ? (document.documentElement.lang === 'ja' ? '判断の比較が未保存です' : 'Unsaved decision comparisons') : '',
+      comparisonsChanged() ? 'Unsaved decision comparisons' : '',
       draftStatus.textContent,
       historyStatus.textContent,
-      reviewDirty ? (document.documentElement.lang==='ja'?'引用の再判定が未保存です':'Unsaved evidence reviews') : '',
+      reviewDirty ? 'Unsaved evidence reviews' : '',
       planStatus.textContent,
       changed ? 'Unsaved review notes (' + changed + ')' : '',
-    ]
-      .filter(Boolean)
-      .join(' · ')
+    ].filter(Boolean)
     for (const item of [notice, inlineNotice]) {
-      item.hidden = !text
-      item.textContent = text
+      item.hidden = !text.length
+      item.replaceChildren(...text.flatMap((part, i) => i ? [' · ', part] : [part]))
     }
   }
   function markExported(snapshot) {
@@ -5637,12 +5695,35 @@ export function exploreFindings(
   matrix.tabIndex = 0
   matrix.setAttribute('role', 'region')
   matrix.setAttribute('aria-label', 'Favorite hypotheses side by side')
+  const previousColumn = button(copy('Previous', '前へ'), () => moveColumn(-1))
+  const nextColumn = button(copy('Next', '次へ'), () => moveColumn(1))
+  const columnPosition = el('span')
+  columnPosition.setAttribute('role', 'status')
+  const paging = el('div', '', 'comparisonPaging')
+  paging.append(previousColumn, columnPosition, nextColumn)
+  function moveColumn(step = 0) {
+    const cells = matrix.querySelector('thead tr')?.cells
+    if (!cells || !matrix.clientWidth) return
+    const last = cells.length - 2
+    const edge = cells[0].getBoundingClientRect().right
+    const offsets = Array.from(cells).slice(1).map(cell => cell.getBoundingClientRect().left - edge)
+    const nearest = offsets.reduce((best, offset, i) =>
+      Math.abs(offset) < Math.abs(offsets[best]) ? i : best, 0)
+    const index = Math.max(0, Math.min(last, nearest + step))
+    if (step) matrix.scrollLeft += offsets[index]
+    const count = (index + 1) + ' / ' + (last + 1)
+    if (columnPosition.textContent !== count) columnPosition.textContent = count
+    previousColumn.disabled = index === 0
+    nextColumn.disabled = index === last
+  }
+  matrix.onscroll = () => moveColumn()
   const compare = button('Compare favorites', () => {
     matrix.hidden = !matrix.hidden
     updateFavorites()
     if (!matrix.hidden) {
       matrix.focus({ preventScroll: true })
-      matrix.scrollIntoView({ block: 'nearest' })
+      const destination = paging.clientWidth ? paging : matrix
+      destination.scrollIntoView({ block: 'start' })
     }
   })
   function rating(c, key, i) {
@@ -5748,7 +5829,7 @@ export function exploreFindings(
         box.append(
           el(
             'p',
-            role + ' · ' + indices.map(name).join(' / '),
+            copy(role, role === 'Opposes' ? '反証' : '裏付け', ' · ' + indices.map(name).join(' / ')),
             role === 'Opposes' ? 'warn' : '',
           ),
         )
@@ -5809,27 +5890,32 @@ export function exploreFindings(
     row('Shared passages', (c) => {
       const { total, shared, mixed } = index.counts(c)
       if (!total) return 'No cited passages'
-      return (
+      return copy(
         shared +
         ' of ' +
         total +
         ' distinct passages also cited by other favorites · ' +
         mixed +
-        ' used both for and against different claims'
+        ' used both for and against different claims',
+        '引用' + total + '件のうち、ほかのお気に入りと共通する引用は' + shared + '件、裏付けと反証に分かれた引用は' + mixed + '件です。',
       )
     })
-    row('Claim', (c) => c.claim)
+    row('Claim', (c) => () => c.claim)
     row('Assessment', (c) => assessmentCopy(line(c, 'Assessment · ')))
     const passages = comparisonPassages(selected, index)
-    row('Supporting references', (c) => passages(c, '+'))
-    row('Possible counterevidence', (c) => passages(c, '−'))
+    row('Supporting references', (c) => lang => passages(c, '+', lang === 'ja'))
+    row('Possible counterevidence', (c) => lang => passages(c, '−', lang === 'ja'))
     row('How to test it', (c) => {
       const raw = line(c, 'Test · ')
       return raw && (lang => displayPlan(raw, lang === 'ja'))
     })
     if (selected.some((c) => c.profile.question))
-      row('Follow-up question', (c) => c.profile.question)
+      row('Follow-up question', (c) => c.profile.question && (() => c.profile.question))
     matrix.replaceChildren(table)
+    columnPosition.textContent = '1 / ' + selected.length
+    previousColumn.disabled = true
+    nextColumn.disabled = selected.length < 2
+    matrix.scrollLeft = 0
   }
   const saveCsv = button('Download comparison CSV', () => {
     try {
@@ -9895,7 +9981,7 @@ export function exploreFindings(
     : 'This run has no comparative ratings. File counts measure coverage only. External novelty has not been checked.')
   rail.append(controls,searchPanel,list)
   split.append(rail,detail)
-  findingsPage.append(split,toolbar,sharedView,matrix,caution)
+  findingsPage.append(split,toolbar,sharedView,paging,matrix,caution)
   visualsPage.append(views,network,atlas,portfolio,crossMap,buildTimeline())
   reviewPage.append(reviewStart,story,reviewList,planner,log)
   if (context?.notes?.length && allQuotes.length) reviewPage.append(beyondSearch())
@@ -9934,6 +10020,7 @@ export function exploreFindings(
           c.title,
           c.claim,
           ...c.lines,
+          ...c.searchText,
           c.profile.rationale,
           c.profile.question,
           c.profile.bridge,
@@ -9998,7 +10085,11 @@ export function exploreFindings(
     }
     for (const card of visible) {
       const number = String(card.index + 1).padStart(2, '0')
-      jump.add(new Option(number + ' · ' + card.title, String(card.index)))
+      const option = card === active
+        ? el('option', copy('Current hypothesis', '現在の仮説', ' · ' + number))
+        : sourceText('option', number + ' · ' + card.title)
+      option.value = String(card.index)
+      jump.add(option)
     }
     jump.value = included ? String(active.index) : ''
     jump.disabled = visible.length <= (included ? 1 : 0)
@@ -10887,7 +10978,7 @@ export function exploreFindings(
         )
           continue
         const box = el('blockquote', '', '' + (c.sign === '−' ? 'warn' : ''))
-        const label = citationLabel(c)
+        const label = lang => citationLabel(c, lang === 'ja')
         const parts = c.path.split('/')
         const location = sourceText('b', parts.pop() + ':' + c.num)
         const citationHead = el('div', '', 'citationHead')
@@ -11665,7 +11756,7 @@ export async function offlineExplorer(
     patentRows.toString() + '\n' +
     atlasStatus.toString() + '\n' +
     recordYear.toString() + '\n' +
-    assessmentFields.toString() + '\n' + displayAssessment.toString() + '\n' + planSections.toString() + '\n' + displayPlan.toString() + '\n' + exploreFindings.toString() +
+    assessmentFields.toString() + '\n' + displayAssessment.toString() + '\n' + planSections.toString() + '\n' + displayPlan.toString() + '\n' + reportSearchText.toString() + '\n' + exploreFindings.toString() +
     '\n' +
     'const [report, profiles, restore, pending, constraints] = JSON.parse(document.getElementById("payload").textContent); exploreFindings(document.getElementById("results"), report, profiles, undefined, restore, pending, true, undefined, undefined, undefined, undefined, undefined, undefined, undefined, constraints)'
   // Bun can emit literal closing script tags when serializing the exporter itself.

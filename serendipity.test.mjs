@@ -920,6 +920,9 @@ test('only exact passages in other selected hypotheses are marked as shared', ()
     'Index or heading · “Original title” · book.md:12 · Also cited in 10',
   )
   expect(show(b, '−')).toContain('Also cited in 03')
+  expect(show(a, '+', true)).toContain('目次または見出し · “Original title” · book.md:12 · 他の引用先 10（反証）')
+  expect(show(b, '−', true)).toContain('他の引用先 03（裏付け）')
+  expect(show(a, '−', true)).toBe('反証の引用なし')
   expect(show(c, '+')).not.toContain('Also cited')
   expect(comparisonPassages([a, c])(a, '+')).not.toContain('Also cited')
   expect(citationLabel({ ...ref, kind: 'indirect' })).toBe('Indirect evidence')
@@ -3790,4 +3793,16 @@ test('legacy structured assessments and named plans render as readable escaped t
   expect(html).not.toContain('Check <img>')
   expect(html).not.toContain('Compare <script>')
   expect(html).not.toContain('"rationale"')
+})
+
+test('report search keeps assessment and plan labels in both languages', async () => {
+  const {reportSearchText, searchTerms} = await import('./vault.mjs')
+  const lines = [
+    'Assessment · {"rationale":"A","confirmRule":"Support"}',
+    'Test · {"design":"Study","rejection":"Reject"}',
+  ]
+  const fields = reportSearchText(lines)
+  expect(searchTerms('Confirmation criteria 検証の設計')(fields)).toBe(true)
+  expect(searchTerms('支持する条件 Rejection criteria')(fields)).toBe(true)
+  expect(searchTerms('支持する条件 missing')(fields)).toBe(false)
 })

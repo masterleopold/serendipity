@@ -827,6 +827,7 @@
           minmax(min(100%, calc(var(--field-label) * 2)), 1fr)
         );
       }
+      .comparisonPaging {display:none}
       .favorite-comparison {
         overflow: auto;
         max-height: 70vh;
@@ -865,6 +866,26 @@
       }
       .favorite-comparison thead th:first-child {
         z-index: 2;
+      }
+      @media (max-width: 40rem) {
+        .comparisonPaging:has(+ .favorite-comparison:not([hidden])) {
+          display:flex;
+          align-items:center;
+          justify-content:space-between;
+          gap:var(--tiny);
+          margin-block:var(--sm);
+        }
+        .favorite-comparison {
+          --key-column:5.5rem;
+          container-type:inline-size;
+          scroll-snap-type:x mandatory;
+          scroll-padding-inline-start:var(--key-column);
+          max-height:clamp(12rem,calc(100svh - 12rem),65vh);
+        }
+        .favorite-comparison th:first-child {min-width:var(--key-column); width:var(--key-column)}
+        .favorite-comparison td {min-width:calc(100cqi - var(--key-column))}
+        .favorite-comparison thead th:not(:first-child) {scroll-snap-align:none start}
+        .favorite-comparison :is(th,td) {padding:var(--tiny) var(--sm);font-size:0.875rem}
       }
       .candidate {
         display: grid;
@@ -1263,7 +1284,7 @@
         }
         & .reportTabs + small {display: block; padding: var(--sm); color: var(--warn)}
         & .reportPage {min-width: 0; padding-block: var(--gap)}
-        & .reportPage :is(details,button,textarea,summary,.findingDetail,.findingControls,.comparison,.row) {scroll-margin-block-start: var(--tab-offset)}
+        & .reportPage :is(details,button,textarea,summary,.findingDetail,.findingControls,.comparison,.comparisonPaging,.favorite-comparison,.row) {scroll-margin-block-start: var(--tab-offset)}
         & .reportStats {
           display:flex; flex-wrap:wrap; gap:var(--sm) var(--lg); margin-block:0 var(--gap);
         }
@@ -1638,11 +1659,11 @@
       .crossMap .findingSources button[data-role=against]::before {border-color:var(--warn)}
       @media(max-width:44rem){.crossMap .findingSources button {grid-template-columns:1fr}}
       #output:has(.reportTabs) > .row:first-child button {padding:var(--tiny) var(--sm); font:var(--meta); border-radius:var(--sm)}
-      #output #runBreakdown {border:0; padding-block:var(--tiny); margin:0}
-      #output #runBreakdown summary {color:var(--muted)}
+      #output #retentionStats {color:var(--muted); font:var(--meta); margin-block:var(--sm)}
+      #output #retentionStats:empty {margin:0}
       #output #exclusions:empty {display:none}
       #results:has(> .firstReview) > :not(.firstReview),
-      #output:has(#results > .firstReview) > :not(#results) {display:none}
+      #output:has(#results > .firstReview) > :not(#results,#retentionStats,#exclusions[data-counts]) {display:none}
       .firstReview {display:grid;gap:var(--sm);overflow-wrap:anywhere}
       .firstReview strong {font:var(--font);font-weight:bold}
       .firstReview .row {justify-content:flex-start;gap:var(--sm)}
@@ -3644,16 +3665,13 @@
     </section>
     <section id="output" hidden>
       <div class="row">
-        <h2 id="heading"></h2>
+        <h2 id="heading" tabindex="-1" aria-describedby="retentionStats exclusions"></h2>
         <div class="row">
           <button id="save">Download HTML</button>
           <button id="interactive">Download interactive HTML</button>
         </div>
       </div>
-      <details id="runBreakdown" hidden>
-        <summary>Evidence check details</summary>
-        <p id="retentionStats"></p>
-      </details>
+      <p id="retentionStats" role="status"></p>
       <p id="exclusions" class="warn" role="status"></p>
       <div id="results"></div>
       <details id="parallax" hidden>
@@ -14572,9 +14590,11 @@
           const evaluated = accepted + (data.rejected?.length || unverified.length)
           const restored = (data.profiles || []).reduce((n,p)=>n+(p.recoveredQuotes || 0),0)
           const partial = (data.profiles || []).filter(p=>p.sourceNote?.startsWith('Partial evidence')).length
-          $('runBreakdown').hidden = !evaluated || demo
-          $('runBreakdown').open = false
-          $('retentionStats').textContent = 'Included ' + accepted + ' / ' + evaluated + ' · ' + Math.round(100*accepted/(evaluated||1)) + '% · Partial evidence ' + partial + ' · Recovered quotations ' + restored
+          $('retentionStats').textContent = !evaluated || demo ? '' : 'Included ' + accepted + ' / ' + evaluated + ' · ' + Math.round(100*accepted/(evaluated||1)) + '%' +
+            (partial ? ' · Partial evidence ' + partial : '') +
+            (restored ? ' · Recovered quotations ' + restored : '')
+          // During first review, only show counts, never reasons for individual exclusions.
+          $('exclusions').toggleAttribute('data-counts', unverified.length > 0)
           if (unverified.length)
             $('exclusions').textContent = 'Evidence checks · ' + accepted + ' reviewed · ' + unverified.length + ' need review'
           if (prepared.coverage)
@@ -14591,7 +14611,6 @@
           ]
             .filter(Boolean)
             .join(' · ')
-          if (unverified.length && accepted) $('exclusions').textContent = prepared.coverage || ''
           $('interactive').onclick = async () => {
             const view = currentView
             const included = view.pendingForExport()
@@ -14688,6 +14707,7 @@
             : connected
               ? 'Buyer credentials found. Meter requires 5,000 credits per analysis. Balance unverified.'
               : 'Set Parallax credentials and restart to enable paid requests.'
+          if (!preview && document.hasFocus()) $('heading').focus({preventScroll:true})
           $('output').scrollIntoView()
         } catch (e) {
           if (!demo && !preview && !controller.signal.aborted)
