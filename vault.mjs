@@ -9816,8 +9816,8 @@ export function exploreFindings(
             const opposing = refs.length - supporting
             n += refs.length
             const counts = el('small', [
-              supporting && copy('Supporting · ', '支持 · ') + supporting,
-              opposing && copy('Opposing · ', '反証 · ') + opposing,
+              supporting && local('Supporting · ', '支持 · ') + supporting,
+              opposing && local('Opposing · ', '反証 · ') + opposing,
             ].filter(Boolean).join(' / '))
             if (opposing) counts.dataset.against = ''
             edge.append(counts)
