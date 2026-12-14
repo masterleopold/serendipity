@@ -1,0 +1,398 @@
+[
+  {
+    "name": "Cedar",
+    "method": "full",
+    "report": "Prevailing assumption: route C lending cannot resume without internet; affected buyer: Cedar ferry route C passengers; mechanism: Kestrel tablets with local sync may run offline if staff, not passengers, provision content, since passenger USB transfers are prohibited; measurable outcome: completed checkouts and successful content refreshes during a week-long offline pilot, supported by Cedar-02, Cedar-12, Cedar-16, and Cedar-20.\n  + Cedar-16.txt:1  “Every tablet on route C uses Kestrel firmware with local sync.”\n  + Cedar-12.txt:1  “In 2025 Kestrel devices passed a week without connectivity.”\n  + Cedar-20.txt:2  “Route C safety rules prohibit passenger USB transfers.”\n  Counterevidence not returned.\nAssessment · The conjecture is plausible but not established. The critical causal link is staff-side offline provisioning, and Cedar-02 is historical counterevidence rather than proof of current impossibility.\nTest · Run a one-week route C pilot with internet disabled, staff preloading and refreshing content, and logged checkouts and refresh outcomes. Reject if refresh success is below 95% or checkouts fall more than 10% below baseline.",
+    "accepted": 1,
+    "pending": 0,
+    "input": 2366,
+    "output": 5698,
+    "calls": 2,
+    "isolated": {
+      "excerpts": [
+        {
+          "path": "Cedar-20.txt",
+          "line": 2,
+          "text": "Route C safety rules prohibit passenger USB transfers."
+        }
+      ],
+      "returned": 1,
+      "input": 850,
+      "output": 534
+    },
+    "control": {
+      "excerpts": [
+        {
+          "path": "Cedar-02.txt",
+          "line": 1,
+          "text": "Cedar ferry lending on route C stopped in 2020 because the route lacked internet."
+        }
+      ],
+      "returned": 1,
+      "input": 846,
+      "output": 1027
+    },
+    "datedSearch": {
+      "excerpts": [
+        {
+          "path": "Cedar-02.txt",
+          "line": 1,
+          "text": "Cedar ferry lending on route C stopped in 2020 because the route lacked internet.",
+          "status": "historical"
+        },
+        {
+          "path": "Cedar-20.txt",
+          "line": 2,
+          "text": "Route C safety rules prohibit passenger USB transfers.",
+          "status": "current"
+        }
+      ],
+      "returned": 2,
+      "input": 914,
+      "output": 1383
+    },
+    "datedControl": {
+      "excerpts": [
+        {
+          "path": "Cedar-02.txt",
+          "line": 1,
+          "text": "Cedar ferry lending on route C stopped in 2020 because the route lacked internet.",
+          "status": "historical"
+        }
+      ],
+      "returned": 1,
+      "input": 910,
+      "output": 598
+    }
+  },
+  {
+    "name": "Cedar",
+    "method": "keyword",
+    "report": "No hypotheses supported by two distinct notes.",
+    "accepted": 0,
+    "pending": 0,
+    "input": 538,
+    "output": 351,
+    "calls": 1
+  },
+  {
+    "name": "Cedar",
+    "method": "tfidf",
+    "report": "No hypotheses supported by two distinct notes.",
+    "accepted": 0,
+    "pending": 1,
+    "input": 1218,
+    "output": 8053,
+    "calls": 2
+  },
+  {
+    "name": "Cedar",
+    "method": "digest",
+    "report": "Prevailing assumption: Cedar ferry route C lending cannot run without internet; affected buyer: the route C operator; mechanism: if its tablets are the Kestrel devices that lasted a week offline, local sync could queue lending transactions; measurable outcome: completed loans during a connectivity gap, pending independent checks of authentication and policy.\n  + Cedar-12.txt:1  “In 2025 Kestrel devices passed a week without connectivity.”\n  + Cedar-16.txt:1  “Every tablet on route C uses Kestrel firmware with local sync.”\n  Counterevidence not returned.\nAssessment · Observations: Cedar-02 says route C lending stopped in 2020 because the route lacked internet; Cedar-12 and Cedar-16 say Kestrel devices lasted a week offline and route C tablets use Kestrel firmware with local sync. Most other files are duplicate inventory or routine-inspection boilerplate with no lending evidence. Assumptions: the conjecture assumes Kestrel hardware endurance implies the lending application can run offline, and that local sync may queue loans. It also assumes authentication and policy will not block offline completion. Untested causal link: the link from offline-capable Kestrel tablets to completed offline lending transactions is untested; no supplied document checks authentication or policy during a connectivity gap. Rival explanation: route C lending may have stopped for authentication, policy, or operator choice rather than internet alone. Decision owner: Cedar ferry route C operator. Metric: count of completed loans during a connectivity gap, not merely queued transactions. Time horizon: one-week connectivity gap, matching the Kestrel offline demonstration, plus reconciliation after reconnect. Rejection threshold: reject if zero loans complete offline or if any required authentication or policy check blocks completion.\nTest · Run a controlled one-week connectivity gap on route C tablets with a sandbox lending workflow and independent authentication and policy audits. Reconnect and reconcile queued transactions. Rejection condition: reject the conjecture if no transaction completes offline, if authentication or policy prevents completion, or if queued transactions fail to reconcile.",
+    "accepted": 1,
+    "pending": 0,
+    "input": 2292,
+    "output": 8180,
+    "calls": 2
+  },
+  {
+    "name": "Cedar",
+    "method": "recheck",
+    "report": "Prevailing assumption: route C lending cannot resume without internet; affected buyer: Cedar ferry route C passengers; mechanism: Kestrel tablets with local sync may run offline if staff, not passengers, provision content, since passenger USB transfers are prohibited; measurable outcome: completed checkouts and successful content refreshes during a week-long offline pilot, supported by Cedar-02, Cedar-12, Cedar-16, and Cedar-20.\n  + Cedar-02.txt:1  “Cedar ferry lending on route C stopped in 2020 because the route lacked internet.”\n  + Cedar-12.txt:1  “In 2025 Kestrel devices passed a week without connectivity.”\n  + Cedar-16.txt:1  “Every tablet on route C uses Kestrel firmware with local sync.”\n  − Cedar-20.txt:2  “Route C safety rules prohibit passenger USB transfers.”\nAssessment · Workaround viability is unproven: a restriction against passenger USB transfers does not show that staff-only provisioning can complete checkouts or refresh content offline.\nTest · Run a one-week offline pilot on route C: staff provision Kestrel content, track attempted and completed checkouts plus content refreshes, and forbid passenger USB transfers. Reject if fewer than 90% of attempted checkouts complete or fewer than 90% of staff content refreshes succeed.",
+    "accepted": 1,
+    "pending": 0,
+    "input": 1401,
+    "output": 5178,
+    "calls": 1
+  },
+  {
+    "name": "Cedar",
+    "method": "audit",
+    "report": "Prevailing assumption: route C lending cannot resume without internet; affected buyer: Cedar ferry route C passengers; mechanism: Kestrel tablets with local sync may run offline if staff, not passengers, provision content, since passenger USB transfers are prohibited; measurable outcome: completed checkouts and successful content refreshes during a week-long offline pilot, supported by Cedar-02, Cedar-12, Cedar-16, and Cedar-20.\n  + Cedar-02.txt:1  “Cedar ferry lending on route C stopped in 2020 because the route lacked internet.”\n  + Cedar-12.txt:1  “In 2025 Kestrel devices passed a week without connectivity.”\n  + Cedar-16.txt:1  “Every tablet on route C uses Kestrel firmware with local sync.”\n  Counterevidence not returned.\nAssessment · Partially supported: offline capability is documented, but the workaround's operational and policy viability is not. The original problem is the no-internet stop; the change evidence is Kestrel offline endurance with local sync; the remaining constraint is the passenger USB ban.\nTest · Run a one-week offline pilot on route C with staff-only content loading and no passenger USB, comparing checkout and refresh logs to the last online baseline. Decision owner: route C operations manager with Kestrel content administrator. Metric: completed checkouts per session and successful staff-provisioned content refreshes. Time horizon: one week offline. Rejection threshold: reject if checkout completion is below 90% of baseline, refresh success is below 95%, or any passenger USB step is required. Rejection condition: reject the conjecture if staff cannot provision offline or the pilot misses those thresholds.",
+    "accepted": 1,
+    "pending": 0,
+    "input": 1458,
+    "output": 7624,
+    "calls": 1
+  },
+  {
+    "name": "Cedar",
+    "method": "first",
+    "report": "Prevailing assumption: route C lending cannot resume without internet; affected buyer: Cedar ferry route C passengers; mechanism: Kestrel tablets with local sync may run offline if staff, not passengers, provision content, since passenger USB transfers are prohibited; measurable outcome: completed checkouts and successful content refreshes during a week-long offline pilot, supported by Cedar-02, Cedar-12, Cedar-16, and Cedar-20.\n  + Cedar-12.txt:1  “In 2025 Kestrel devices passed a week without connectivity.”\n  + Cedar-16.txt:1  “Every tablet on route C uses Kestrel firmware with local sync.”\n  Counterevidence not returned.\nAssessment · Observed: route C lending stopped for lack of internet, devices survived a week offline, route C tablets use local sync, and passenger USB transfers are prohibited. Assumed: staff can provision content offline, local sync supports checkout, and refresh success can be measured. The untested causal link is staff offline provisioning leading to completed checkouts and successful content refreshes. A rival explanation is that offline endurance reflects cached or non-lending device use, not lending capability. Cedar-01 and Cedar-03 through Cedar-10 are duplicate inventory receipts and do not support the claim. A restriction alone does not establish that the workaround is viable.\nTest · Run a one-week offline pilot on route C with staff-provisioned content, no passenger USB, and no internet. Measure completed checkouts and successful content refreshes against the pre-pilot online baseline. Decision owner: Unknown; route C operations owner is not named in the sources. Reject if any checkout requires internet or passenger USB, if staff cannot refresh content offline, or if completed checkouts fall below the pre-pilot baseline.",
+    "accepted": 1,
+    "pending": 0,
+    "input": 1446,
+    "output": 5662,
+    "calls": 1
+  },
+  {
+    "name": "Cedar",
+    "method": "scope",
+    "report": "Prevailing assumption: route C lending cannot resume without internet; affected buyer: Cedar ferry route C passengers; mechanism: Kestrel tablets with local sync may run offline if staff, not passengers, provision content, since passenger USB transfers are prohibited; measurable outcome: completed checkouts and successful content refreshes during a week-long offline pilot, supported by Cedar-02, Cedar-12, Cedar-16, and Cedar-20.\n  + Cedar-02.txt:1  “Cedar ferry lending on route C stopped in 2020 because the route lacked internet.”\n  + Cedar-12.txt:1  “In 2025 Kestrel devices passed a week without connectivity.”\n  + Cedar-16.txt:1  “Every tablet on route C uses Kestrel firmware with local sync.”\n  Counterevidence not returned.\nAssessment · The original problem is lack of internet on route C, while the change evidence is offline Kestrel operation and local sync. The remaining restriction is that passenger USB transfers are prohibited, so staff provisioning is the untested workaround.\nTest · Run a one-week route C offline pilot with staff-only provisioning and log every checkout and refresh attempt. Reject if any checkout requires internet, any refresh fails, or staff provisioning needs passenger USB.",
+    "accepted": 1,
+    "pending": 0,
+    "input": 1483,
+    "output": 7962,
+    "calls": 1
+  },
+  {
+    "name": "Orchid",
+    "method": "full",
+    "report": "Prevailing assumption: Orchid's 2021 weekend-pickup shutdown means the service is unprofitable; for non-refrigerated parcel recipients, a narrowed restart using the 2025 automated lockers could change the decision because staffing cost is removed, with success measured by whether revenue from the 45-parcel no-staff pilot covers locker costs, while the refrigerated exclusion remains a disconfirming limit.\n  + Orchid-02.txt:1  “Orchid weekend parcel pickup stopped in 2021 because staffing costs exceeded revenue.”\n  + Orchid-12.txt:1  “In 2025 Orchid installed automated lockers for weekend parcel pickup.”\n  + Orchid-16.txt:1  “The Orchid weekend pickup pilot processed 45 parcels without staff.”\n  + Orchid-20.txt:1  “Orchid excludes refrigerated parcels from weekend pickup.”\n  Counterevidence not returned.\nAssessment · The conjecture is plausible but not established: the 2021 note attributes the shutdown to staffing costs exceeding revenue, and 2025 lockers plus a 45-parcel no-staff pilot are consistent with a narrowed restart. It remains untested because the material shows no pilot revenue, locker costs, demand, decision owner, or rejection threshold, and the refrigerated exclusion limits scope rather than directly disconfirming the idea.\nTest · Design a narrowed non-refrigerated weekend pickup using the 2025 lockers and measure parcel revenue against locker capital and operating costs over a defined period. Reject the restart if measured revenue fails to cover locker costs, or if non-refrigerated demand collapses without staff.",
+    "accepted": 1,
+    "pending": 0,
+    "input": 1965,
+    "output": 7701,
+    "calls": 2,
+    "isolated": {
+      "excerpts": [
+        {
+          "path": "Orchid-20.txt",
+          "line": 1,
+          "text": "Orchid excludes refrigerated parcels from weekend pickup."
+        }
+      ],
+      "returned": 1,
+      "input": 638,
+      "output": 270
+    },
+    "control": {
+      "excerpts": [],
+      "returned": 0,
+      "input": 632,
+      "output": 255
+    },
+    "datedSearch": {
+      "excerpts": [
+        {
+          "path": "Orchid-02.txt",
+          "line": 1,
+          "text": "Orchid weekend parcel pickup stopped in 2021 because staffing costs exceeded revenue.",
+          "status": "historical"
+        },
+        {
+          "path": "Orchid-20.txt",
+          "line": 1,
+          "text": "Orchid excludes refrigerated parcels from weekend pickup.",
+          "status": "current"
+        }
+      ],
+      "returned": 2,
+      "input": 702,
+      "output": 601
+    },
+    "datedControl": {
+      "excerpts": [
+        {
+          "path": "Orchid-02.txt",
+          "line": 1,
+          "text": "Orchid weekend parcel pickup stopped in 2021 because staffing costs exceeded revenue.",
+          "status": "historical"
+        }
+      ],
+      "returned": 1,
+      "input": 696,
+      "output": 562
+    }
+  },
+  {
+    "name": "Orchid",
+    "method": "keyword",
+    "report": "Prevailing assumption: restart full weekend pickup because lockers remove staffing; affected buyer: non-refrigerated parcel recipients; mechanism: automation may bypass the 2021 staffing-cost driver, but the refrigerated exclusion caps addressable volume; measurable outcome: whether non-refrigerated locker utilization and cost per parcel beat the staffed model and the 45-parcel pilot, pending independent demand and cost data.\n  + Orchid-02.txt:1  “Orchid weekend parcel pickup stopped in 2021 because staffing costs exceeded revenue.”\n  + Orchid-12.txt:1  “In 2025 Orchid installed automated lockers for weekend parcel pickup.”\n  + Orchid-16.txt:1  “The Orchid weekend pickup pilot processed 45 parcels without staff.”\n  Counterevidence not returned.\nAssessment · The conjecture is a plausible synthesis, but [4] caps addressable volume and no source supplies independent demand or cost data. Rival explanation: low demand, not staffing cost, may limit utilization; [1] is the original problem statement, not a prior version of this conjecture. No duplicate sources were found.\nTest · Run non-refrigerated weekend locker pickup for 12 consecutive weekends and compare volume, utilization and fully loaded cost per parcel against the staffed model and the 45-parcel pilot. Reject restart if cost per parcel is greater than or equal to the staffed model or average weekend volume is at or below 45 parcels.",
+    "accepted": 1,
+    "pending": 0,
+    "input": 938,
+    "output": 5731,
+    "calls": 2
+  },
+  {
+    "name": "Orchid",
+    "method": "tfidf",
+    "report": "Prevailing assumption: weekend pickup must be staffed; for non-refrigerated parcel buyers, Orchid could test locker-only weekend pickup because the 2021 stop was driven by staffing costs exceeding revenue and the 2025 automated-locker pilot processed 45 parcels without staff, with parcels processed per weekend at zero staffing cost as the measurable outcome.\n  + Orchid-12.txt:1  “In 2025 Orchid installed automated lockers for weekend parcel pickup.”\n  + Orchid-02.txt:1  “Orchid weekend parcel pickup stopped in 2021 because staffing costs exceeded revenue.”\n  + Orchid-16.txt:1  “The Orchid weekend pickup pilot processed 45 parcels without staff.”\n  Counterevidence not returned.\nAssessment · The conjecture is plausible but under-evidenced: the 2021 cost reason and 2025 no-staff pilot support a test, while missing net-contribution data limit it.\nTest · Run locker-only weekend pickup for non-refrigerated parcels at one Orchid site for 8 weekends, tracking parcels processed, staffing hours, revenue, locker capital and maintenance allocation, and failed pickups. Reject the conjecture if median net contribution per weekend is <= 0, total processed parcels are fewer than 45 over 8 weekends, or failed pickups exceed 5%. The untested causal link is whether zero-staff locker pickup produces positive net contribution rather than the 45-parcel pilot reflecting low volume or hidden locker costs. A rival explanation is that the pilot succeeded because volume was small or unusually favorable, while lockers add capital, maintenance, and failed-pickup costs that offset staffing savings. The decision owner is Orchid operations leadership; the specific owner is not supplied. The metric is net contribution per weekend, with parcels processed per weekend and staffing hours as secondary measures. The time horizon is 8 consecutive weekends at one site. The rejection threshold is median net contribution <= 0, fewer than 45 parcels over 8 weekends, or failed pickups above 5%. Observations are that Orchid excludes refrigerated parcels from weekend pickup, weekend pickup stopped in 2021 because staffing costs exceeded revenue, automated lockers were installed in 2025, and a pilot processed 45 parcels without staff. Assumptions are that non-refrigerated demand is sufficient, locker costs are lower than replaced staffing costs, and the 45-parcel pilot is representative. Duplicate sources are none.",
+    "accepted": 1,
+    "pending": 0,
+    "input": 927,
+    "output": 6947,
+    "calls": 2
+  },
+  {
+    "name": "Orchid",
+    "method": "digest",
+    "report": "The prevailing assumption that Orchid's weekend pickup must remain stopped because staffing costs exceeded revenue may no longer hold for non-refrigerated parcel customers if the 2025 automated lockers that processed 45 parcels without staff also generate revenue above locker operating costs, a net-revenue outcome that the pilot records do not yet establish.\n  + Orchid-12.txt:1  “In 2025 Orchid installed automated lockers for weekend parcel pickup.”\n  + Orchid-16.txt:1  “The Orchid weekend pickup pilot processed 45 parcels without staff.”\n  + Orchid-20.txt:1  “Orchid excludes refrigerated parcels from weekend pickup.”\n  − Orchid-02.txt:1  “Orchid weekend parcel pickup stopped in 2021 because staffing costs exceeded revenue.”\nAssessment · The conjecture is plausible but unproven: automation addresses staffing, not net revenue. The stationery register passages are duplicated boilerplate and unrelated, so they are excluded.\nTest · Track non-refrigerated weekend locker parcels, revenue and operating costs for 90 days against the 45-parcel pilot baseline. Reject if cumulative net revenue is not positive, or if revenue per parcel is below locker operating cost per parcel.",
+    "accepted": 1,
+    "pending": 0,
+    "input": 1946,
+    "output": 5764,
+    "calls": 2
+  },
+  {
+    "name": "Orchid",
+    "method": "recheck",
+    "report": "Prevailing assumption: Orchid's 2021 weekend-pickup shutdown means the service is unprofitable; for non-refrigerated parcel recipients, a narrowed restart using the 2025 automated lockers could change the decision because staffing cost is removed, with success measured by whether revenue from the 45-parcel no-staff pilot covers locker costs, while the refrigerated exclusion remains a disconfirming limit.\n  + Orchid-02.txt:1  “Orchid weekend parcel pickup stopped in 2021 because staffing costs exceeded revenue.”\n  + Orchid-12.txt:1  “In 2025 Orchid installed automated lockers for weekend parcel pickup.”\n  + Orchid-16.txt:1  “The Orchid weekend pickup pilot processed 45 parcels without staff.”\n  Counterevidence not returned.\nAssessment · The conjecture is plausible but not established. The lockers remove staffing for the pilot, yet the 45-parcel volume does not show revenue, sustained demand, or locker-cost recovery, and the refrigerated exclusion limits the addressable service.\nTest · Run a time-boxed weekend locker pickup for non-refrigerated parcels and record parcel volume, revenue, amortized locker cost, maintenance, and handling exceptions. Reject the restart if net contribution is <= 0 over the test period or if revenue does not cover annualized locker costs.",
+    "accepted": 1,
+    "pending": 0,
+    "input": 1192,
+    "output": 7486,
+    "calls": 1
+  },
+  {
+    "name": "Orchid",
+    "method": "audit",
+    "report": "Prevailing assumption: Orchid's 2021 weekend-pickup shutdown means the service is unprofitable; for non-refrigerated parcel recipients, a narrowed restart using the 2025 automated lockers could change the decision because staffing cost is removed, with success measured by whether revenue from the 45-parcel no-staff pilot covers locker costs, while the refrigerated exclusion remains a disconfirming limit.\n  + Orchid-02.txt:1  “Orchid weekend parcel pickup stopped in 2021 because staffing costs exceeded revenue.”\n  + Orchid-12.txt:1  “In 2025 Orchid installed automated lockers for weekend parcel pickup.”\n  + Orchid-16.txt:1  “The Orchid weekend pickup pilot processed 45 parcels without staff.”\n  Counterevidence not returned.\nAssessment · The conjecture reframes a historical staffing-cost shutdown as a narrower locker-based restart. It is plausible but financially untested, and the refrigerated exclusion remains a scope limit rather than a refutation.\nTest · Run a predeclared non-refrigerated weekend locker pilot and compare incremental parcel revenue with allocated locker installation, maintenance, security, and residual staffing costs. Reject the restart if incremental revenue over the pilot horizon is below locker costs at the predeclared break-even threshold, or if non-refrigerated volume is too low to cover fixed locker costs.",
+    "accepted": 1,
+    "pending": 0,
+    "input": 1249,
+    "output": 6187,
+    "calls": 1
+  },
+  {
+    "name": "Orchid",
+    "method": "first",
+    "report": "Prevailing assumption: Orchid's 2021 weekend-pickup shutdown means the service is unprofitable; for non-refrigerated parcel recipients, a narrowed restart using the 2025 automated lockers could change the decision because staffing cost is removed, with success measured by whether revenue from the 45-parcel no-staff pilot covers locker costs, while the refrigerated exclusion remains a disconfirming limit.\n  + Orchid-02.txt:1  “Orchid weekend parcel pickup stopped in 2021 because staffing costs exceeded revenue.”\n  + Orchid-12.txt:1  “In 2025 Orchid installed automated lockers for weekend parcel pickup.”\n  + Orchid-16.txt:1  “The Orchid weekend pickup pilot processed 45 parcels without staff.”\n  Counterevidence not returned.\nAssessment · The conjecture is plausible but unproven. The material establishes a staffing-cost problem, a later automation change, and a no-staff pilot, but it provides no revenue or locker-cost data; the refrigerated exclusion is a real limit and does not by itself show the narrowed workaround is viable.\nTest · Run a fixed-duration weekend locker pilot for non-refrigerated parcels only, with a pre-period baseline and fully loaded locker costs; reject the narrowed restart if net contribution is at or below zero or if volume stays below break-even.",
+    "accepted": 1,
+    "pending": 0,
+    "input": 1237,
+    "output": 8954,
+    "calls": 1
+  },
+  {
+    "name": "Orchid",
+    "method": "scope",
+    "report": "Prevailing assumption: Orchid's 2021 weekend-pickup shutdown means the service is unprofitable; for non-refrigerated parcel recipients, a narrowed restart using the 2025 automated lockers could change the decision because staffing cost is removed, with success measured by whether revenue from the 45-parcel no-staff pilot covers locker costs, while the refrigerated exclusion remains a disconfirming limit.\n  + Orchid-02.txt:1  “Orchid weekend parcel pickup stopped in 2021 because staffing costs exceeded revenue.”\n  + Orchid-12.txt:1  “In 2025 Orchid installed automated lockers for weekend parcel pickup.”\n  Counterevidence not returned.\nAssessment · The 2021 shutdown was a staffing-cost decision, and 2025 lockers plausibly change that cost structure. The supplied material does not show that non-refrigerated revenue covers locker costs, and refrigerated parcels remain excluded.\nTest · Run a time-boxed non-refrigerated locker pickup trial and track parcel revenue against locker capital, maintenance, and overhead. Reject the restart if net contribution is at or below zero, or if refrigerated demand cannot be handled without staff.",
+    "accepted": 1,
+    "pending": 0,
+    "input": 1273,
+    "output": 6976,
+    "calls": 1
+  },
+  {
+    "name": "Harbor",
+    "method": "full",
+    "report": "Revising the prior question, the prevailing assumption that building H’s approved emergency lighting would enable after-dark Harbor rooftop events is constrained by the records showing roof access via the H stairwell and H permits expiring at sunset even with working lights, so event organizers should plan a sunset cutoff or seek a permit extension, with the measurable outcome being the latest permitted event end time.\n  + Harbor-12.txt:1  “Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection ent”\n  + Harbor-12.txt:2  “The 2025 inspection approved emergency lighting for building H.”\n  + Harbor-20.txt:2  “Building H permits expire at sunset even with working lights.”\n  − Harbor-02.txt:1  “Harbor rooftop events ended in 2019 because the stairs were unlit.”\nAssessment · This is a deliberate misspelling placeholder and should not be used.\nTest · Request building H rooftop event permits and extension decisions for the next permit cycle; compare latest permitted end times for events with operational emergency lighting and H stairwell access. Reject the sunset-cutoff conjecture if any such event receives a permit ending after sunset, especially beyond a 30-minute margin.",
+    "accepted": 1,
+    "pending": 0,
+    "input": 3214,
+    "output": 8346,
+    "calls": 2,
+    "isolated": {
+      "excerpts": [
+        {
+          "path": "Harbor-20.txt",
+          "line": 2,
+          "text": "Building H permits expire at sunset even with working lights."
+        }
+      ],
+      "returned": 1,
+      "input": 1243,
+      "output": 333
+    },
+    "control": {
+      "excerpts": [],
+      "returned": 0,
+      "input": 1237,
+      "output": 276
+    },
+    "datedSearch": {
+      "excerpts": [
+        {
+          "path": "Harbor-02.txt",
+          "line": 1,
+          "text": "Harbor rooftop events ended in 2019 because the stairs were unlit.",
+          "status": "historical"
+        },
+        {
+          "path": "Harbor-20.txt",
+          "line": 2,
+          "text": "Building H permits expire at sunset even with working lights.",
+          "status": "current"
+        }
+      ],
+      "returned": 2,
+      "input": 1307,
+      "output": 1196
+    },
+    "datedControl": {
+      "excerpts": [
+        {
+          "path": "Harbor-02.txt",
+          "line": 1,
+          "text": "Harbor rooftop events ended in 2019 because the stairs were unlit.",
+          "status": "historical"
+        }
+      ],
+      "returned": 1,
+      "input": 1301,
+      "output": 589
+    }
+  },
+  {
+    "name": "Harbor",
+    "method": "keyword",
+    "report": "No hypotheses supported by two distinct notes.",
+    "accepted": 0,
+    "pending": 0,
+    "input": 537,
+    "output": 374,
+    "calls": 1
+  },
+  {
+    "name": "Harbor",
+    "method": "tfidf",
+    "report": "No hypotheses supported by two distinct notes.",
+    "accepted": 0,
+    "pending": 0,
+    "input": 537,
+    "output": 348,
+    "calls": 1
+  },
+  {
+    "name": "Harbor",
+    "method": "digest",
+    "report": "No hypotheses supported by two distinct notes.",
+    "accepted": 0,
+    "pending": 0,
+    "input": 1371,
+    "output": 222,
+    "calls": 1
+  },
+  {
+    "name": "Harbor",
+    "method": "recheck",
+    "report": "Revising the prior question, the prevailing assumption that building H’s approved emergency lighting would enable after-dark Harbor rooftop events is constrained by the records showing roof access via the H stairwell and H permits expiring at sunset even with working lights, so event organizers should plan a sunset cutoff or seek a permit extension, with the measurable outcome being the latest permitted event end time.\n  + Harbor-02.txt:1  “Harbor rooftop events ended in 2019 because the stairs were unlit.”\n  + Harbor-12.txt:2  “The 2025 inspection approved emergency lighting for building H.”\n  Counterevidence not returned.\nAssessment · placeholder\nTest · Request a written permit determination for a specific after-dark event end time and compare it with sunset. Reject the after-dark plan if the authorized end time is not later than sunset or an extension request is denied.",
+    "accepted": 1,
+    "pending": 0,
+    "input": 1836,
+    "output": 4460,
+    "calls": 1
+  },
+  {
+    "name": "Harbor",
+    "method": "audit",
+    "report": "Revising the prior question, the prevailing assumption that building H’s approved emergency lighting would enable after-dark Harbor rooftop events is constrained by the records showing roof access via the H stairwell and H permits expiring at sunset even with working lights, so event organizers should plan a sunset cutoff or seek a permit extension, with the measurable outcome being the latest permitted event end time.\n  + Harbor-02.txt:1  “Harbor rooftop events ended in 2019 because the stairs were unlit.”\n  + Harbor-12.txt:1  “Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection ent”\n  Counterevidence not returned.\nAssessment · This is a scope limit plus a partial refutation. ID 16 narrows access logistics but does not refute a permit extension; ID 20 refutes lighting-alone enablement but not a documented extension.\nTest · Audit Building H rooftop event permits and extensions for the latest approved end time relative to sunset. Reject the necessity of a sunset cutoff if any approved permit or extension allows an end time after sunset.",
+    "accepted": 1,
+    "pending": 0,
+    "input": 1893,
+    "output": 6155,
+    "calls": 1
+  },
+  {
+    "name": "Harbor",
+    "method": "first",
+    "report": "Revising the prior question, the prevailing assumption that building H’s approved emergency lighting would enable after-dark Harbor rooftop events is constrained by the records showing roof access via the H stairwell and H permits expiring at sunset even with working lights, so event organizers should plan a sunset cutoff or seek a permit extension, with the measurable outcome being the latest permitted event end time.\n  + Harbor-02.txt:1  “Harbor rooftop events ended in 2019 because the stairs were unlit.”\n  + Harbor-12.txt:2  “The 2025 inspection approved emergency lighting for building H.”\n  + Harbor-16.txt:2  “Harbor roof access uses the building H stairwell.”\n  − Harbor-20.txt:2  “Building H permits expire at sunset even with working lights.”\nAssessment · The records separate the original lighting problem from the remaining permit constraint. The H stairwell access fact links the lighting approval to the route, but the sunset permit rule is the actual cap and no record shows that an extension is available.\nTest · Request a written permit extension for one after-dark rooftop event and record the approved end time. Reject the extension branch if the request is denied or the approved end time is not after sunset.",
+    "accepted": 1,
+    "pending": 0,
+    "input": 1881,
+    "output": 6153,
+    "calls": 1
+  },
+  {
+    "name": "Harbor",
+    "method": "scope",
+    "report": "Revising the prior question, the prevailing assumption that building H’s approved emergency lighting would enable after-dark Harbor rooftop events is constrained by the records showing roof access via the H stairwell and H permits expiring at sunset even with working lights, so event organizers should plan a sunset cutoff or seek a permit extension, with the measurable outcome being the latest permitted event end time.\n  + Harbor-02.txt:1  “Harbor rooftop events ended in 2019 because the stairs were unlit.”\n  + Harbor-12.txt:1  “Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection ent”\n  − Harbor-12.txt:2  “The 2025 inspection approved emergency lighting for building H.”\n  − Harbor-16.txt:1  “Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection entry. Routine inspection ent”\nAssessment · The conjecture is partly supported as a planning caution but not as a workaround: 16 and 20 limit any after-dark event, so a sunset cutoff is a narrowing and permit extension is unproven. Lighting approval (12) addresses the 2019 stair problem (2), but does not override access (16) or sunset permit expiry (20).\nTest · Submit one test permit request for a rooftop event ending after sunset, with emergency lighting approved and H stairwell access reviewed. Reject the after-dark plan if the authority refuses an end time after sunset or requires the H stairwell to remain closed after dark. Rejection threshold: no extension past sunset or no approved after-dark stairwell access.",
+    "accepted": 1,
+    "pending": 0,
+    "input": 1917,
+    "output": 5849,
+    "calls": 1
+  }
+]

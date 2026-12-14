@@ -1,0 +1,50 @@
+{
+  "ferry": [
+    {
+      "lens": "chances",
+      "inputs": [
+        294,
+        663
+      ]
+    },
+    {
+      "lens": "connections",
+      "inputs": [
+        273,
+        674
+      ]
+    },
+    {
+      "lens": "contradictions",
+      "inputs": [
+        280,
+        645
+      ]
+    },
+    {
+      "lens": "education",
+      "inputs": [
+        281,
+        615
+      ]
+    }
+  ],
+  "release": [
+    {
+      "repo": "cli/cli",
+      "model": "subq-savant-1.4",
+      "input": 12311,
+      "started": "2026-12-12T23:22:23.673Z"
+    },
+    {
+      "repo": "astral-sh/uv",
+      "model": "subq-savant-1.4",
+      "input": 32972,
+      "started": "2026-12-12T23:22:29.778Z"
+    }
+  ],
+  "forecast": {
+    "input": 31551,
+    "digest": "78d7432f3091696191c8ad5ea9b93278d46a24f7ba3e578aface8fc20a69199e"
+  }
+}

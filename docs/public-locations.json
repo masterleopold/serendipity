@@ -1,0 +1,102 @@
+[
+  {
+    "domain": 0,
+    "method": "tfidf",
+    "size": 8,
+    "digest": "a969bd0a4a932a9741821e276e7a2f3538ec39d842323856a478d0950c2cf220",
+    "status": [
+      "outside",
+      "outside",
+      "missing",
+      "outside"
+    ],
+    "ms": 41177,
+    "tokens": 64756,
+    "output": 4974,
+    "cached": 0,
+    "reasoning": 4967,
+    "returned": 0,
+    "rejected": 0
+  },
+  {
+    "domain": 0,
+    "method": "full",
+    "size": 100,
+    "digest": "12b5ca137462ecfd6707737c704eb180800010ce33820f8bb8fb7d1b5f4a3ff2",
+    "status": null,
+    "failure": "length",
+    "ms": 151133,
+    "tokens": 226356,
+    "output": 8000,
+    "cached": 0,
+    "reasoning": 8000
+  },
+  {
+    "domain": 1,
+    "method": "tfidf",
+    "size": 8,
+    "digest": "e15cb4e742728397e50ab05233f950f0d3b7c6532c2636f8db786e7786a08388",
+    "status": [
+      "outside",
+      "matched",
+      "outside",
+      "outside"
+    ],
+    "ms": 4956,
+    "tokens": 3165,
+    "output": 427,
+    "cached": 0,
+    "reasoning": 365
+  },
+  {
+    "domain": 1,
+    "method": "full",
+    "size": 37,
+    "digest": "0b8944d442adc105b9b71f85a210945d87c247d0f100da3498ca8afb31f553f4",
+    "status": [
+      "matched",
+      "matched",
+      "matched",
+      "matched"
+    ],
+    "ms": 14335,
+    "tokens": 13894,
+    "output": 1807,
+    "cached": 0,
+    "reasoning": 1412
+  },
+  {
+    "domain": 2,
+    "method": "tfidf",
+    "size": 8,
+    "digest": "c86ed0b3ebafd5dfa2bea0ea370afa13b8d061fcfcda18d1ec2bc4f50f096c2e",
+    "status": [
+      "outside",
+      "outside"
+    ],
+    "ms": 4483,
+    "tokens": 2463,
+    "output": 212,
+    "cached": 0,
+    "reasoning": 205,
+    "returned": 0,
+    "rejected": 0
+  },
+  {
+    "domain": 2,
+    "method": "full",
+    "size": 497,
+    "digest": "645862bd54acf9801c9860cf0ff02b11e3e40c6127d8ddfcd22fe677bf021ded",
+    "status": [
+      "missing",
+      "missing"
+    ],
+    "ms": 90497,
+    "tokens": 191944,
+    "output": 5293,
+    "cached": 0,
+    "reasoning": 5286,
+    "returned": 0,
+    "rejected": 0
+  }
+]

@@ -1,0 +1,150 @@
+[
+  {
+    "id": "matched-0",
+    "digest": "85cbe0388201999972a510190ba9e820ea9f66478f29bb84dc471b68f2b9d668",
+    "ms": 27910,
+    "data": {
+      "indices": [
+        975,
+        2925,
+        4875
+      ]
+    },
+    "usage": [
+      {
+        "prompt_tokens": 1264601,
+        "completion_tokens": 245,
+        "total_tokens": 1264846,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 231
+        }
+      }
+    ]
+  },
+  {
+    "id": "matched-1",
+    "digest": "fd01251c0e7497e5e95f6b699a0bb16e936bfb9a3a5505beb994d3a9c5799609",
+    "ms": 34681,
+    "data": {
+      "indices": [
+        10725,
+        6825,
+        8775
+      ]
+    },
+    "usage": [
+      {
+        "prompt_tokens": 1275585,
+        "completion_tokens": 487,
+        "total_tokens": 1276072,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 472
+        }
+      }
+    ]
+  },
+  {
+    "id": "matched-2",
+    "digest": "95f4ec7822b828befd673b7711d99ef7ce0c7cf7339a54e613d63a971c94d740",
+    "ms": 29542,
+    "data": {
+      "indices": [
+        12675,
+        14625,
+        16575
+      ]
+    },
+    "usage": [
+      {
+        "prompt_tokens": 1275606,
+        "completion_tokens": 804,
+        "total_tokens": 1276410,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 789
+        }
+      }
+    ]
+  },
+  {
+    "id": "matched-merge",
+    "digest": "acce7df1c3b29d1a63c63078ac8e61ba9c89b89b07ba8d2378d1519a61f1d641",
+    "ms": 18686,
+    "data": {
+      "ideas": [
+        {
+          "claim": "返却箱の内張りをK19対応の防曇膜に替え、読取失敗率と再登録時間を2週間のA/Bで比較する。水洗い可能な規格を保ちながら結露時のラベル誤読を減らせるかを検証する。",
+          "excerpts": [
+            {
+              "index": 975,
+              "quote": "東港の図書館は夜間の返却箱の結露でバーコードが読めず、再登録に毎朝40分を費やしている。"
+            },
+            {
+              "index": 6825,
+              "quote": "東港返却箱の内張りは規格材K19で、清掃時には水洗いが必要だ。"
+            },
+            {
+              "index": 12675,
+              "quote": "青果倉庫のK19向け防曇膜は水洗い後も透明度を保ち、結露時のラベル誤読を減らした。"
+            }
+          ]
+        },
+        {
+          "claim": "預かり札の退場順符号を搬出順に連動させ、大型・梱包品を先に出す運用で平均待ち時間と最終バス逃し数を比較する。終演直後の受け渡し集中を平準化できるかを検証する。",
+          "excerpts": [
+            {
+              "index": 2925,
+              "quote": "西丘の劇場は終演直後に手荷物の受け渡しが集中し、最終バスに間に合わない客がいる。"
+            },
+            {
+              "index": 8775,
+              "quote": "西丘劇場の預かり札には座席の区画と退場順を示す符号が印刷されている。"
+            },
+            {
+              "index": 14625,
+              "quote": "陶器市では搬出順の符号で梱包品を先に棚から出すと、引き渡しの待ち時間が半分になった。"
+            }
+          ]
+        },
+        {
+          "claim": "入口同期で地下展示の解説をチャプター保存し、圏外では保存済み区間だけ自動再生する。途中退出率と案内完了率を比較し、12分制限下での有効性を検証する。",
+          "excerpts": [
+            {
+              "index": 4875,
+              "quote": "南島の博物館は電波の届かない地下展示で音声案内が途切れ、途中退出が増えた。"
+            },
+            {
+              "index": 10725,
+              "quote": "南島の案内端末は入口で短距離同期できるが、保存領域は12分の音声に限られる。"
+            },
+            {
+              "index": 16575,
+              "quote": "山間の観光列車では停車中に次の区間の解説だけを端末に保存し、圏外でも再生を続けた。"
+            }
+          ]
+        }
+      ]
+    },
+    "usage": [
+      {
+        "prompt_tokens": 2526,
+        "completion_tokens": 2356,
+        "total_tokens": 4882,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1788
+        }
+      }
+    ]
+  }
+]

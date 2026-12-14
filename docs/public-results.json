@@ -1,0 +1,66 @@
+[
+  {
+    "domain": 0,
+    "method": "tfidf",
+    "size": 8,
+    "digest": "73767c3b623fbdee8e55499a5c44a3dc2b740a37a928dabea3ef2e20f37c3733",
+    "status": null
+  },
+  {
+    "domain": 0,
+    "method": "full",
+    "size": 100,
+    "digest": "5b6bd003ba8747ca5f1c076314268e07b77b9606cfedaa9fe1884c00ab59dc45",
+    "status": null
+  },
+  {
+    "domain": 1,
+    "method": "tfidf",
+    "size": 8,
+    "digest": "e15cb4e742728397e50ab05233f950f0d3b7c6532c2636f8db786e7786a08388",
+    "status": [
+      "outside",
+      "matched",
+      "outside",
+      "outside"
+    ],
+    "ms": 4956,
+    "tokens": 3165,
+    "output": 427
+  },
+  {
+    "domain": 1,
+    "method": "full",
+    "size": 37,
+    "digest": "0b8944d442adc105b9b71f85a210945d87c247d0f100da3498ca8afb31f553f4",
+    "status": [
+      "matched",
+      "matched",
+      "matched",
+      "matched"
+    ],
+    "ms": 14335,
+    "tokens": 13894,
+    "output": 1807
+  },
+  {
+    "domain": 2,
+    "method": "tfidf",
+    "size": 8,
+    "digest": "e5d783ec94f58488aa915d67ed94a2b1942d1ab86318e05c978107121cfc7831",
+    "status": [
+      "outside",
+      "outside"
+    ],
+    "ms": 11062,
+    "tokens": 2266,
+    "output": 1064
+  },
+  {
+    "domain": 2,
+    "method": "full",
+    "size": 497,
+    "digest": "900fd352f12f9840a0a7eb2ad13a07142f684fcecaf10b537c899a02dbefecc8",
+    "status": null
+  }
+]

@@ -1,0 +1,1236 @@
+{
+  "credit": "Selected questions and renumbered passages from HotpotQA (Yang, Qi, Zhang et al.) and Wikipedia contributors. https://hotpotqa.github.io/ · https://creativecommons.org/licenses/by-sa/4.0/",
+  "plan": {
+    "revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+    "sample": [
+      "5adec7925542995534e8c70d",
+      "5adea2435542992fa25da7e4",
+      "5adfb78f5542995ec70e9081",
+      "5ae20c465542997283cd236a",
+      "5a7ce0bc55429909bec76863",
+      "5ac292175542996366519a14",
+      "5ae352285542994393b9e685",
+      "5ae13b085542997b2ef7d146",
+      "5a7283355542991f9a20c4b1",
+      "5abae14b5542996606241657",
+      "5ab9ba6855429970cfb8eb87",
+      "5ae27e19554299495565da8b",
+      "5a7137dc5542994082a3e68a",
+      "5adf715b5542992d7e9f9354",
+      "5add2b435542990d50227e11",
+      "5a745e1455429929fddd83fd",
+      "5a74655b55429974ef308bf0",
+      "5a8b770f5542995d1e6f13a7",
+      "5a84de5f5542991dd0999e07",
+      "5ab6fcf55542991d32223718",
+      "5a8ac4dd5542992d82986f76",
+      "5add1c485542992c1e3a253d",
+      "5ae3df6e5542992e3233c48e",
+      "5a8a09ff5542992d82986e6b",
+      "5a89e20a5542992e4fca8438",
+      "5ab94cf0554299743d22eade",
+      "5ab29956554299194fa9342d",
+      "5a710a1e5542994082a3e4fd",
+      "5a7c784055429907fabeef98",
+      "5a754fc35542996c70cfaedc",
+      "5ac249f55542992f1f2b3831",
+      "5a78ce5d55429974737f78ac",
+      "5a8b46925542995d1e6f133c",
+      "5a8a833855429970aeb702fe",
+      "5abed2b45542990832d3a0d0",
+      "5a8e60ca5542995a26add4d9",
+      "5a736aa95542991f29ee2dfa",
+      "5a7c9ead5542990527d554e4",
+      "5ab2a54b554299295394678e",
+      "5ab9ddaa5542994dbf019873",
+      "5ab30d1155429976abd1bc3d",
+      "5adfad2b554299603e41835c",
+      "5ae08a0455429924de1b70fc",
+      "5a70f4c45542994082a3e437",
+      "5ae21937554299234fd043d3",
+      "5ae5be02554299546bf82f3e",
+      "5ac2a55b55429921a00ab018",
+      "5a7148005542994082a3e759",
+      "5abd0553554299700f9d7963",
+      "5ae5f1a8554299546bf82fd9",
+      "5ac3b62b554299741d48a2f6",
+      "5a80b9e85542992bc0c4a7ed",
+      "5ade914b55429939a52fe8f9",
+      "5a7299465542992359bc3131",
+      "5ab2999a554299194fa9342f",
+      "5ac0223f5542992a796dec9f",
+      "5a79b7f6554299029c4b5f6f",
+      "5ab2c0de5542992953946870",
+      "5adc6ca85542994650320ce1",
+      "5ab9668c55429970cfb8eaba",
+      "5a8eb63455429917b4a5bdb7",
+      "5ac1a9cc5542994ab5c67dc0",
+      "5abf16965542993fe9a41dd3",
+      "5ae682c45542995703ce8b6f",
+      "5a888b8e5542997e5c09a60a",
+      "5a8dae82554299068b959d99",
+      "5a8463d05542990548d0b2a5",
+      "5a8a573355429970aeb7029a",
+      "5a88644455429938390d3f3f",
+      "5adc0e395542996e685252c1",
+      "5ae13f3c5542997b2ef7d168",
+      "5a8b2a0355429971feec465b",
+      "5ab67bd355429954757d32f2",
+      "5a873b0d5542994775f607ad",
+      "5a8bba645542995e66a474e5",
+      "5aded04755429975fa854fa7",
+      "5a78f3d255429970f5fffdf1",
+      "5a7a5cc955429941d65f25d6",
+      "5a7e1cd955429965cec5ea76",
+      "5ade8bd955429975fa854f04",
+      "5ac325495542995ef918c12e",
+      "5ac3b4cc554299741d48a2eb",
+      "5abc17555542993a06baf858",
+      "5ae0a59a55429945ae9593e2",
+      "5ac0c1cf5542992a796ded7c",
+      "5a8c5eca554299240d9c213d",
+      "5a8a5bd355429970aeb702b9",
+      "5ae61351554299546bf83066",
+      "5a7b48b15542995eb53be8eb",
+      "5ae328df55429928c423963c",
+      "5ae5bcbd55429960a22e0324",
+      "5a7224ab55429971e9dc92dd",
+      "5abbf8be554299114383a0c1",
+      "5adf8fe55542993344016d0f",
+      "5a80de9b55429938b6142226",
+      "5ab3eac5554299753aec59ec",
+      "5ae5b971554299546bf82f3a",
+      "5a74629255429929fddd8402",
+      "5a7f3d9b5542992e7d278cb8",
+      "5ab2b5a0554299295394683c",
+      "5a9051d955429916514e7474",
+      "5ae33cf55542992f92d82268",
+      "5a8e4a7355429917b4a5bd80",
+      "5adf8dd25542993344016cfe",
+      "5ab44a775542991779162c57",
+      "5abba584554299642a094afa",
+      "5a734bb65542994cef4bc50f",
+      "5a81ff1a554299676cceb1c2",
+      "5adf1c3f5542993a75d263ec",
+      "5a7ad9865542995eb53be8aa",
+      "5ae1d4e75542997f29b3c143",
+      "5a82360055429903bc27ba46",
+      "5ab4314955429942dd415ecd",
+      "5a778e8755429949eeb29ef4",
+      "5ab801da5542990e739ec7c9",
+      "5ac42ae45542997ea680ca18",
+      "5ade811e5542992fa25da7a0",
+      "5adfbd4655429942ec259b31",
+      "5abcfa6f5542993a06baf9c7",
+      "5a8f141e55429918e830d181",
+      "5add56a85542992200553abe",
+      "5a7c960655429935c91b5244",
+      "5adbfb6855429944faac23e4",
+      "5a88a4e65542997e5c09a671",
+      "5abdb9775542993f32c2a01b",
+      "5abfdfcb5542997d642958fe",
+      "5a8f503c5542992414482a34",
+      "5ab78edc5542995dae37e95c",
+      "5abffafe5542997d64295988",
+      "5abe50b45542991f6610613f",
+      "5ae4c2b95542995dadf243ef",
+      "5ae657d55542995703ce8b5b",
+      "5a7c07e15542997c3ec972c7",
+      "5ae346365542991a06ce9985",
+      "5a8f75e6554299458435d635",
+      "5aba480c55429939ce03dc77",
+      "5a8b45765542995d1e6f1333",
+      "5a7f79155542995d8a8dde86",
+      "5a8d9e0f554299441c6ba015",
+      "5a8d77525542994ba4e3dc90",
+      "5ae610e55542995703ce8ae1",
+      "5ab53ad6554299488d4d9917",
+      "5a7ccc1e55429909bec7680e",
+      "5ae7316e554299572ea5477e",
+      "5a85c3225542992a431d1b95",
+      "5a83161555429940e5e1a958",
+      "5abd516a5542992ac4f3825c",
+      "5ab8750255429934fafe6dd1",
+      "5ae1e2765542997f29b3c162",
+      "5a81e04455429903bc27b9f9",
+      "5ab8e70b5542991b5579f031",
+      "5ab2a308554299340b52553b",
+      "5a8effb55542997ba9cb317f",
+      "5ae18ae6554299234fd04289",
+      "5ae083b75542993d6555eb85",
+      "5a75e60e55429976ec32bc88",
+      "5a7cc9db55429907fabef036",
+      "5a7329a15542991f9a20c65f",
+      "5a79b495554299148911fa3b",
+      "5abe54585542991f66106148",
+      "5adfd30c55429906c02daa53",
+      "5abafb6d5542992ccd8e7e92",
+      "5a7130365542994082a3e645",
+      "5ae057fd55429945ae959328",
+      "5ac02c4a5542992a796decbd",
+      "5ab29842554299194fa93420",
+      "5a8d0d7b55429941ae14df79",
+      "5a8089dc5542992bc0c4a765",
+      "5ae127c9554299422ee99612",
+      "5a85c41a5542994c784ddb7a",
+      "5a7789195542995d831811a2",
+      "5ae53b545542990ba0bbb23c",
+      "5a733b835542991f9a20c6b2",
+      "5abd6be55542993062266c89",
+      "5add44c25542997545bbbd0a",
+      "5ac1c73e55429964131be28a",
+      "5adcecbd5542992c1e3a24b7",
+      "5a7d2b5755429907fabef0c2",
+      "5ae55dda5542992663a4f1e9",
+      "5a8b67b655429950cd6afcde",
+      "5a8a647b55429930ff3c0dc1",
+      "5a7150c75542994082a3e7be",
+      "5a8cac04554299240d9c21ce",
+      "5a77a65b5542992a6e59df57",
+      "5ab3c48755429969a97a81b8",
+      "5ae203d6554299234fd04394",
+      "5abc436f5542993a06baf8c3",
+      "5ae791cf55429952e35ea978",
+      "5a8da2b05542994ba4e3dcdc",
+      "5adc51375542996e68525300",
+      "5ac18baa5542991316484b33",
+      "5a7180205542994082a3e856",
+      "5ae47cab5542996836b02cb9",
+      "5a81a4135542990a1d231e37",
+      "5a738d27554299623ed4abf3",
+      "5a8a5c9855429970aeb702be",
+      "5a8f55aa554299458435d5bc",
+      "5a83b4d35542996488c2e495",
+      "5a804e845542992bc0c4a6e9",
+      "5ae600325542992663a4f237",
+      "5ab6ecd85542991d322236cf",
+      "5ab74eb85542993667793fb8",
+      "5ae81032554299540e5a572a",
+      "5adf5fa65542993a75d264db",
+      "5ac510255542994611c8b353",
+      "5ae531695542990ba0bbb1fb",
+      "5a8af05d55429950cd6afc1a",
+      "5a82112955429926c1cdae25",
+      "5abcf51c554299700f9d7949",
+      "5ac403c45542997ea680c9b5",
+      "5a7f5ab65542995d8a8dde43",
+      "5add48465542992200553a80",
+      "5a7f4cb055429969796c1a02",
+      "5ab2a8b655429929539467ab",
+      "5a72a3c45542994cef4bc3ac",
+      "5a7cb94f554299683c1c6353",
+      "5adefdd75542995ec70e8f4e",
+      "5a82028a554299676cceb1d6",
+      "5a8f812755429918e830d245",
+      "5a7f6f4b5542994857a76740",
+      "5a763986554299109176e6bd",
+      "5a80afcf554299485f5986b9",
+      "5a8fa20555429918e830d298",
+      "5adc3aff5542996e685252eb",
+      "5ab472a35542991779162c98",
+      "5ac023045542996f0d89cb32",
+      "5ae2f5b955429928c423957e",
+      "5ab973b35542996be20204fd",
+      "5a8463945542992ef85e23d9",
+      "5a82fcbd55429954d2e2ebe8",
+      "5a7631cd5542994ccc91870c",
+      "5ae0e8c35542997b2ef7d064",
+      "5a7bbee85542997c3ec97270",
+      "5ae4a45b55429970de88d9ed",
+      "5ae628f55542995703ce8b32",
+      "5a8849ac5542996e4f308932",
+      "5ac29a835542990b17b1542f",
+      "5ae444b55542996836b02c63",
+      "5a85b2895542994c784ddb49",
+      "5a82817555429954d2e2eb5a",
+      "5a83880e554299123d8c214e",
+      "5a7d2aa05542995f4f40221f",
+      "5ab928c255429934fafe6e6e",
+      "5a7e14a65542995ed0d16686",
+      "5a8c622a554299240d9c2142",
+      "5ab6fc8a5542991d32223714",
+      "5a78f18855429974737f7915",
+      "5a8f7a7055429918e830d230",
+      "5a7da6c25542995ed0d16652",
+      "5addf6135542990dbb2f7f23",
+      "5a808c215542995d8a8ddf90",
+      "5ab201765542993be8fa98a4",
+      "5a82ffe755429940e5e1a949",
+      "5ae1443855429920d5234362",
+      "5ae7ba7a5542993210983f12",
+      "5a77aa8655429949eeb29f22"
+    ],
+    "archive": "878858678f1513a21814b5dc1a589c446872bdfc2d168c7308483bce69f2671e",
+    "rank": "a57ae22014fb3de4e0f6d797acf1fbcbdf4dea50d4f48c90a03b61f91c0cf125",
+    "rule": "HotpotQA distractor validation. First 256 bridge contexts in sources-v1 hash order. First 12 questions. Pool the selected records in archive order across all questions. Top eight, top 32 and eight plus title expansion to 32 per question. One request each. No retries. Stop if the archive returns no valid two-article evidence.",
+    "grading": "Normalized exact answer (lowercase, remove ASCII punctuation and English articles, collapse whitespace) plus exact supporting title set. Also report exact supporting sentence set plus answer. Invalid, missing and output-limited choices count as misses. Read support labels after all requests.",
+    "trials": [
+      {
+        "name": "archive",
+        "size": 2556,
+        "digest": "b475d9fa1ab9cde4d7c70ce954ca8ebeb21bdf685a2a45aa6a005552aed7fa01"
+      },
+      {
+        "name": "eight",
+        "size": 94,
+        "digest": "d1f073378429ed0f24f3f58cca9bf962e28bcda1949cd69a7511757d732f91d6"
+      },
+      {
+        "name": "wide",
+        "size": 347,
+        "digest": "fcb16203cc078ef844ae01a484d441657b845c29f64c96882016ece08b72f354"
+      },
+      {
+        "name": "linked",
+        "size": 342,
+        "digest": "843c36a95a12a9829b125cdbdce236eb8378e9f2d88344d461ca1a96f83f04aa"
+      }
+    ]
+  },
+  "calls": [
+    {
+      "digest": "b475d9fa1ab9cde4d7c70ce954ca8ebeb21bdf685a2a45aa6a005552aed7fa01",
+      "status": "answered",
+      "answer": {
+        "q1": {
+          "answer": "Intelligent Design: The Bridge Between Science and Theology",
+          "evidence": [
+            "1974.1",
+            "1974.4",
+            "2211.1"
+          ]
+        },
+        "q10": {
+          "answer": "1999",
+          "evidence": [
+            "1468.3",
+            "1168.2"
+          ]
+        },
+        "q11": {
+          "answer": "Ready Player One",
+          "evidence": [
+            "2287.1",
+            "910.2"
+          ]
+        },
+        "q12": {
+          "answer": "Ellie Kemper",
+          "evidence": [
+            "2106.1",
+            "2049.1"
+          ]
+        },
+        "q2": {
+          "answer": "DFW airport",
+          "evidence": [
+            "2039.1",
+            "75.1",
+            "2039.4"
+          ]
+        },
+        "q3": {
+          "answer": "Stephen King",
+          "evidence": [
+            "1055.3",
+            "1993.1",
+            "1993.2"
+          ]
+        },
+        "q4": {
+          "answer": "3D computer-animated comedy film",
+          "evidence": [
+            "1433.1",
+            "1908.1"
+          ]
+        },
+        "q5": {
+          "answer": "Friends",
+          "evidence": [
+            "42.1",
+            "1399.1"
+          ]
+        },
+        "q6": {
+          "answer": "Billy Joel",
+          "evidence": [
+            "1473.1",
+            "1473.2",
+            "58.1"
+          ]
+        },
+        "q7": {
+          "answer": "1967",
+          "evidence": [
+            "1388.1",
+            "889.1"
+          ]
+        },
+        "q8": {
+          "answer": "250,000 acres",
+          "evidence": [
+            "2048.1",
+            "1059.1",
+            "1059.3"
+          ]
+        },
+        "q9": {
+          "answer": "Frederick Barbarossa",
+          "evidence": [
+            "1800.1",
+            "1688.1"
+          ]
+        }
+      },
+      "usage": {
+        "input": 378531,
+        "output": 6470
+      },
+      "ms": 102971
+    },
+    {
+      "digest": "d1f073378429ed0f24f3f58cca9bf962e28bcda1949cd69a7511757d732f91d6",
+      "status": "answered",
+      "answer": {
+        "q1": {
+          "answer": "Intelligent Design: The Bridge Between Science and Theology",
+          "evidence": [
+            "1974.1",
+            "1974.4",
+            "2211.1"
+          ]
+        },
+        "q2": {
+          "answer": "Dallas/Fort Worth International Airport",
+          "evidence": [
+            "2039.4",
+            "75.1"
+          ]
+        },
+        "q3": {
+          "answer": "Stephen King",
+          "evidence": [
+            "1055.3",
+            "1993.1",
+            "1993.2"
+          ]
+        },
+        "q4": {
+          "answer": "",
+          "evidence": []
+        },
+        "q5": {
+          "answer": "Friends",
+          "evidence": [
+            "42.1",
+            "1399.1"
+          ]
+        },
+        "q6": {
+          "answer": "Billy Joel",
+          "evidence": [
+            "1473.1",
+            "1473.2"
+          ]
+        },
+        "q7": {
+          "answer": "1967",
+          "evidence": [
+            "1388.1",
+            "889.1"
+          ]
+        },
+        "q8": {
+          "answer": "250,000 acres",
+          "evidence": [
+            "2048.1",
+            "1059.3"
+          ]
+        },
+        "q9": {
+          "answer": "Frederick Barbarossa",
+          "evidence": [
+            "1800.1",
+            "1688.1"
+          ]
+        },
+        "q10": {
+          "answer": "",
+          "evidence": []
+        },
+        "q11": {
+          "answer": "Ready Player One",
+          "evidence": [
+            "910.2"
+          ]
+        },
+        "q12": {
+          "answer": "Ellie Kemper",
+          "evidence": [
+            "2049.1"
+          ]
+        }
+      },
+      "usage": {
+        "input": 13548,
+        "output": 5009
+      },
+      "ms": 44637
+    },
+    {
+      "digest": "fcb16203cc078ef844ae01a484d441657b845c29f64c96882016ece08b72f354",
+      "status": "answered",
+      "answer": {
+        "q1": {
+          "answer": "Intelligent Design: The Bridge Between Science and Theology",
+          "evidence": [
+            "1974.1",
+            "1974.4",
+            "2211.1"
+          ]
+        },
+        "q2": {
+          "answer": "Dallas/Fort Worth International Airport (DFW)",
+          "evidence": [
+            "2039.1",
+            "2039.4",
+            "75.1",
+            "75.2"
+          ]
+        },
+        "q3": {
+          "answer": "Stephen King",
+          "evidence": [
+            "1055.3",
+            "1993.1",
+            "1993.2"
+          ]
+        },
+        "q4": {
+          "answer": "",
+          "evidence": []
+        },
+        "q5": {
+          "answer": "Friends",
+          "evidence": [
+            "42.1",
+            "1399.1"
+          ]
+        },
+        "q6": {
+          "answer": "Billy Joel",
+          "evidence": [
+            "1473.1",
+            "1473.2",
+            "58.1"
+          ]
+        },
+        "q7": {
+          "answer": "1967",
+          "evidence": [
+            "1388.1",
+            "889.1"
+          ]
+        },
+        "q8": {
+          "answer": "250,000 acres",
+          "evidence": [
+            "2048.1",
+            "1059.3"
+          ]
+        },
+        "q9": {
+          "answer": "Frederick Barbarossa",
+          "evidence": [
+            "1800.1",
+            "1688.1"
+          ]
+        },
+        "q10": {
+          "answer": "1999",
+          "evidence": [
+            "1468.3",
+            "1168.2"
+          ]
+        },
+        "q11": {
+          "answer": "Ready Player One",
+          "evidence": [
+            "2287.1",
+            "910.2"
+          ]
+        },
+        "q12": {
+          "answer": "Ellie Kemper",
+          "evidence": [
+            "2106.1",
+            "2049.1"
+          ]
+        }
+      },
+      "usage": {
+        "input": 53147,
+        "output": 5788
+      },
+      "ms": 52961
+    },
+    {
+      "digest": "843c36a95a12a9829b125cdbdce236eb8378e9f2d88344d461ca1a96f83f04aa",
+      "status": "answered",
+      "answer": {
+        "q1": {
+          "answer": "Intelligent Design: The Bridge Between Science and Theology",
+          "evidence": [
+            "1974.s1",
+            "1974.s4",
+            "2211.s1"
+          ]
+        },
+        "q2": {
+          "answer": "Dallas/Fort Worth International Airport",
+          "evidence": [
+            "2039.s1",
+            "2039.s4",
+            "75.s1",
+            "75.s2"
+          ]
+        },
+        "q3": {
+          "answer": "Stephen King",
+          "evidence": [
+            "1055.s3",
+            "1993.s1",
+            "1993.s2"
+          ]
+        },
+        "q4": {
+          "answer": "3D computer-animated comedy film",
+          "evidence": [
+            "1433.s1",
+            "1908.s1"
+          ]
+        },
+        "q5": {
+          "answer": "Friends",
+          "evidence": [
+            "42.s1",
+            "1399.s1"
+          ]
+        },
+        "q6": {
+          "answer": "Billy Joel",
+          "evidence": [
+            "1473.s1",
+            "1473.s2",
+            "58.s1"
+          ]
+        },
+        "q7": {
+          "answer": "1967",
+          "evidence": [
+            "1388.s1",
+            "889.s1"
+          ]
+        },
+        "q8": {
+          "answer": "250,000 acres",
+          "evidence": [
+            "2048.s1",
+            "1059.s3"
+          ]
+        },
+        "q9": {
+          "answer": "Frederick Barbarossa",
+          "evidence": [
+            "1800.s1",
+            "1688.s1"
+          ]
+        },
+        "q10": {
+          "answer": "1999",
+          "evidence": [
+            "1468.s3",
+            "1168.s2"
+          ]
+        },
+        "q11": {
+          "answer": "Ready Player One",
+          "evidence": [
+            "2287.s1",
+            "910.s2"
+          ]
+        },
+        "q12": {
+          "answer": "Ellie Kemper",
+          "evidence": [
+            "2106.s2",
+            "2049.s1"
+          ]
+        }
+      },
+      "usage": {
+        "input": 52147,
+        "output": 5275
+      },
+      "ms": 47524
+    }
+  ],
+  "cases": [
+    {
+      "key": "q1",
+      "question": "Which book by William A. Dembski summarizes the concepts he introduced about intelligent design in another of his works?",
+      "answer": "Intelligent Design",
+      "facts": [
+        {
+          "id": 1974,
+          "ref": "1974.1",
+          "rank": 1
+        },
+        {
+          "id": 1974,
+          "ref": "1974.4",
+          "rank": 1
+        },
+        {
+          "id": 2211,
+          "ref": "2211.1",
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "key": "q2",
+      "question": "A small regional passenger airline from Killeen, Texas moved its operations from a city owned public airport 6 miles northwest of Downtown Dallas to what airport?",
+      "answer": "Dallas/Fort Worth International Airport",
+      "facts": [
+        {
+          "id": 2039,
+          "ref": "2039.1",
+          "rank": 5
+        },
+        {
+          "id": 2039,
+          "ref": "2039.4",
+          "rank": 5
+        },
+        {
+          "id": 75,
+          "ref": "75.1",
+          "rank": 1
+        },
+        {
+          "id": 75,
+          "ref": "75.2",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "key": "q3",
+      "question": "Who wrote the novel that the movie directed by Stanley Kubrick that was sampled in the album \"Where Blood and Fire Bring Rest\" was based on?",
+      "answer": "Stephen King",
+      "facts": [
+        {
+          "id": 1055,
+          "ref": "1055.3",
+          "rank": 1
+        },
+        {
+          "id": 1993,
+          "ref": "1993.2",
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "key": "q4",
+      "question": "What type of film is Jordan Roberts 2017 film release?",
+      "answer": "3D computer-animated comedy",
+      "facts": [
+        {
+          "id": 1433,
+          "ref": "1433.1",
+          "rank": 1
+        },
+        {
+          "id": 1908,
+          "ref": "1908.1",
+          "rank": 40
+        }
+      ]
+    },
+    {
+      "key": "q5",
+      "question": "Which show which aired on NBC from September 22, 1994, to May 6, 2004, has the fifteenth episode entitled, \"The One with the Girl Who Hits Joey\"?",
+      "answer": "Friends",
+      "facts": [
+        {
+          "id": 1399,
+          "ref": "1399.1",
+          "rank": 1
+        },
+        {
+          "id": 42,
+          "ref": "42.1",
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "key": "q6",
+      "question": "\"52nd Street\" is a 1978 album that earned two Grammy Awards for which piano-playing songwriter?",
+      "answer": "Billy Joel",
+      "facts": [
+        {
+          "id": 1473,
+          "ref": "1473.1",
+          "rank": 1
+        },
+        {
+          "id": 1473,
+          "ref": "1473.2",
+          "rank": 1
+        },
+        {
+          "id": 58,
+          "ref": "58.1",
+          "rank": 13
+        }
+      ]
+    },
+    {
+      "key": "q7",
+      "question": "Rumble Fish was a novel by the author of the coming-of-age novel published in what year by Viking Press?",
+      "answer": "1967",
+      "facts": [
+        {
+          "id": 1388,
+          "ref": "1388.1",
+          "rank": 2
+        },
+        {
+          "id": 889,
+          "ref": "889.1",
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "key": "q8",
+      "question": "The Combs–Hehl Bridge is a twin span single pier cantilever bridge carrying an intersate loop that encloses and area of over how many acres? ",
+      "answer": "250,000",
+      "facts": [
+        {
+          "id": 2048,
+          "ref": "2048.1",
+          "rank": 1
+        },
+        {
+          "id": 1059,
+          "ref": "1059.1",
+          "rank": 3
+        },
+        {
+          "id": 1059,
+          "ref": "1059.3",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "key": "q9",
+      "question": "Who is the grandfather to Frederick II and was the Holy Roman Emperor until death?",
+      "answer": "Frederick I",
+      "facts": [
+        {
+          "id": 1800,
+          "ref": "1800.1",
+          "rank": 1
+        },
+        {
+          "id": 1688,
+          "ref": "1688.1",
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "key": "q10",
+      "question": "The 2016 San Jose State Spartans football team were members of a NCAA conference that officially began operations in what year?",
+      "answer": "1999",
+      "facts": [
+        {
+          "id": 1468,
+          "ref": "1468.3",
+          "rank": 1
+        },
+        {
+          "id": 1168,
+          "ref": "1168.2",
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "key": "q11",
+      "question": "Which novel by the author of \"Armada\" will adapted as a feature film by Steven Spielberg?",
+      "answer": "Ready Player One",
+      "facts": [
+        {
+          "id": 910,
+          "ref": "910.1",
+          "rank": 3
+        },
+        {
+          "id": 910,
+          "ref": "910.2",
+          "rank": 3
+        },
+        {
+          "id": 2287,
+          "ref": "2287.1",
+          "rank": 12
+        }
+      ]
+    },
+    {
+      "key": "q12",
+      "question": "Who stars in the title role of a Netflix show co-created by Robert Carlock?",
+      "answer": "Ellie Kemper",
+      "facts": [
+        {
+          "id": 2106,
+          "ref": "2106.2",
+          "rank": 3
+        },
+        {
+          "id": 2049,
+          "ref": "2049.1",
+          "rank": 1
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": 42,
+      "title": "Friends",
+      "sentences": {
+        "0": "Friends (stylized as F•R•I•E•N•D•S) is an American television sitcom, created by David Crane and Marta Kauffman, which aired on NBC from September 22, 1994, to May 6, 2004, lasting ten seasons."
+      },
+      "included": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 58,
+      "title": "Billy Joel",
+      "sentences": {
+        "0": "William Martin Joel (born May 9, 1949) is an American singer-songwriter and pianist."
+      },
+      "included": [
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 75,
+      "title": "Dallas Love Field",
+      "sentences": {
+        "0": "Dallas Love Field (IATA: DAL, ICAO: KDAL, FAA LID: DAL) is a city-owned public airport 6 miles (10 km) northwest of downtown Dallas, Texas.",
+        "1": " It was Dallas' main airport until 1974 when Dallas/Fort Worth International Airport (DFW) opened."
+      },
+      "included": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 889,
+      "title": "The Outsiders (novel)",
+      "sentences": {
+        "0": "The Outsiders is a coming-of-age novel by S. E. Hinton, first published in 1967 by Viking Press."
+      },
+      "included": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 910,
+      "title": "Ernest Cline",
+      "sentences": {
+        "0": "Ernest Christy Cline (born March 29, 1972) is an American novelist, spoken-word artist, and screenwriter.",
+        "1": " He is mostly famous for his novels \"Ready Player One\" and \"Armada\"; he also co-wrote the screenplay of \"Ready Player One\"<nowiki>'</nowiki>s upcoming film adaptation by Steven Spielberg."
+      },
+      "included": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 1055,
+      "title": "Where Blood and Fire Bring Rest",
+      "sentences": {
+        "2": " The album contains a sample from the film \"The Shining\" at the beginning of \"To Think of You\", as well as a sample from the horror film \"The Prophecy\" during the intro to \"Ravage Ritual\"."
+      },
+      "included": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 1059,
+      "title": "Interstate 275 (Ohio–Indiana–Kentucky)",
+      "sentences": {
+        "0": "Interstate 275 (I-275) is an 83.71 mi loop in Ohio, Indiana, and Kentucky that forms a complete beltway around the Cincinnati, Ohio, area.",
+        "2": " It is the longest loop interstate highway in the United States, and it encloses an area of over 250,000 acres."
+      },
+      "included": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 1168,
+      "title": "Mountain West Conference",
+      "sentences": {
+        "1": " The MW officially began operations in July 1999."
+      },
+      "included": [
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 1388,
+      "title": "Rumble Fish (novel)",
+      "sentences": {
+        "0": "Rumble Fish is a 1975 novel for young adults by S. E. Hinton, author of \"The Outsiders\"."
+      },
+      "included": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 1399,
+      "title": "The One with the Girl Who Hits Joey",
+      "sentences": {
+        "0": "\"The One with the Girl Who Hits Joey\" is the fifteenth episode of \"Friends\"' fifth season, and the 112th overall."
+      },
+      "included": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 1433,
+      "title": "Jordan Roberts (writer)",
+      "sentences": {
+        "0": "Jordan Roberts (born Bruce Robert Jordan; June 19, 1957) is an American screenwriter and film director, known for co-writing the screenplays for the Academy Award-winning animated Disney film \"Big Hero 6\" (2014), for which he was nominated for the Annie Award for Writing in a Feature Production and \"Ferdinand\" (2017)."
+      },
+      "included": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 1468,
+      "title": "2016 San Jose State Spartans football team",
+      "sentences": {
+        "2": " They were members of the Mountain West Conference in the West Division."
+      },
+      "included": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 1473,
+      "title": "52nd Street (album)",
+      "sentences": {
+        "0": "52nd Street is the sixth studio album by American singer-songwriter Billy Joel, released in 1978.",
+        "1": " It was the first of four Joel albums to top the \"Billboard\" charts, and it earned him two Grammys."
+      },
+      "included": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 1688,
+      "title": "Frederick I, Holy Roman Emperor",
+      "sentences": {
+        "0": "Frederick I (German: \"Friedrich I\" , Italian: \"Federico I\" ; 1122 – 10 June 1190), also known as Frederick Barbarossa (Italian: \"Federico Barbarossa\" ), was the Holy Roman Emperor from 1155 until his death."
+      },
+      "included": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 1800,
+      "title": "Karlsschrein",
+      "sentences": {
+        "0": "The Karlsschrein (English: Shrine of Charlemagne ) in Aachen Cathedral was made in Aachen at the command of Frederick II, Holy Roman Emperor and completed in 1215, after Frederick II's grandfather, Frederick Barbarossa had exhumed Charlemagne's bones from their resting place in the Palatine Chapel, Aachen in 1165."
+      },
+      "included": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 1908,
+      "title": "Ferdinand (film)",
+      "sentences": {
+        "0": "Ferdinand is an upcoming 2017 American 3D computer-animated comedy film produced by Blue Sky Studios and 20th Century Fox Animation."
+      },
+      "included": [
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": 1974,
+      "title": "Intelligent Design (book)",
+      "sentences": {
+        "0": "Intelligent Design: The Bridge Between Science and Theology is a 1999 book by William A. Dembski which presents an argument in support of intelligent design.",
+        "3": " The book is a summary treatment of the mathematical theory he presents in \"The Design Inference\" (1998), and is intended to be largely understandable by a nontechnical audience."
+      },
+      "included": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 1993,
+      "title": "The Shining (film)",
+      "sentences": {
+        "0": "The Shining is a 1980 horror film produced and directed by Stanley Kubrick and co-written with novelist Diane Johnson.",
+        "1": " The film is based on Stephen King's 1977 novel \"The Shining\"."
+      },
+      "included": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 2039,
+      "title": "Rio Airways",
+      "sentences": {
+        "0": "Rio Airways was a regional passenger airline headquartered in Killeen, Texas, United States, which was operational from 1967 to 1987.",
+        "3": " Prior to operations at DFW it operated at Dallas Love Field, having its roots in two smaller commuter air carriers, Dal Airways and Hood Airways."
+      },
+      "included": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 2048,
+      "title": "Combs–Hehl Bridge",
+      "sentences": {
+        "0": "The Combs–Hehl Bridge is a twin span single pier cantilever bridge carrying Interstate 275 (I-275) across the Ohio River."
+      },
+      "included": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 2049,
+      "title": "Unbreakable Kimmy Schmidt",
+      "sentences": {
+        "0": "Unbreakable Kimmy Schmidt is an American television sitcom created by Tina Fey and Robert Carlock, starring Ellie Kemper in the title role, that has streamed on Netflix since March 6, 2015."
+      },
+      "included": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 2106,
+      "title": "Robert Carlock",
+      "sentences": {
+        "0": "Robert Morgan Carlock (born 1972/1973) is an American screenwriter and producer.",
+        "1": " He has worked as a writer for several NBC television comedies, as a show runner for \"30 Rock\", and as a co-creator of \"Unbreakable Kimmy Schmidt\"."
+      },
+      "included": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 2211,
+      "title": "The Design Inference",
+      "sentences": {
+        "0": "The Design Inference: Eliminating Chance through Small Probabilities is a 1998 book by American philosopher and mathematician William A. Dembski, a proponent of intelligent design, which sets out to establish approaches by which evidence of intelligent agency could be inferred in natural and social situations."
+      },
+      "included": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 2287,
+      "title": "Armada (novel)",
+      "sentences": {
+        "0": "Armada is a science fiction novel by Ernest Cline, published on July 14, 2015 by Crown Publishing Group (a division of Random House)."
+      },
+      "included": [
+        true,
+        false,
+        true,
+        true
+      ]
+    }
+  ]
+}

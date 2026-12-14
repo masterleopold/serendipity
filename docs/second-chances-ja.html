@@ -1,0 +1,4032 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-XiNu5wBJMrgu8w27iKXUFO8O1LgPx8Oi0HdwUgTrTBQ='; base-uri 'none'; form-action 'none'"><title>Serendipity · Evidence explorer</title><style>
+      :root {
+        color-scheme: light dark;
+        --paper: light-dark(#f7f6f0, #121a1b);
+        --panel: light-dark(#fffefa, #192425);
+        --ink: light-dark(#162d2c, #edf3ec);
+        --muted: light-dark(#53625e, #b2c1bc);
+        --line: light-dark(#d6dcd5, #405150);
+        --brand: light-dark(#006853, #77e6bf);
+        --warn: light-dark(#923e17, #ffb788);
+        --rule: 1px solid var(--line);
+        --tiny: 0.4rem;
+        --sm: 0.8rem;
+        --gap: 1.25rem;
+        --lg: 2rem;
+        --xl: 3rem;
+        --width: 72rem;
+        --rad: 1rem;
+        --font: 1rem/1.55 system-ui;
+        --meta: 0.8rem/1.5 ui-monospace, monospace;
+        --display: normal clamp(2rem, 5vw, 3.8rem)/1.1 Georgia;
+        --heading: normal 1.55rem/1.15 Georgia;
+        --logo: italic 1.8rem Georgia;
+        --art: 6rem;
+        --selected: 2px solid var(--brand);
+        --inset: -2px;
+        --scroll: 14rem;
+        --col: 18rem;
+        --field-label: 9rem;
+        --field-height: 2.9rem;
+        --chevron: 0.45rem;
+        --icon-line: 2px;
+        --focus-gap: 3px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        max-width: var(--width);
+        padding: var(--gap);
+        margin: auto;
+        font: var(--font);
+        overflow-wrap: anywhere;
+      }
+      header,
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--sm);
+        flex-wrap: wrap;
+      }
+      header {
+        border-bottom: var(--rule);
+        padding-bottom: var(--gap);
+      }
+      strong {
+        font: var(--logo);
+      }
+      small,
+      summary {
+        font: var(--meta);
+        color: var(--brand);
+      }
+      p {
+        margin: var(--sm) 0;
+        color: var(--muted);
+      }
+      h1 {
+        font: var(--display);
+        margin: var(--xl) 0 var(--sm);
+      }
+      h2 {
+        font: var(--heading);
+        margin: 0;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select,
+      textarea,
+      :is(input[type='text'], input[type='search']) {
+        background: var(--panel);
+        border: var(--rule);
+        padding: var(--sm) var(--gap);
+        border-radius: var(--sm);
+      }
+      button,
+      select,
+      summary {
+        cursor: pointer;
+      }
+
+      label:has(> .choice) {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--tiny) var(--sm);
+      }
+      .fieldName {
+        flex: 0 0 var(--field-label);
+      }
+      .choice {
+        display: block;
+        position: relative;
+        flex: 1 1 var(--col);
+        min-width: 0;
+        max-width: 100%;
+      }
+      .choice::after {
+        content: '';
+        position: absolute;
+        pointer-events: none;
+        width: var(--chevron);
+        height: var(--chevron);
+        right: var(--gap);
+        top: 50%;
+        border: solid var(--brand);
+        border-width: 0 var(--icon-line) var(--icon-line) 0;
+        transform: translateY(-70%) rotate(45deg);
+      }
+      .choice select {
+        display: block;
+        appearance: none;
+        -webkit-appearance: none;
+        width: 100%;
+        min-width: 0;
+        min-height: var(--field-height);
+        padding: var(--tiny) var(--xl) var(--tiny) var(--sm);
+        background-color: var(--paper);
+        font-variant-numeric: tabular-nums;
+      }
+      .choice option {
+        background: var(--panel);
+        color: var(--ink);
+        font: var(--font);
+      }
+      .choice option:disabled {
+        color: var(--muted);
+      }
+      .choice select:focus-visible {
+        outline: var(--selected);
+        outline-offset: var(--focus-gap);
+      }
+      .choice:has(select:disabled) {
+        opacity: 0.55;
+      }
+      .choice select:disabled {
+        cursor: default;
+      }
+      @media (forced-colors: active) {
+        .choice::after {
+          display: none;
+        }
+        .choice select {
+          appearance: auto;
+        }
+      }
+      .choice select:enabled:hover,
+      button:hover {
+        border-color: var(--brand);
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      nav,
+      .workspace {
+        display: grid;
+        grid-template-columns: repeat(
+          auto-fit,
+          minmax(min(100%, var(--col)), 1fr)
+        );
+        gap: var(--gap);
+        margin-block: var(--lg);
+      }
+      nav button {
+        text-align: left;
+        padding: var(--gap);
+        border-radius: var(--rad);
+        display: flex;
+        flex-direction: column;
+        gap: var(--sm);
+      }
+      nav button[aria-pressed='true'] {
+        outline: var(--selected);
+        outline-offset: var(--inset);
+      }
+      svg {
+        height: var(--art);
+        width: 100%;
+      }
+      nav span {
+        color: var(--muted);
+      }
+      nav b {
+        font: var(--heading);
+      }
+      section,
+      article {
+        padding: var(--gap);
+        border-radius: var(--rad);
+        background: var(--panel);
+        border: var(--rule);
+      }
+      .primary {
+        background: var(--brand);
+        color: var(--panel);
+        border: none;
+      }
+      details {
+        border-top: var(--rule);
+        padding-block: var(--sm);
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        max-height: var(--scroll);
+        overflow: auto;
+        font: var(--font);
+      }
+      label {
+        display: block;
+        margin-block: var(--sm);
+      }
+      input {
+        accent-color: var(--brand);
+      }
+      textarea,
+      :is(input[type='text'], input[type='search']) {
+        width: 100%;
+      }
+      textarea {
+        min-height: var(--scroll);
+      }
+      .warn,
+      #error {
+        color: var(--warn);
+      }
+      #list {
+        overflow: auto;
+        max-height: var(--scroll);
+        margin-block: var(--sm);
+      }
+      #output {
+        margin-bottom: var(--lg);
+      }
+      article {
+        margin-top: var(--gap);
+      }
+      blockquote {
+        margin: var(--sm) 0;
+        color: var(--brand);
+      }
+      [hidden] {
+        display: none !important;
+      }
+
+      #pickers,
+      .sourceItem,
+      #tools .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--tiny);
+        align-items: baseline;
+      }
+      #pickers button,
+      #tools button,
+      #reset {
+        font-size: inherit;
+        padding: var(--tiny) var(--sm);
+      }
+      #pickers button {
+        flex: auto;
+      }
+      .sourceItem details {
+        flex: 1;
+        min-width: 0;
+      }
+      #reset {
+        border: none;
+        color: var(--brand);
+        text-decoration: underline;
+      }
+      #sourceName {
+        display: block;
+        margin-block: var(--sm);
+      }
+      #selection {
+        margin-top: var(--gap);
+      }
+      #filter {
+        margin-bottom: var(--sm);
+      }
+      #tools input {
+        min-width: 0;
+      }
+      #tools button {
+        font: var(--meta);
+      }
+
+      :root {
+        --track-height: 0.5rem;
+        --spinner-size: 1.15rem;
+        --spinner-stroke: 2px;
+        --period: 0.85s;
+      }
+      #paths {
+        max-height: 12rem;
+        overflow: auto;
+        overflow-wrap: anywhere;
+      }
+      #scanning {
+        border-block: var(--rule);
+        padding-block: var(--gap);
+        margin-block: var(--gap);
+      }
+      #scanLabel {
+        display: flex;
+        align-items: center;
+        gap: var(--sm);
+        color: var(--brand);
+      }
+      #scanLabel::before {
+        content: '';
+        width: var(--spinner-size);
+        height: var(--spinner-size);
+        border-radius: 50%;
+        border: var(--spinner-stroke) solid var(--line);
+        border-top-color: var(--brand);
+        animation: scan var(--period) linear infinite;
+      }
+      @keyframes scan {
+        to {
+          transform: rotate(1turn);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #scanLabel::before {
+          animation: none;
+        }
+      }
+      #overall,
+      #scanBar {
+        display: block;
+        width: 100%;
+        height: var(--track-height);
+        accent-color: var(--brand);
+        margin-block: var(--sm);
+      }
+      #stopScan {
+        padding: var(--tiny) var(--sm);
+      }
+      #scanning:not([hidden]) ~ #tools,
+      #scanning:not([hidden]) ~ #examplesList,
+      #scanning:not([hidden]) ~ .row {
+        display: none;
+      }
+
+      #meter {
+        padding: var(--gap);
+        background: var(--paper);
+        border: var(--rule);
+        border-radius: var(--rad);
+        margin-block: var(--sm);
+      }
+      #meter dl {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--sm);
+        margin-block: var(--gap);
+      }
+      #meter dt,
+      #history,
+      #usageNote {
+        font: var(--meta);
+        color: var(--muted);
+      }
+      #meter dd {
+        margin: 0;
+        font-variant-numeric: tabular-nums;
+      }
+      #history {
+        max-height: var(--scroll);
+        overflow: auto;
+      }
+      #cost {
+        white-space: pre-line;
+      }
+      #options input[type='number'],
+      #options select {
+        max-width: 100%;
+      }
+      #options.running > :not(#meter) {
+        display: none;
+      }
+      :root {
+        --accent-wash: color-mix(in srgb, var(--brand) 8%, var(--panel));
+        --backdrop: rgb(4 15 16 / 70%);
+        --reading: 52rem;
+        --metric: 1.25rem;
+        --caption: 0.9rem;
+        --touch: 2.65rem;
+        --column: 12rem;
+        --dialog-width: 54rem;
+        --dialog-height: calc(100dvh - var(--lg));
+        --step-height: 0.22rem;
+        --pill: 3rem;
+      }
+      :root[data-theme='light'] {
+        color-scheme: light;
+      }
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+      }
+      :focus-visible {
+        outline: var(--selected);
+        outline-offset: var(--focus-gap);
+      }
+      button:enabled:hover,
+      summary:hover {
+        color: var(--brand);
+      }
+      button.primary:enabled:hover {
+        background: var(--ink);
+        color: var(--paper);
+      }
+      button:enabled:active {
+        outline: var(--rule);
+      }
+      button:disabled,
+      select:disabled {
+        cursor: default;
+      }
+      button,
+      summary {
+        touch-action: manipulation;
+      }
+      summary {
+        font: inherit;
+        font-size: var(--caption);
+        font-weight: 550;
+      }
+      summary::marker {
+        color: var(--brand);
+      }
+      #fields button[aria-pressed='true'] {
+        background: var(--accent-wash);
+      }
+      #fields button[aria-pressed='true'] b::after {
+        content: ' ✓';
+        color: var(--brand);
+      }
+      #fields button:focus-visible {
+        outline-offset: var(--focus-gap);
+      }
+      .workspace {
+        align-items: start;
+      }
+      .workspace section,
+      .workspace label,
+      .row > * {
+        min-width: 0;
+      }
+      #theme,
+      #forget,
+      .branches button {
+        font: var(--meta);
+        padding: var(--tiny) var(--sm);
+        min-height: var(--touch);
+      }
+      #theme {
+        border-radius: var(--pill);
+      }
+      #theme:before {
+        content: '◐  ';
+      }
+      #tools summary,
+      #examplesList summary {
+        overflow-wrap: anywhere;
+      }
+      #list summary,
+      #examplesList summary {
+        font: var(--meta);
+        color: var(--ink);
+      }
+      input[type='checkbox'] {
+        width: var(--spinner-size);
+        height: var(--spinner-size);
+        vertical-align: middle;
+        flex-shrink: 0;
+        margin: 0 var(--tiny) 0 0;
+      }
+      input[type='number'] {
+        font: inherit;
+        background: var(--paper);
+        border: var(--rule);
+        border-radius: var(--sm);
+        padding: var(--tiny) var(--sm);
+        min-height: var(--touch);
+        width: 100%;
+        font-variant-numeric: tabular-nums;
+      }
+      #rates,
+      #facts {
+        display: grid;
+        grid-template-columns: repeat(
+          auto-fit,
+          minmax(min(100%, var(--column)), 1fr)
+        );
+        gap: var(--sm);
+      }
+      #rates label {
+        margin: 0;
+        font-size: var(--caption);
+        color: var(--muted);
+      }
+      #rates input {
+        margin-top: var(--tiny);
+        color: var(--ink);
+      }
+      #storage,
+      #cost,
+      #hint,
+      #selection p,
+      #usageNote,
+      #runNote {
+        font: inherit;
+        font-size: var(--caption);
+        color: var(--muted);
+      }
+      #storage:empty,
+      #progress:empty,
+      #error:empty,
+      #ftoResult:empty {
+        display: none;
+      }
+      #error:not(:empty),
+      #runNote {
+        border-inline-start: var(--icon-line) solid currentColor;
+        padding-inline-start: var(--sm);
+      }
+      #options > label:has(#consent) {
+        border-top: var(--rule);
+        padding-top: var(--gap);
+      }
+      #manage,
+      #selection,
+      #parallax,
+      #historyBox {
+        margin-top: var(--sm);
+      }
+      #alertControl {
+        margin-block: var(--sm);
+      }
+      #deadline:empty,
+      #alertInfo:empty {
+        display: none;
+      }
+      #actions {
+        justify-content: flex-start;
+      }
+      #run {
+        flex: auto;
+      }
+      #progress {
+        flex-basis: 100%;
+      }
+      #pickers button,
+      #tools button,
+      #reset {
+        min-height: var(--touch);
+      }
+      #list {
+        scrollbar-gutter: stable;
+        overscroll-behavior: contain;
+      }
+      #list .sourceItem:focus-within {
+        background: var(--accent-wash);
+      }
+      #meter dd {
+        font-size: var(--metric);
+        font-weight: 550;
+      }
+      #meter dt {
+        font: inherit;
+        font-size: var(--caption);
+        color: var(--muted);
+      }
+      #meter #eta,
+      #percent {
+        color: var(--brand);
+      }
+      #meter #percent {
+        font: var(--heading);
+      }
+      #stage {
+        font: var(--heading);
+      }
+      #usageNote {
+        display: block;
+      }
+      #history {
+        padding-left: var(--lg);
+      }
+      #history li {
+        padding: var(--tiny);
+        border-bottom: var(--rule);
+        font-variant-numeric: tabular-nums;
+      }
+      #historyBox {
+        padding-bottom: 0;
+      }
+      #phases {
+        display: flex;
+        gap: var(--sm);
+        padding: 0;
+        margin: var(--gap) 0;
+        list-style: none;
+      }
+      #phases li {
+        flex: 1;
+        min-width: 0;
+        font: var(--meta);
+        color: var(--muted);
+        padding-top: var(--tiny);
+        border-top: var(--step-height) solid var(--line);
+      }
+      #phases li[aria-current],
+      #phases li.past {
+        border-color: var(--brand);
+      }
+      #phases li[aria-current] {
+        font-weight: 700;
+        color: var(--brand);
+      }
+      #stage[data-pending]::before {
+        content: '';
+        display: inline-block;
+        width: var(--spinner-size);
+        height: var(--spinner-size);
+        border: var(--spinner-stroke) solid var(--line);
+        border-top-color: var(--brand);
+        border-radius: 50%;
+        margin-right: var(--sm);
+        animation: scan var(--period) linear infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #stage[data-pending]::before {
+          animation: none;
+        }
+      }
+      body.analyzing
+        :is(
+          h1,
+          #intro,
+          #fields,
+          #sources,
+          #scope,
+          #run,
+          #approachRow, #contextLab, #studyLink, #modeLabel,
+          #analysis > h2
+        ) {
+        display: none;
+      }
+      body.analyzing .workspace {
+        max-width: var(--reading);
+        margin: var(--gap) auto;
+      }
+      body.analyzing #analysis {
+        background: none;
+        padding: 0;
+        border: none;
+      }
+      body.analyzing #meter {
+        background: var(--panel);
+        padding: var(--gap);
+      }
+      body.analyzing #actions {
+        justify-content: flex-end;
+      }
+      #runContext {
+        margin-block: var(--sm);
+      }
+      #runContext h2 {
+        margin-block: var(--tiny);
+      }
+      #budgetDialog {
+        background: var(--panel);
+        color: var(--ink);
+        border: var(--rule);
+        padding: var(--gap);
+        border-radius: var(--rad);
+        max-height: var(--dialog-height);
+        width: min(var(--dialog-width), calc(100% - var(--lg)));
+      }
+      #budgetDialog::backdrop {
+        background: var(--backdrop);
+      }
+      header .choice {
+        flex: 0 0 auto;
+      }
+      #budgetDialog {
+        font-size: var(--caption);
+        line-height: 1.4;
+        overflow: auto;
+      }
+      #budgetDialog > :is(p, details, dl, h2) {
+        margin-block: var(--tiny);
+      }
+      #budgetDialog details {
+        padding-block: var(--tiny);
+      }
+      #budgetDialog form {
+        border-top: var(--rule);
+        margin-top: var(--sm);
+        padding-top: var(--sm);
+      }
+      #facts {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--tiny);
+      }
+      @media (max-width: 42rem) {
+        #facts {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        #budgetDialog {
+          padding: var(--sm);
+          overflow-wrap: anywhere;
+        }
+      }
+      #facts > div {
+        padding: var(--tiny) var(--sm);
+        border-radius: var(--sm);
+        background: var(--paper);
+      }
+      #facts dt {
+        font: var(--meta);
+        color: var(--muted);
+      }
+      #facts dd {
+        margin: 0;
+        font-size: var(--metric);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .comparison,
+      .branches {
+        display: grid;
+        gap: var(--sm);
+        margin-block: var(--gap);
+      }
+      .comparison {
+        grid-template-columns: repeat(
+          auto-fit,
+          minmax(min(100%, calc(var(--field-label) * 2)), 1fr)
+        );
+      }
+      .favorite-comparison {
+        overflow: auto;
+        max-height: 70vh;
+        border: var(--rule);
+        border-radius: var(--sm);
+      }
+      .favorite-comparison table {
+        border-spacing: 0;
+        width: 100%;
+        text-align: left;
+        overflow-wrap: anywhere;
+      }
+      .favorite-comparison :is(th, td) {
+        padding: var(--sm);
+        vertical-align: top;
+        border-bottom: var(--rule);
+        border-inline-end: var(--rule);
+        white-space: pre-line;
+      }
+      .favorite-comparison td {
+        min-width: min(var(--col), 50vw);
+      }
+      .favorite-comparison th {
+        position: sticky;
+        background: var(--paper);
+        color: var(--brand);
+      }
+      .favorite-comparison th:first-child {
+        left: 0;
+        min-width: min(var(--field-label), 24vw);
+        font: var(--meta);
+      }
+      .favorite-comparison thead th {
+        top: 0;
+        z-index: 1;
+      }
+      .favorite-comparison thead th:first-child {
+        z-index: 2;
+      }
+      .candidate {
+        display: grid;
+        grid-template-rows: 1fr auto;
+        min-width: 0;
+      }
+      .candidate label {
+        display: flex;
+        align-items: center;
+        min-height: var(--touch);
+        margin: 0;
+        padding-inline: var(--sm);
+        cursor: pointer;
+      }
+      .candidate label:has(:checked) {
+        color: var(--brand);
+      }
+      .comparison button,
+      .branches button {
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        min-width: 0;
+      }
+      .comparison button {
+        display: grid;
+        align-content: start;
+        gap: var(--tiny);
+      }
+      .comparison span {
+        color: var(--muted);
+        font: var(--meta);
+      }
+      .branches {
+        border-inline-start: var(--rule);
+        padding-inline-start: var(--gap);
+      }
+      .branches button {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        gap: var(--tiny);
+        flex-wrap: wrap;
+      }
+      .branches button:before {
+        content: '';
+        position: absolute;
+        right: 100%;
+        top: 50%;
+        width: var(--gap);
+        border-top: var(--rule);
+      }
+      :is(#results, #savedResults) button[aria-pressed='true'] {
+        background: var(--accent-wash);
+        border-color: var(--brand);
+      }
+      :is(#results, #savedResults) article > [role='status'] {
+        margin-block: var(--gap);
+        overflow-wrap: anywhere;
+      }
+      :is(#results, #savedResults) input:not([type='checkbox']) {
+        margin-bottom: var(--sm);
+      }
+      :is(#results, #savedResults) blockquote small {
+        color: inherit;
+      }
+      :is(#results, #savedResults) blockquote div {
+        color: var(--ink);
+      }
+      :is(#results, #savedResults) .choice {
+        flex: 0 1 auto;
+        max-width: 100%;
+      }
+      :is(#results, #savedResults) blockquote {
+        margin-inline: 0;
+      }
+
+      :is(#results, #savedResults) article {
+        background: var(--paper);
+        scroll-margin: var(--gap);
+      }
+      :is(#results, #savedResults) h3 {
+        font: var(--heading);
+        margin: var(--sm) 0 var(--gap);
+      }
+      :is(#results, #savedResults) article > * {
+        max-width: var(--reading);
+      }
+      :is(#results, #savedResults) blockquote {
+        padding: var(--sm) var(--gap);
+        border-inline-start: var(--icon-line) solid currentColor;
+        background: var(--panel);
+        border-radius: 0 var(--sm) var(--sm) 0;
+        white-space: pre-wrap;
+      }
+      :is(#results, #savedResults) h4 {
+        margin: var(--gap) 0 var(--tiny);
+      }
+      :is(#results, #savedResults) h4 + p {
+        margin-top: 0;
+        color: var(--ink);
+      }
+      :is(#results, #savedResults) .warn {
+        color: var(--warn);
+      }
+      @media (min-width: 44rem) {
+        body.analyzing #meter dl {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 44rem) {
+        body {
+          padding: var(--sm);
+        }
+        header {
+          gap: var(--tiny);
+        }
+        h1 {
+          margin-top: var(--gap);
+        }
+        nav,
+        .workspace {
+          grid-template-columns: 1fr;
+          gap: var(--sm);
+          margin-block: var(--gap);
+        }
+        #fields button {
+          display: grid;
+          grid-template-columns: var(--art) 1fr;
+          align-items: center;
+          gap: var(--tiny) var(--sm);
+          padding: var(--sm);
+        }
+        #fields svg {
+          grid-row: span 2;
+          height: var(--xl);
+        }
+        #fields span {
+          font-size: var(--caption);
+        }
+        #fields button[aria-pressed='false'] span {
+          display: none;
+        }
+        #fields b {
+          font-size: var(--metric);
+        }
+        #fields button[aria-pressed='true'] span {
+          grid-column: 1/-1;
+        }
+        #fields svg {
+          grid-row: 1;
+        }
+        section,
+        article,
+        #meter,
+        body.analyzing #meter {
+          padding: var(--sm);
+        }
+        #pickers button {
+          flex: 1 1 auto;
+        }
+        #phases {
+          gap: var(--tiny);
+          flex-wrap: wrap;
+        }
+        #phases li {
+          flex-basis: 25%;
+        }
+        #meter dd {
+          font-size: inherit;
+        }
+        #budgetDialog button {
+          flex: 1 1 auto;
+          padding-inline: var(--tiny);
+        }
+        #actions button {
+          width: 100%;
+        }
+      }
+      #monitorLink {
+        font: var(--meta);
+        color: var(--brand);
+      }
+      #quota label {
+        display: block;
+        margin-block: var(--gap);
+      }
+      #queueState {
+        color: var(--brand);
+      }
+      #reservations .row {
+        padding-block: var(--sm);
+        border-top: var(--rule);
+      }
+      #quota progress {
+        display: block;
+        accent-color: var(--brand);
+        width: 100%;
+        height: var(--track-height);
+      }
+      #capacity,
+      #detailsUsage {
+        margin-block: var(--sm);
+      }
+      #quota label,
+      #detailsUsage,
+      #load,
+      #access {
+        font: var(--meta);
+        color: var(--muted);
+      }
+      #load:empty,
+      #detailsUsage:empty,
+      #access:empty,
+      #exclusions:empty {
+        display: none;
+      }
+      #comparisonLog {overflow:auto}
+      #comparisonLog table {min-width:36rem;width:100%;text-align:left}
+      #comparisonLog :is(th,td){padding:var(--tiny);border-bottom:var(--rule)}
+      .evidenceMap {display:grid;gap:var(--sm);grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));margin-block:var(--gap)}
+      .evidenceMap button {display:grid;gap:var(--tiny);text-align:left;overflow-wrap:anywhere;border-top:var(--selected)}
+      .evidenceMap button[data-role="against"] {border-color:var(--warn)}
+      .evidenceMap small {white-space:normal}
+      .mapHub {display:block;background:var(--panel);border:var(--selected);border-radius:var(--rad);padding:var(--sm);margin-top:var(--sm)}
+      .sourceLinks {border-inline-start:var(--rule);margin-inline-start:var(--gap);padding-inline-start:var(--gap)}
+      .sourceBranch h4::before {content:'';display:inline-block;width:var(--gap);margin-inline-start:calc(-1 * var(--gap));border-top:var(--rule);vertical-align:middle}
+      .evidenceMap button[aria-pressed=true] {background:var(--panel);outline:var(--selected)}
+      #answerLanguage {overflow-wrap:anywhere;max-height:7rem;overflow:auto}
+    </style></head><body><header><strong>Serendipity</strong><small>OFFLINE REPORT</small></header><p>Second Chances · Example · 2026-12-12 UTC · 3 ノート · SCRIPTED EXAMPLE · CHANCES</p><main id="results"></main><noscript>Enable JavaScript to compare these findings.</noscript><script id="payload" type="application/json">["船内貸し出しを再開できるか。船内の無線設備が承認されれば、週1回の同期で貸し出せる可能性があります。\n  + Library/2020.md:1  “In 2020 we suspended onboard lending because the ferry lacked internet access.”\n  + Engineering/2025.md:1  “In 2025 the reader passed a seven-day offline test using local wireless sync.”\n  − Operations/2026.md:1  “In 2026 the ferry still had no approved wireless access point.”\nAssessment · 船内で承認された無線設備がまだありません。\nTest · 承認を得た1航路で7日間試し、貸出中の本が1冊でも開けなければ見直します。",[{"approach":"chances","earlierYear":"2020","laterYear":"2025","sourceNote":"","title":"船内貸し出しを再開できるか","bridge":"事前に本を転送すれば、読むときに通信する必要がなくなります。","question":"運航会社は船内の無線設備を承認できるでしょうか。","rationale":"端末試験だけでは全船での信頼性や承認の可否は分かりません。","prior":[],"concepts":["船内で通信できず休止","オフライン試験に成功"],"kinds":["statement","statement"],"impact":"Medium","feasibility":"Unknown","originality":"Unknown","evidence":"Low"}]]</script><script>function installLanguage() {
+  const labels = {
+    'Discovery mode': '探索モード',
+    'Second Chances': '過去のアイデアを再検討',
+    'Unexpected Connections': '意外なつながり',
+    Contradictions: '矛盾の探索',
+    'Blind Spots': '盲点の探索',
+    'Emerging Patterns': '変化の兆し',
+    'General Knowledge': '分野横断',
+    Technology: '技術探索',
+    Research: '研究探索',
+    'Find a shelved idea, its original obstacle and a later change. Cite two different years.':
+      '過去に見送ったアイデアを探し、当時の障壁とその後の変化を異なる年の記録から確認します。',
+    'Connect distant fields through a testable mechanism.':
+      '異なる分野をつなぐ仕組みとその検証方法を探します。',
+    'Compare conflicting claims and look for conditions that reconcile them.':
+      '矛盾する記述を比べ、両立する条件を探します。',
+    'Find assumptions that other records put in doubt.':
+      'ほかの記録と照らし合わせて、見落としていた前提を探します。',
+    'Check whether observations from different years are comparable.':
+      '異なる年の記録を比較し、変化の兆しを探します。',
+    'Explore unexpected links across your notes.':
+      'ノート全体から意外なつながりを探します。',
+    'Match a technical constraint to a possible design.':
+      '技術的な制約を解決し得る設計を探します。',
+    'Compare methods, limitations and alternative explanations.':
+      '研究手法、限界、別の説明を比較します。',
+    'Discovery Map': '発見マップ',
+    'Original obstacle': '当時の障壁',
+    'What changed': 'その後の変化',
+    'Earlier observation': '以前の記録',
+    'Later observation': 'その後の記録',
+    'Prepare a focused review': 'この仮説の再調査を準備',
+    'Two dated statements in chronological order required':
+      '異なる年の記述を時系列で確認できません',
+    'Select a source to inspect its passages.':
+      '資料を選ぶと該当する引用を表示します。＋は裏付け、−は反証です。',
+    'What if a source is removed?': '資料を1件外すとどうなるか',
+    'Remove a source from the count': '集計から外す資料',
+    'All sources': 'すべての資料',
+    'Local citation check only. The model has not reassessed the claim.':
+      '端末内で引用元の数を再集計します。モデルによる再評価は行いません。',
+    'Two or more supporting sources remain': '裏付け資料が2件以上残ります',
+    'A dated milestone is missing.': '時系列に必要な資料が欠けています。',
+    'Context Advantage': '入力方式の比較と再調査',
+    'Input method': '入力方式',
+    'All selected material': '選択資料すべて',
+    'Keyword · top 8': 'キーワード上位8件',
+    'TF-IDF · top 8': 'TF-IDF上位8件',
+    'Opening excerpts': '各資料の冒頭抜粋',
+    'Question or idea': '問い・仮説',
+    'Compare inputs using the same question and files. Each live run requires approval. Retrieval controls use a single batch.':
+      '同じ問いと資料で入力方式を比較します。毎回送信前に確認します。検索方式との比較は1バッチに収まる場合に利用できます。',
+    'Optional for full input. A question requests one focused hypothesis. The question is sent to Savant with the evidence.':
+      '資料全体の分析では入力は任意です。入力した問いは資料とともにSavantに送信し、仮説を1件に絞ります。',
+    'One focused hypothesis': '指定した問いについて仮説を1件検討します。',
+    'Enter a question for comparison.': '比較したい問いを入力してください。',
+    'Same question and collection. Citation counts do not measure accuracy.':
+      '同じ問いと資料の結果です。引用数だけでは正確さは判断できません。',
+    Input: '入力',
+    Records: '記録数',
+    Accepted: '採用',
+    Opposing: '反証',
+    'New input tokens': '新規入力トークン',
+    Finding: '発見',
+    'Full context': '全文',
+    'Multi-batch': '複数バッチ',
+    'Prior statements': '資料内の先行記述',
+    'Related wording found in the reviewed material.':
+      '分析した資料に関連する記述がありました。',
+    'No prior statement cited. This does not establish novelty.':
+      '先行記述の引用はありません。新規性は未確認です。',
+    'The app limits originality to Low when a prior statement is cited, even if the model suggests a higher rating.':
+      '先行記述が引用されているため、モデルの評価にかかわらず独自性を「低」としています。',
+    'Cited statement': '引用した記述',
+    'Index or heading': '目次または見出し',
+    'Indirect evidence': '間接的な根拠',
+    'Partial evidence · Ratings withheld':
+      '一部の引用を確認できないため評価を保留',
+    'Unverified quotation': '原文との一致を確認できない引用',
+    'Missing citation path': '引用元のパスがありません',
+    'Source path not found': '引用元のファイルが見つかりません',
+    'Invalid citation ID': '引用番号が無効です',
+    'Ambiguous quotation': '引用箇所を特定できません',
+    'Missing citations': '引用がありません',
+    'Empty quotation': '引用文が空です',
+    'Invalid evidence': '根拠を確認できません',
+    'Only language variants of one source': '同一資料の翻訳版のみ',
+    'Fewer than two distinct supporting sources':
+      '裏付けとなる資料が2件未満です',
+    'No hypotheses supported by two distinct notes.':
+      '異なる2件のノートで裏付けられた仮説はありません。',
+    'Review the original sources before testing this hypothesis.':
+      '仮説の検証前に引用元を確認してください。',
+    'Ratings from the model explanation': 'モデルの説明から読み取った評価',
+    'Ratings and assessment withheld.': '評価を保留しました。',
+    'Response language · Japanese': '回答言語・日本語',
+    'Response language · English': '回答言語・英語',
+    'Finish active requests if this tab closes':
+      'タブを閉じても処理中のリクエストを続ける',
+    'Requires browser saving. The local server keeps unclaimed results in memory for up to 4 hours after completion. Keep the server running. Reopen the same files and check saved progress to continue. Later steps wait for you.':
+      'ブラウザへの保存を有効にします。未取得の結果は完了後最大4時間、ローカルサーバーのメモリに残ります。サーバーを起動したまま同じファイルを開き、保存した進捗を確認してください。次の処理は再開操作を待ちます。',
+    'Active requests can finish after you close this tab. Keep it open to start later steps.':
+      'タブを閉じても処理中のリクエストは続きます。次の処理に自動で進むにはタブを開いたままにしてください。',
+    'A previous request is still running. Check saved progress again later. Nothing was resent.':
+      '前回のリクエストを処理中です。後ほど保存した進捗をもう一度確認してください。再送はしていません。',
+    'Response timeout': '応答待ち時間',
+    'Per API attempt. No time limit on the full analysis.':
+      'APIの試行1回ごとの上限です。分析全体に時間制限はありません。',
+    'Large selection. This browser will store file paths, excerpts and results. Uncheck to keep progress in this tab only.':
+      '資料が多いため、パス、引用、結果をブラウザに保存します。チェックを外すと進捗はこのタブだけに残ります。',
+    'Local check': '端末内で確認',
+    'Checking locally': '端末内で確認中',
+    'No opposing passage was returned.': '反証にあたる引用はありませんでした。',
+    'No rating rationale was supplied for this hypothesis.':
+      'この仮説には評価の説明がありません。',
+    'This run has no comparative ratings. File counts measure coverage only. External novelty has not been checked.':
+      '今回の分析には比較評価がありません。ファイル数は資料の範囲を示します。外部での新規性は未確認です。',
+    'Only matching steps can be reused. Resume in the same browser on the same port.':
+      '一致する手順のみ再利用できます。同じブラウザとポートで再開してください。',
+    'A matching report is saved. No new calls are planned.':
+      '一致するレポートが保存されています。新たな呼び出しはありません。',
+    'Number of cited files': '引用元ファイル数',
+    'Filter by rating': '評価で絞り込む',
+    'Filter by source': '資料で絞り込む',
+    'Filter by review note': '検討メモで絞り込む',
+    'Show favorites': 'お気に入りを表示',
+    'Compare favorites': 'お気に入りを比較',
+    'Download favorites HTML': 'お気に入りをHTMLで保存',
+    'Save all with favorites HTML': 'お気に入りを含めてすべてHTMLで保存',
+    Favorite: 'お気に入り',
+    'Go to hypothesis': '仮説に移動',
+    'Select a source to inspect its role in the hypothesis.':
+      '資料を選ぶと、仮説との関係を確認できます。',
+    'Download the full report to keep your notes. It includes all hypotheses and cited excerpts. Favorites HTML and comparison CSV omit notes.':
+      'メモを残すには、すべての仮説と引用を含む完全版を保存してください。お気に入りのHTMLと比較CSVにはメモが含まれません。',
+    'Add to favorites': 'お気に入りに追加',
+    'Remove from favorites': 'お気に入りから削除',
+    'Download full HTML with notes': 'メモを含む完全版HTMLを保存',
+    'Previous hypothesis': '前の仮説',
+    'Next hypothesis': '次の仮説',
+    'Search hypotheses': '仮説を検索',
+    'Search titles, claims, citations and file paths':
+      'タイトル、仮説、引用、パスを検索',
+    'Clear search': '検索をクリア',
+    'Any rating': 'すべての評価',
+    'Medium or higher': '中以上',
+    'Clear rating filters': '評価条件を解除',
+    'Any cited file': 'すべての引用元',
+    'Any role': 'すべての役割',
+    'Supporting reference': '裏付け',
+    'Possible counterevidence': '反証の候補',
+    'Both roles': '両方',
+    'Supporting references only': '裏付けのみ',
+    'Possible counterevidence only': '反証の候補のみ',
+    'Clear source filters': '資料の条件を解除',
+    'All hypotheses': 'すべての仮説',
+    'With review notes': 'メモあり',
+    'Without review notes': 'メモなし',
+    'Search your review notes': '検討メモを検索',
+    'Clear note filters': 'メモの条件を解除',
+    'Restore previous filters': '前の条件に戻す',
+    'Clear all filters': 'すべての条件を解除',
+    'Filter citations by text or file name':
+      '本文またはファイル名で引用を絞り込む',
+    'Record a decision, concern or next step':
+      '判断、懸念点、次の作業などを記入',
+    'By evidence role': '引用の役割別',
+    'By year in passage': '引用に含まれる年別',
+    'By folder': 'フォルダ別',
+    'Root folder': 'ルートフォルダ',
+    'Group sources': '資料の分類',
+    'No year': '年の記載なし',
+    'Supporting sources': '裏付け資料',
+    'Opposing sources': '反証資料',
+    'Find related passages in the analysis input':
+      '分析対象から関連する抜粋を探す',
+    'Ranked by shared terms. Check whether each passage supports or challenges the idea.':
+      '共通する語句で並べています。裏付けになるか、反証になるかを確認してください。',
+    'No additional matching passages.': 'ほかに一致する抜粋はありません。',
+    'Prepare review without this file': 'この資料を外して再調査を準備',
+    'Choose a smaller collection for a single-batch comparison.':
+      '入力方式の比較には1バッチに収まる資料を選択してください。',
+    'Fewer than two matching files. Broaden the query.':
+      '一致した資料が2件未満です。検索条件を広げてください。',
+    'Cited files': '引用元数',
+    'Initial proposal': '検証前の仮説',
+    Challenge: '反証の検討',
+    'View the 729-document Python study': 'Python提案文書729件の比較実験を見る',
+    'Save comparison CSV': '比較結果をCSVで保存',
+    'Check against selected file': '選択中の原文と照合',
+    'Filter checked passages': '照合結果で絞り込む',
+    'All checked passages': '照合した抜粋すべて',
+    'Needs review only': '要確認のみ',
+    'Moved lines only': '行移動のみ',
+    'Exact matches only': '原文一致のみ',
+    'Go to first passage': '最初の抜粋へ',
+    'Previous passage': '前の抜粋',
+    'Next passage': '次の抜粋',
+    'Back to passage filters': '照合結果の絞り込みに戻る',
+    'Check all selected passages': '選んだ抜粋を一括照合',
+    'Stop checking': '照合を停止',
+    'Passage check stopped.': '照合を停止しました。',
+    'Checking passage…': '原文と照合中…',
+    'Cannot identify the saved passage.':
+      '保存した抜粋の形式を確認できません。',
+    'Select the original file to check this passage.':
+      '引用元のファイルを選択してください。',
+    'Multiple selected files have this path.':
+      '同じパスのファイルが複数あります。',
+    'Unable to check this file. Reopen the folder.':
+      'ファイルを読み取れません。フォルダを開き直してください。',
+    'Multiple exact matches. Check the context.':
+      '一致箇所が複数あります。前後の文脈を確認してください。',
+    'No exact match in the selected file.':
+      '選択中のファイルに完全一致する箇所はありません。',
+    'Text matches do not verify the hypothesis.':
+      '原文との一致だけでは仮説の裏付けにはなりません。',
+    'Potential support': '裏付け候補',
+    'Potential counterevidence': '反証候補',
+    'Remove selection': '選択を解除',
+    'Manually selected passages · Not verified': '自分で選んだ抜粋（未検証）',
+    'Unsaved passages. Enable inclusion below, then download interactive HTML.':
+      '抜粋が未保存です。下のチェックを入れて対話型HTMLを保存してください。',
+    'Unsaved passages. Download interactive HTML to keep them.':
+      '抜粋が未保存です。対話型HTMLを保存してください。',
+    'Look for additional sources locally': 'ほかの資料を端末内で探す',
+    'Uncited files appear first. Only selected passages are kept. They do not change the assessment.':
+      '裏付けに使っていない資料を先に表示します。選んだ抜粋だけを残します。評価は変わりません。',
+    'Search selected notes locally': '選択したノートを端末内で検索',
+    'Searching locally…': '端末内を検索中…',
+    'Stop search': '検索を停止',
+    'Search stopped.': '検索を停止しました。',
+    'Local search is unavailable after changing sources or settings.':
+      '資料や設定を変更したため検索できません。',
+    'Enter a word or phrase from your notes to search.':
+      'ノートにある語句を入力してください。',
+    'Search interrupted. Reopen the folder if access changed.':
+      '検索が中断されました。アクセス権が変わった場合はフォルダを開き直してください。',
+    'Searching…': '検索中…',
+    'Downloads may include cited paths and excerpts. Favorites HTML renumbers matches in sort order. Save all includes review notes and hidden hypotheses and restores favorites, sort order, the selected hypothesis and open comparison or detail panels. Search and filters reset. Comparison CSV keeps the numbers shown in the table.':
+      '保存ファイルには引用元のパスや抜粋が含まれる場合があります。お気に入りのHTMLは表示順に番号を振り直します。全件保存ではメモと非表示の仮説を含め、お気に入り、並び順、選択中の仮説、比較と詳細の表示状態を復元できます。検索と絞り込みはリセットされます。比較CSVは表の番号を維持します。',
+
+    Serendipity: 'Serendipity',
+    'Usage monitor': '使用状況',
+    System: 'システム設定',
+    'What would you like to discover?': '何を発見したいですか？',
+    'Choose a field, add sources and test ideas against the evidence. Try a guided example without sending data.':
+      '分野を選び、資料を追加して仮説を検証しましょう。サンプルならデータを送信せずに試せます。',
+    '01 Sources': '01　資料',
+    'Choose files or scan a folder locally. Obsidian imports Markdown notes only.':
+      'ファイルやフォルダを端末内で読み込みます。Obsidian からは Markdown ノートだけを取り込みます。',
+    'Choose files': 'ファイルを選択',
+    'Choose folder': 'フォルダを選択',
+    'Open Obsidian vault': 'Obsidian 保管庫を開く',
+    'Preparing sources…': '資料を準備中…',
+    Cancel: 'キャンセル',
+    'Files stay on this device until you approve an analysis.':
+      '分析を承認するまでファイルは端末内に留まります。',
+    Example: 'サンプル',
+    'Load example': 'サンプルを読み込む',
+    'Review and edit selection': '選択内容を確認・編集',
+    'Filtering does not change your selection. Expand a file to preview it.':
+      '絞り込んでも選択は変わりません。ファイルを展開すると内容を確認できます。',
+    'Select matches': '一致した項目を選択',
+    'Clear matches': '一致した項目の選択を解除',
+    '02 Analysis': '02　分析',
+    'Run mode': '実行モード',
+    'Guided example · offline': 'サンプル（オフライン）',
+    'SubQ Savant · live': 'SubQ Savant（オンライン）',
+    Elapsed: '経過時間',
+    'Est. remaining': '残り時間の目安',
+    'Oldest pending call': '最長の応答待ち時間',
+    'Mean per call': '1回あたりの平均',
+    'Input tokens': '入力トークン',
+    'Output tokens': '出力トークン',
+    'Local Savant usage': 'この端末での Savant 使用量',
+    'Shared across updated Serendipity processes on this Mac. Minute totals include estimated reservations. Other apps and older servers are not counted.':
+      'この Mac 上の対応版 Serendipity で共有します。毎分の合計には予約分の見積もりを含みます。他のアプリや旧版サーバーは対象外です。',
+    'Call history': '呼び出し履歴',
+    'Completed requests will appear here.':
+      '完了したリクエストがここに表示されます。',
+    Hypotheses: '仮説数',
+    'Analysis settings & estimates': '分析設定と見積もり',
+    'I verified free access after the December 2026 offer.':
+      '2026年12月のキャンペーン終了後も無料で利用できることを確認しました。',
+    'Context budget': 'コンテキスト容量',
+    'Adaptive · 7.6 MB max': '自動調整（最大7.6 MB）',
+    'Conservative · 3.8 MB': '控えめ（3.8 MB）',
+    'Multiple batches': '複数バッチの処理',
+    'Cross-batch review': 'バッチ横断レビュー',
+    'Single pass': '1回のみ',
+    'Estimates use serialized text and assumed output including reasoning. Adjust rates to match your account. Zero assumes free access. Estimates are not billing limits.':
+      '送信用テキストと推論を含む想定出力から見積もります。契約に合わせて単価を設定してください。0は無料の場合です。見積額は請求上限ではありません。',
+    'Retry saved batches with no verified excerpts':
+      '検証済みの引用がない保存済みバッチを再試行',
+    'Empty batches are recorded and skipped. A second pass can still recover evidence. Retrying can change later reviews and may incur charges.':
+      '空のバッチは記録してスキップします。2回目の処理で根拠が見つかる場合があります。再試行で以降の結果が変わり、料金が発生することがあります。',
+    'Schedule independent batches concurrently': '独立したバッチを並行処理',
+    'Retry temporary server errors once per call. Additional charges may apply.':
+      '一時的なサーバーエラー時に各呼び出しを1回再試行します。追加料金が発生する場合があります。',
+    'Check model access': 'モデルへのアクセスを確認',
+    'Input USD / 1M tokens': '入力単価（USD / 100万トークン）',
+    'Output USD / 1M tokens': '出力単価（USD / 100万トークン）',
+    'Output tokens per call': '1回の出力トークン数',
+    'Seconds per call': '1回の所要秒数',
+    'Save progress in this browser': 'このブラウザに進捗を保存',
+    'Storage and privacy': '保存とプライバシー',
+    'Saving keeps paths, excerpts, reports and pending request identifiers on this device. Pending requests may already have been billed. Use a trusted browser. To resume, reopen the same files and settings with saving enabled.':
+      'パス、引用、レポート、応答待ちのリクエストIDを端末に保存します。応答待ちでも課金済みの場合があります。信頼できるブラウザを使い、再開時には保存を有効にして同じファイルと設定を開いてください。',
+    'Move verified excerpts from both passes between ports. Choose the same files, field, passes and context size on both ports. The JSON contains private paths and text. Keep it on a trusted device. Empty batches, hypothesis reviews and reports stay here.':
+      '両方の処理で検証した引用をポート間で移せます。両側でファイル、分野、処理回数、容量を揃えてください。パスと本文を含むJSONは信頼できる端末で保管してください。空のバッチ、仮説の評価、レポートは移行しません。',
+    'Export verified batches': '検証済みバッチを書き出す',
+    'Preview batch import': '読み込み内容を確認',
+    'Import verified batches': '検証済みバッチを読み込む',
+    'Clear saved progress': '保存した進捗を消去',
+    'Check saved progress locally': '保存した進捗を端末内で確認',
+    'Preview remaining work without sending files or calling SubQ.':
+      'ファイル送信や SubQ の呼び出しをせずに残りの作業を確認します。',
+    'I can share these relative paths and contents with SubQ and accept any API charges.':
+      '相対パスと内容を SubQ と共有する権限があり、API料金の負担に同意します。',
+    'Scripted walkthrough using synthetic sources. No API calls.':
+      '架空の資料で操作を試せます。APIは呼び出しません。',
+    'Notify me when analysis finishes or fails':
+      '分析の完了時または失敗時に通知',
+    'Run example': 'サンプルを実行',
+    'Open a saved interactive report': '保存した対話型レポートを開く',
+    'Choose an interactive HTML export to compare findings locally. Original notes are not included. No files are sent to SubQ.':
+      '対話型HTMLを選ぶと端末内で結果を比較できます。元のノートは含まれません。SubQ への送信はありません。',
+    'Choose interactive HTML': '対話型HTMLを選択',
+    'Download updated copy': '更新版をダウンロード',
+    'Close report': 'レポートを閉じる',
+    'Review flagged paths': '要確認のパスを見る',
+    'Exclude flagged files': '要確認ファイルを除外',
+    'Last interruption · Local diagnostics': '直近の中断と端末内の診断',
+    'Resume interrupted analysis': '中断した分析を再開',
+    'Check remaining work locally': '端末内で残りの作業を確認',
+    'No files are sent. Review the estimate before starting a new request.':
+      'ファイルは送信されません。新しいリクエストの前に見積もりをご確認ください。',
+    'Previous analysis': '前回の分析',
+    'These results belong to the previous settings. Download the full HTML to keep your notes before starting another analysis.':
+      '前の設定での結果です。メモを残すには次の分析前に完全版HTMLを保存してください。',
+    'Download HTML': 'HTMLをダウンロード',
+    'Download interactive HTML': '対話型HTMLをダウンロード',
+    'These ideas lack sufficient verified evidence and stay outside comparisons and favorites.':
+      '裏付けを十分に確認できなかった仮説です。比較とお気に入りには含めません。',
+    'Include these ideas, source paths and excerpts in interactive HTML and full copies':
+      '対話型HTMLと完全版に要確認の仮説・引用元のパス・抜粋を含める',
+    'Parallax · Freedom to operate': 'Parallax・実施自由度調査',
+    'Review the actual product, intended markets and implementation. Parallax screens JP, US and EP patents. A separate paid service. No legal clearance is implied.':
+      '実際の製品、対象市場、実装を確認してください。Parallax は日本、米国、欧州の特許を調査する別料金のサービスです。法的な保証はありません。',
+    'Product title': '製品名',
+    'Product description': '製品説明',
+    'Download FTO request': 'FTO調査依頼をダウンロード',
+    'I checked the current Meter price and authorize one paid analysis of this description.':
+      'Meter の現在の料金を確認し、この説明の有料分析を1回承認します。',
+    'Submit to Parallax': 'Parallax に送信',
+    'Run ID': '実行ID',
+    'Check status': '状態を確認',
+    'SUBQ SAVANT · LIVE': 'SUBQ SAVANT・オンライン',
+    'Review before sending': '送信前の確認',
+    'Saved progress and remaining work': '保存済みの進捗と残りの作業',
+    'Chat inputs and outputs may be retained for up to 60 days under standard settings, with policy and legal exceptions.':
+      '標準設定では入出力が最長60日間保存される場合があります。規約や法令による例外があります。',
+    'Retention details': '保存期間の詳細',
+    'Back to settings': '設定に戻る',
+    'Send to SubQ': 'SubQ に送信',
+    'Business Discovery': 'ビジネス探索',
+    'Patent Discovery': '特許探索',
+    'Drug Discovery': '創薬探索',
+    'Find overlooked drivers of demand, cost or retention.':
+      '需要、コスト、顧客定着に影響する見落としがちな要因を探します。',
+    'Explore invention ideas and potential prior art.':
+      '発明の着想や先行技術の候補を探します。',
+    'Compare target evidence across disease studies.':
+      '疾患研究を横断して標的の根拠を比較します。',
+    'Test a business assumption against buyer evidence and competing explanations.':
+      '購入者に関する資料や別の説明と照らし合わせて事業仮説を検証します。',
+    'Separate product differentiation from commercial demand. Patentability and freedom to operate require separate review.':
+      '製品の差別化と市場の需要を分けて考えます。特許性と実施自由度は別途調査が必要です。',
+    'Review targets named in human studies, conflicting results and cohort overlap. Research only. No medical advice.':
+      'ヒトを対象とした研究の標的、相反する結果、対象集団の重複を確認します。研究用です。医療上の助言は提供しません。',
+    'Synthetic example': '架空のサンプル',
+    Light: 'ライト',
+    Dark: 'ダーク',
+    'Change color theme': '配色を変更',
+    'Discovery field': '探索分野',
+    'Run analysis': '分析を実行',
+    'Local preview · Nothing sent': '端末内で確認・未送信',
+    'Planned calls': '予定呼び出し回数',
+    'Est. time': '予想所要時間',
+    'Est. input tokens': '推定入力トークン数',
+    'Est. output tokens': '推定出力トークン数',
+    'Est. cost (USD)': '概算費用（USD）',
+    'Expected pace': '1回の所要時間',
+    'Time assumes sequential calls. Estimates exclude retries. Rate-limited requests retry up to four times.':
+      '順番に実行した場合の見積もりです。再試行は含みません。利用制限時は最大4回再試行します。',
+    'One extra server-error retry per call is enabled and may be billed.':
+      'サーバーエラー時は各呼び出しを1回再試行し、課金される場合があります。',
+    'SubQ receives relative paths and text as checked. Later edits are excluded.':
+      '確認時点の相対パスと本文を SubQ に送信します。その後の編集は反映されません。',
+    'Each new call includes the full selection.':
+      '呼び出しのたびに選択した資料すべてを送ります。',
+    'Cross-batch review can send the original files twice to look for connections across batches.':
+      'バッチ間の関連を調べるため、元のファイルを2回送信する場合があります。',
+    'One pass extracts evidence from each batch.':
+      '各バッチから1回ずつ根拠を抽出します。',
+    'Final review uses verified excerpts and can miss connections.':
+      '最終評価は検証済みの引用を使うため、関連を見落とす場合があります。',
+    'Zero cost assumes free access. Check your account before sending.':
+      '費用0は無料利用を前提としています。送信前に契約をご確認ください。',
+    'The free offer may expire during this run.':
+      '実行中に無料期間が終了する可能性があります。',
+    Check: '確認',
+    Extract: '抽出',
+    Extraction: '抽出',
+    Revisit: '再確認',
+    Plan: '計画',
+    Review: '評価',
+    Complete: '完了',
+    'Awaiting approval': '承認待ち',
+    'Compare hypotheses': '仮説を比較',
+    'Original order': '元の順序',
+    Evidence: '根拠',
+    'Originality in these notes': '資料内での独自性',
+    'Potential impact': '期待される効果',
+    Feasibility: '実現可能性',
+    High: '高',
+    Medium: '中',
+    Low: '低',
+    Unknown: '不明',
+    'Why these ratings': '評価の理由',
+    'Model rationale': 'モデルの評価理由',
+    'Review note': '検討メモ',
+    'Your review note': '検討メモ',
+    Assessment: '評価',
+    'Source connections': '資料との関連',
+    'How to test it': '検証方法',
+    'Follow-up question': '次の問い',
+    'Investigate further': 'さらに調べる',
+    'Search selected notes': '選択したノートを検索',
+    'Exact phrase in the original language': '原文と一致する語句',
+    'Back to comparison': '比較に戻る',
+    'Search current files on this device for supporting or conflicting passages. Files may have changed since analysis. Nothing is sent.':
+      '端末内の現在のファイルで裏付けや反証を検索します。分析後に内容が変わった可能性があります。外部には送信しません。',
+    'Ratings are judgments from the supplied material. Originality concerns only the material reviewed. External novelty is unverified. File counts do not establish independent evidence.':
+      '評価と独自性の判定は提供資料の範囲に限ります。外部での新規性は未確認です。ファイル数は根拠の独立性を示しません。',
+    'OFFLINE REPORT': 'オフラインレポート',
+    'No new token usage reported.': '新しいトークン使用量の報告はありません。',
+    'Review the estimate before sending. Only selected files are included.':
+      '送信前に見積もりをご確認ください。選択したファイルだけが対象です。',
+    'Alerts omit file names and results.':
+      '通知にファイル名や結果は含まれません。',
+  }
+  function translate(text) {
+    const key = text.trim().replace(/\s+/g, ' ')
+    if (/^Searching \u00B7 \d+ \/ \d+$/.test(key))
+      return key.replace('Searching \u00B7 ', '\u691C\u7D22\u4E2D ')
+    const hits = key.match(
+      /^(\d+) matching files \u00B7 (\d+) excluded \u00B7 First match per file, up to 20 files\.$/,
+    )
+    if (hits)
+      return (
+        hits[1] +
+        '\u4EF6\u304C\u4E00\u81F4\u3001' +
+        hits[2] +
+        '\u4EF6\u3092\u9664\u5916\u3002\u5404\u30D5\u30A1\u30A4\u30EB\u306E\u6700\u521D\u306E\u4E00\u81F4\u3092\u6700\u592720\u4EF6\u8868\u793A\u3057\u307E\u3059\u3002'
+      )
+    const position = key.match(/^Passage (\d+) of (\d+)$/)
+    if (position)
+      return '\u629C\u7C8B ' + position[1] + ' / ' + position[2] + '\u4EF6'
+    const totals = key.match(
+      /^Exact (\d+) \u00B7 Moved (\d+) \u00B7 Needs review (\d+)$/,
+    )
+    if (totals)
+      return (
+        '\u539F\u6587\u4E00\u81F4 ' +
+        totals[1] +
+        '\u4EF6\u30FB\u884C\u79FB\u52D5 ' +
+        totals[2] +
+        '\u4EF6\u30FB\u8981\u78BA\u8A8D ' +
+        totals[3] +
+        '\u4EF6'
+      )
+    if (/^Checking passages \u00B7 /.test(key))
+      return key.replace('Checking passages \u00B7 ', '\u7167\u5408\u4E2D ')
+    const location = key.match(
+      /^Exact match( outside the saved line)? \u00B7 lines (\d+)\u2013(\d+)$/,
+    )
+    if (location)
+      return (
+        (location[1]
+          ? '\u4FDD\u5B58\u6642\u3068\u7570\u306A\u308B\u884C\u3067\u539F\u6587\u306B\u4E00\u81F4'
+          : '\u539F\u6587\u306B\u4E00\u81F4') +
+        '\u30FB' +
+        location[2] +
+        (location[2] === location[3] ? '' : '\u301C' + location[3]) +
+        '\u884C\u76EE'
+      )
+    const lookup = (s) => (Object.hasOwn(labels, s) ? labels[s] : s)
+    if (
+      /^(?:Cited statement|Index or heading|Indirect evidence|Supporting reference|Possible counterevidence) · /.test(
+        key,
+      )
+    ) {
+      const label = key.split(' · ')[0]
+      return text.replace(label, lookup(label))
+    }
+    if (
+      /^(?:Candidate \d+|Ratings from the model explanation|Partial evidence · Omitted) ·?/.test(
+        key,
+      )
+    )
+      return key
+        .split(' · ')
+        .map((part) =>
+          lookup(part)
+            .replace(/^Candidate (\d+)$/, '候補$1')
+            .replace(/^Partial evidence$/, '一部の引用を確認できません')
+            .replace(/^(?:Omitted )?Support (\d+)$/, '裏付け$1')
+            .replace(/^(?:Omitted )?Opposition (\d+)$/, '反証$1')
+            .replace(/^(?:Omitted )?Prior (\d+)$/, '先行記述$1')
+            .replace(
+              /^(.+)\. Ratings and assessment withheld\.$/,
+              (_, reason) => lookup(reason) + '。評価を保留しました。',
+            ),
+        )
+        .join('・')
+    if (key.startsWith('Checking saved progress · '))
+      return (
+        '保存済みの進捗を確認中・' +
+        lookup(key.slice('Checking saved progress · '.length))
+      )
+    if (Object.hasOwn(labels, key))
+      return text.replace(text.trim(), labels[key])
+    for (const prefix of ['Time assumes', 'SubQ receives', 'Zero cost']) {
+      if (!key.startsWith(prefix)) continue
+      const first = Object.keys(labels).find((s) => s.startsWith(prefix))
+      if (first && key.startsWith(first))
+        return (
+          labels[first] +
+          key
+            .slice(first.length)
+            .trim()
+            .split(/(?<=\.) /)
+            .map(lookup)
+            .join('')
+        )
+    }
+    if (
+      /^(Checking hypothesis|Extracting|Revisiting) \d+ \/ \d+ · /.test(key)
+    ) {
+      const [stage, ...parts] = key.split(' · ')
+      return (
+        translate(stage) +
+        '・' +
+        parts
+          .join(' · ')
+          .replace(
+            'Connection timed out while waiting for SubQ.',
+            'SubQ の応答を待つ間に接続がタイムアウトしました。',
+          )
+          .replace(
+            'SubQ response deadline reached.',
+            'SubQ の応答待ちが制限時間に達しました。',
+          )
+          .replace(
+            'Timed out waiting for SubQ.',
+            'SubQ の応答待ちがタイムアウトしました。',
+          )
+          .replace(
+            'The request may still be billed. No automatic resend.',
+            '課金される可能性があります。自動再送はしません。',
+          )
+          .replace(
+            /(\d+) of (\d+) steps completed, including (\d+) reused\./,
+            '$1 / $2 ステップ完了（うち$3件を再利用）。',
+          )
+          .replace(
+            /Stay in this browser on port (\d+)\./,
+            '同じブラウザでポート$1を使ってください。',
+          )
+          .replace(
+            'Keep this tab open.',
+            'このタブを開いたままにしてください。',
+          )
+          .replace(
+            'Check saved progress locally before resuming.',
+            '再開前に保存した進捗を端末内で確認してください。',
+          )
+          .replace(
+            'Connection timed out before the response deadline',
+            '応答期限の前に接続がタイムアウト',
+          )
+          .replace('Response deadline reached', '応答期限に到達')
+      )
+    }
+    return key
+      .replace(
+        /Evidence checks · (\d+) reviewed · (\d+) need review$/,
+        '根拠の確認結果　比較対象 $1件・要確認 $2件',
+      )
+      .replace(/^Unverified ideas \((\d+)\)$/, '要確認の仮説（$1件）')
+      .replace(
+        /^(.+) · (Low|Medium|High|Unknown) \(from explanation\)$/,
+        (_, label, rating) =>
+          lookup(label) + '・' + lookup(rating) + '（説明から判定）',
+      )
+      .replace(
+        /^Completed steps · (\d+) of (\d+)$/,
+        '完了したステップ・$1 / $2',
+      )
+      .replace(
+        /^Browser storage enabled on port (\d+)\. Keep the same files and settings\.$/,
+        'ポート$1でブラウザへの保存が有効です。同じファイルと設定を使ってください。',
+      )
+      .replace(
+        /^Port (\d+) · Response deadline · (\d+) min per attempt$/,
+        'ポート$1・応答期限は1回あたり$2分',
+      )
+      .replace(
+        /^Port (\d+) · Legacy server · Connection may time out earlier · (\d+) min per attempt$/,
+        'ポート$1・旧版サーバーでは設定の$2分より早く接続が切れる場合があります。',
+      )
+      .replace(
+        /^(\d+) of (\d+) steps complete(?: · (\d+) reused)?$/,
+        (_, n, total, reused) =>
+          n +
+          ' / ' +
+          total +
+          ' ステップ完了' +
+          (reused ? '・' + reused + '件再利用' : ''),
+      )
+      .replace(
+        /^([\d,]+) of ([\d,]+) files checked locally$/,
+        '$1 / $2 ファイルを端末内で確認済み',
+      )
+      .replace(
+        /^(\d+) new calls?(?: · up to (\d+) left)?$/,
+        (_, n, left) =>
+          '新規呼び出し' + n + '回' + (left ? '・残り最大' + left + '回' : ''),
+      )
+      .replace(
+        /^(Extracting|Checking hypothesis|Revisiting) (\d+) \/ (\d+)$/,
+        (_, stage, n, total) =>
+          ({
+            Extracting: '抽出中',
+            'Checking hypothesis': '仮説を検証中',
+            Revisiting: '再確認中',
+          })[stage] +
+          ' ' +
+          n +
+          ' / ' +
+          total,
+      )
+      .replace(
+        /^(\d+) of (\d+) hypotheses have review notes$/,
+        'メモ記入済み $1 / $2件',
+      )
+      .replace(/^(\d+) of (\d+) favorites$/, 'お気に入り $1 / $2件')
+      .replace(
+        /^Add shown to favorites \(\+(\d+)\)$/,
+        '表示中の$1件をお気に入りに追加',
+      )
+      .replace(/^(\d+) of (\d+) in this view$/, '表示中 $1 / $2件')
+      .replace(/^(\d+) supporting · (\d+) opposing$/, '裏付け $1件・反証 $2件')
+      .replace(/^(\d+) of (\d+) citations shown$/, '引用 $1 / $2件を表示中')
+      .replace(/^Next without a note \((\d+)\)$/, '次の未記入の仮説（$1件）')
+      .replace(/^Any cited file \((\d+)\)$/, 'すべての引用元（$1件）')
+      .replace(
+        /^Up to (\d+) calls for planning.*$/,
+        '計画と評価に最大$1回、さらにバッチ処理の呼び出しが必要です。根拠の検証後に仮説数が減る場合があります。',
+      )
+      .replace(
+        /^Up to (\d+) requests. Each sends the complete collection.$/,
+        '最大$1回、毎回すべての資料を送信します。',
+      )
+      .replace(
+        /^Resume on port (\d+) · Resume starts with one batch.*$/,
+        'ポート$1で再開します。最初は1バッチずつ処理します。同じ資料と設定を開き、進捗の保存を有効にして、保存した進捗を端末内で確認してください。分析は自動で開始しません。',
+      )
+      .replace(
+        /^Estimates use \$(\S+) per million input tokens and \$(\S+) per million output tokens. Actual usage may vary\.$/,
+        '100万トークンあたり入力 $1 USD、出力 $2 USD で試算しています。実際の使用量は変動します。',
+      )
+      .replace(
+        /^(.+?) · ([\d,]+) notes · (\d+) batch(?:es)? · (\d+) steps? cached$/,
+        (_, s, n, b, c) =>
+          lookup(s) +
+          '・ノート' +
+          n +
+          '件・' +
+          b +
+          'バッチ・保存済み' +
+          c +
+          'ステップ',
+      )
+      .replace(
+        /^(.+?) · (\d+) of (\d+) cached · up to (\d+) new calls?$/,
+        (_, s, c, n, m) =>
+          lookup(s) + '・保存済み ' + c + ' / ' + n + '・最大' + m + '回追加',
+      )
+      .replace(/^(\d+) min$/, '$1分')
+      .replace(/^(\d+) s \/ call$/, '$1秒 / 回')
+      .replace(/^([\d, /]+) FILES$/, '$1 ファイル')
+      .replace(/^([\d,]+) files? selected$/, '$1件を選択中')
+      .replace(
+        /^Review and edit selection \(([\d,]+) files?\)$/,
+        '選択内容を確認・編集（$1件）',
+      )
+      .replace(/^HYPOTHESIS (\d+)$/, '仮説 $1')
+      .replace(/^All citations · (\d+)$/, 'すべての引用・$1件')
+      .replace(/^(\d+) · (\d+) files$/, '$1・$2ファイル')
+      .replace(
+        /^(.+) · (Low|Medium|High|Unknown|Savant|Example)$/,
+        (_, s, r) => lookup(s) + '・' + lookup(r),
+      )
+  }
+  const menu = document.createElement('select')
+  menu.id = 'language'
+  menu.setAttribute('aria-label', 'Language / 言語')
+  menu.add(new Option('English', 'en'))
+  menu.add(new Option('日本語', 'ja'))
+  const wrapper = document.createElement('span')
+  wrapper.className = 'choice'
+  wrapper.append(menu)
+  const header = document.querySelector('header')
+  ;(header.querySelector('.row') || header).append(wrapper)
+  const storageKey = 'serendipity-language'
+  try {
+    if (localStorage.getItem(storageKey) === 'ja') menu.value = 'ja'
+  } catch {}
+  const originals = new WeakMap()
+  const attributes = ['placeholder', 'aria-label', 'title']
+  const skip =
+    'script,style,svg,pre,[translate=no],#list,#paths,#examplesList,blockquote div,article h3,.candidate b,button[data-path]:not([data-path=""]) b'
+  function render(node) {
+    const element = node.nodeType === 3 ? node.parentElement : node
+    if (!element?.closest || element.closest(skip)) return
+    if (node.nodeType === 3) {
+      if (
+        element.matches('textarea') ||
+        element.dataset.path ||
+        !node.data.trim()
+      )
+        return
+      const raw = originals.get(node) ?? node.data
+      if (
+        element.matches('article p') &&
+        !element.closest('[role=status]') &&
+        !Object.hasOwn(labels, raw) &&
+        !/^(Partial evidence|Ratings from the model explanation|Select a source to inspect|Download the full report to keep|Search current files on this device|No opposing passage|No rating rationale)/.test(
+          raw,
+        )
+      )
+        return
+      const value = menu.value === 'ja' ? translate(raw) : raw
+      if (value !== node.data && (value !== raw || originals.has(node))) {
+        if (value !== raw && value === raw.trim().replace(/\s+/g, ' ')) return
+        originals.set(node, raw)
+        node.data = value
+      }
+      return
+    }
+    for (const attr of attributes) {
+      if (!node.hasAttribute(attr)) continue
+      const values = originals.get(node) || {}
+      const raw = values[attr] ?? node.getAttribute(attr)
+      if (!Object.hasOwn(labels, raw)) continue
+      values[attr] = raw
+      originals.set(node, values)
+      node.setAttribute(attr, menu.value === 'ja' ? labels[raw] : raw)
+    }
+    for (const child of node.childNodes) render(child)
+  }
+  // Update only new controls while progress events stream in. Keep existing inputs and focus intact.
+  const observer = new MutationObserver((records) => {
+    observer.disconnect()
+    for (const record of records) {
+      if (record.type === 'attributes') {
+        const saved = originals.get(record.target)
+        if (saved) delete saved[record.attributeName]
+        render(record.target)
+      } else for (const node of record.addedNodes) render(node)
+    }
+    watch()
+  })
+  function watch() {
+    if (menu.value === 'ja')
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: attributes,
+      })
+  }
+  function apply() {
+    observer.disconnect()
+    document.documentElement.lang = menu.value
+    render(document.body)
+    watch()
+  }
+  menu.onchange = () => {
+    try {
+      localStorage.setItem(storageKey, menu.value)
+    } catch {}
+    apply()
+  }
+  apply()
+}
+installLanguage()
+function citationLabel(ref) {
+  if (ref.sign === '−') return 'Possible counterevidence'
+  if (ref.kind === 'statement') return 'Cited statement'
+  if (ref.kind === 'index') return 'Index or heading'
+  if (ref.kind === 'indirect') return 'Indirect evidence'
+  return 'Supporting reference'
+}
+function matchesRatings(profile, filters) {
+  return filters.every(([axis, target]) => {
+    const rating = profile[axis] || 'Unknown'
+    if (target === 'Medium+') return rating === 'Medium' || rating === 'High'
+    return !target || rating === target
+  })
+}
+function nextUnnoted(cards, active, notes) {
+  const start = cards.indexOf(active)
+  for (let offset = 1; offset <= cards.length; offset++) {
+    const card = cards[(start + offset) % cards.length]
+    if (card !== active && !notes[card.index].trim()) return card
+  }
+}
+function citationRoles(citations, path) {
+  let plus = false,
+    minus = false
+  for (const ref of citations) {
+    if (path && ref.path !== path) continue
+    if (ref.sign === '+') plus = true
+    if (ref.sign === '−') minus = true
+    if (plus && minus) break
+  }
+  return { plus, minus }
+}
+function citationCounts(cards, path) {
+  let total = 0,
+    supporting = 0,
+    opposing = 0,
+    both = 0
+  for (const { citations } of cards) {
+    const { plus, minus } = citationRoles(citations, path)
+    if (plus || minus) total++
+    if (plus) supporting++
+    if (minus) opposing++
+    if (plus && minus) both++
+  }
+  return { total, supporting, opposing, both }
+}
+function matchesCitation(citations, path, sign) {
+  if (!path && !sign) return true
+  const { plus, minus } = citationRoles(citations, path)
+  switch (sign) {
+    case 'both':
+      return plus && minus
+    case 'support-only':
+      return plus && !minus
+    case 'opposition-only':
+      return minus && !plus
+    case '+':
+      return plus
+    case '−':
+      return minus
+    case '':
+      return plus || minus
+    default:
+      return false
+  }
+}
+function reviewNoteFilter(status, query) {
+  if (status === 'missing') return (value) => !value.trim()
+  const matches = searchTerms(query)
+  return (value) => (status !== 'written' || !!value.trim()) && matches([value])
+}
+function searchTerms(query) {
+  // Normalize only the search text. Passage identity still requires an exact match.
+  const fold = (text) => text.normalize('NFKC').toLowerCase()
+  const terms = fold(query).trim().split(/\s+/).filter(Boolean)
+  return (values) => {
+    if (!terms.length) return true
+    const fields = values.filter((v) => typeof v === 'string').map(fold)
+    return terms.every((term) => fields.some((field) => field.includes(term)))
+  }
+}
+function filterSharedPassages(groups, query, mixedOnly, name) {
+  const matches = searchTerms(query)
+  return groups.filter((group) => {
+    if (mixedOnly && !group.mixed) return false
+    return matches([
+      group.path + ':' + group.num,
+      group.quote,
+      ...group.supporting.map(name),
+      ...group.opposing.map(name),
+    ])
+  })
+}
+function passageIndex(selected) {
+  const owners = new Map()
+  const key = (ref) => JSON.stringify([ref.path, ref.num, ref.quote])
+  for (const card of selected) {
+    for (const ref of card.citations) {
+      const id = key(ref)
+      if (!owners.has(id)) owners.set(id, new Map())
+      owners.get(id).set(card.index, ref.sign)
+    }
+  }
+  function counts(card) {
+    const distinct = new Set(card.citations.map(key))
+    let shared = 0,
+      mixed = 0
+    for (const id of distinct) {
+      const roles = owners.get(id)
+      if (roles.size > 1) shared++
+      if (new Set(roles.values()).size > 1) mixed++
+    }
+    return { total: distinct.size, shared, mixed }
+  }
+  function others(card, ref) {
+    return [...owners.get(key(ref))].filter(([i]) => i !== card.index)
+  }
+  function shared() {
+    const groups = []
+    for (const [id, roles] of owners) {
+      if (roles.size < 2) continue
+      const [path, num, quote] = JSON.parse(id)
+      const supporting = [],
+        opposing = []
+      for (const [index, sign] of roles) {
+        if (sign === '+') supporting.push(index)
+        else opposing.push(index)
+      }
+      groups.push({
+        path,
+        num,
+        quote,
+        supporting,
+        opposing,
+        mixed: !!(supporting.length && opposing.length),
+      })
+    }
+    return groups.sort((a, b) => Number(b.mixed) - Number(a.mixed))
+  }
+  return { counts, others, shared }
+}
+function comparisonPassages(selected, index = passageIndex(selected)) {
+  return (card, sign) => {
+    const passages = card.citations
+      .filter((ref) => ref.sign === sign)
+      .map((ref) => {
+        const others = index
+          .others(card, ref)
+          .map(
+            ([i, role]) =>
+              String(i + 1).padStart(2, '0') +
+              (role === '+' ? ' (supporting)' : ' (opposing)'),
+          )
+        const shared = others.length
+          ? ' · Also cited in ' + others.join(', ')
+          : ''
+        const label = sign === '+' ? citationLabel(ref) + ' · ' : ''
+        return (
+          label + '“' + ref.quote + '” · ' + ref.path + ':' + ref.num + shared
+        )
+      })
+    if (sign === '−') {
+      const overlap = card.lines.find((line) =>
+        line.startsWith('  A supporting passage'),
+      )
+      if (overlap) passages.push(overlap.trim())
+    }
+    return (
+      passages.join('\n\n') ||
+      (sign === '+'
+        ? 'No supporting passage returned.'
+        : 'No opposing passage returned.')
+    )
+  }
+}
+function reviewNotesCsv(cards, notes) {
+  return comparisonCsv([
+    ['Hypothesis number', 'Hypothesis title', 'Review note'],
+    ...cards.map(({ index, title }) => [
+      String(index + 1).padStart(2, '0'),
+      title,
+      notes[index],
+    ]),
+  ])
+}
+function comparisonCsv(rows) {
+  function cell(text) {
+    // Quoting alone does not prevent spreadsheet formula evaluation.
+    const literal = /^[\s\u0000-\u001f\u200b]*[=+@\-＝＋＠－]/u.test(text)
+      ? "'" + text
+      : text
+    return '"' + literal.replaceAll('"', '""') + '"'
+  }
+  return (
+    '\uFEFF' + rows.map((row) => row.map(cell).join(',')).join('\r\n') + '\r\n'
+  )
+}
+async function offlineExplorer(
+  css,
+  caption,
+  report,
+  profiles,
+  restoreFavorites = false,
+  pending = [],
+) {
+  const sourceCode =
+    installLanguage.toString() +
+    '\ninstallLanguage()\n' +
+    citationLabel.toString() +
+    '\n' +
+    matchesRatings.toString() +
+    '\n' +
+    nextUnnoted.toString() +
+    '\n' +
+    citationRoles.toString() +
+    '\n' +
+    citationCounts.toString() +
+    '\n' +
+    matchesCitation.toString() +
+    '\n' +
+    reviewNoteFilter.toString() +
+    '\n' +
+    searchTerms.toString() +
+    '\n' +
+    filterSharedPassages.toString() +
+    '\n' +
+    passageIndex.toString() +
+    '\n' +
+    comparisonPassages.toString() +
+    '\n' +
+    reviewNotesCsv.toString() +
+    '\n' +
+    comparisonCsv.toString() +
+    '\n' +
+    offlineExplorer.toString() +
+    '\n' +
+    exploreFindings.toString() +
+    '\n' +
+    'const [report, profiles, restore, pending] = JSON.parse(document.getElementById("payload").textContent); exploreFindings(document.getElementById("results"), report, profiles, undefined, restore, pending, true)'
+  // Bun can emit literal closing script tags when serializing the exporter itself.
+  const script = sourceCode.replace(
+    /<\/script/gi,
+    (tag) => '<\\/' + tag.slice(2),
+  )
+  const digest = await crypto.subtle.digest(
+    'SHA-256',
+    new TextEncoder().encode(script),
+  )
+  const hash = btoa(String.fromCharCode(...new Uint8Array(digest)))
+  const data = [report, profiles || []]
+  if (restoreFavorites || pending.length) data.push(restoreFavorites)
+  if (pending.length) data.push(pending)
+  const payload = JSON.stringify(data).replaceAll('<', '\\u003c')
+  const label = caption.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-${hash}'; base-uri 'none'; form-action 'none'"><title>Serendipity · Evidence explorer</title><style>${css}</style></head><body><header><strong>Serendipity</strong><small>OFFLINE REPORT</small></header><p>${label}</p><main id="results"></main><noscript>Enable JavaScript to compare these findings.</noscript><script id="payload" type="application/json">${payload}<\/script><script>${script}<\/script></body></html>`
+}
+function exploreFindings(
+  root,
+  report,
+  profiles = [],
+  searchNotes,
+  restoreFavorites = false,
+  pending = [],
+  includePending = false,
+  checkPassage,
+  reassess,
+  suggest,
+) {
+  function el(tag, text = '', cls = '') {
+    const element = document.createElement(tag)
+    element.textContent = text
+    element.className = cls
+    return element
+  }
+  function button(label, action) {
+    const b = el('button', label)
+    b.onclick = action
+    return b
+  }
+  function appendSearch(container, support = [], addActions) {
+    const input = el('input'),
+      out = el('div')
+    input.type = 'search'
+    input.placeholder = 'Exact phrase in the original language'
+    input.setAttribute('aria-label', 'Search selected notes locally')
+    out.setAttribute('role', 'status')
+    const run = button('Search selected notes', async () => {
+      if (!input.value.trim()) {
+        out.textContent = 'Enter a word or phrase from your notes to search.'
+        input.setAttribute('aria-invalid', 'true')
+        input.focus()
+        return
+      }
+      input.readOnly = true
+      run.textContent = 'Searching…'
+      run.disabled = true
+      try {
+        await searchNotes(input.value.trim(), out, support, addActions)
+      } catch {
+        out.textContent =
+          'Search interrupted. Reopen the folder if access changed.'
+      } finally {
+        run.disabled = false
+        input.readOnly = false
+        run.textContent = 'Search selected notes'
+      }
+    })
+    input.oninput = () => {
+      input.removeAttribute('aria-invalid')
+      out.replaceChildren()
+    }
+    input.onkeydown = (e) => {
+      if (e.isComposing || e.keyCode === 229) return
+      if (e.key === 'Enter') run.click()
+    }
+    container.append(
+      el(
+        'p',
+        'Search current files on this device for supporting or conflicting passages. Files may have changed since analysis. Nothing is sent.',
+      ),
+      input,
+      run,
+      out,
+    )
+  }
+  const axes = ['evidence', 'originality', 'impact', 'feasibility']
+  const labels = [
+    'Evidence',
+    'Originality in these notes',
+    'Potential impact',
+    'Feasibility',
+  ]
+  const blocks = report.split('\n\n')
+  const cards = blocks.map((block, index) => {
+    const [claim, ...lines] = block.split('\n')
+    const profile = { ...profiles[index] }
+    const recovered = []
+    // Earlier exports sometimes retained the rating only in its explanation.
+    const statements = String(profile.rationale || '').split(/(?:[.!?]\s+|\n+)/)
+    for (const [i, axis] of axes.entries()) {
+      if (profile[axis] && profile[axis] !== 'Unknown') continue
+      const matches = statements
+        .map((sentence) =>
+          sentence
+            .trim()
+            .match(
+              /^(?:potential )?(impact|feasibility|originality|evidence)(?: is |:\s*)(low|medium|high)(?= because\b|[.,]?$)/i,
+            ),
+        )
+        .filter((m) => m && m[1].toLowerCase() === axis)
+      if (matches.length !== 1) continue
+      const value = matches[0][2].toLowerCase()
+      const rating = value[0].toUpperCase() + value.slice(1)
+      if (axis === 'originality' && profile.prior?.length) continue
+      if (axis === 'evidence' && rating !== 'Low') continue
+      profile[axis] = rating
+      recovered.push(labels[i])
+    }
+    profile.recovered = recovered
+    const citations = []
+    let k = 0
+    for (const line of lines) {
+      const match = /^  ([+−]) (.+?):(\d+)  “(.*)”$/.exec(line)
+      if (!match) continue
+      const [, sign, path, num, quote] = match
+      const concept = sign === '+' ? profile.concepts?.[k] : null
+      const kind = sign === '+' ? profile.kinds?.[k] : null
+      if (sign === '+') k++
+      citations.push({ path, num, quote, sign, kind, concept })
+    }
+    const sources = [...new Set(citations.map((c) => c.path))]
+    const title =
+      profile.title ||
+      claim.match(/^([^:\uFF1A\n]{5,80})[:\uFF1A]\s+/)?.[1] ||
+      (claim.length > 90
+        ? claim.slice(0, 87).replace(/\s+\S*$/, '') + '…'
+        : claim)
+    return { claim, lines, profile, citations, sources, title, index }
+  })
+  root.replaceChildren()
+  const include = el('input')
+  include.type = 'checkbox'
+  include.checked = includePending
+  const selections = pending.map(
+    (item) =>
+      new Map(
+        (item.selections || []).map(({ excerpt, role }) => [excerpt, role]),
+      ),
+  )
+  const pendingForExport = () =>
+    include.checked
+      ? pending.map((item, i) => ({
+          ...item,
+          selections: Array.from(selections[i], ([excerpt, role]) => ({
+            excerpt,
+            role,
+          })),
+        }))
+      : []
+  const selectionNotice = el('p', '', 'warn')
+  selectionNotice.setAttribute('role', 'status')
+  let savedSelections = JSON.stringify(selections.map((map) => [...map]))
+  const changedSelections = () =>
+    savedSelections !== JSON.stringify(selections.map((map) => [...map]))
+  function warnSelections(event) {
+    event.preventDefault()
+    event.returnValue = true
+  }
+  function disposeSelections() {
+    window.removeEventListener('beforeunload', warnSelections)
+  }
+  function refreshSelections() {
+    selectionNotice.hidden = !changedSelections()
+    if (selectionNotice.hidden) return disposeSelections()
+    window.addEventListener('beforeunload', warnSelections)
+    selectionNotice.textContent = include.checked
+      ? 'Unsaved passages. Download interactive HTML to keep them.'
+      : 'Unsaved passages. Enable inclusion below, then download interactive HTML.'
+  }
+  function savedPending(items) {
+    if (!items.length || !root.contains(selectionNotice)) return
+    savedSelections = JSON.stringify(
+      items.map((item) =>
+        item.selections.map(({ excerpt, role }) => [excerpt, role]),
+      ),
+    )
+    refreshSelections()
+  }
+  include.onchange = refreshSelections
+  selectionNotice.hidden = true
+  if (pending.length) {
+    const section = el('details', '', 'pendingIdeas')
+    section.open = !cards[0].lines.length
+    section.append(
+      el('summary', 'Unverified ideas (' + pending.length + ')'),
+      el(
+        'p',
+        'These ideas lack sufficient verified evidence and stay outside comparisons and favorites.',
+      ),
+    )
+    const targets = new Map()
+    const summary = el('span', '', 'passageSummary')
+    summary.setAttribute('role', 'status')
+    let running
+    const all = button('Check all selected passages', () =>
+      runChecks([...targets], true),
+    )
+    const stop = button('Stop checking', () => running?.abort())
+    const tools = el('div', '', 'row')
+    tools.append(all, stop, summary)
+    stop.hidden = true
+    if (checkPassage) section.append(tools)
+    const filterRow = el('div', '', 'row')
+    const choice = el('select', '', 'passageFilter')
+    choice.setAttribute('aria-label', 'Filter checked passages')
+    for (const [key, label] of Object.entries({
+      all: 'All checked passages',
+      review: 'Needs review only',
+      moved: 'Moved lines only',
+      exact: 'Exact matches only',
+    })) {
+      choice.add(new Option(label, key))
+    }
+    const first = button('Go to first passage', () => jumpTo(0))
+    filterRow.append(choice, first)
+    filterRow.hidden = true
+    if (checkPassage) section.append(filterRow)
+    let visiblePassages = []
+    function jumpTo(index) {
+      const passage = visiblePassages[index]
+      passage.focus({ preventScroll: true })
+      passage.scrollIntoView({ block: 'center' })
+    }
+    function filterPassages() {
+      const passages = [...section.querySelectorAll('.checkedPassage')]
+      const active = !filterRow.hidden
+      const counts = { all: passages.length, review: 0, moved: 0, exact: 0 }
+      visiblePassages = []
+      for (const passage of passages) {
+        const type = passage.dataset.outcome
+        if (type) counts[type]++
+        passage.hidden =
+          active && choice.value !== 'all' && choice.value !== type
+        const nav = passage.querySelector('.passageNav')
+        nav.replaceChildren()
+        nav.hidden = !active || passage.hidden
+        if (!nav.hidden) visiblePassages.push(passage)
+      }
+      for (const group of section.querySelectorAll('.pendingCandidate')) {
+        group.hidden =
+          active &&
+          choice.value !== 'all' &&
+          !group.querySelector('.checkedPassage:not([hidden])')
+      }
+      if (!active) return
+      for (const option of choice.options)
+        option.disabled = !counts[option.value]
+      visiblePassages.forEach((passage, i) => {
+        const prev = button('Previous passage', () => jumpTo(i - 1))
+        const next = button('Next passage', () => jumpTo(i + 1))
+        prev.disabled = i === 0
+        next.disabled = i === visiblePassages.length - 1
+        passage.querySelector('.passageNav').append(
+          prev,
+          el('small', 'Passage ' + (i + 1) + ' of ' + visiblePassages.length),
+          next,
+          button('Back to passage filters', () => choice.focus()),
+        )
+      })
+    }
+    choice.onchange = filterPassages
+    function clearFilter() {
+      if (filterRow.hidden) return
+      filterRow.hidden = true
+      choice.value = 'all'
+      filterPassages()
+    }
+    function resetChecks() {
+      clearFilter()
+      running?.abort()
+      running = undefined
+      summary.textContent = ''
+      stop.hidden = true
+      all.disabled = false
+      for (const status of targets.keys()) {
+        status.textContent = ''
+        status.previousElementSibling.disabled = false
+      }
+    }
+    section.addEventListener('resetchecks', resetChecks)
+    async function runChecks(rows, batch) {
+      if (running) return
+      clearFilter()
+      const token = new AbortController()
+      running = token
+      all.disabled = true
+      stop.hidden = false
+      for (const status of targets.keys())
+        status.previousElementSibling.disabled = true
+      for (const [status] of rows) status.textContent = 'Checking passage…'
+      const progress = (n) => {
+        if (running === token)
+          summary.textContent = 'Checking passages · ' + n + ' / ' + rows.length
+      }
+      progress(0)
+      try {
+        const results = await checkPassage(
+          rows.map(([, excerpt]) => excerpt),
+          token.signal,
+          progress,
+        )
+        if (running !== token) return
+        let exact = 0,
+          moved = 0
+        rows.forEach(([status], i) => {
+          const result = results[i]
+          status.textContent = result
+          const outcome = result.startsWith('Exact match ·')
+            ? 'exact'
+            : result.startsWith('Exact match outside')
+              ? 'moved'
+              : 'review'
+          if (outcome === 'exact') exact++
+          if (outcome === 'moved') moved++
+          status.closest('.checkedPassage').dataset.outcome = outcome
+        })
+        if (batch) {
+          filterRow.hidden = false
+          filterPassages()
+        }
+        summary.textContent = batch
+          ? 'Exact ' +
+            exact +
+            ' · Moved ' +
+            moved +
+            ' · Needs review ' +
+            (results.length - exact - moved)
+          : ''
+      } catch {
+        if (running !== token) return
+        for (const [status] of rows) status.textContent = ''
+        summary.textContent = token.signal.aborted
+          ? 'Passage check stopped.'
+          : 'Unable to check this file. Reopen the folder.'
+      } finally {
+        if (running === token) {
+          running = undefined
+          all.disabled = false
+          stop.hidden = true
+          for (const status of targets.keys())
+            status.previousElementSibling.disabled = false
+        }
+      }
+    }
+    for (const [i, item] of pending.entries()) {
+      const group = el('div', '', 'pendingCandidate')
+      section.append(group)
+      const idea = el('p', item.idea)
+      idea.translate = false
+      group.append(
+        el('h4', 'Candidate ' + item.position + ' · ' + item.reason),
+        idea,
+      )
+      for (const line of item.verifiedSupport) {
+        const quote = el('blockquote', line)
+        quote.translate = false
+        group.append(quote)
+      }
+      if (reassess)
+        group.append(
+          button('Prepare a focused review', () => reassess(item.idea)),
+        )
+      const chosen = selections[i]
+      const manual = el('div', '', 'manualPassages')
+      group.append(manual)
+      const names = {
+        support: 'Potential support',
+        against: 'Potential counterevidence',
+      }
+      function renderChosen(initial = false) {
+        if (!initial) resetChecks()
+        for (const status of manual.querySelectorAll('.passageStatus'))
+          targets.delete(status)
+        tools.hidden = !selections.some((map) => map.size)
+        manual.hidden = !chosen.size
+        manual.replaceChildren(
+          el('h4', 'Manually selected passages · Not verified'),
+        )
+        if (checkPassage)
+          manual.append(el('p', 'Text matches do not verify the hypothesis.'))
+        for (const [excerpt, role] of chosen) {
+          const quote = el('blockquote', excerpt)
+          quote.translate = false
+          const passage = el('div', '', 'checkedPassage')
+          passage.tabIndex = -1
+          passage.setAttribute('role', 'group')
+          passage.setAttribute('aria-label', excerpt.split(' · ')[0])
+          manual.append(passage)
+          passage.append(el('strong', names[role]), quote)
+          if (checkPassage) {
+            const status = el('span', '', 'passageStatus')
+            status.setAttribute('role', 'status')
+            targets.set(status, excerpt)
+            const check = button('Check against selected file', () =>
+              runChecks([[status, excerpt]], false),
+            )
+            const row = el('div', '', 'row')
+            row.append(check, status)
+            const nav = el('div', '', 'row passageNav')
+            nav.hidden = true
+            passage.append(row, nav)
+          }
+          if (searchNotes)
+            passage.append(
+              button('Remove selection', () => {
+                chosen.delete(excerpt)
+                renderChosen()
+                refreshSelections()
+              }),
+            )
+        }
+      }
+      renderChosen(true)
+      function addActions(out, excerpt) {
+        const actions = el('div', '', 'row')
+        for (const [role, name] of Object.entries(names)) {
+          const action = button(name, () => {
+            chosen.set(excerpt, role)
+            renderChosen()
+            refreshSelections()
+            manual.scrollIntoView({ block: 'nearest' })
+          })
+          actions.append(action)
+        }
+        out.append(actions)
+      }
+      if (suggest) {
+        const candidates = el('details')
+        candidates.append(
+          el('summary', 'Find related passages in the analysis input'),
+        )
+        candidates.ontoggle = () => {
+          if (!candidates.open || candidates.childElementCount > 1) return
+          candidates.append(
+            el(
+              'p',
+              'Ranked by shared terms. Check whether each passage supports or challenges the idea.',
+            ),
+          )
+          const passages = suggest(item)
+          if (!passages.length)
+            candidates.append(el('p', 'No additional matching passages.'))
+          for (const excerpt of passages) {
+            const quote = el('blockquote', excerpt)
+            quote.translate = false
+            candidates.append(quote)
+            addActions(candidates, excerpt)
+          }
+        }
+        group.append(candidates)
+      }
+      if (searchNotes) {
+        const search = el('details')
+        search.append(
+          el('summary', 'Look for additional sources locally'),
+          el(
+            'p',
+            'Uncited files appear first. Only selected passages are kept. They do not change the assessment.',
+          ),
+        )
+        appendSearch(search, item.verifiedSupport, addActions)
+        group.append(search)
+      }
+    }
+    const label = el('label')
+    label.append(
+      include,
+      el(
+        'span',
+        'Include these ideas, source paths and excerpts in interactive HTML and full copies',
+      ),
+    )
+    root.append(section, label, selectionNotice)
+  }
+  if (!cards[0].lines.length) {
+    root.append(el('p', report))
+    return {
+      pendingForExport,
+      selectionState: () => restoreFavorites,
+      savedPending,
+      markExported() {},
+      dispose: disposeSelections,
+      hasChanges: changedSelections,
+    }
+  }
+  const controls = el('div', '', 'row'),
+    sort = el('select'),
+    list = el('div'),
+    detail = el('div')
+  sort.setAttribute('aria-label', 'Rank hypotheses by')
+  const rated = cards.some((c) =>
+    axes.some((key) => ['High', 'Medium', 'Low'].includes(c.profile[key])),
+  )
+  const options = [
+    'Original order',
+    'Number of cited files',
+    ...(rated ? labels : []),
+  ]
+  options.forEach((text, i) => sort.add(new Option(text, String(i))))
+  if (
+    Number.isInteger(restoreFavorites?.sort) &&
+    options[restoreFavorites.sort]
+  )
+    sort.selectedIndex = restoreFavorites.sort
+  const choice = el('div', '', 'choice')
+  choice.append(sort)
+  const searchPanel = el('div')
+  searchPanel.hidden = cards.length < 2
+  const search = el('input')
+  search.type = 'search'
+  search.autocomplete = 'off'
+  search.setAttribute('aria-label', 'Search hypotheses')
+  search.placeholder = 'Search titles, claims, citations and file paths'
+  const resultCount = el('small')
+  resultCount.setAttribute('role', 'status')
+  const clearSearch = button('Clear search', () => {
+    search.value = ''
+    rank()
+    search.focus()
+  })
+  const searchActions = el('div', '', 'row')
+  searchActions.append(resultCount, clearSearch)
+  const ratingPanel = el('details')
+  const ratingTitle = el('summary')
+  ratingPanel.append(ratingTitle)
+  const ratingInputs = []
+  if (rated) {
+    for (const [i, axis] of axes.entries()) {
+      const label = el('label')
+      const wrapper = el('span', '', 'choice')
+      const input = el('select')
+      input.add(new Option('Any rating', ''))
+      input.add(new Option('Medium or higher', 'Medium+'))
+      for (const level of ['High', 'Medium', 'Low', 'Unknown'])
+        input.add(new Option(level, level))
+      input.onchange = rank
+      wrapper.append(input)
+      label.append(el('span', labels[i], 'fieldName'), wrapper)
+      ratingPanel.append(label)
+      ratingInputs.push([axis, input])
+    }
+  }
+  function clearRatings() {
+    for (const [, input] of ratingInputs) input.value = ''
+  }
+  const resetRatings = button('Clear rating filters', () => {
+    clearRatings()
+    rank()
+    ratingTitle.focus()
+  })
+  searchActions.append(resetRatings)
+  searchPanel.append(search)
+  if (rated) searchPanel.append(ratingPanel)
+  const sourcePanel = el('details')
+  const sourceTitle = el('summary')
+  sourcePanel.append(sourceTitle)
+  function sourceChoice(name) {
+    const label = el('label')
+    const wrapper = el('span', '', 'choice')
+    const select = el('select')
+    select.onchange = rank
+    wrapper.append(select)
+    label.append(el('span', name, 'fieldName'), wrapper)
+    sourcePanel.append(label)
+    return select
+  }
+  const fileChoice = sourceChoice('Cited file')
+  fileChoice.add(new Option('Any cited file', ''))
+  const paths = [...new Set(cards.flatMap((card) => card.sources))].sort(
+    (a, b) => a.localeCompare(b),
+  )
+  for (const path of paths) fileChoice.add(new Option(path, path))
+  const roleChoice = sourceChoice('Citation role')
+  roleChoice.add(new Option('Any role', ''))
+  roleChoice.add(new Option('Supporting reference', '+'))
+  roleChoice.add(new Option('Possible counterevidence', '−'))
+  roleChoice.add(new Option('Both roles', 'both'))
+  roleChoice.add(new Option('Supporting references only', 'support-only'))
+  roleChoice.add(new Option('Possible counterevidence only', 'opposition-only'))
+  sourcePanel.append(
+    el(
+      'p',
+      'Roles refer to citations in the selected file. With “Any cited file”, the two roles can come from different files.',
+    ),
+  )
+  const coverage = el('small')
+  coverage.setAttribute('role', 'status')
+  sourcePanel.append(coverage)
+  if (paths.length) searchPanel.append(sourcePanel)
+  function updateSourceCounts(scope) {
+    for (const option of fileChoice.options) {
+      const path = option.value
+      const count = scope.filter((card) =>
+        matchesCitation(card.citations, path, roleChoice.value),
+      ).length
+      option.text = (path || 'Any cited file') + ' (' + count + ')'
+    }
+    const { total, supporting, opposing, both } = citationCounts(
+      scope,
+      fileChoice.value,
+    )
+    coverage.textContent =
+      'Hypotheses before role filtering · ' +
+      total +
+      ' citing · ' +
+      supporting +
+      ' supporting · ' +
+      opposing +
+      ' with possible counterevidence · ' +
+      both +
+      ' with both roles'
+  }
+  function clearSources() {
+    fileChoice.value = roleChoice.value = ''
+  }
+  const resetSources = button('Clear source filters', () => {
+    clearSources()
+    rank()
+    sourceTitle.focus()
+  })
+  searchActions.append(resetSources)
+  const notePanel = el('details')
+  const noteTitle = el('summary')
+  const noteCount = el('small')
+  function updateNoteCount() {
+    noteCount.textContent =
+      notes.filter((value) => value.trim()).length +
+      ' of ' +
+      cards.length +
+      ' hypotheses have review notes'
+  }
+  const noted = el('select')
+  noted.add(new Option('All hypotheses', ''))
+  noted.add(new Option('With review notes', 'written'))
+  noted.add(new Option('Without review notes', 'missing'))
+  const notedLabel = el('label')
+  const noteChoice = el('span', '', 'choice')
+  noteChoice.append(noted)
+  notedLabel.append(el('span', 'Review note status', 'fieldName'), noteChoice)
+  const noteQuery = el('input')
+  noteQuery.type = 'search'
+  noteQuery.autocomplete = 'off'
+  noteQuery.setAttribute('aria-label', 'Search review notes')
+  noteQuery.placeholder = 'Search your review notes'
+  let matchesNote = reviewNoteFilter('', '')
+  function applyNoteFilter() {
+    noteQuery.hidden = noted.value === 'missing'
+    matchesNote = reviewNoteFilter(noted.value, noteQuery.value)
+    rank()
+  }
+  noted.onchange = noteQuery.oninput = applyNoteFilter
+  function clearNoteFilters() {
+    noted.value = ''
+    noteQuery.value = ''
+    applyNoteFilter()
+  }
+  const resetNotes = button('Clear note filters', () => {
+    clearNoteFilters()
+    noteTitle.focus()
+  })
+  notePanel.append(noteTitle, notedLabel, noteQuery)
+  // Keep queries in memory only, independent of edits to notes and favorites.
+  let previousFilters
+  const filterFields = [
+    search,
+    fileChoice,
+    roleChoice,
+    noted,
+    noteQuery,
+    ...ratingInputs.map(([, input]) => input),
+  ]
+  const undoReset = button('Restore previous filters', () => {
+    if (!previousFilters) return
+    const { values, favoritesOnly } = previousFilters
+    previousFilters = undefined
+    filterFields.forEach((field, i) => {
+      field.value = values[i]
+    })
+    filtered = favoritesOnly && favorites.size > 0
+    applyNoteFilter()
+    search.focus()
+  })
+  function resetForSource(path = '') {
+    previousFilters = {
+      values: filterFields.map((field) => field.value),
+      favoritesOnly: filtered,
+      targetPath: path,
+    }
+    filtered = false
+    search.value = ''
+    clearRatings()
+    clearSources()
+    fileChoice.value = path
+    clearNoteFilters()
+  }
+  const resetAll = button('Clear all filters', () => {
+    resetForSource()
+    search.focus()
+  })
+  searchActions.append(resetNotes, resetAll, undoReset)
+  searchPanel.append(notePanel, noteCount, searchActions)
+  function ratingFilters() {
+    return ratingInputs
+      .filter(([, input]) => input.value)
+      .map(([axis, input]) => [axis, input.value])
+  }
+  search.oninput = rank
+  const favorites = new Set(
+    restoreFavorites === true
+      ? cards
+      : (restoreFavorites?.indices || []).map((i) => cards[i]),
+  )
+  const notes = restoreFavorites?.notes?.slice() ?? cards.map(() => '')
+  function selectionState() {
+    return {
+      indices: [...favorites].map((c) => c.index),
+      comparison: !matrix.hidden,
+      sort: sort.selectedIndex,
+      active: active.index,
+      detailOpen,
+      ...(notes.some(Boolean) ? { notes: notes.slice() } : {}),
+    }
+  }
+  let filtered = false
+  const filter = button('', () => {
+    filtered = !filtered
+    rank()
+  })
+  const summary = el('small')
+  summary.setAttribute('role', 'status')
+  const toolbar = el('div', '', 'row')
+  toolbar.hidden = cards.length < 2
+  function downloadSelection(name, content, type) {
+    const link = el('a')
+    const url = URL.createObjectURL(new Blob([content], { type }))
+    link.href = url
+    link.download = name
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(url), 3000)
+  }
+  const saveFavorites = button('Download favorites HTML', async () => {
+    const selected = visibleFavorites()
+    if (!selected.length) return
+    saveFavorites.disabled = true
+    try {
+      const html = await offlineExplorer(
+        document.querySelector('style')?.textContent || '',
+        'Selected hypotheses · ' +
+          selected.length +
+          ' of ' +
+          cards.length +
+          ' · Includes cited paths and excerpts',
+        selected.map((c) => blocks[c.index]).join('\n\n'),
+        selected.map((c) => profiles[c.index] || {}),
+        true,
+      )
+      downloadSelection(
+        'serendipity-favorites-' + selected.length + '.html',
+        html,
+        'text/html',
+      )
+    } catch {
+      summary.textContent =
+        'Could not create the favorites file. Your selection is unchanged.'
+    } finally {
+      saveFavorites.disabled = !visibleFavorites().length
+    }
+  })
+  let baseline = notes.slice()
+  const notice = el('small')
+  notice.setAttribute('role', 'status')
+  const inlineNotice = el('small')
+  inlineNotice.setAttribute('role', 'status')
+  function hasChanges() {
+    return changedSelections() || notes.some((note, i) => note !== baseline[i])
+  }
+  function warnBeforeLeaving(event) {
+    event.preventDefault()
+    event.returnValue = true
+  }
+  function dispose() {
+    disposeSelections()
+    window.removeEventListener('beforeunload', warnBeforeLeaving)
+  }
+  function updateNotice(message = '') {
+    const changed = notes.filter((note, i) => note !== baseline[i]).length
+    if (changed && root.contains(notice))
+      window.addEventListener('beforeunload', warnBeforeLeaving)
+    else window.removeEventListener('beforeunload', warnBeforeLeaving)
+    const text = [
+      message,
+      changed ? 'Unsaved review notes (' + changed + ')' : '',
+    ]
+      .filter(Boolean)
+      .join(' · ')
+    for (const item of [notice, inlineNotice]) {
+      item.hidden = !text
+      item.textContent = text
+    }
+  }
+  function markExported(snapshot) {
+    baseline = snapshot.notes ?? cards.map(() => '')
+    updateNotice('Download requested. Check the file in Downloads.')
+  }
+  updateNotice()
+  const saveNotes = button('Download full HTML with notes', saveReport)
+  const saveAll = button('Save all with favorites HTML', saveReport)
+  async function saveReport() {
+    const snapshot = selectionState()
+    const included = pendingForExport()
+    saveNotes.disabled = true
+    saveAll.disabled = true
+    try {
+      const html = await offlineExplorer(
+        document.querySelector('style')?.textContent || '',
+        'All ' +
+          cards.length +
+          ' hypotheses · Includes cited paths and excerpts',
+        report,
+        profiles,
+        snapshot,
+        included,
+      )
+      downloadSelection(
+        'serendipity-all-' + cards.length + '.html',
+        html,
+        'text/html',
+      )
+      savedPending(included)
+      markExported(snapshot)
+    } catch {
+      updateNotice('Could not create the file. Try again.')
+    } finally {
+      saveNotes.disabled = saveAll.disabled = false
+    }
+  }
+  const exportNotice = el(
+    'p',
+    'Downloads may include cited paths and excerpts. Favorites HTML renumbers matches in sort order. Save all includes review notes and hidden hypotheses and restores favorites, sort order, the selected hypothesis and open comparison or detail panels. Search and filters reset. Comparison CSV keeps the numbers shown in the table.',
+  )
+  const matrix = el('div', '', 'favorite-comparison')
+  matrix.hidden = true
+  matrix.tabIndex = 0
+  matrix.setAttribute('role', 'region')
+  matrix.setAttribute('aria-label', 'Favorite hypotheses side by side')
+  const compare = button('Compare favorites', () => {
+    matrix.hidden = !matrix.hidden
+    updateFavorites()
+    if (!matrix.hidden) {
+      matrix.focus({ preventScroll: true })
+      matrix.scrollIntoView({ block: 'nearest' })
+    }
+  })
+  function rating(c, key, i) {
+    return (
+      (c.profile[key] || 'Unknown') +
+      (c.profile.recovered.includes(labels[i]) ? ' (from explanation)' : '')
+    )
+  }
+  const sharedView = el('details')
+  const sharedTitle = el('summary')
+  const mixedOnly = el('input')
+  mixedOnly.type = 'checkbox'
+  const mixedLabel = el('label')
+  mixedLabel.append(
+    mixedOnly,
+    'Show only passages used both for and against different claims',
+  )
+  const sharedQuery = el('input')
+  sharedQuery.type = 'search'
+  sharedQuery.autocomplete = 'off'
+  sharedQuery.placeholder = 'Passage, path, line or hypothesis'
+  sharedQuery.setAttribute('aria-label', 'Search shared passages')
+  const resetShared = button('Clear filters', () => {
+    sharedQuery.value = ''
+    mixedOnly.checked = false
+    renderShared()
+    sharedQuery.focus()
+  })
+  const sharedList = el('div')
+  const sharedStatus = el('small')
+  sharedStatus.setAttribute('role', 'status')
+  const saveShared = button('Download shared passages CSV', () => {
+    const rows = [
+      [
+        'Path',
+        'Line',
+        'Passage',
+        'Supporting hypotheses',
+        'Opposing hypotheses',
+      ],
+    ]
+    for (const group of shownGroups()) {
+      rows.push([
+        group.path,
+        group.num,
+        group.quote,
+        group.supporting.map(name).join('\n'),
+        group.opposing.map(name).join('\n'),
+      ])
+    }
+    downloadSelection(
+      'serendipity-shared-passages.csv',
+      comparisonCsv(rows),
+      'text/csv;charset=utf-8',
+    )
+  })
+  const sharedActions = el('div', '', 'row')
+  sharedActions.append(sharedStatus, resetShared, saveShared)
+  sharedView.append(
+    sharedTitle,
+    el(
+      'p',
+      'Matches require the same path, line and quotation. The same passage can have different roles for different claims.',
+    ),
+    sharedQuery,
+    mixedLabel,
+    sharedActions,
+    sharedList,
+  )
+  let groups = []
+  function name(i) {
+    return String(i + 1).padStart(2, '0') + ' · ' + cards[i].title
+  }
+  function shownGroups() {
+    return filterSharedPassages(
+      groups,
+      sharedQuery.value,
+      mixedOnly.checked,
+      name,
+    )
+  }
+  function renderShared() {
+    const shown = shownGroups()
+    sharedList.replaceChildren()
+    sharedStatus.textContent =
+      shown.length + ' of ' + groups.length + ' shared passages shown'
+    if (!shown.length)
+      sharedStatus.textContent =
+        'No matching passages. Change the search or clear filters.'
+    resetShared.disabled = !sharedQuery.value && !mixedOnly.checked
+    saveShared.disabled = !shown.length
+    for (const group of shown) {
+      const box = el('blockquote')
+      box.append(
+        el('small', group.path + ':' + group.num),
+        el('div', '“' + group.quote + '”'),
+      )
+      for (const [role, indices] of [
+        ['Supports', group.supporting],
+        ['Opposes', group.opposing],
+      ]) {
+        if (!indices.length) continue
+        box.append(
+          el(
+            'p',
+            role + ' · ' + indices.map(name).join(' / '),
+            role === 'Opposes' ? 'warn' : '',
+          ),
+        )
+      }
+      sharedList.append(box)
+    }
+  }
+  sharedQuery.oninput = renderShared
+  mixedOnly.onchange = renderShared
+  function compareFavorites() {
+    const selected = visibleFavorites()
+    const table = el('table')
+    const head = table.createTHead().insertRow()
+    for (const name of [
+      'Hypothesis',
+      ...selected.map(
+        (c) => String(c.index + 1).padStart(2, '0') + ' · ' + c.title,
+      ),
+    ]) {
+      const th = el('th', name)
+      th.scope = 'col'
+      head.append(th)
+    }
+    const body = table.createTBody()
+    function row(label, value) {
+      const tr = body.insertRow()
+      const th = el('th', label)
+      th.scope = 'row'
+      tr.append(th)
+      for (const c of selected) tr.append(el('td', value(c) || 'Not provided'))
+    }
+    function line(c, prefix) {
+      return c.lines.find((l) => l.startsWith(prefix))?.slice(prefix.length)
+    }
+    if (rated)
+      axes.forEach((key, i) => row(labels[i], (c) => rating(c, key, i)))
+    row(
+      'Citations',
+      (c) =>
+        c.citations.filter((ref) => ref.sign === '+').length +
+        ' supporting · ' +
+        c.citations.filter((ref) => ref.sign === '−').length +
+        ' opposing',
+    )
+    const index = passageIndex(selected)
+    groups = index.shared()
+    const mixedCount = groups.filter((g) => g.mixed).length
+    sharedView.hidden = !groups.length
+    sharedTitle.textContent =
+      'Review shared passages · ' +
+      groups.length +
+      ' shared · ' +
+      mixedCount +
+      ' with both roles'
+    mixedOnly.disabled = !mixedCount
+    if (!mixedCount) mixedOnly.checked = false
+    renderShared()
+    row('Shared passages', (c) => {
+      const { total, shared, mixed } = index.counts(c)
+      if (!total) return 'No cited passages'
+      return (
+        shared +
+        ' of ' +
+        total +
+        ' distinct passages also cited by other favorites · ' +
+        mixed +
+        ' used both for and against different claims'
+      )
+    })
+    row('Claim', (c) => c.claim)
+    row('Assessment', (c) => line(c, 'Assessment · '))
+    const passages = comparisonPassages(selected, index)
+    row('Supporting references', (c) => passages(c, '+'))
+    row('Possible counterevidence', (c) => passages(c, '−'))
+    row('How to test it', (c) => line(c, 'Test · '))
+    if (selected.some((c) => c.profile.question))
+      row('Follow-up question', (c) => c.profile.question)
+    matrix.replaceChildren(table)
+  }
+  const saveCsv = button('Download comparison CSV', () => {
+    try {
+      const rows = Array.from(matrix.querySelector('table').rows, (row) =>
+        Array.from(row.cells, (cell) => cell.textContent),
+      )
+      downloadSelection(
+        'serendipity-comparison-' + visibleFavorites().length + '.csv',
+        comparisonCsv(rows),
+        'text/csv;charset=utf-8',
+      )
+    } catch {
+      summary.textContent =
+        'Could not create the comparison CSV. Your selection is unchanged.'
+    }
+  })
+  let lastAdded = []
+  const addShown = button('', () => {
+    lastAdded = ordered().filter((c) => !favorites.has(c))
+    for (const c of lastAdded) favorites.add(c)
+    rank()
+    undoAdd.focus({ preventScroll: true })
+  })
+  const undoAdd = button('', () => {
+    for (const c of lastAdded) favorites.delete(c)
+    lastAdded = []
+    if (filtered && !visibleFavorites().length) filtered = false
+    rank()
+    const target = !addShown.disabled && !filtered ? addShown : filter
+    if (target.disabled) search.focus()
+    else target.focus({ preventScroll: true })
+  })
+  toolbar.append(
+    addShown,
+    undoAdd,
+    filter,
+    compare,
+    summary,
+    saveFavorites,
+    saveAll,
+    saveCsv,
+  )
+  function setFavorite(card, checked) {
+    lastAdded = []
+    if (checked) favorites.add(card)
+    else favorites.delete(card)
+    if (filtered && !visibleFavorites().length) filtered = false
+  }
+  const detailFavorite = button('', () => {
+    setFavorite(active, !favorites.has(active))
+    if (filtered) {
+      openCard(sequence[position + 1] ?? sequence[position - 1])
+      return
+    }
+    // Preserve the current editor and citation selection.
+    rank(true)
+    detailFavorite.focus({ preventScroll: true })
+  })
+  detailFavorite.hidden = cards.length < 2
+  function updateFavorites() {
+    detailFavorite.textContent = favorites.has(active)
+      ? 'Remove from favorites'
+      : 'Add to favorites'
+    filter.textContent = filtered ? 'Exit favorites view' : 'Show favorites'
+    const matches = ordered()
+    const included = matches.filter((c) => favorites.has(c)).length
+    const remaining = matches.length - included
+    addShown.hidden = filtered
+    addShown.disabled = !remaining
+    addShown.textContent = remaining
+      ? 'Add shown to favorites (+' + remaining + ')'
+      : matches.length
+        ? 'All shown are favorites'
+        : 'Add shown to favorites'
+    undoAdd.hidden = !lastAdded.length
+    undoAdd.textContent = 'Undo last addition (' + lastAdded.length + ')'
+    compare.disabled = included < 2
+    if (compare.disabled) matrix.hidden = true
+    compare.setAttribute('aria-expanded', String(!matrix.hidden))
+    compare.textContent = matrix.hidden
+      ? 'Compare favorites'
+      : 'Hide comparison'
+    saveCsv.hidden = matrix.hidden
+    if (!matrix.hidden) compareFavorites()
+    else {
+      matrix.replaceChildren()
+      sharedView.hidden = true
+      sharedQuery.value = ''
+      sharedView.open = mixedOnly.checked = false
+      groups = []
+      sharedList.replaceChildren()
+    }
+    exportNotice.hidden = cards.length < 2
+    filter.disabled = !favorites.size
+    saveFavorites.disabled = !included
+    summary.textContent =
+      favorites.size +
+      ' of ' +
+      cards.length +
+      ' favorites' +
+      (included < favorites.size
+        ? ' · Only matching favorites (' +
+          included +
+          ') appear in the comparison and favorites download.'
+        : '')
+  }
+  const reviewList = el('details')
+  const reviewTitle = el('summary')
+  const reviewEntries = el('div')
+  reviewList.append(reviewTitle, reviewEntries)
+  let reviewScope = []
+  function updateReviewList() {
+    const written = reviewScope.filter((c) => notes[c.index].trim())
+    reviewList.hidden = !reviewList.open && !notes.some((n) => n.trim())
+    reviewTitle.textContent =
+      'Review notes in this view (' + written.length + ')'
+    reviewEntries.replaceChildren()
+    if (!reviewList.open) return
+    if (!written.length) {
+      reviewEntries.append(
+        el(
+          'p',
+          'No review notes in this view. Check your filters or add a note below.',
+        ),
+      )
+      return
+    }
+    const noteExportStatus = el('small')
+    noteExportStatus.setAttribute('role', 'status')
+    const exportNotes = button(
+      'Download review notes CSV (' + written.length + ')',
+      () => {
+        try {
+          downloadSelection(
+            'serendipity-review-notes-' + written.length + '.csv',
+            reviewNotesCsv(written, notes),
+            'text/csv;charset=utf-8',
+          )
+          noteExportStatus.textContent =
+            'Download requested. Use full HTML to reopen your notes here.'
+        } catch {
+          noteExportStatus.textContent =
+            'Could not create the notes CSV. Try again.'
+        }
+      },
+    )
+    reviewEntries.append(
+      el(
+        'p',
+        'This CSV includes your notes and hypothesis titles in the order shown. Check for private information before sharing.',
+      ),
+      exportNotes,
+      noteExportStatus,
+    )
+    for (const card of written) {
+      const entry = el('section')
+      const title = String(card.index + 1).padStart(2, '0') + ' · ' + card.title
+      const edit = button('Edit note', () => openCard(card, true))
+      edit.setAttribute('aria-label', 'Edit note for ' + title)
+      entry.append(el('h4', title), el('pre', notes[card.index]), edit)
+      reviewEntries.append(entry)
+    }
+  }
+  reviewList.ontoggle = updateReviewList
+  controls.append(el('h3', 'Compare hypotheses'), choice)
+  root.append(
+    controls,
+    el(
+      'p',
+      rated
+        ? 'Ratings are judgments from the supplied material. Originality concerns only the material reviewed. External novelty is unverified. File counts do not establish independent evidence.'
+        : 'This run has no comparative ratings. File counts measure coverage only. External novelty has not been checked.',
+    ),
+    searchPanel,
+    toolbar,
+    notice,
+    exportNotice,
+    reviewList,
+    sharedView,
+    matrix,
+    list,
+    detail,
+  )
+  let active = cards[restoreFavorites?.active] ?? cards[0]
+  let detailOpen = restoreFavorites?.detailOpen !== false
+  function ordered(anchor, ignoreSource = false) {
+    const axis = axes[Number(sort.value) - 2]
+    const weight = (c) =>
+      axis
+        ? ['Unknown', 'Low', 'Medium', 'High'].indexOf(c.profile[axis])
+        : sort.value === '1'
+          ? c.sources.length
+          : 0
+    const matches = searchTerms(search.value)
+    const ratings = ratingFilters()
+    return cards
+      .filter((c) => c === anchor || matchesNote(notes[c.index]))
+      .filter((c) => matchesRatings(c.profile, ratings))
+      .filter(
+        (c) =>
+          ignoreSource ||
+          matchesCitation(c.citations, fileChoice.value, roleChoice.value),
+      )
+      .filter((c) =>
+        matches([
+          c.title,
+          c.claim,
+          ...c.lines,
+          c.profile.rationale,
+          c.profile.question,
+          c.profile.bridge,
+          ...(c.profile.concepts || []),
+          ...(c.profile.prior || []),
+        ]),
+      )
+      .sort((a, b) => weight(b) - weight(a))
+  }
+  function visibleFavorites() {
+    return ordered().filter((c) => favorites.has(c))
+  }
+  function openCard(card, editNote = false) {
+    active = card
+    detailOpen = true
+    detail.replaceChildren()
+    rank()
+    const target = editNote ? detail.querySelector('textarea') : detail
+    target.focus({ preventScroll: true })
+    target.scrollIntoView({ block: editNote ? 'center' : 'start' })
+  }
+  const jumpLabel = el('label')
+  const jumpChoice = el('span', '', 'choice')
+  const jump = el('select')
+  jump.setAttribute('aria-label', 'Go to hypothesis')
+  jumpChoice.append(jump)
+  jumpLabel.append(el('span', 'Go to hypothesis', 'fieldName'), jumpChoice)
+  jump.onchange = () => {
+    if (jump.value !== '') openCard(cards[Number(jump.value)])
+  }
+  const navigation = el('nav', '', 'row')
+  navigation.setAttribute('aria-label', 'Browse hypotheses')
+  navigation.hidden = cards.length < 2
+  const positionLabel = el('small')
+  positionLabel.setAttribute('role', 'status')
+  const previousCard = button('Previous hypothesis', () =>
+    openCard(sequence[position - 1]),
+  )
+  const nextCard = button('Next hypothesis', () =>
+    openCard(sequence[position + 1]),
+  )
+  navigation.append(previousCard, positionLabel, nextCard)
+  let sequence = []
+  let position = -1
+  function updateNavigation(visible) {
+    // Retain the editing position when typing hides the active card.
+    const included = visible.includes(active)
+    jumpLabel.hidden = cards.length < 2
+    jump.replaceChildren()
+    if (!included) {
+      const placeholder = new Option('Choose a matching hypothesis', '')
+      placeholder.disabled = true
+      jump.add(placeholder)
+    }
+    for (const card of visible) {
+      const number = String(card.index + 1).padStart(2, '0')
+      jump.add(new Option(number + ' · ' + card.title, String(card.index)))
+    }
+    jump.value = included ? String(active.index) : ''
+    jump.disabled = visible.length <= (included ? 1 : 0)
+    sequence = included
+      ? visible
+      : ordered(active).filter((c) => !filtered || favorites.has(c))
+    position = sequence.indexOf(active)
+    previousCard.disabled = position <= 0
+    nextCard.disabled = position < 0 || position + 1 >= sequence.length
+    positionLabel.textContent = included
+      ? position + 1 + ' of ' + visible.length + ' in this view'
+      : 'Outside filter · ' + visible.length + ' matching'
+  }
+  const nextNote = button('', () => {
+    const next = nextUnnoted(sequence, active, notes)
+    if (next) openCard(next)
+  })
+  nextNote.hidden = cards.length < 2
+  function updateNextNote(visible) {
+    const remaining = visible.filter(
+      (c) => c !== active && !notes[c.index].trim(),
+    ).length
+    nextNote.disabled = !remaining
+    nextNote.textContent = remaining
+      ? 'Next without a note (' + remaining + ')'
+      : 'No other hypotheses without notes in this view'
+  }
+  let syncCitations
+  function rank(keepEditor = false) {
+    list.replaceChildren()
+    list.className = 'comparison'
+    const visible = ordered().filter((c) => !filtered || favorites.has(c))
+    const searching = !!search.value.trim()
+    clearSearch.hidden = !searching
+    const applied = ratingFilters()
+    ratingTitle.textContent =
+      'Filter by rating' +
+      (applied.length
+        ? ' · ' +
+          applied
+            .map(([axis, target]) => labels[axes.indexOf(axis)] + ' ' + target)
+            .join(' · ')
+        : '')
+    resetRatings.hidden = !applied.length
+    updateNoteCount()
+    const filteringNotes = !!noted.value || !!noteQuery.value.trim()
+    noteTitle.textContent =
+      'Filter by review note' +
+      (noted.value ? ' · ' + noted.selectedOptions[0].text : '') +
+      (!noteQuery.hidden && noteQuery.value.trim() ? ' · Search active' : '')
+    resetNotes.hidden = !filteringNotes
+    if (paths.length)
+      updateSourceCounts(
+        ordered(undefined, true).filter((c) => !filtered || favorites.has(c)),
+      )
+    const filteringSources = !!(fileChoice.value || roleChoice.value)
+    sourceTitle.textContent = [
+      'Filter by source',
+      fileChoice.value,
+      roleChoice.value && roleChoice.selectedOptions[0].text,
+    ]
+      .filter(Boolean)
+      .join(' · ')
+    resetSources.hidden = !filteringSources
+    const groups = [
+      searching,
+      applied.length,
+      filteringNotes,
+      filteringSources,
+      filtered,
+    ].filter(Boolean).length
+    resetAll.hidden = groups < 2 && visible.length > 0
+    if (
+      previousFilters &&
+      (filtered ||
+        filterFields.some(
+          (field) =>
+            field.value !==
+            (field === fileChoice ? previousFilters.targetPath : ''),
+        ))
+    )
+      previousFilters = undefined
+    undoReset.hidden = !previousFilters
+    searchActions.hidden = !groups && !previousFilters
+    resultCount.textContent = visible.length
+      ? visible.length +
+        ' of ' +
+        (filtered ? favorites.size : cards.length) +
+        (filtered ? ' favorites shown' : ' shown')
+      : 'No matching hypotheses. Adjust the search or filters.'
+    list.hidden = !visible.length
+    // Keep the editor mounted when typing removes its own card from the results.
+    if (keepEditor !== true) {
+      detail.hidden = !detailOpen || !visible.length
+      if (!visible.length) {
+        detail.replaceChildren()
+      } else if (!visible.includes(active) || !detail.childElementCount) {
+        if (!visible.includes(active)) active = visible[0]
+        if (detailOpen) show()
+      }
+    }
+    updateFavorites()
+    if (!detail.hidden) syncCitations?.()
+    else syncCitations = undefined
+    updateNavigation(visible)
+    updateNextNote(visible)
+    reviewScope = visible
+    updateReviewList()
+    for (const c of visible) {
+      const b = button('', () => openCard(c))
+      b.setAttribute('aria-pressed', String(c === active))
+      b.append(
+        el(
+          'small',
+          String(c.index + 1).padStart(2, '0') +
+            ' · ' +
+            c.sources.length +
+            ' files',
+        ),
+        el('b', c.title),
+      )
+      if (c.profile.sourceNote?.startsWith('Partial evidence'))
+        b.append(el('small', 'Partial evidence · Ratings withheld', 'warn'))
+      const marker = el('small', 'Review note', 'review-note-marker')
+      marker.hidden = !notes[c.index].trim()
+      b.append(marker)
+      if (rated)
+        axes.forEach((key, i) =>
+          b.append(el('span', labels[i] + ' · ' + rating(c, key, i))),
+        )
+      if (!rated) {
+        const supporting = c.citations.filter((ref) => ref.sign === '+').length
+        b.append(
+          el(
+            'span',
+            supporting +
+              ' supporting · ' +
+              (c.citations.length - supporting) +
+              ' opposing citations',
+          ),
+        )
+      }
+      if (cards.length === 1) {
+        list.append(b)
+        continue
+      }
+      const item = el('div', '', 'candidate')
+      const label = el('label')
+      const favorite = el('input')
+      favorite.type = 'checkbox'
+      favorite.checked = favorites.has(c)
+      favorite.setAttribute(
+        'aria-label',
+        'Favorite hypothesis ' + (c.index + 1) + ' · ' + c.title,
+      )
+      favorite.onchange = () => {
+        const wasFiltered = filtered
+        setFavorite(c, favorite.checked)
+        if (wasFiltered) {
+          const position = visible.indexOf(c)
+          rank()
+          const boxes = list.querySelectorAll('input')
+          const next = filtered
+            ? boxes[Math.min(position, boxes.length - 1)]
+            : list.querySelector('[aria-pressed="true"] + label input')
+          next.focus({ preventScroll: true })
+          next.scrollIntoView({ block: 'nearest' })
+        } else updateFavorites()
+      }
+      label.append(favorite, 'Favorite')
+      item.append(b, label)
+      list.append(item)
+    }
+  }
+  function show() {
+    const {
+      claim,
+      lines,
+      profile: p,
+      citations,
+      sources,
+      title,
+      index,
+    } = active
+    const article = el('article')
+    detail.tabIndex = -1
+    detail.replaceChildren(article)
+    article.append(
+      el('small', 'HYPOTHESIS ' + String(index + 1).padStart(2, '0')),
+      el('h3', title),
+      jumpLabel,
+    )
+    if (title !== claim) article.append(el('p', claim))
+    for (const line of lines) {
+      if (line.startsWith('  A supporting passage'))
+        article.append(el('p', line.trim(), 'warn'))
+    }
+    if (p.sourceNote) article.append(el('p', p.sourceNote, 'warn'))
+    if (p.recovered.length)
+      article.append(
+        el(
+          'p',
+          'Ratings from the model explanation · ' + p.recovered.join(' · '),
+          'warn',
+        ),
+      )
+    if (p.earlierYear && p.laterYear) {
+      const timeline = el('div', '', 'evidenceMap')
+      const support = citations.filter((c) => c.sign === '+')
+      for (const [i, year] of [p.earlierYear, p.laterYear].entries()) {
+        const ref = support[i]
+        if (!ref) continue
+        const milestone = el('div')
+        const heading =
+          p.approach === 'chances'
+            ? i
+              ? 'What changed'
+              : 'Original obstacle'
+            : i
+              ? 'Later observation'
+              : 'Earlier observation'
+        const original = el(
+          'blockquote',
+          ref.path + ':' + ref.num + ' · ' + ref.quote,
+        )
+        original.translate = false
+        milestone.append(el('small', year), el('h4', heading), original)
+        timeline.append(milestone)
+      }
+      article.append(timeline)
+    }
+    if (p.rationale)
+      article.append(el('h4', 'Model rationale'), el('p', p.rationale))
+    else if (rated)
+      article.append(
+        el('p', 'No rating rationale was supplied for this hypothesis.'),
+      )
+    if (p.prior?.length && p.originality === 'Low')
+      article.append(
+        el(
+          'p',
+          'The app limits originality to Low when a prior statement is cited, even if the model suggests a higher rating.',
+          'warn',
+        ),
+      )
+    if (p.prior) {
+      article.append(
+        el('h4', 'Prior statements'),
+        el(
+          'p',
+          p.prior.length
+            ? 'Related wording found in the reviewed material.'
+            : 'No prior statement cited. This does not establish novelty.',
+        ),
+      )
+      for (const ref of p.prior) article.append(el('blockquote', ref))
+    }
+    const assessment = lines.find((l) => l.startsWith('Assessment · '))
+    if (assessment)
+      article.append(el('h4', 'Assessment'), el('p', assessment.slice(13)))
+    const tree = el('div', '', 'branches'),
+      quotes = el('div')
+    const query = el('input')
+    const count = el('small')
+    count.setAttribute('role', 'status')
+    query.type = 'search'
+    query.placeholder = 'Filter citations by text or file name'
+    query.setAttribute('aria-label', query.placeholder)
+    let currentPath = ''
+    let appliedFile, appliedRole
+    const related = button('', () => {
+      const path = currentPath ?? appliedFile
+      const alreadyShowing =
+        fileChoice.value === path &&
+        !roleChoice.value &&
+        !filtered &&
+        !search.value.trim() &&
+        !ratingFilters().length &&
+        !noted.value &&
+        !noteQuery.value.trim()
+      if (!alreadyShowing) resetForSource(path)
+      sourcePanel.open = true
+      fileChoice.focus({ preventScroll: true })
+      sourcePanel.scrollIntoView({ block: 'start' })
+    })
+    const matching = button('', () => filter(null))
+    tree.append(matching)
+    syncCitations = () => {
+      if (appliedFile === fileChoice.value && appliedRole === roleChoice.value)
+        return
+      appliedFile = fileChoice.value
+      appliedRole = roleChoice.value
+      matching.hidden = !appliedFile && !appliedRole
+      matching.textContent = [
+        'Matching citations',
+        appliedFile,
+        appliedRole && roleChoice.selectedOptions[0].text,
+      ]
+        .filter(Boolean)
+        .join(' · ')
+      query.value = ''
+      filter(matching.hidden ? '' : null)
+    }
+    query.oninput = () => filter(currentPath)
+    const fold = (text) => text.normalize('NFC').toLowerCase()
+    function filter(path) {
+      currentPath = path
+      const selectedFile = path ?? appliedFile
+      const total = selectedFile
+        ? cards.filter((card) => card.sources.includes(selectedFile)).length
+        : 0
+      related.hidden = total < 2
+      related.textContent = 'Show all ' + total + ' hypotheses citing this file'
+      const term = fold(query.value.trim())
+      quotes.replaceChildren()
+      for (const b of tree.children)
+        b.setAttribute(
+          'aria-pressed',
+          String((b.dataset.path ?? null) === path),
+        )
+      for (const c of citations) {
+        if (path === null) {
+          if (appliedFile && c.path !== appliedFile) continue
+          if (
+            appliedRole &&
+            appliedRole !== 'both' &&
+            !matchesCitation([c], '', appliedRole)
+          )
+            continue
+        } else if (path && c.path !== path) continue
+        if (
+          term &&
+          !fold(c.quote).includes(term) &&
+          !fold(c.path).includes(term)
+        )
+          continue
+        const box = el('blockquote', '', '' + (c.sign === '−' ? 'warn' : ''))
+        const label = citationLabel(c)
+        box.append(
+          el('small', label + ' · ' + c.path + ':' + c.num),
+          el('div', '“' + c.quote + '”'),
+        )
+        quotes.append(box)
+      }
+      count.textContent = quotes.childElementCount
+        ? quotes.childElementCount +
+          ' of ' +
+          citations.length +
+          ' citations shown'
+        : 'No matches. Clear the filter or select All citations.'
+    }
+    article.append(
+      el('h4', 'Source connections'),
+      el(
+        'p',
+        p.bridge || 'Select a source to inspect its role in the hypothesis.',
+      ),
+    )
+    for (const path of ['', ...sources]) {
+      const items = citations.filter((c) => c.path === path)
+      const b = button(
+        path
+          ? sources.some(
+              (other) =>
+                other !== path &&
+                other.split('/').pop() === path.split('/').pop(),
+            )
+            ? path
+            : path.split('/').pop()
+          : 'All citations · ' + citations.length,
+        () => filter(path),
+      )
+      b.dataset.path = path
+      b.title = path
+      const concepts = [...new Set(items.map((c) => c.concept).filter(Boolean))]
+      if (concepts.length) b.append(el('b', ' → ' + concepts.join(' / ')))
+      if (path)
+        b.append(
+          el(
+            'small',
+            items.filter((c) => c.sign === '+').length +
+              ' supporting · ' +
+              items.filter((c) => c.sign === '−').length +
+              ' opposing',
+          ),
+        )
+      tree.append(b)
+    }
+    if (sources.length >= 2) {
+      const map = el('details')
+      map.open = !!p.approach
+      const grid = el('div', '', 'evidenceMap')
+      map.append(
+        el('summary', 'Discovery Map'),
+        el('p', 'Select a source to inspect its passages.'),
+        grid,
+      )
+      const what = el('details')
+      what.append(
+        el('summary', 'What if a source is removed?'),
+        el(
+          'p',
+          'Local citation check only. The model has not reassessed the claim.',
+        ),
+      )
+      const omit = el('select')
+      omit.setAttribute('aria-label', 'Remove a source from the count')
+      omit.add(new Option('All sources', ''))
+      const effect = el('p')
+      effect.setAttribute('role', 'status')
+      const focus = el('div')
+      for (const path of sources) {
+        omit.add(new Option(path, path))
+        const refs = citations.filter((c) => c.path === path)
+        const plus = refs.filter((c) => c.sign === '+').length
+        const card = button('', () => {
+          query.value = ''
+          filter(path)
+          focus.replaceChildren()
+          for (const c of refs) {
+            const q = el(
+              'blockquote',
+              c.sign + ' ' + path + ':' + c.num + ' · ' + c.quote,
+            )
+            q.translate = false
+            focus.append(q)
+          }
+          for (const b of nodes)
+            b.setAttribute('aria-pressed', String(b === card))
+        })
+        card.dataset.role = plus ? 'support' : 'against'
+        card.setAttribute('aria-pressed', 'false')
+        const name = el('b', path)
+        name.translate = false
+        const years = [
+          ...new Set(
+            refs.flatMap((c) => c.quote.match(/(?:19|20)\d{2}/g) || []),
+          ),
+        ]
+        card.append(
+          el('small', years.join(' · ')),
+          name,
+          el(
+            'span',
+            refs
+              .map((c) => c.concept)
+              .filter(Boolean)
+              .join(' / '),
+          ),
+          el('small', '+ ' + plus + '   − ' + (refs.length - plus)),
+        )
+        grid.append(card)
+      }
+      omit.onchange = () => {
+        const left = citations.filter((c) => c.path !== omit.value)
+        const support = new Set(
+          left
+            .filter((c) => c.sign === '+')
+            .map((c) =>
+              c.path
+                .normalize('NFC')
+                .replace(/(^|\/)(en|ja)\/([^/]+)$/i, '$1{language}/$3'),
+            ),
+        )
+        effect.replaceChildren(
+          el(
+            'strong',
+            support.size < 2
+              ? 'Fewer than two distinct supporting sources'
+              : 'Two or more supporting sources remain',
+          ),
+          el(
+            'span',
+            ' · + ' +
+              support.size +
+              ' / − ' +
+              new Set(left.filter((c) => c.sign === '−').map((c) => c.path))
+                .size,
+          ),
+        )
+        if (
+          p.earlierYear &&
+          citations
+            .filter((c) => c.sign === '+')
+            .slice(0, 2)
+            .some((c) => c.path === omit.value)
+        )
+          effect.append(el('p', 'A dated milestone is missing.'))
+      }
+      omit.onchange()
+      what.append(omit, effect)
+      if (reassess && searchNotes) {
+        const rerun = button('Prepare review without this file', () =>
+          reassess(claim, omit.value),
+        )
+        rerun.disabled = true
+        omit.addEventListener('change', () => {
+          rerun.disabled = !omit.value
+        })
+        what.append(rerun)
+      }
+      const links = el('div', '', 'sourceLinks')
+      const order = el('select')
+      order.setAttribute('aria-label', 'Group sources')
+      for (const [id, label] of [
+        ['role', 'By evidence role'],
+        ['year', 'By year in passage'],
+        ['folder', 'By folder'],
+      ])
+        order.add(new Option(label, id))
+      const nodes = [...grid.children]
+      function drawMap() {
+        const groups = new Map()
+        for (const [i, path] of sources.entries()) {
+          const node = nodes[i]
+          const group =
+            order.value === 'folder'
+              ? path.includes('/')
+                ? path.split('/')[0]
+                : 'Root folder'
+              : order.value === 'year'
+                ? node.querySelector('small').textContent.split(' · ')[0] ||
+                  'No year'
+                : node.dataset.role === 'support'
+                  ? 'Supporting sources'
+                  : 'Opposing sources'
+          if (!groups.has(group)) groups.set(group, [])
+          groups.get(group).push(node)
+        }
+        links.replaceChildren()
+        for (const [name, items] of [...groups].sort(([a], [b]) =>
+          order.value === 'role' ? 0 : a.localeCompare(b),
+        )) {
+          const branch = el('div', '', 'sourceBranch')
+          const heading = el('h4', name)
+          if (order.value === 'folder') heading.translate = false
+          const tiles = el('div', '', 'evidenceMap')
+          tiles.append(...items)
+          branch.append(heading, tiles)
+          links.append(branch)
+        }
+      }
+      grid.remove()
+      order.onchange = drawMap
+      drawMap()
+      const hub = el('b', title, 'mapHub')
+      hub.translate = false
+      map.append(order, hub, links, focus)
+      article.append(map, what)
+    }
+    article.append(tree, related)
+    if (citations.length > 1) article.append(query, count)
+    article.append(quotes)
+    if (
+      !p.sourceNote?.startsWith('Partial evidence') &&
+      !citations.some((c) => c.sign === '−') &&
+      !lines.some((line) => line.startsWith('  A supporting passage'))
+    )
+      article.append(el('p', 'No opposing passage was returned.'))
+    const test = lines.find((l) => l.startsWith('Test · '))
+    if (test) article.append(el('h4', 'How to test it'), el('p', test.slice(7)))
+    if (p.question)
+      article.append(el('h4', 'Follow-up question'), el('p', p.question))
+    if (searchNotes) {
+      article.append(el('h4', 'Investigate further'))
+      appendSearch(article)
+    }
+    const noteLabel = el('label', 'Your review note')
+    const note = el('textarea')
+    note.maxLength = 4000
+    note.value = notes[index]
+    note.placeholder = 'Record a decision, concern or next step'
+    note.autocomplete = 'off'
+    const mismatch = el(
+      'small',
+      'This note no longer matches the filter. You can continue editing.',
+      'warn',
+    )
+    mismatch.hidden = true
+    note.oninput = () => {
+      const matched = matchesNote(notes[index])
+      notes[index] = note.value
+      updateNoteCount()
+      mismatch.hidden = matchesNote(note.value)
+      if (matched !== mismatch.hidden) rank(true)
+      else updateReviewList()
+      updateNotice()
+      const marker = list.querySelector(
+        'button[aria-pressed="true"] .review-note-marker',
+      )
+      if (marker) marker.hidden = !note.value.trim()
+    }
+    noteLabel.append(note)
+    article.append(
+      noteLabel,
+      mismatch,
+      el(
+        'p',
+        'Download the full report to keep your notes. It includes all hypotheses and cited excerpts. Favorites HTML and comparison CSV omit notes.',
+      ),
+    )
+    article.append(
+      detailFavorite,
+      nextNote,
+      saveNotes,
+      inlineNotice,
+      navigation,
+    )
+    article.append(
+      button('Back to comparison', () => {
+        detailOpen = false
+        detail.replaceChildren()
+        detail.hidden = true
+        if (!matchesNote(notes[index])) rank()
+        const selected =
+          list.querySelector('[aria-pressed="true"]') ?? resetNotes
+        selected.focus({ preventScroll: true })
+        controls.scrollIntoView({ block: 'start' })
+        selected.scrollIntoView({ block: 'nearest' })
+      }),
+    )
+  }
+  if (
+    (restoreFavorites === true || restoreFavorites?.comparison) &&
+    favorites.size > 1
+  )
+    matrix.hidden = false
+  sort.onchange = rank
+  rank()
+  return {
+    pendingForExport,
+    savedPending,
+    selectionState,
+    markExported,
+    hasChanges,
+    dispose,
+  }
+}
+const [report, profiles, restore, pending] = JSON.parse(document.getElementById("payload").textContent); exploreFindings(document.getElementById("results"), report, profiles, undefined, restore, pending, true)</script></body></html>

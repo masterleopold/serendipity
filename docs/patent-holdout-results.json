@@ -1,0 +1,904 @@
+[
+  [
+    {
+      "id": 1,
+      "criterion": "A ceramic sleeve and a copper winding",
+      "quote": "A copper winding surrounds the ceramic sleeve.",
+      "conditions": [
+        "A ceramic sleeve",
+        "a copper winding"
+      ],
+      "current": "direct",
+      "facts": {
+        "proofs": [
+          {
+            "condition": 1,
+            "span": "ceramic sleeve"
+          },
+          {
+            "condition": 2,
+            "span": "copper winding"
+          }
+        ],
+        "binding": "A copper winding surrounds the ceramic sleeve.",
+        "conflict": "",
+        "alternative": "",
+        "context": "",
+        "reason": "The copper winding surrounds the ceramic sleeve."
+      },
+      "reason": "The copper winding surrounds the ceramic sleeve.",
+      "conflict": ""
+    },
+    {
+      "id": 2,
+      "criterion": "A spring latch and a manual override",
+      "quote": "A spring latch holds the lid closed.",
+      "conditions": [
+        "A spring latch",
+        "a manual override"
+      ],
+      "current": "related",
+      "facts": {
+        "proofs": [
+          {
+            "condition": 1,
+            "span": "A spring latch"
+          }
+        ],
+        "binding": "",
+        "conflict": "",
+        "alternative": "",
+        "context": "",
+        "reason": "Only the spring latch is mentioned."
+      },
+      "reason": "Only the spring latch is mentioned.",
+      "conflict": ""
+    },
+    {
+      "id": 3,
+      "criterion": "An optical encoder",
+      "quote": "The drive contains no optical encoder.",
+      "conditions": [
+        "An optical encoder"
+      ],
+      "current": "challenge",
+      "facts": {
+        "proofs": [],
+        "binding": "",
+        "conflict": "no optical encoder",
+        "alternative": "",
+        "context": "",
+        "reason": "The drive explicitly contains no optical encoder."
+      },
+      "reason": "The drive explicitly contains no optical encoder.",
+      "conflict": "no optical encoder"
+    },
+    {
+      "id": 4,
+      "criterion": "A belt drive for the spindle",
+      "quote": "A gear train drives the spindle.",
+      "conditions": [
+        "A belt drive for the spindle"
+      ],
+      "current": "alternative",
+      "facts": {
+        "proofs": [],
+        "binding": "",
+        "conflict": "",
+        "alternative": "A gear train drives the spindle.",
+        "context": "",
+        "reason": "A gear train drives the spindle instead."
+      },
+      "reason": "A gear train drives the spindle instead.",
+      "conflict": ""
+    },
+    {
+      "id": 5,
+      "criterion": "A double seal on the pump",
+      "quote": "The pump is housed in a steel cabinet.",
+      "conditions": [
+        "A double seal on the pump"
+      ],
+      "current": "missing",
+      "facts": {
+        "proofs": [],
+        "binding": "",
+        "conflict": "",
+        "alternative": "",
+        "context": "The pump is housed in a steel cabinet.",
+        "reason": "Mentions the pump but not a double seal."
+      },
+      "reason": "Mentions the pump but not a double seal.",
+      "conflict": ""
+    },
+    {
+      "id": 6,
+      "criterion": "A pressure sensor",
+      "quote": "The book has a cloth cover.",
+      "conditions": [
+        "A pressure sensor"
+      ],
+      "current": "unrelated",
+      "facts": {
+        "proofs": [],
+        "binding": "",
+        "conflict": "",
+        "alternative": "",
+        "context": "",
+        "reason": "The quote is about a book cover."
+      },
+      "reason": "The quote is about a book cover.",
+      "conflict": ""
+    },
+    {
+      "id": 7,
+      "criterion": "A removable tray and drain holes",
+      "quote": "The removable tray has six drain holes.",
+      "conditions": [
+        "A removable tray",
+        "drain holes"
+      ],
+      "current": "direct",
+      "facts": {
+        "proofs": [
+          {
+            "condition": 1,
+            "span": "removable tray"
+          },
+          {
+            "condition": 2,
+            "span": "drain holes"
+          }
+        ],
+        "binding": "The removable tray has six drain holes.",
+        "conflict": "",
+        "alternative": "",
+        "context": "",
+        "reason": "Both the removable tray and drain holes are stated."
+      },
+      "reason": "Both the removable tray and drain holes are stated.",
+      "conflict": ""
+    },
+    {
+      "id": 8,
+      "criterion": "A magnetic coupling and a flexible joint",
+      "quote": "Variant A has a magnetic coupling. Variant B has a flexible joint.",
+      "conditions": [
+        "A magnetic coupling",
+        "a flexible joint"
+      ],
+      "current": "unrelated",
+      "facts": {
+        "proofs": [],
+        "binding": "",
+        "conflict": "",
+        "alternative": "",
+        "context": "",
+        "reason": "The features appear only in separate variants, not one device."
+      },
+      "reason": "The features appear only in separate variants, not one device.",
+      "conflict": ""
+    },
+    {
+      "id": 9,
+      "criterion": "A replaceable air filter",
+      "quote": "The air filter is permanent and cannot be replaced.",
+      "conditions": [
+        "A replaceable air filter"
+      ],
+      "current": "challenge",
+      "facts": {
+        "proofs": [],
+        "binding": "",
+        "conflict": "permanent and cannot be replaced",
+        "alternative": "",
+        "context": "",
+        "reason": "The filter is permanent and cannot be replaced."
+      },
+      "reason": "The filter is permanent and cannot be replaced.",
+      "conflict": "permanent and cannot be replaced"
+    },
+    {
+      "id": 10,
+      "criterion": "A screw for securing the lid",
+      "quote": "A clip secures the lid.",
+      "conditions": [
+        "A screw for securing the lid"
+      ],
+      "current": "alternative",
+      "facts": {
+        "proofs": [],
+        "binding": "",
+        "conflict": "",
+        "alternative": "A clip secures the lid.",
+        "context": "",
+        "reason": "A clip secures the lid."
+      },
+      "reason": "A clip secures the lid.",
+      "conflict": ""
+    },
+    {
+      "id": 11,
+      "criterion": "A transparent window on the enclosure",
+      "quote": "The enclosure weighs four kilograms.",
+      "conditions": [
+        "A transparent window on the enclosure"
+      ],
+      "current": "missing",
+      "facts": {
+        "proofs": [],
+        "binding": "",
+        "conflict": "",
+        "alternative": "",
+        "context": "The enclosure weighs four kilograms.",
+        "reason": "Mentions the enclosure but not a window."
+      },
+      "reason": "Mentions the enclosure but not a window.",
+      "conflict": ""
+    },
+    {
+      "id": 12,
+      "criterion": "A heated roller",
+      "quote": "The microphone sends audio to the mixer.",
+      "conditions": [
+        "A heated roller"
+      ],
+      "current": "unrelated",
+      "facts": {
+        "proofs": [],
+        "binding": "",
+        "conflict": "",
+        "alternative": "",
+        "context": "",
+        "reason": "No roller or heating is mentioned."
+      },
+      "reason": "No roller or heating is mentioned.",
+      "conflict": ""
+    },
+    {
+      "id": 13,
+      "criterion": "可動式の棚板および高さ調整用の溝",
+      "quote": "可動式の棚板は高さ調整用の溝に差し込む。",
+      "conditions": [
+        "可動式の棚板",
+        "高さ調整用の溝"
+      ],
+      "current": "direct",
+      "facts": {
+        "proofs": [
+          {
+            "condition": 1,
+            "span": "可動式の棚板"
+          },
+          {
+            "condition": 2,
+            "span": "高さ調整用の溝"
+          }
+        ],
+        "binding": "可動式の棚板は高さ調整用の溝に差し込む。",
+        "conflict": "",
+        "alternative": "",
+        "context": "",
+        "reason": "Both the movable shelf and groove are stated."
+      },
+      "reason": "Both the movable shelf and groove are stated.",
+      "conflict": ""
+    },
+    {
+      "id": 14,
+      "criterion": "防水ケースおよび防振パッド",
+      "quote": "防水ケースに端子を配置する。",
+      "conditions": [
+        "防水ケース",
+        "防振パッド"
+      ],
+      "current": "related",
+      "facts": {
+        "proofs": [
+          {
+            "condition": 1,
+            "span": "防水ケース"
+          }
+        ],
+        "binding": "",
+        "conflict": "",
+        "alternative": "",
+        "context": "",
+        "reason": "Only the waterproof case is mentioned."
+      },
+      "reason": "Only the waterproof case is mentioned.",
+      "conflict": ""
+    },
+    {
+      "id": 15,
+      "criterion": "着脱式のカバー",
+      "quote": "カバーは固定され、取り外しはできない。",
+      "conditions": [
+        "着脱式のカバー"
+      ],
+      "current": "challenge",
+      "facts": {
+        "proofs": [],
+        "binding": "",
+        "conflict": "取り外しはできない",
+        "alternative": "",
+        "context": "",
+        "reason": "The cover is fixed and cannot be removed."
+      },
+      "reason": "The cover is fixed and cannot be removed.",
+      "conflict": "取り外しはできない"
+    },
+    {
+      "id": 16,
+      "criterion": "ねじによるパネルの固定",
+      "quote": "パネルを接着剤で固定する。",
+      "conditions": [
+        "ねじによるパネルの固定"
+      ],
+      "current": "alternative",
+      "facts": {
+        "proofs": [],
+        "binding": "",
+        "conflict": "",
+        "alternative": "パネルを接着剤で固定する。",
+        "context": "",
+        "reason": "The panel is fixed with adhesive."
+      },
+      "reason": "The panel is fixed with adhesive.",
+      "conflict": ""
+    },
+    {
+      "id": 17,
+      "criterion": "容器の断熱層",
+      "quote": "容器の容量は2リットルである。",
+      "conditions": [
+        "容器の断熱層"
+      ],
+      "current": "missing",
+      "facts": {
+        "proofs": [],
+        "binding": "",
+        "conflict": "",
+        "alternative": "",
+        "context": "容器の容量は2リットルである。",
+        "reason": "Mentions the container but not insulation."
+      },
+      "reason": "Mentions the container but not insulation.",
+      "conflict": ""
+    },
+    {
+      "id": 18,
+      "criterion": "折り畳み式の取っ手",
+      "quote": "照明の明るさを調節する。",
+      "conditions": [
+        "折り畳み式の取っ手"
+      ],
+      "current": "unrelated",
+      "facts": {
+        "proofs": [],
+        "binding": "",
+        "conflict": "",
+        "alternative": "",
+        "context": "",
+        "reason": "The quote is about lighting brightness."
+      },
+      "reason": "The quote is about lighting brightness.",
+      "conflict": ""
+    },
+    {
+      "id": 19,
+      "criterion": "A glass plate and a conductive film and an insulating rim",
+      "quote": "The glass plate carries a conductive film and an insulating rim.",
+      "conditions": [
+        "A glass plate",
+        "a conductive film",
+        "an insulating rim"
+      ],
+      "current": "direct",
+      "facts": {
+        "proofs": [
+          {
+            "condition": 1,
+            "span": "glass plate"
+          },
+          {
+            "condition": 2,
+            "span": "conductive film"
+          },
+          {
+            "condition": 3,
+            "span": "insulating rim"
+          }
+        ],
+        "binding": "The glass plate carries a conductive film and an insulating rim.",
+        "conflict": "",
+        "alternative": "",
+        "context": "",
+        "reason": "All three features appear together."
+      },
+      "reason": "All three features appear together.",
+      "conflict": ""
+    },
+    {
+      "id": 20,
+      "criterion": "A ceramic core and an outer mesh and a rubber gasket",
+      "quote": "A fine outer mesh encloses the ceramic core.",
+      "conditions": [
+        "A ceramic core",
+        "an outer mesh",
+        "a rubber gasket"
+      ],
+      "current": "related",
+      "facts": {
+        "proofs": [
+          {
+            "condition": 1,
+            "span": "ceramic core"
+          },
+          {
+            "condition": 2,
+            "span": "outer mesh"
+          }
+        ],
+        "binding": "A fine outer mesh encloses the ceramic core.",
+        "conflict": "",
+        "alternative": "",
+        "context": "",
+        "reason": "The ceramic core and outer mesh are both stated."
+      },
+      "reason": "The ceramic core and outer mesh are both stated.",
+      "conflict": ""
+    }
+  ],
+  [
+    {
+      "id": 1,
+      "criterion": "A ceramic sleeve and a copper winding",
+      "quote": "A copper winding surrounds the ceramic sleeve.",
+      "conditions": [
+        "A ceramic sleeve",
+        "a copper winding"
+      ],
+      "current": "direct",
+      "facts": {
+        "proofs": [
+          {
+            "condition": 1,
+            "span": "A copper winding surrounds the ceramic sleeve."
+          },
+          {
+            "condition": 2,
+            "span": "A copper winding surrounds the ceramic sleeve."
+          }
+        ],
+        "binding": "A copper winding surrounds the ceramic sleeve.",
+        "conflict": "",
+        "alternative": "",
+        "context": "",
+        "reason": "Quote binds the ceramic sleeve and copper winding."
+      },
+      "reason": "Quote binds the ceramic sleeve and copper winding.",
+      "conflict": ""
+    },
+    {
+      "id": 2,
+      "criterion": "A spring latch and a manual override",
+      "quote": "A spring latch holds the lid closed.",
+      "conditions": [
+        "A spring latch",
+        "a manual override"
+      ],
+      "current": "related",
+      "facts": {
+        "proofs": [
+          {
+            "condition": 1,
+            "span": "A spring latch"
+          }
+        ],
+        "binding": "",
+        "conflict": "",
+        "alternative": "",
+        "context": "",
+        "reason": "Only the spring latch is mentioned."
+      },
+      "reason": "Only the spring latch is mentioned.",
+      "conflict": ""
+    },
+    {
+      "id": 3,
+      "criterion": "An optical encoder",
+      "quote": "The drive contains no optical encoder.",
+      "conditions": [
+        "An optical encoder"
+      ],
+      "current": "challenge",
+      "facts": {
+        "proofs": [],
+        "binding": "",
+        "conflict": "no optical encoder",
+        "alternative": "",
+        "context": "",
+        "reason": "Quote explicitly excludes an optical encoder."
+      },
+      "reason": "Quote explicitly excludes an optical encoder.",
+      "conflict": "no optical encoder"
+    },
+    {
+      "id": 4,
+      "criterion": "A belt drive for the spindle",
+      "quote": "A gear train drives the spindle.",
+      "conditions": [
+        "A belt drive for the spindle"
+      ],
+      "current": "alternative",
+      "facts": {
+        "proofs": [],
+        "binding": "",
+        "conflict": "",
+        "alternative": "A gear train drives the spindle.",
+        "context": "",
+        "reason": "Gear train is a different spindle drive."
+      },
+      "reason": "Gear train is a different spindle drive.",
+      "conflict": ""
+    },
+    {
+      "id": 5,
+      "criterion": "A double seal on the pump",
+      "quote": "The pump is housed in a steel cabinet.",
+      "conditions": [
+        "A double seal on the pump"
+      ],
+      "current": "missing",
+      "facts": {
+        "proofs": [],
+        "binding": "",
+        "conflict": "",
+        "alternative": "",
+        "context": "The pump is housed in a steel cabinet.",
+        "reason": "Mentions pump but not a double seal."
+      },
+      "reason": "Mentions pump but not a double seal.",
+      "conflict": ""
+    },
+    {
+      "id": 6,
+      "criterion": "A pressure sensor",
+      "quote": "The book has a cloth cover.",
+      "conditions": [
+        "A pressure sensor"
+      ],
+      "current": "unrelated",
+      "facts": {
+        "proofs": [],
+        "binding": "",
+        "conflict": "",
+        "alternative": "",
+        "context": "",
+        "reason": "No pressure sensor is mentioned."
+      },
+      "reason": "No pressure sensor is mentioned.",
+      "conflict": ""
+    },
+    {
+      "id": 7,
+      "criterion": "A removable tray and drain holes",
+      "quote": "The removable tray has six drain holes.",
+      "conditions": [
+        "A removable tray",
+        "drain holes"
+      ],
+      "current": "direct",
+      "facts": {
+        "proofs": [
+          {
+            "condition": 1,
+            "span": "The removable tray has six drain holes."
+          },
+          {
+            "condition": 2,
+            "span": "The removable tray has six drain holes."
+          }
+        ],
+        "binding": "The removable tray has six drain holes.",
+        "conflict": "",
+        "alternative": "",
+        "context": "",
+        "reason": "Quote binds the tray and drain holes."
+      },
+      "reason": "Quote binds the tray and drain holes.",
+      "conflict": ""
+    },
+    {
+      "id": 8,
+      "criterion": "A magnetic coupling and a flexible joint",
+      "quote": "Variant A has a magnetic coupling. Variant B has a flexible joint.",
+      "conditions": [
+        "A magnetic coupling",
+        "a flexible joint"
+      ],
+      "current": "unrelated",
+      "facts": {
+        "proofs": [],
+        "binding": "",
+        "conflict": "",
+        "alternative": "",
+        "context": "",
+        "reason": "Features appear in separate variants, not one device."
+      },
+      "reason": "Features appear in separate variants, not one device.",
+      "conflict": ""
+    },
+    {
+      "id": 9,
+      "criterion": "A replaceable air filter",
+      "quote": "The air filter is permanent and cannot be replaced.",
+      "conditions": [
+        "A replaceable air filter"
+      ],
+      "current": "challenge",
+      "facts": {
+        "proofs": [],
+        "binding": "",
+        "conflict": "permanent and cannot be replaced",
+        "alternative": "",
+        "context": "",
+        "reason": "Quote says the filter cannot be replaced."
+      },
+      "reason": "Quote says the filter cannot be replaced.",
+      "conflict": "permanent and cannot be replaced"
+    },
+    {
+      "id": 10,
+      "criterion": "A screw for securing the lid",
+      "quote": "A clip secures the lid.",
+      "conditions": [
+        "A screw for securing the lid"
+      ],
+      "current": "alternative",
+      "facts": {
+        "proofs": [],
+        "binding": "",
+        "conflict": "",
+        "alternative": "A clip secures the lid.",
+        "context": "",
+        "reason": "Clip is a different lid fastener."
+      },
+      "reason": "Clip is a different lid fastener.",
+      "conflict": ""
+    },
+    {
+      "id": 11,
+      "criterion": "A transparent window on the enclosure",
+      "quote": "The enclosure weighs four kilograms.",
+      "conditions": [
+        "A transparent window on the enclosure"
+      ],
+      "current": "missing",
+      "facts": {
+        "proofs": [],
+        "binding": "",
+        "conflict": "",
+        "alternative": "",
+        "context": "The enclosure weighs four kilograms.",
+        "reason": "Mentions enclosure but not a window."
+      },
+      "reason": "Mentions enclosure but not a window.",
+      "conflict": ""
+    },
+    {
+      "id": 12,
+      "criterion": "A heated roller",
+      "quote": "The microphone sends audio to the mixer.",
+      "conditions": [
+        "A heated roller"
+      ],
+      "current": "unrelated",
+      "facts": {
+        "proofs": [],
+        "binding": "",
+        "conflict": "",
+        "alternative": "",
+        "context": "",
+        "reason": "No heated roller is mentioned."
+      },
+      "reason": "No heated roller is mentioned.",
+      "conflict": ""
+    },
+    {
+      "id": 13,
+      "criterion": "可動式の棚板および高さ調整用の溝",
+      "quote": "可動式の棚板は高さ調整用の溝に差し込む。",
+      "conditions": [
+        "可動式の棚板",
+        "高さ調整用の溝"
+      ],
+      "current": "direct",
+      "facts": {
+        "proofs": [
+          {
+            "condition": 1,
+            "span": "可動式の棚板は高さ調整用の溝に差し込む。"
+          },
+          {
+            "condition": 2,
+            "span": "可動式の棚板は高さ調整用の溝に差し込む。"
+          }
+        ],
+        "binding": "可動式の棚板は高さ調整用の溝に差し込む。",
+        "conflict": "",
+        "alternative": "",
+        "context": "",
+        "reason": "Quote binds the shelf and adjustment groove."
+      },
+      "reason": "Quote binds the shelf and adjustment groove.",
+      "conflict": ""
+    },
+    {
+      "id": 14,
+      "criterion": "防水ケースおよび防振パッド",
+      "quote": "防水ケースに端子を配置する。",
+      "conditions": [
+        "防水ケース",
+        "防振パッド"
+      ],
+      "current": "related",
+      "facts": {
+        "proofs": [
+          {
+            "condition": 1,
+            "span": "防水ケース"
+          }
+        ],
+        "binding": "",
+        "conflict": "",
+        "alternative": "",
+        "context": "",
+        "reason": "Only the waterproof case is mentioned."
+      },
+      "reason": "Only the waterproof case is mentioned.",
+      "conflict": ""
+    },
+    {
+      "id": 15,
+      "criterion": "着脱式のカバー",
+      "quote": "カバーは固定され、取り外しはできない。",
+      "conditions": [
+        "着脱式のカバー"
+      ],
+      "current": "challenge",
+      "facts": {
+        "proofs": [],
+        "binding": "",
+        "conflict": "取り外しはできない",
+        "alternative": "",
+        "context": "",
+        "reason": "Quote says the cover cannot be removed."
+      },
+      "reason": "Quote says the cover cannot be removed.",
+      "conflict": "取り外しはできない"
+    },
+    {
+      "id": 16,
+      "criterion": "ねじによるパネルの固定",
+      "quote": "パネルを接着剤で固定する。",
+      "conditions": [
+        "ねじによるパネルの固定"
+      ],
+      "current": "alternative",
+      "facts": {
+        "proofs": [],
+        "binding": "",
+        "conflict": "",
+        "alternative": "パネルを接着剤で固定する。",
+        "context": "",
+        "reason": "Adhesive is a different panel fastener."
+      },
+      "reason": "Adhesive is a different panel fastener.",
+      "conflict": ""
+    },
+    {
+      "id": 17,
+      "criterion": "容器の断熱層",
+      "quote": "容器の容量は2リットルである。",
+      "conditions": [
+        "容器の断熱層"
+      ],
+      "current": "missing",
+      "facts": {
+        "proofs": [],
+        "binding": "",
+        "conflict": "",
+        "alternative": "",
+        "context": "容器の容量は2リットルである。",
+        "reason": "Mentions container but not insulation."
+      },
+      "reason": "Mentions container but not insulation.",
+      "conflict": ""
+    },
+    {
+      "id": 18,
+      "criterion": "折り畳み式の取っ手",
+      "quote": "照明の明るさを調節する。",
+      "conditions": [
+        "折り畳み式の取っ手"
+      ],
+      "current": "unrelated",
+      "facts": {
+        "proofs": [],
+        "binding": "",
+        "conflict": "",
+        "alternative": "",
+        "context": "",
+        "reason": "No folding handle is mentioned."
+      },
+      "reason": "No folding handle is mentioned.",
+      "conflict": ""
+    },
+    {
+      "id": 19,
+      "criterion": "A glass plate and a conductive film and an insulating rim",
+      "quote": "The glass plate carries a conductive film and an insulating rim.",
+      "conditions": [
+        "A glass plate",
+        "a conductive film",
+        "an insulating rim"
+      ],
+      "current": "direct",
+      "facts": {
+        "proofs": [
+          {
+            "condition": 1,
+            "span": "The glass plate carries a conductive film and an insulating rim."
+          },
+          {
+            "condition": 2,
+            "span": "The glass plate carries a conductive film and an insulating rim."
+          },
+          {
+            "condition": 3,
+            "span": "The glass plate carries a conductive film and an insulating rim."
+          }
+        ],
+        "binding": "The glass plate carries a conductive film and an insulating rim.",
+        "conflict": "",
+        "alternative": "",
+        "context": "",
+        "reason": "Quote binds plate, film, and rim."
+      },
+      "reason": "Quote binds plate, film, and rim.",
+      "conflict": ""
+    },
+    {
+      "id": 20,
+      "criterion": "A ceramic core and an outer mesh and a rubber gasket",
+      "quote": "A fine outer mesh encloses the ceramic core.",
+      "conditions": [
+        "A ceramic core",
+        "an outer mesh",
+        "a rubber gasket"
+      ],
+      "current": "related",
+      "facts": {
+        "proofs": [
+          {
+            "condition": 1,
+            "span": "A fine outer mesh encloses the ceramic core."
+          },
+          {
+            "condition": 2,
+            "span": "A fine outer mesh encloses the ceramic core."
+          }
+        ],
+        "binding": "A fine outer mesh encloses the ceramic core.",
+        "conflict": "",
+        "alternative": "",
+        "context": "",
+        "reason": "Quote binds core and mesh; no rubber gasket."
+      },
+      "reason": "Quote binds core and mesh; no rubber gasket.",
+      "conflict": ""
+    }
+  ]
+]

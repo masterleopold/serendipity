@@ -1,0 +1,172 @@
+{
+  "digest": "82d31e494135bf4e7e9a27a6bda4513a0136e9b2b1d1cbc819fb693b01fd7dba",
+  "rows": [
+    {
+      "domain": 0,
+      "local": true,
+      "pilot": {
+        "ms": 53571,
+        "tokens": 25702,
+        "output": 2734,
+        "cached": 0,
+        "reasoning": 2727
+      },
+      "sources": 27,
+      "quotes": 85,
+      "status": [
+        "matched",
+        "matched",
+        "matched",
+        "matched"
+      ],
+      "selected": 12,
+      "reviewed": [
+        "matched",
+        "matched",
+        "matched",
+        "matched"
+      ],
+      "review": {
+        "ms": 53163,
+        "tokens": 3685,
+        "output": 4886,
+        "cached": 0,
+        "reasoning": 4856
+      }
+    },
+    {
+      "domain": 2,
+      "completed": 10,
+      "sources": 2,
+      "quotes": 2,
+      "status": [
+        "matched",
+        "matched"
+      ],
+      "selected": 2,
+      "reviewed": [
+        "matched",
+        "matched"
+      ],
+      "review": {
+        "ms": 563,
+        "tokens": 389,
+        "output": 35,
+        "cached": 0,
+        "reasoning": 25
+      },
+      "batches": [
+        {
+          "offset": 0,
+          "count": 53,
+          "ms": 7652,
+          "tokens": 19719,
+          "output": 701,
+          "cached": 0,
+          "reasoning": 694,
+          "returned": 0,
+          "rejected": 0
+        },
+        {
+          "offset": 53,
+          "count": 54,
+          "ms": 8506,
+          "tokens": 19534,
+          "output": 595,
+          "cached": 0,
+          "reasoning": 587,
+          "returned": 0,
+          "rejected": 0
+        },
+        {
+          "offset": 107,
+          "count": 48,
+          "ms": 13261,
+          "tokens": 19962,
+          "output": 878,
+          "cached": 0,
+          "reasoning": 871,
+          "returned": 0,
+          "rejected": 0
+        },
+        {
+          "offset": 155,
+          "count": 52,
+          "ms": 14461,
+          "tokens": 19680,
+          "output": 774,
+          "cached": 0,
+          "reasoning": 767,
+          "returned": 0,
+          "rejected": 0
+        },
+        {
+          "offset": 207,
+          "count": 48,
+          "ms": 13119,
+          "tokens": 19913,
+          "output": 976,
+          "cached": 0,
+          "reasoning": 969,
+          "returned": 0,
+          "rejected": 0
+        },
+        {
+          "offset": 255,
+          "count": 49,
+          "ms": 4084,
+          "tokens": 19654,
+          "output": 493,
+          "cached": 0,
+          "reasoning": 485,
+          "returned": 0,
+          "rejected": 0
+        },
+        {
+          "offset": 304,
+          "count": 53,
+          "ms": 8405,
+          "tokens": 19744,
+          "output": 1023,
+          "cached": 0,
+          "reasoning": 1016,
+          "returned": 0,
+          "rejected": 0
+        },
+        {
+          "offset": 357,
+          "count": 51,
+          "ms": 26886,
+          "tokens": 20630,
+          "output": 1150,
+          "cached": 0,
+          "reasoning": 1143,
+          "returned": 0,
+          "rejected": 0
+        },
+        {
+          "offset": 408,
+          "count": 54,
+          "ms": 9421,
+          "tokens": 20426,
+          "output": 729,
+          "cached": 0,
+          "reasoning": 722,
+          "returned": 0,
+          "rejected": 0
+        },
+        {
+          "offset": 462,
+          "count": 35,
+          "ms": 30116,
+          "tokens": 14725,
+          "output": 2045,
+          "cached": 0,
+          "reasoning": 2009,
+          "returned": 2,
+          "rejected": 0
+        }
+      ]
+    }
+  ]
+}

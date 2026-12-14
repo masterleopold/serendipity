@@ -1,0 +1,120 @@
+[
+  {
+    "size": 100,
+    "digest": "acb8dd777ffacc6516e0e8edda714e10026c7fbeab37277f8099989e97c38abe",
+    "targets": [
+      "v0.81.0",
+      "v0.86.0",
+      "v0.87.0",
+      "v0.89.0"
+    ],
+    "runs": [
+      {
+        "query": "Advanced Paste",
+        "matched": 33,
+        "ranks": [
+          11,
+          24,
+          7,
+          25
+        ]
+      },
+      {
+        "query": "Advanced Paste new utility image to text Advanced AI media transcoding",
+        "matched": 99,
+        "ranks": [
+          1,
+          20,
+          2,
+          9
+        ]
+      },
+      {
+        "query": "clipboard feature evolution",
+        "matched": 39,
+        "ranks": [
+          4,
+          23,
+          1,
+          25
+        ]
+      }
+    ]
+  },
+  {
+    "size": 37,
+    "digest": "3bf6558feb80ec04de62d65f167ac3a7935f389bf8c407423877d30e6f43129a",
+    "targets": [
+      "CN224810845U",
+      "CN224782236U",
+      "EP4840734A1",
+      "US20260374410A1"
+    ],
+    "runs": [
+      {
+        "query": "one part supports both pedalling axle and fold joint evenly separated recesses on a brake component retractable roof over a young passenger flush radio display housing integrated into the upper frame member",
+        "matched": 35,
+        "ranks": [
+          29,
+          8,
+          null,
+          17
+        ]
+      },
+      {
+        "query": "pivot crank shaft folding bicycle brake seat friction block grooves equal intervals Dachabschnitt Fahrradkindersitz Verstaulage Gebrauchslage carbon fiber top tube insert antenna display",
+        "matched": 37,
+        "ranks": [
+          16,
+          2,
+          5,
+          1
+        ]
+      },
+      {
+        "query": "bottom bracket combining crank support with a folding pivot brake pad with regularly spaced grooves movable weather canopy for a child seat wireless display in a nonconductive insert in a carbon top tube",
+        "matched": 37,
+        "ranks": [
+          12,
+          3,
+          36,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "size": 497,
+    "digest": "3ce308df829a43f4373e7e961cb2a722bdb808b9e152d1e1b425152f7723942b",
+    "targets": [
+      "12609940",
+      "35939577"
+    ],
+    "runs": [
+      {
+        "query": "Vitamin D supplementation and fracture risk",
+        "matched": 497,
+        "ranks": [
+          46,
+          374
+        ]
+      },
+      {
+        "query": "four monthly vitamin D3 older adults fractures VITAL randomized trial",
+        "matched": 497,
+        "ranks": [
+          1,
+          7
+        ]
+      },
+      {
+        "query": "ビタミンD補充と骨折の予防",
+        "matched": 483,
+        "ranks": [
+          120,
+          217
+        ]
+      }
+    ]
+  }
+]

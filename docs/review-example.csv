@@ -1,0 +1,8 @@
+﻿"run","method","input_size","proposal","group_status","group_decision","review_note","role","in_input","work","source_url","registrations","registry_urls","followup_decision"
+"1","all","1201","4","exact","pending","","proposed","yes","34315232","https://pubmed.ncbi.nlm.nih.gov/34315232/","NCT01927367","https://clinicaltrials.gov/study/NCT01927367",""
+"1","all","1201","4","exact","pending","","proposed","yes","37853351","https://pubmed.ncbi.nlm.nih.gov/37853351/","NCT01927367","https://clinicaltrials.gov/study/NCT01927367",""
+"1","all","1201","4","exact","pending","","proposed","yes","38685464","https://pubmed.ncbi.nlm.nih.gov/38685464/","NCT01927367","https://clinicaltrials.gov/study/NCT01927367",""
+"1","all","1201","5","mixed","separate","Two IDs. Review separately.","proposed","yes","35704345","https://pubmed.ncbi.nlm.nih.gov/35704345/","NCT02642419","https://clinicaltrials.gov/study/NCT02642419",""
+"1","all","1201","5","mixed","separate","Two IDs. Review separately.","proposed","yes","40802193","https://pubmed.ncbi.nlm.nih.gov/40802193/","NCT02642419","https://clinicaltrials.gov/study/NCT02642419",""
+"1","all","1201","5","mixed","separate","Two IDs. Review separately.","proposed","yes","39225258","https://pubmed.ncbi.nlm.nih.gov/39225258/","NCT03718559","https://clinicaltrials.gov/study/NCT03718559",""
+"1","all","1201","5","mixed","separate","Two IDs. Review separately.","same_registration","yes","35697255","https://pubmed.ncbi.nlm.nih.gov/35697255/","NCT02642419","https://clinicaltrials.gov/study/NCT02642419",""

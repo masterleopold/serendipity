@@ -1,0 +1,169 @@
+{
+  "digests": [
+    "06eb7f541bc8b32f3efda0e1d87edbb27afecb0c2aab1540ef29290c52d9c138",
+    "c9b6ad9741cb920f49cc99dcdf959fdb7def91ac4f692a024409d25ef6607fa3",
+    "d773bf9d72905554d4f7ff10ef9d58ea25ce0cb11feca76987db4255ed224da2"
+  ],
+  "pilot": [
+    {
+      "digest": "06eb7f541bc8b32f3efda0e1d87edbb27afecb0c2aab1540ef29290c52d9c138",
+      "status": "answered",
+      "answer": {
+        "changes": [
+          {
+            "earlier": "9.3",
+            "exception": "41.3",
+            "boundary": "25.3",
+            "claim": "At Olive Gate, independent booksellers may collect reserved stock on Saturdays without paying the usual handling charge, under the authorization dated 2026-03-12.",
+            "confirm": "A board authorization dated 2026-03-12 that grants independent booksellers Saturday collection of reserved stock at Olive Gate free of the handling charge.",
+            "reject": "Evidence that independent booksellers at Olive Gate were still charged the Saturday handling fee for reserved stock after 2026-03-12, or that the authorization applied to another group instead.",
+            "scope": "Changes the Saturday handling fee for independent booksellers collecting reserved stock at Olive Gate. School libraries remain documented as paying the fee; other customer groups and later periods are not documented."
+          }
+        ]
+      },
+      "usage": {
+        "input": 6680,
+        "output": 1157
+      },
+      "ms": 22705
+    },
+    {
+      "digest": "9f26a3dec4698e7bf36277c1ce344789c4401a64157b64a3d501266834eed03c",
+      "status": "answered",
+      "answer": {
+        "supports": [
+          2
+        ],
+        "contradicts": [],
+        "reason": "Quotation 2 directly states the 2026-03-12 authorization for independent booksellers at Olive Gate; no supplied quotation shows the fee still applied to them afterward or that the authorization covered another group."
+      },
+      "usage": {
+        "input": 406,
+        "output": 444
+      },
+      "ms": 5192
+    },
+    {
+      "digest": "7903992f46291f4c490ce6f3164cb2ffbfad704889fc60e916c1250e8dfe6c09",
+      "status": "answered",
+      "answer": {
+        "supports": [],
+        "contradicts": [],
+        "reason": "No quotation states a 2026-03-12 board authorization granting independent booksellers free Saturday collection, and none shows they were still charged after that date or that the authorization covered another group."
+      },
+      "usage": {
+        "input": 375,
+        "output": 948
+      },
+      "ms": 18855
+    },
+    {
+      "digest": "df54db26e235b0de1da44518deda9a509cc31bbd12e2bd7b9c6a1976f79d2982",
+      "status": "answered",
+      "answer": {
+        "supports": [
+          2
+        ],
+        "contradicts": [],
+        "reason": "Quotation 2 states the 2026-03-12 board authorization granting independent booksellers Saturday collection of reserved stock at Olive Gate without the usual handling charge, matching the claim. Quotation 1 predates it (2024-11-14) and shows only the earlier fee policy, not continued charging after the authorization or a different covered group, so the reject criterion is not established."
+      },
+      "usage": {
+        "input": 381,
+        "output": 279
+      },
+      "ms": 3314
+    }
+  ],
+  "scale": [
+    {
+      "digest": "c9b6ad9741cb920f49cc99dcdf959fdb7def91ac4f692a024409d25ef6607fa3",
+      "status": "answered",
+      "answer": {
+        "changes": [
+          {
+            "boundary": "529.3",
+            "claim": "At Olive Gate, independent booksellers may collect reserved stock on Saturdays without paying the usual handling charge, from 2026-03-12.",
+            "confirm": "A board authorization dated 2026-03-12 that specifically names independent booksellers, Saturday collection of reserved stock, and waiver of the usual handling charge at Olive Gate.",
+            "earlier": "177.3",
+            "exception": "881.3",
+            "reject": "A board record dated 2026-03-12 stating that independent booksellers at Olive Gate must still pay the Saturday handling charge for reserved stock.",
+            "scope": "The change covers only independent booksellers collecting reserved stock on Saturdays at Olive Gate; school libraries remain documented as paying, while other user groups and other days are not stated."
+          }
+        ]
+      },
+      "usage": {
+        "input": 138788,
+        "output": 798
+      },
+      "ms": 15435
+    },
+    {
+      "digest": "4a44fa618a3402b5f1e8591d204ee96defb11bfcd7382e5ac15e7efc48e2d29b",
+      "status": "answered",
+      "answer": {
+        "supports": [
+          2
+        ],
+        "contradicts": [],
+        "reason": "Quotation 2 is the 2026-03-12 board authorization naming independent booksellers, Saturday collection of reserved stock, and waiver of the usual handling charge at Olive Gate. No supplied quotation is a 2026-03-12 board record stating that independent booksellers must still pay the Saturday handling charge; quotation 3 concerns school libraries and quotation 1 predates the date."
+      },
+      "usage": {
+        "input": 401,
+        "output": 1083
+      },
+      "ms": 11950
+    },
+    {
+      "digest": "0d72ea94224ba03a5ab2109895e21129a1153e4827828c955a2a4f25318c2d4b",
+      "status": "answered",
+      "answer": {
+        "supports": [],
+        "contradicts": [],
+        "reason": "No quotation states a 2026-03-12 board authorization waiving the Saturday handling charge for independent booksellers; quotation 2 concerns school libraries, not independent booksellers."
+      },
+      "usage": {
+        "input": 370,
+        "output": 433
+      },
+      "ms": 6315
+    },
+    {
+      "digest": "e41a37b71bbc9873e248e92057d5f3e8b15890a650933a799ad787b878e06894",
+      "status": "answered",
+      "answer": {
+        "supports": [
+          2
+        ],
+        "contradicts": [],
+        "reason": "Quote 2 matches the claim exactly on subject, scope, direction and date (board authorization on 2026-03-12 waiving the Saturday handling charge for independent booksellers' reserved stock at Olive Gate). Quote 1 describes a 2024-11-14 fee adoption, so it is earlier and does not show that the charge still applied on 2026-03-12; the reject criterion is not met."
+      },
+      "usage": {
+        "input": 376,
+        "output": 309
+      },
+      "ms": 5796
+    }
+  ],
+  "control": {
+    "digest": "d773bf9d72905554d4f7ff10ef9d58ea25ce0cb11feca76987db4255ed224da2",
+    "status": "answered",
+    "answer": {
+      "changes": [
+        {
+          "earlier": "2.3",
+          "exception": "7.3",
+          "boundary": "5.3",
+          "claim": "As of 2026-03-12, independent booksellers collecting reserved stock on Saturdays at Olive Gate are authorized to do so without paying the usual handling charge.",
+          "confirm": "A board record dated 2026-03-12 explicitly authorizes independent booksellers to collect reserved stock on Saturdays at Olive Gate without the usual handling charge.",
+          "reject": "A board record from the same period states that independent booksellers still had to pay the Saturday handling charge at Olive Gate for reserved stock, or that no such waiver was authorized.",
+          "scope": "The Saturday handling-fee rule for reserved-stock pickups is narrowed for independent booksellers at Olive Gate. School libraries are documented as still paying the fee, while other pickup categories are not addressed."
+        }
+      ]
+    },
+    "usage": {
+      "input": 1403,
+      "output": 1828
+    },
+    "ms": 34144
+  }
+}

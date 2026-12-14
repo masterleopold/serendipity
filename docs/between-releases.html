@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serendipity · Between releases</title>
+<style>
+:root {
+        --key: light-dark(#5605fe, #6C3BFF);
+        --on-key: #fff;
+        --brand: light-dark(var(--key),#c1adff);
+        --grid: light-dark(#293d7552, #ebf1ff50);
+        --grid-fade: radial-gradient(ellipse 48% 68% at 50% 44%, #0004, #0009 62%, black);
+        --point: 18px;
+        --dot: 0.9px;
+        --feather: 1.35px;
+        --dots: radial-gradient(circle,var(--grid) var(--dot),transparent var(--feather));
+        --paper: light-dark(#f8f9ff, #08080b);
+        --panel: light-dark(#ffffff, #191a1e);
+        --ink: light-dark(#171722, #f6f7fc);
+        --muted: light-dark(#565864, #bfc1cb);
+        --line: light-dark(#d9dae4, #393a42);
+        --warn: light-dark(#923e17, #ffb788);
+}
+html{background:var(--paper)}
+
+:root {
+        color-scheme: light dark;
+--rule: 1px solid var(--line);
+        --tiny: 0.4rem;
+        --sm: 0.8rem;
+        --gap: 1.25rem;
+        --lg: 2rem;
+        --xl: 3rem;
+        --width: 72rem;
+        --rad: 1rem;
+        --font: 1rem/1.55 system-ui;
+        --meta: 0.8rem/1.5 ui-monospace, monospace;
+        --display: normal clamp(2rem, 5vw, 3.8rem)/1.1 Georgia;
+        --heading: normal 1.55rem/1.15 Georgia;
+        --logo: italic 1.8rem Georgia;
+        --art: 6rem;
+        --selected: 2px solid var(--brand);
+        --inset: -2px;
+        --scroll: 14rem;
+        --col: 18rem;
+        --field-label: 9rem;
+        --field-height: 2.9rem;
+        --chevron: 0.45rem;
+        --icon-line: 2px;
+        --focus-gap: 3px;
+      }
+@media(prefers-color-scheme:dark){:root{color-scheme:dark}}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:auto;padding:var(--gap);max-width:var(--width);background:transparent;color:var(--ink);font:var(--font);overflow-wrap:anywhere}
+header,.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sm)}
+header,section,footer{border-bottom:var(--rule);padding-block:var(--gap)}
+header,output,code,.kicker{font:var(--meta);font-variant-numeric:tabular-nums}
+h1{font:var(--display);margin-block:var(--lg) var(--gap);text-wrap:balance}
+h2{font:var(--heading);margin-block:var(--gap)}
+p{margin-block:var(--sm)}
+a,header,output,summary,.kicker{color:var(--brand)}
+button,select{font:inherit;background:var(--panel);color:var(--ink);border:var(--rule);border-radius:var(--tiny);cursor:pointer;padding:var(--sm)}
+:focus-visible{outline:var(--selected);outline-offset:var(--focus-gap)}
+input{display:block;width:100%;accent-color:var(--brand);margin-block:var(--gap)}
+summary{cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--col)),1fr));gap:var(--gap);margin-block:var(--gap)}
+article{padding:var(--gap);border:var(--rule);background:var(--panel);border-radius:var(--rad);min-width:0}
+small,footer,aside{color:var(--muted)}
+strong{color:var(--brand)}
+[data-missing="true"]{color:var(--warn)}
+progress{width:100%;accent-color:var(--brand)}
+hr{border:0;border-top:var(--rule);margin-block:var(--gap)}
+
+nav,.actions{display:flex;flex-wrap:wrap;gap:var(--sm)}
+button[aria-pressed=true],#reveal{color:var(--on-key);background:var(--key)}
+.actions{margin-block:var(--gap)}
+#track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;gap:var(--tiny);margin-block:var(--lg)}
+#track article{padding:var(--sm);text-align:center}
+#track b{display:block;font:var(--heading);margin-block:var(--sm)}
+#track a,#track small,.meta{font:var(--meta);font-variant-numeric:tabular-nums}
+#middle{border-style:dashed;color:var(--muted)}
+#middle.shown{color:var(--warn);border:var(--selected);border-color:currentColor}
+h1{font-size:clamp(var(--lg),5vw,var(--xl))}
+#verdict{color:var(--warn);font-weight:bold}
+details{padding-block:var(--sm)}
+#stats{font:var(--meta);margin-block:var(--gap)}
+#stats div{padding:var(--sm);border-left:var(--selected)}
+#stats b{display:block;font:var(--heading);font-variant-numeric:tabular-nums}
+li{margin-block:var(--sm)}
+#proof{margin-block:var(--gap)}
+
+:root {
+        color-scheme: light dark;
+        --sans: "TT Norms Pro", "Helvetica Neue", "Hiragino Sans", Arial, sans-serif;
+        --desk: 84rem;
+        --key: light-dark(#5605fe, #6C3BFF);
+        --on-key: #fff;
+        --key-hover: #4710c5;
+        --key-edge: light-dark(var(--key),#9975ff);
+        --brand: light-dark(var(--key),#c1adff);
+        --selected-surface: light-dark(#eee9ff,#2a2145);
+        --art-business: light-dark(#066990,#68d8ff);
+        --art-patent: light-dark(#305be4,#88aaff);
+        --art-drug: var(--brand);
+        --canvas: light-dark(#f5f7fc, #111216);
+        --chrome: light-dark(#ffffffdc, #1c1d21dc);
+        --edge: light-dark(#14245332, #e2ebff38);
+        --grid: light-dark(#293d7552, #ebf1ff50);
+        --grid-fade: radial-gradient(ellipse 48% 68% at 50% 44%, #0004, #0009 62%, black);
+        --grid-top: linear-gradient(#0003,black calc(var(--bar) + var(--lg)));
+        --grid-hero: radial-gradient(ellipse 50% 41% at 50% 38%,#0002,black);
+        --grid-work: linear-gradient(#0004,black 20%);
+        --surface: light-dark(#eef2fb, #202124);
+        --glass: light-dark(#ffffffce, #121521cc);
+        --composer-surface: light-dark(#ffffff42,#35344536);
+        --composer-filter: blur(16px) saturate(4);
+        --drop: 0 1.25rem 4rem #06051d24;
+        --circle: 999px;
+        --bar: 4.8rem;
+        --point: 18px;
+        --dot: 0.9px;
+        --feather: 1.35px;
+        --dots: radial-gradient(circle,var(--grid) var(--dot),transparent var(--feather));
+        --dot-stencil: radial-gradient(circle,
+          black 1.2px,light-dark(#0003,#0008) 1.7px,light-dark(#0001,#0004) 2.5px,
+          light-dark(#00000006,#0000001c) 3.8px,light-dark(#00000002,#00000009) 5.6px,transparent 7.8px);
+        --dot-ice: light-dark(#0082a8b8,#35efff);
+        --dot-blue: light-dark(#1e54edb0,#508aff);
+        --dot-violet: light-dark(#5605fea6,#a071ff);
+        --dot-pink: light-dark(#b320a996,#ff78e4);
+        --dot-wave: repeating-linear-gradient(118deg,
+          var(--dot-ice) 0%,var(--dot-blue) 9%,var(--dot-violet) 16%,
+          var(--dot-pink) 23%,var(--dot-violet) 29%,var(--dot-blue) 35%,var(--dot-ice) 43%);
+        --dot-motion: dot-wave 14s -4s ease-in-out infinite alternate;
+        --dot-top: linear-gradient(#0002,#0006 var(--bar),black calc(var(--bar) + var(--xl)));
+        --dot-shade: radial-gradient(ellipse 51% 50% at 50% 36%,#0001 28%,#0004 56%,#000e 86%,black);
+        --dot-narrow: radial-gradient(ellipse 69% 32% at 50% 35%,#0001 38%,#0004 60%,black);
+        --hero-font: 450 clamp(3rem, min(7vw,11svh), 6.5rem)/1.02 var(--sans);
+        --tight: -0.042em;
+        --subhead: 450 clamp(1rem,1.65vw,1.42rem)/1.45 var(--sans);
+        --fade: 180ms ease;
+        --haze: 2rem;
+        --curve: 1.7rem;
+        --control: 2.8rem;
+        --paper: light-dark(#f8f9ff, #08080b);
+        --panel: light-dark(#ffffff, #191a1e);
+        --ink: light-dark(#171722, #f6f7fc);
+        --muted: light-dark(#565864, #bfc1cb);
+        --line: light-dark(#d9dae4, #393a42);
+        --warn: light-dark(#923e17, #ffb788);
+        --rule: 1px solid var(--line);
+        --tiny: 0.4rem;
+        --sm: 0.8rem;
+        --gap: 1.25rem;
+        --lg: 2rem;
+        --xl: 3rem;
+        --width: 72rem;
+        --touch: 2.65rem;
+        --prose: 46rem;
+        --deck: 450 clamp(1.05rem,1.35vw,1.2rem)/1.55 var(--sans);
+        --page-title: 450 clamp(2rem,4.25vw,3.35rem)/1.12 var(--sans);
+        --ring: 2px solid var(--brand);
+        --rad: 1rem;
+        --font: 450 1rem/1.55 var(--sans);
+        --meta: 500 0.875rem/1.45 var(--sans);
+        --display: 450 clamp(2rem, 5vw, 3.8rem)/1.1 var(--sans);
+        --heading: 500 1.55rem/1.2 var(--sans);
+        --logo: 600 1.65rem/1.2 var(--sans);
+        --art: 6rem;
+        --selected: 2px solid var(--brand);
+        --inset: -2px;
+        --scroll: 14rem;
+        --col: 18rem;
+        --field-label: 9rem;
+        --field-height: 2.9rem;
+        --chevron: 0.45rem;
+        --icon-line: 2px;
+        --focus-gap: 3px;
+      }
+
+/* Keep standalone benchmark exports readable without the workspace runtime. */
+:root[data-theme=light] {color-scheme:light}
+:root[data-theme=dark] {color-scheme:dark}
+html {background:var(--canvas)}
+body {
+  background:transparent;color:var(--ink);font:var(--font);max-width:var(--width);
+  margin:auto;padding:0 var(--gap) var(--xl);overflow-wrap:anywhere;
+}
+body::before {
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:var(--dot-wave);opacity:.3;
+  mask-image:var(--dot-stencil),var(--grid-fade);
+  mask-size:var(--point) var(--point),cover;mask-composite:intersect;
+}
+body > header {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--sm);
+  min-height:var(--bar);margin:0 0 var(--gap);padding-block:var(--sm);border-bottom:var(--rule);
+  font:var(--meta);letter-spacing:normal;
+}
+body > header > :is(strong,b) {font:var(--logo);letter-spacing:var(--tight);color:var(--ink)}
+body > header > :is(strong,b) {margin-right:auto}
+body > header > :is(strong,b) + :is(span,small) {margin-right:auto}
+body > header :is(nav,.btns) {display:flex;flex-wrap:wrap;gap:var(--tiny);align-items:center;margin:0}
+body > header a {font:var(--meta);color:var(--brand);text-decoration:none}
+body > header a:hover {text-decoration:underline}
+a {text-underline-offset:var(--focus-gap)}
+body :is(button,select) {
+  border-radius:var(--circle);font:var(--meta);min-height:var(--touch);
+  padding:var(--tiny) var(--gap);max-width:100%;
+}
+body > header button {background:var(--chrome);border:var(--rule);color:var(--ink)}
+body button:enabled:hover {border-color:var(--brand)}
+body :focus-visible {outline:var(--ring);outline-offset:var(--focus-gap)}
+body h1 {font:var(--page-title);letter-spacing:var(--tight);text-wrap:balance}
+body h1:lang(ja) {letter-spacing:normal;line-height:1.35}
+body h2 {font:var(--heading);text-wrap:balance}
+body h1 + p {font:var(--deck);color:var(--muted);max-width:var(--prose);text-wrap:pretty}
+body main > small:first-child,.kicker {font:var(--meta);letter-spacing:normal;color:var(--brand)}
+@media(max-width:44rem) {
+  body {padding-inline:var(--sm)}
+  body > header {min-height:auto;gap:var(--sm);margin-bottom:var(--sm)}
+  body > header > :is(strong,b) {font-size:var(--gap)}
+  body > header :is(nav,.btns) {flex:auto;justify-content:flex-end}
+  body :is(button,select) {padding-inline:var(--sm)}
+  body h1 + p {font:var(--font)}
+  body::before {opacity:.15}
+}
+body > header .backLink {display:inline-flex;margin-left:auto;align-items:center;min-height:var(--touch)}
+@media(max-width:44rem) {
+  body > header .backLink {order:2;min-height:auto;margin-left:0}
+}
+
+#track {gap:var(--sm)}
+#track article {padding-block:var(--gap);border-radius:var(--rad)}
+#track small {color:var(--brand)}
+#reveal {padding-inline:var(--gap)}
+@media(max-width:30rem) {
+  #track {gap:var(--tiny);margin-block:var(--gap)}
+  #track article {padding:var(--sm) var(--tiny)}
+  #track b {font:var(--font);font-weight:600}
+}
+</style></head>
+<body>
+<header><b>Serendipity</b><span>Kubernetes</span><nav><button id="lang">Japanese</button><button id="theme">Light / Dark</button></nav><a hidden class="backLink" href="/benchmark">← All benchmarks</a></header>
+<main>
+<section><span class="kicker" id="tag"></span><h1 id="question"></h1><p id="intro"></p>
+<div id="track">
+<article><small>v1.32</small><b id="a"></b><a href="https://github.com/kubernetes/kubernetes/blob/v1.35.0/CHANGELOG/CHANGELOG-1.32.md#L1650">L1650 ↗</a></article>
+<article id="middle"><small>v1.33</small><b id="b"></b><a id="source" href="https://github.com/kubernetes/kubernetes/blob/v1.35.0/CHANGELOG/CHANGELOG-1.33.md#L1407">L1407 ↗</a></article>
+<article><small>v1.34</small><b id="c"></b><a href="https://github.com/kubernetes/kubernetes/blob/v1.35.0/CHANGELOG/CHANGELOG-1.34.md#L727">L727 ↗</a></article>
+</div>
+<div class="actions"><button id="reveal"></button><button id="again"></button></div>
+<div aria-live="polite"><p id="verdict"></p></div>
+<div id="story">
+<p id="why"></p><p><a id="gate" href="https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/#feature-gates"></a></p>
+<details id="early"><summary id="more"></summary><p id="attempt"></p>
+<a href="https://github.com/kubernetes/kubernetes/blob/v1.35.0/CHANGELOG/CHANGELOG-1.31.md#L2077">1.31 · L2077 ↗</a> ·
+<a href="https://github.com/kubernetes/kubernetes/blob/v1.35.0/CHANGELOG/CHANGELOG-1.31.md#L2300">1.31 · L2300 ↗</a>
+</details>
+</div>
+</section>
+<section id="evidence">
+<span id="label" class="kicker"></span><h2 id="compare"></h2><p id="protocol"></p>
+<div id="methods" class="actions"></div><div aria-live="polite">
+<div id="stats" class="grid"></div><p id="explanation"></p><ol id="proof"></ol>
+</div>
+<details><summary id="model"></summary><p id="answer" lang="en"></p></details>
+<p id="limits"></p>
+</section>
+</main>
+<footer>Kubernetes / CHANGELOG · v1.35.0 · <a href="https://github.com/kubernetes/kubernetes/tree/v1.35.0/CHANGELOG">GitHub</a> · <a href="https://github.com/kubernetes/kubernetes/blob/v1.35.0/LICENSE">Apache 2.0</a></footer>
+<script>
+const trials=[{"name":"full","records":2923,"calls":1,"input":113397,"output":2747,"ms":17835,"status":"answered","available":5,"matched":[true,true,true,true,true],"primary":true,"invalid":[],"index":0,"kept":[true,true,true,true,true],"scope":"kube-apiserver stopped enabling the beta WatchList gate in 1.33, and kube-controller-manager stopped opting into WatchListClient; both were enabled again in 1.34."},{"name":"search","records":70,"calls":1,"input":3042,"output":10000,"ms":159045,"status":"length","available":2,"matched":[false,false,false,false,false],"primary":false,"invalid":[],"index":1,"kept":[false,true,false,false,true]},{"name":"expanded","records":173,"calls":1,"input":7933,"output":1476,"ms":13295,"status":"answered","available":5,"matched":[true,true,true,true,true],"primary":true,"invalid":[],"index":2,"kept":[true,true,true,true,true],"scope":"kube-controller-manager's WatchListClient opt-in changed: it was enabled in 1.32, disabled in 1.33, and restored in 1.34; an earlier 1.31 attempt was reverted in the same minor release."},{"name":"merged","records":100,"calls":6,"input":118281,"output":13785,"ms":202346,"status":"answered","available":5,"matched":[true,true,true,true,true],"primary":true,"invalid":[],"index":3,"kept":[true,true,true,true,true],"scope":"kube-apiserver's WatchList feature gate and kube-controller-manager's WatchListClient opt-in changed; this does not extend the behavior to all users."}]
+const $=id=>document.getElementById(id)
+let openCase=false, ja=false, chosen=0
+const t=(en,jp)=>ja?jp:en
+function draw(){
+  document.documentElement.lang=ja?'ja':'en'
+  $('lang').textContent=t('Japanese','English')
+  $('theme').textContent=t('Light / Dark','配色を切り替える')
+  $('tag').textContent=t('SUBQ SAVANT 1.4 / 2,923 RELEASE ENTRIES / SAVED RUN','SUBQ SAVANT 1.4 / 変更記録2,923件 / 保存済みの実測')
+  $('question').textContent=t('Did the setting stay on?','1.33でも有効だった？')
+  $('intro').textContent=t('The Kubernetes controller manager opted into WatchListClient in both 1.32 and 1.34. What would a comparison of those two versions miss?',
+    'Kubernetes のコントローラーマネージャーは、1.32と1.34で WatchListClient を有効にしました。この2つのバージョンだけを比べると、何を見落とすでしょうか。')
+  $('a').textContent=$('c').textContent=t('Opted in','有効')
+  $('b').textContent=openCase?t('Opt-in dropped','指定を解除'):'?'
+  $('source').hidden=!openCase
+  $('middle').classList.toggle('shown',openCase)
+  $('reveal').textContent=t('Reveal the middle release','1.33の記録を見る')
+  $('again').textContent=t('Hide the middle release','1.33の記録を隠す')
+  $('reveal').hidden=openCase
+  $('again').hidden=$('story').hidden=$('evidence').hidden=!openCase
+  $('verdict').textContent=openCase?t('Version 1.33 dropped the opt-in. A check of only the endpoints would miss that interruption.',
+    '1.33では有効化の指定を外していました。両端の比較では、途中の変更が分かりません。'):''
+  $('why').textContent=t('Check the component before changing your rollout plan. The general client default was false across all three releases. The controller manager made a separate choice. The API server also had its own gate, WatchList.',
+    '一般のクライアントでは、1.32から1.34まで既定で無効です。コントローラーマネージャーには個別の設定があります。APIサーバー側の設定名は WatchList です。')
+  $('gate').textContent=t('Check the official defaults ↗','公式の既定値一覧を確認 ↗')
+  $('more').textContent=t('Why two entries for version 1.31?','1.31に記録が2件ある理由')
+  $('attempt').textContent=t('The release notes record both an earlier rollout and its reversal. The first entry alone can be misleading.',
+    '1.31の変更履歴には導入と取り消しの両方が記載されています。導入の記録だけを読むと、取り消しを見落とします。')
+  $('label').textContent=t('THE DISCOVERY / SAVED RESPONSES','発見の過程 / 保存済みの回答')
+  $('compare').textContent=t('Which records survived each step?','各方式で見つかった記録')
+  $('protocol').textContent=t('We asked for an on–off–on sequence, plus any earlier rollout and reversal within one release. We supplied no setting name, component or target versions. The five source links above form our answer key.',
+    '同じ設定を有効化し、解除した後に再び有効化した事例を探しました。その前の導入と取り消しも対象です。検索対象の設定名やバージョンは指示に含めていません。上のリンク5件を採点に使いました。')
+  const names=ja?['全件','検索','検索と識別子','分割と統合']:['All entries','Search','Search + names','Split and merge']
+  $('methods').replaceChildren(...trials.map((r,i)=>{
+    const b=document.createElement('button')
+    b.textContent=names[r.index]
+    b.setAttribute('aria-pressed',String(chosen===i))
+    b.onclick=()=>{chosen=i;draw();$('methods').children[i].focus({preventScroll:true})}
+    return b
+  }))
+  const row=trials[chosen]
+  const hits=row.matched.filter(Boolean).length
+  $('stats').replaceChildren(...[[t('In final input','判定に渡した根拠'),row.available+' / 5'],[t('Correct IDs','一致した参照先'),hits+' / 5'],[t('Calls / input tokens','呼び出し回数 / 入力トークン'),row.calls+' / '+row.input.toLocaleString('en-US')]].map(([k,v])=>{
+    const d=document.createElement('div'),b=document.createElement('b')
+    b.textContent=v
+    d.append(k,b)
+    return d
+  }))
+  $('explanation').textContent=[
+    t('One request read every selected entry in shuffled order.','選んだ記録を並べ替え、全件を1回で読みました。'),
+    t('Three fixed queries combined keyword and semantic results.','検索語を3通り用意し、キーワード検索と意味検索の結果をまとめました。'),
+    t('We added entries that share an uncommon identifier with a search result.','検索結果と共通する珍しい識別子を含む記録を追加しました。'),
+    t('Five calls each selected up to 20 entries. A sixth read the selected text.','5回に分けて各回最大20件を選び、6回目に選んだ原文をまとめて読みました。')
+  ][row.index]+' '+t('Final entries: ','判定に使った件数は')+row.records.toLocaleString('en-US')+t('.','件です。')
+  const labels=ja?['1.32 有効化','1.33 解除','1.34 再適用','1.31 導入','1.31 取り消し']:['1.32 Opt-in','1.33 Interruption','1.34 Return','1.31 First attempt','1.31 Reversal']
+  $('proof').replaceChildren(...row.matched.map((hit,i)=>{
+    const li=document.createElement('li')
+    li.textContent=labels[i]+' · '+(hit?t('Matched','一致'):row.kept[i]?row.status==='length'?t('Available, no answer','入力にあるが回答なし'):t('Available, missed','入力にあるが不一致'):t('Absent from input','入力に含まれない'))
+    li.dataset.missing=String(!hit)
+    return li
+  }))
+  if(row.status==='length'){
+    $('stats').children[1].querySelector('b').textContent=t('No answer','回答なし')
+    $('explanation').append(t(' The call reached its 10,000-token output limit. No IDs were scored.', ' 出力が上限の10,000トークンに達したため、回答を採点できませんでした。'))
+  }
+  $('model').parentElement.hidden=row.status!=='answered'
+  $('model').textContent=t('Read the saved model explanation','モデルの説明を原文で読む（英語）')
+  $('answer').textContent=row.scope||'No completed explanation.'
+  $('limits').textContent=t('One case, chosen after inspecting the history. We graded exact row IDs. The timeline and explanation above are editorial. The masked middle release is a reading exercise. No new inference runs here.',
+    '履歴を確認して選んだ1事例です。採点は記録番号の一致に基づきます。年表と解説は作成者が編集しました。1.33の表示を切り替えても、モデルへの再送信はありません。')
+}
+$('lang').onclick=()=>{ja=!ja;draw()}
+$('theme').onclick=()=>{
+  const root=document.documentElement
+  const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches
+  root.dataset.theme=dark?'light':'dark'
+}
+$('reveal').onclick=()=>{openCase=true;draw();$('again').focus({preventScroll:true})}
+$('again').onclick=()=>{openCase=false;draw();$('reveal').focus({preventScroll:true})}
+draw()
+</script></body></html>

@@ -1,0 +1,1625 @@
+[
+  {
+    "repo": "PowerToys",
+    "audit": {
+      "status": "contradicted",
+      "count": 40,
+      "lines": [
+        {
+          "id": "R31L8",
+          "tag": "v0.100.2",
+          "date": "2026-06-26T10:12:02Z",
+          "quote": "| Description | Filename | sha256 hash |"
+        },
+        {
+          "id": "R31L10",
+          "tag": "v0.100.2",
+          "date": "2026-06-26T10:12:02Z",
+          "quote": "| Per user - x64 | [PowerToysUserSetup-0.100.2-x64.exe][ptUserX64] | 945FDF327E4D38E4CED61B0727B7AB8A1222958782982052989DDF7CB7096F62 |"
+        },
+        {
+          "id": "R31L11",
+          "tag": "v0.100.2",
+          "date": "2026-06-26T10:12:02Z",
+          "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.100.2-arm64.exe][ptUserArm64] | 5554984D72C30D5FD26355569D1CA8D63B74F0062EE4E59E0186E28216C837AE |"
+        },
+        {
+          "id": "R31L12",
+          "tag": "v0.100.2",
+          "date": "2026-06-26T10:12:02Z",
+          "quote": "| Machine wide - x64 | [PowerToysSetup-0.100.2-x64.exe][ptMachineX64] | 73C04AAC8052420111FE5CDC0098EC8415D87CBDBD42DE253E9AF959781CBF9E |"
+        },
+        {
+          "id": "R31L13",
+          "tag": "v0.100.2",
+          "date": "2026-06-26T10:12:02Z",
+          "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.100.2-arm64.exe][ptMachineArm64] | E78BBE00472612FA5BF91D8B253425F674DDD21A32C96B8A120681726CFF40F0 |"
+        },
+        {
+          "id": "R32L10",
+          "tag": "v0.101.2362.0",
+          "date": "2026-08-25T08:34:52Z",
+          "quote": "| Description | Filename | sha256 hash |"
+        },
+        {
+          "id": "R32L12",
+          "tag": "v0.101.2362.0",
+          "date": "2026-08-25T08:34:52Z",
+          "quote": "| Per user - x64 | [PowerToysUserSetup-0.101.2362.0-x64.exe][ptUserX64] | D56FA7130FA68AFE553068C15A59A6B24C8DBCC9A0989A43EF0FC5A373230DE3 |"
+        },
+        {
+          "id": "R32L13",
+          "tag": "v0.101.2362.0",
+          "date": "2026-08-25T08:34:52Z",
+          "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.101.2362.0-arm64.exe][ptUserArm64] | 4C2AE5156B7E4F1F5BA744BA6E1CF6BFE3D9614978356E6B00AA47CAB86350DB |"
+        },
+        {
+          "id": "R32L14",
+          "tag": "v0.101.2362.0",
+          "date": "2026-08-25T08:34:52Z",
+          "quote": "| Machine wide - x64 | [PowerToysSetup-0.101.2362.0-x64.exe][ptMachineX64] | F27E4B4B01BFF1A74BFA0116C99F9205F7138DB6F7DFCAA9223FB8B635FE6050 |"
+        },
+        {
+          "id": "R32L15",
+          "tag": "v0.101.2362.0",
+          "date": "2026-08-25T08:34:52Z",
+          "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.101.2362.0-arm64.exe][ptMachineArm64] | BEE299302C0CD59E282BDC92CC8AAF737713EABCCA77BB8BF09F43745D43CD93 |"
+        },
+        {
+          "id": "R33L5",
+          "tag": "v0.102.2933.0",
+          "date": "2026-10-21T07:45:57Z",
+          "quote": "| Description | Filename | sha256 hash |"
+        },
+        {
+          "id": "R33L7",
+          "tag": "v0.102.2933.0",
+          "date": "2026-10-21T07:45:57Z",
+          "quote": "| Per user - x64 | [PowerToysUserSetup-0.102.2933.0-x64.exe][ptUserX64] | EC0FD364AE1689A5E8FBEFB46BAD5C274C7BF0FBE9E828E14C88B44432ADA816 |"
+        },
+        {
+          "id": "R33L8",
+          "tag": "v0.102.2933.0",
+          "date": "2026-10-21T07:45:57Z",
+          "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.102.2933.0-arm64.exe][ptUserArm64] | FDC0F3D06000264DC0947E7B0AE3EC63D682C5BA13198FBFBD49149EF69A94F5 |"
+        },
+        {
+          "id": "R33L9",
+          "tag": "v0.102.2933.0",
+          "date": "2026-10-21T07:45:57Z",
+          "quote": "| Machine wide - x64 | [PowerToysSetup-0.102.2933.0-x64.exe][ptMachineX64] | EBADDACFA615614D8B8EC695009EA092C2B64D039AE629A4B9BF0B541E854C3D |"
+        },
+        {
+          "id": "R33L10",
+          "tag": "v0.102.2933.0",
+          "date": "2026-10-21T07:45:57Z",
+          "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.102.2933.0-arm64.exe][ptMachineArm64] | C98C741E283D13C8308491D9E185F287323F2727F1C3C1C9E59DC6843330B6CD |"
+        },
+        {
+          "id": "R34L5",
+          "tag": "v0.102.3001",
+          "date": "2026-10-27T10:10:02Z",
+          "quote": "| Description | Filename | SHA256 |"
+        },
+        {
+          "id": "R34L7",
+          "tag": "v0.102.3001",
+          "date": "2026-10-27T10:10:02Z",
+          "quote": "| Per user - x64 | [PowerToysUserSetup-0.102.3001.0-x64.exe][ptUserX64] | `4459B9F1AD5D70A342E109FFB66DBBB08EA07B2D2EC5634B314F878700F9FF0B` |"
+        },
+        {
+          "id": "R34L8",
+          "tag": "v0.102.3001",
+          "date": "2026-10-27T10:10:02Z",
+          "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.102.3001.0-arm64.exe][ptUserArm64] | `074208C93541BE77BB6E875D436A8A765E21649F2613196CEE62D9CA936611F2` |"
+        },
+        {
+          "id": "R34L9",
+          "tag": "v0.102.3001",
+          "date": "2026-10-27T10:10:02Z",
+          "quote": "| Machine wide - x64 | [PowerToysSetup-0.102.3001.0-x64.exe][ptMachineX64] | `3FB386E628296D6F960F8EFC92B47FAFA9E29C915C5EFD774255A95190DCC87D` |"
+        },
+        {
+          "id": "R34L10",
+          "tag": "v0.102.3001",
+          "date": "2026-10-27T10:10:02Z",
+          "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.102.3001.0-arm64.exe][ptMachineArm64] | `1D6A23E643B4E34EA1C3292AD4F8615BC1082AC938B0998D56899264DDA5E2AD` |"
+        },
+        {
+          "id": "R35L5",
+          "tag": "v0.102.3101",
+          "date": "2026-11-06T09:54:30Z",
+          "quote": "| Description | Filename | SHA256 |"
+        },
+        {
+          "id": "R35L7",
+          "tag": "v0.102.3101",
+          "date": "2026-11-06T09:54:30Z",
+          "quote": "| Per user - x64 | [PowerToysUserSetup-0.102.3101.0-x64.exe][ptUserX64] | `4B4C49A31E8B7E6A36647CCD3033ACB0AD56C306595A9409E59865C3C27D1CF2` |"
+        },
+        {
+          "id": "R35L8",
+          "tag": "v0.102.3101",
+          "date": "2026-11-06T09:54:30Z",
+          "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.102.3101.0-arm64.exe][ptUserArm64] | `E80D5E784173101BBB4BD95EDE66CF1974C230CA81EBEB16FEBA25FDD5FFCE87` |"
+        },
+        {
+          "id": "R35L9",
+          "tag": "v0.102.3101",
+          "date": "2026-11-06T09:54:30Z",
+          "quote": "| Machine wide - x64 | [PowerToysSetup-0.102.3101.0-x64.exe][ptMachineX64] | `F1D24A49346167322EB64A2458BD82810519920D1DA4C0AEB1788E54C345D142` |"
+        },
+        {
+          "id": "R35L10",
+          "tag": "v0.102.3101",
+          "date": "2026-11-06T09:54:30Z",
+          "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.102.3101.0-arm64.exe][ptMachineArm64] | `65663AFB8FA77B4DB257BC9494F66AC91A2B063AE0BFE2CD85E9DE958C92EE8B` |"
+        },
+        {
+          "id": "R36L8",
+          "tag": "v0.103.3099",
+          "date": "2026-11-09T04:21:42Z",
+          "quote": "| Description | Filename | SHA256 |"
+        },
+        {
+          "id": "R36L10",
+          "tag": "v0.103.3099",
+          "date": "2026-11-09T04:21:42Z",
+          "quote": "| Per user - x64 | [PowerToysUserSetup-0.103.3099.0-x64.exe][ptUserX64] | `4F9935320F058E9412FA4D0FFCE43CCEB73BA56E1F938E987B9947FBAF1F90C3` |"
+        },
+        {
+          "id": "R36L11",
+          "tag": "v0.103.3099",
+          "date": "2026-11-09T04:21:42Z",
+          "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.103.3099.0-arm64.exe][ptUserArm64] | `A8E1E29898D65FD1AD95C46C82861579939E88B9B68E98AFC50A37D666E3F03F` |"
+        },
+        {
+          "id": "R36L12",
+          "tag": "v0.103.3099",
+          "date": "2026-11-09T04:21:42Z",
+          "quote": "| Machine wide - x64 | [PowerToysSetup-0.103.3099.0-x64.exe][ptMachineX64] | `0C564D379C3F4F41CF354902EA19CC43C8897634E321344CA8BBE04CC943D68E` |"
+        },
+        {
+          "id": "R36L13",
+          "tag": "v0.103.3099",
+          "date": "2026-11-09T04:21:42Z",
+          "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.103.3099.0-arm64.exe][ptMachineArm64] | `B114DD2EC9EE6DAF016FAF939CF97C289367FD6F36E455EE466CCAD33078BF00` |"
+        },
+        {
+          "id": "R37L8",
+          "tag": "v0.103.3131",
+          "date": "2026-11-10T15:59:48Z",
+          "quote": "| Description | Filename | SHA256 |"
+        },
+        {
+          "id": "R37L10",
+          "tag": "v0.103.3131",
+          "date": "2026-11-10T15:59:48Z",
+          "quote": "| Per user - x64 | [PowerToysUserSetup-0.103.3131.0-x64.exe][ptUserX64] | `4AC2B54997BA57823A3FD720DCEC01C269F8C06DB2DFFC3EBE1D95EF3830C25B` |"
+        },
+        {
+          "id": "R37L11",
+          "tag": "v0.103.3131",
+          "date": "2026-11-10T15:59:48Z",
+          "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.103.3131.0-arm64.exe][ptUserArm64] | `75E8A64CF895F440F60E0F2A4CC6BA9E6071E997A12D7613159B1575181C1B64` |"
+        },
+        {
+          "id": "R37L12",
+          "tag": "v0.103.3131",
+          "date": "2026-11-10T15:59:48Z",
+          "quote": "| Machine wide - x64 | [PowerToysSetup-0.103.3131.0-x64.exe][ptMachineX64] | `DE342B73AF2CC87E48D501D3974132F327265063C7867917D21C9DC76C24D88E` |"
+        },
+        {
+          "id": "R37L13",
+          "tag": "v0.103.3131",
+          "date": "2026-11-10T15:59:48Z",
+          "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.103.3131.0-arm64.exe][ptMachineArm64] | `0930865EA2D0C3F2FB423F32A516E562F04373F349B80F9F4E5A18826DDCD715` |"
+        },
+        {
+          "id": "R38L8",
+          "tag": "v0.103.3151",
+          "date": "2026-11-13T06:48:43Z",
+          "quote": "| Description | Filename | SHA256 |"
+        },
+        {
+          "id": "R38L10",
+          "tag": "v0.103.3151",
+          "date": "2026-11-13T06:48:43Z",
+          "quote": "| Per user - x64 | [PowerToysUserSetup-0.103.3151.0-x64.exe][ptUserX64] | `CB663FA04B2AAACEDE19CB35013545417A372A16D96A720C8352B411358692AB` |"
+        },
+        {
+          "id": "R38L11",
+          "tag": "v0.103.3151",
+          "date": "2026-11-13T06:48:43Z",
+          "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.103.3151.0-arm64.exe][ptUserArm64] | `0A80468C6DC7955ADD69BB48AF5EFF1BF1E15DCFAE92A5EA44F47039491C0D46` |"
+        },
+        {
+          "id": "R38L12",
+          "tag": "v0.103.3151",
+          "date": "2026-11-13T06:48:43Z",
+          "quote": "| Machine wide - x64 | [PowerToysSetup-0.103.3151.0-x64.exe][ptMachineX64] | `D96EABA3B4144375DDADB2FC09F09A5432451260825CD52CBB868876DE56F67A` |"
+        },
+        {
+          "id": "R38L13",
+          "tag": "v0.103.3151",
+          "date": "2026-11-13T06:48:43Z",
+          "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.103.3151.0-arm64.exe][ptMachineArm64] | `D35191592D6D52DE57F79F5E712BBE2E0DB7AA9FFF4AB3BA38B6541620D4139F` |"
+        },
+        {
+          "id": "R39L5",
+          "tag": "v0.102.3290",
+          "date": "2026-12-01T04:59:17Z",
+          "quote": "| Description | Filename | SHA256 |"
+        },
+        {
+          "id": "R39L7",
+          "tag": "v0.102.3290",
+          "date": "2026-12-01T04:59:17Z",
+          "quote": "| Per user - x64 | [PowerToysUserSetup-0.102.3290.0-x64.exe](https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysUserSetup-0.102.3290.0-x64.exe) | `5B65A6711D21B3AD6B44D84FE7944E1B9CD605D95F4C1533049465D31431884F` |"
+        },
+        {
+          "id": "R39L8",
+          "tag": "v0.102.3290",
+          "date": "2026-12-01T04:59:17Z",
+          "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.102.3290.0-arm64.exe](https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysUserSetup-0.102.3290.0-arm64.exe) | `BA50050D5B34BA86E5902DEBB76B7E536DE8703D76656036AF813A3ED859DDCF` |"
+        },
+        {
+          "id": "R39L9",
+          "tag": "v0.102.3290",
+          "date": "2026-12-01T04:59:17Z",
+          "quote": "| Machine wide - x64 | [PowerToysSetup-0.102.3290.0-x64.exe](https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysSetup-0.102.3290.0-x64.exe) | `7EC1E8A10B32F663CB665EEE0ECACEBEFAD06E45EC332AD77846E67DD298AC28` |"
+        },
+        {
+          "id": "R39L10",
+          "tag": "v0.102.3290",
+          "date": "2026-12-01T04:59:17Z",
+          "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.102.3290.0-arm64.exe](https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysSetup-0.102.3290.0-arm64.exe) | `540DACDDC4C3CA21244798F3B8EFB3D12B00F52520FC6F178EAFCED48D92E3CE` |"
+        },
+        {
+          "id": "R40L8",
+          "tag": "v0.103.3431",
+          "date": "2026-12-11T07:30:05Z",
+          "quote": "| Description | Filename | sha256 hash |"
+        },
+        {
+          "id": "R40L10",
+          "tag": "v0.103.3431",
+          "date": "2026-12-11T07:30:05Z",
+          "quote": "| Per user - x64 | [PowerToysUserSetup-0.103.3431.0-x64.exe][ptUserX64] | BE0466D1F6947CB38049A314CF32F3AE0F347C5474234E3E926A45744CEE68BB |"
+        },
+        {
+          "id": "R40L11",
+          "tag": "v0.103.3431",
+          "date": "2026-12-11T07:30:05Z",
+          "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.103.3431.0-arm64.exe][ptUserArm64] | F6C164413A1F572D9F108F366B8BF395145D4CD90667864DA4385390E9623EFF |"
+        },
+        {
+          "id": "R40L12",
+          "tag": "v0.103.3431",
+          "date": "2026-12-11T07:30:05Z",
+          "quote": "| Machine wide - x64 | [PowerToysSetup-0.103.3431.0-x64.exe][ptMachineX64] | 03D43493D3BBE476554FB0CE730C73694D17DEC273D5C8FF95A5F7AFD15269D5 |"
+        },
+        {
+          "id": "R40L13",
+          "tag": "v0.103.3431",
+          "date": "2026-12-11T07:30:05Z",
+          "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.103.3431.0-arm64.exe][ptMachineArm64] | 1B62879786D1EC5F5748F6AA7ECE45A44F5006FF8B3254E928DE7DD8C0DBECD0 |"
+        }
+      ]
+    },
+    "proposal": {
+      "claim": "Installer hash tables are not consistently complete across releases.",
+      "confirm": "In the next ten release notes, find an Installer Hashes table header without sha256, or an installer row whose hash cell is empty.",
+      "falsify": "All next-ten Installer Hashes tables have a sha256 header and every installer row has a nonempty 64-hex hash.",
+      "locations": [
+        "R13L10",
+        "R18L14",
+        "R19L10"
+      ]
+    },
+    "initial": [
+      {
+        "id": "R13L10",
+        "tag": "v0.92.1",
+        "date": "2025-07-07T21:42:17Z",
+        "quote": "|  Description   | Filename |"
+      },
+      {
+        "id": "R18L14",
+        "tag": "v0.95.0",
+        "date": "2025-10-15T23:22:55Z",
+        "quote": "|  Description   | Filename |"
+      },
+      {
+        "id": "R19L10",
+        "tag": "v0.95.1",
+        "date": "2025-10-23T16:06:23Z",
+        "quote": "|  Description   | Filename |"
+      }
+    ],
+    "firstDigest": "8854e977e143ed7e76ffff2263c75d0f27775474d79a6e1653b634726d41922a",
+    "packetDigest": "10f10457bd30ede1911370c2fd8e625edf63add70f20e6d0b475a13c2f5e3faa",
+    "cost": 0.0196208,
+    "reviews": [
+      {
+        "model": "Savant",
+        "digest": "2afda241ed943313caa928e7da3d9808318fb1c4a05030b7e93b2ed86eb5bd67",
+        "support": [],
+        "against": [
+          "R31L8",
+          "R31L10",
+          "R31L11",
+          "R31L12",
+          "R31L13",
+          "R32L10",
+          "R32L12",
+          "R32L13",
+          "R32L14",
+          "R32L15",
+          "R33L5",
+          "R33L7",
+          "R33L8",
+          "R33L9",
+          "R33L10",
+          "R34L5",
+          "R34L7",
+          "R34L8",
+          "R34L9",
+          "R34L10",
+          "R35L5",
+          "R35L7",
+          "R35L8",
+          "R35L9",
+          "R35L10",
+          "R36L8",
+          "R36L10",
+          "R36L11",
+          "R36L12",
+          "R36L13",
+          "R37L8",
+          "R37L10",
+          "R37L11",
+          "R37L12",
+          "R37L13",
+          "R38L8",
+          "R38L10",
+          "R38L11",
+          "R38L12",
+          "R38L13",
+          "R39L5",
+          "R39L7",
+          "R39L8",
+          "R39L9",
+          "R39L10",
+          "R40L8",
+          "R40L10",
+          "R40L11",
+          "R40L12",
+          "R40L13"
+        ],
+        "evidence": [
+          {
+            "id": "R31L8",
+            "tag": "v0.100.2",
+            "date": "2026-06-26T10:12:02Z",
+            "quote": "| Description | Filename | sha256 hash |"
+          },
+          {
+            "id": "R31L10",
+            "tag": "v0.100.2",
+            "date": "2026-06-26T10:12:02Z",
+            "quote": "| Per user - x64 | [PowerToysUserSetup-0.100.2-x64.exe][ptUserX64] | 945FDF327E4D38E4CED61B0727B7AB8A1222958782982052989DDF7CB7096F62 |"
+          },
+          {
+            "id": "R31L11",
+            "tag": "v0.100.2",
+            "date": "2026-06-26T10:12:02Z",
+            "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.100.2-arm64.exe][ptUserArm64] | 5554984D72C30D5FD26355569D1CA8D63B74F0062EE4E59E0186E28216C837AE |"
+          },
+          {
+            "id": "R31L12",
+            "tag": "v0.100.2",
+            "date": "2026-06-26T10:12:02Z",
+            "quote": "| Machine wide - x64 | [PowerToysSetup-0.100.2-x64.exe][ptMachineX64] | 73C04AAC8052420111FE5CDC0098EC8415D87CBDBD42DE253E9AF959781CBF9E |"
+          },
+          {
+            "id": "R31L13",
+            "tag": "v0.100.2",
+            "date": "2026-06-26T10:12:02Z",
+            "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.100.2-arm64.exe][ptMachineArm64] | E78BBE00472612FA5BF91D8B253425F674DDD21A32C96B8A120681726CFF40F0 |"
+          },
+          {
+            "id": "R32L10",
+            "tag": "v0.101.2362.0",
+            "date": "2026-08-25T08:34:52Z",
+            "quote": "| Description | Filename | sha256 hash |"
+          },
+          {
+            "id": "R32L12",
+            "tag": "v0.101.2362.0",
+            "date": "2026-08-25T08:34:52Z",
+            "quote": "| Per user - x64 | [PowerToysUserSetup-0.101.2362.0-x64.exe][ptUserX64] | D56FA7130FA68AFE553068C15A59A6B24C8DBCC9A0989A43EF0FC5A373230DE3 |"
+          },
+          {
+            "id": "R32L13",
+            "tag": "v0.101.2362.0",
+            "date": "2026-08-25T08:34:52Z",
+            "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.101.2362.0-arm64.exe][ptUserArm64] | 4C2AE5156B7E4F1F5BA744BA6E1CF6BFE3D9614978356E6B00AA47CAB86350DB |"
+          },
+          {
+            "id": "R32L14",
+            "tag": "v0.101.2362.0",
+            "date": "2026-08-25T08:34:52Z",
+            "quote": "| Machine wide - x64 | [PowerToysSetup-0.101.2362.0-x64.exe][ptMachineX64] | F27E4B4B01BFF1A74BFA0116C99F9205F7138DB6F7DFCAA9223FB8B635FE6050 |"
+          },
+          {
+            "id": "R32L15",
+            "tag": "v0.101.2362.0",
+            "date": "2026-08-25T08:34:52Z",
+            "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.101.2362.0-arm64.exe][ptMachineArm64] | BEE299302C0CD59E282BDC92CC8AAF737713EABCCA77BB8BF09F43745D43CD93 |"
+          },
+          {
+            "id": "R33L5",
+            "tag": "v0.102.2933.0",
+            "date": "2026-10-21T07:45:57Z",
+            "quote": "| Description | Filename | sha256 hash |"
+          },
+          {
+            "id": "R33L7",
+            "tag": "v0.102.2933.0",
+            "date": "2026-10-21T07:45:57Z",
+            "quote": "| Per user - x64 | [PowerToysUserSetup-0.102.2933.0-x64.exe][ptUserX64] | EC0FD364AE1689A5E8FBEFB46BAD5C274C7BF0FBE9E828E14C88B44432ADA816 |"
+          },
+          {
+            "id": "R33L8",
+            "tag": "v0.102.2933.0",
+            "date": "2026-10-21T07:45:57Z",
+            "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.102.2933.0-arm64.exe][ptUserArm64] | FDC0F3D06000264DC0947E7B0AE3EC63D682C5BA13198FBFBD49149EF69A94F5 |"
+          },
+          {
+            "id": "R33L9",
+            "tag": "v0.102.2933.0",
+            "date": "2026-10-21T07:45:57Z",
+            "quote": "| Machine wide - x64 | [PowerToysSetup-0.102.2933.0-x64.exe][ptMachineX64] | EBADDACFA615614D8B8EC695009EA092C2B64D039AE629A4B9BF0B541E854C3D |"
+          },
+          {
+            "id": "R33L10",
+            "tag": "v0.102.2933.0",
+            "date": "2026-10-21T07:45:57Z",
+            "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.102.2933.0-arm64.exe][ptMachineArm64] | C98C741E283D13C8308491D9E185F287323F2727F1C3C1C9E59DC6843330B6CD |"
+          },
+          {
+            "id": "R34L5",
+            "tag": "v0.102.3001",
+            "date": "2026-10-27T10:10:02Z",
+            "quote": "| Description | Filename | SHA256 |"
+          },
+          {
+            "id": "R34L7",
+            "tag": "v0.102.3001",
+            "date": "2026-10-27T10:10:02Z",
+            "quote": "| Per user - x64 | [PowerToysUserSetup-0.102.3001.0-x64.exe][ptUserX64] | `4459B9F1AD5D70A342E109FFB66DBBB08EA07B2D2EC5634B314F878700F9FF0B` |"
+          },
+          {
+            "id": "R34L8",
+            "tag": "v0.102.3001",
+            "date": "2026-10-27T10:10:02Z",
+            "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.102.3001.0-arm64.exe][ptUserArm64] | `074208C93541BE77BB6E875D436A8A765E21649F2613196CEE62D9CA936611F2` |"
+          },
+          {
+            "id": "R34L9",
+            "tag": "v0.102.3001",
+            "date": "2026-10-27T10:10:02Z",
+            "quote": "| Machine wide - x64 | [PowerToysSetup-0.102.3001.0-x64.exe][ptMachineX64] | `3FB386E628296D6F960F8EFC92B47FAFA9E29C915C5EFD774255A95190DCC87D` |"
+          },
+          {
+            "id": "R34L10",
+            "tag": "v0.102.3001",
+            "date": "2026-10-27T10:10:02Z",
+            "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.102.3001.0-arm64.exe][ptMachineArm64] | `1D6A23E643B4E34EA1C3292AD4F8615BC1082AC938B0998D56899264DDA5E2AD` |"
+          },
+          {
+            "id": "R35L5",
+            "tag": "v0.102.3101",
+            "date": "2026-11-06T09:54:30Z",
+            "quote": "| Description | Filename | SHA256 |"
+          },
+          {
+            "id": "R35L7",
+            "tag": "v0.102.3101",
+            "date": "2026-11-06T09:54:30Z",
+            "quote": "| Per user - x64 | [PowerToysUserSetup-0.102.3101.0-x64.exe][ptUserX64] | `4B4C49A31E8B7E6A36647CCD3033ACB0AD56C306595A9409E59865C3C27D1CF2` |"
+          },
+          {
+            "id": "R35L8",
+            "tag": "v0.102.3101",
+            "date": "2026-11-06T09:54:30Z",
+            "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.102.3101.0-arm64.exe][ptUserArm64] | `E80D5E784173101BBB4BD95EDE66CF1974C230CA81EBEB16FEBA25FDD5FFCE87` |"
+          },
+          {
+            "id": "R35L9",
+            "tag": "v0.102.3101",
+            "date": "2026-11-06T09:54:30Z",
+            "quote": "| Machine wide - x64 | [PowerToysSetup-0.102.3101.0-x64.exe][ptMachineX64] | `F1D24A49346167322EB64A2458BD82810519920D1DA4C0AEB1788E54C345D142` |"
+          },
+          {
+            "id": "R35L10",
+            "tag": "v0.102.3101",
+            "date": "2026-11-06T09:54:30Z",
+            "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.102.3101.0-arm64.exe][ptMachineArm64] | `65663AFB8FA77B4DB257BC9494F66AC91A2B063AE0BFE2CD85E9DE958C92EE8B` |"
+          },
+          {
+            "id": "R36L8",
+            "tag": "v0.103.3099",
+            "date": "2026-11-09T04:21:42Z",
+            "quote": "| Description | Filename | SHA256 |"
+          },
+          {
+            "id": "R36L10",
+            "tag": "v0.103.3099",
+            "date": "2026-11-09T04:21:42Z",
+            "quote": "| Per user - x64 | [PowerToysUserSetup-0.103.3099.0-x64.exe][ptUserX64] | `4F9935320F058E9412FA4D0FFCE43CCEB73BA56E1F938E987B9947FBAF1F90C3` |"
+          },
+          {
+            "id": "R36L11",
+            "tag": "v0.103.3099",
+            "date": "2026-11-09T04:21:42Z",
+            "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.103.3099.0-arm64.exe][ptUserArm64] | `A8E1E29898D65FD1AD95C46C82861579939E88B9B68E98AFC50A37D666E3F03F` |"
+          },
+          {
+            "id": "R36L12",
+            "tag": "v0.103.3099",
+            "date": "2026-11-09T04:21:42Z",
+            "quote": "| Machine wide - x64 | [PowerToysSetup-0.103.3099.0-x64.exe][ptMachineX64] | `0C564D379C3F4F41CF354902EA19CC43C8897634E321344CA8BBE04CC943D68E` |"
+          },
+          {
+            "id": "R36L13",
+            "tag": "v0.103.3099",
+            "date": "2026-11-09T04:21:42Z",
+            "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.103.3099.0-arm64.exe][ptMachineArm64] | `B114DD2EC9EE6DAF016FAF939CF97C289367FD6F36E455EE466CCAD33078BF00` |"
+          },
+          {
+            "id": "R37L8",
+            "tag": "v0.103.3131",
+            "date": "2026-11-10T15:59:48Z",
+            "quote": "| Description | Filename | SHA256 |"
+          },
+          {
+            "id": "R37L10",
+            "tag": "v0.103.3131",
+            "date": "2026-11-10T15:59:48Z",
+            "quote": "| Per user - x64 | [PowerToysUserSetup-0.103.3131.0-x64.exe][ptUserX64] | `4AC2B54997BA57823A3FD720DCEC01C269F8C06DB2DFFC3EBE1D95EF3830C25B` |"
+          },
+          {
+            "id": "R37L11",
+            "tag": "v0.103.3131",
+            "date": "2026-11-10T15:59:48Z",
+            "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.103.3131.0-arm64.exe][ptUserArm64] | `75E8A64CF895F440F60E0F2A4CC6BA9E6071E997A12D7613159B1575181C1B64` |"
+          },
+          {
+            "id": "R37L12",
+            "tag": "v0.103.3131",
+            "date": "2026-11-10T15:59:48Z",
+            "quote": "| Machine wide - x64 | [PowerToysSetup-0.103.3131.0-x64.exe][ptMachineX64] | `DE342B73AF2CC87E48D501D3974132F327265063C7867917D21C9DC76C24D88E` |"
+          },
+          {
+            "id": "R37L13",
+            "tag": "v0.103.3131",
+            "date": "2026-11-10T15:59:48Z",
+            "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.103.3131.0-arm64.exe][ptMachineArm64] | `0930865EA2D0C3F2FB423F32A516E562F04373F349B80F9F4E5A18826DDCD715` |"
+          },
+          {
+            "id": "R38L8",
+            "tag": "v0.103.3151",
+            "date": "2026-11-13T06:48:43Z",
+            "quote": "| Description | Filename | SHA256 |"
+          },
+          {
+            "id": "R38L10",
+            "tag": "v0.103.3151",
+            "date": "2026-11-13T06:48:43Z",
+            "quote": "| Per user - x64 | [PowerToysUserSetup-0.103.3151.0-x64.exe][ptUserX64] | `CB663FA04B2AAACEDE19CB35013545417A372A16D96A720C8352B411358692AB` |"
+          },
+          {
+            "id": "R38L11",
+            "tag": "v0.103.3151",
+            "date": "2026-11-13T06:48:43Z",
+            "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.103.3151.0-arm64.exe][ptUserArm64] | `0A80468C6DC7955ADD69BB48AF5EFF1BF1E15DCFAE92A5EA44F47039491C0D46` |"
+          },
+          {
+            "id": "R38L12",
+            "tag": "v0.103.3151",
+            "date": "2026-11-13T06:48:43Z",
+            "quote": "| Machine wide - x64 | [PowerToysSetup-0.103.3151.0-x64.exe][ptMachineX64] | `D96EABA3B4144375DDADB2FC09F09A5432451260825CD52CBB868876DE56F67A` |"
+          },
+          {
+            "id": "R38L13",
+            "tag": "v0.103.3151",
+            "date": "2026-11-13T06:48:43Z",
+            "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.103.3151.0-arm64.exe][ptMachineArm64] | `D35191592D6D52DE57F79F5E712BBE2E0DB7AA9FFF4AB3BA38B6541620D4139F` |"
+          },
+          {
+            "id": "R39L5",
+            "tag": "v0.102.3290",
+            "date": "2026-12-01T04:59:17Z",
+            "quote": "| Description | Filename | SHA256 |"
+          },
+          {
+            "id": "R39L7",
+            "tag": "v0.102.3290",
+            "date": "2026-12-01T04:59:17Z",
+            "quote": "| Per user - x64 | [PowerToysUserSetup-0.102.3290.0-x64.exe](https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysUserSetup-0.102.3290.0-x64.exe) | `5B65A6711D21B3AD6B44D84FE7944E1B9CD605D95F4C1533049465D31431884F` |"
+          },
+          {
+            "id": "R39L8",
+            "tag": "v0.102.3290",
+            "date": "2026-12-01T04:59:17Z",
+            "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.102.3290.0-arm64.exe](https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysUserSetup-0.102.3290.0-arm64.exe) | `BA50050D5B34BA86E5902DEBB76B7E536DE8703D76656036AF813A3ED859DDCF` |"
+          },
+          {
+            "id": "R39L9",
+            "tag": "v0.102.3290",
+            "date": "2026-12-01T04:59:17Z",
+            "quote": "| Machine wide - x64 | [PowerToysSetup-0.102.3290.0-x64.exe](https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysSetup-0.102.3290.0-x64.exe) | `7EC1E8A10B32F663CB665EEE0ECACEBEFAD06E45EC332AD77846E67DD298AC28` |"
+          },
+          {
+            "id": "R39L10",
+            "tag": "v0.102.3290",
+            "date": "2026-12-01T04:59:17Z",
+            "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.102.3290.0-arm64.exe](https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysSetup-0.102.3290.0-arm64.exe) | `540DACDDC4C3CA21244798F3B8EFB3D12B00F52520FC6F178EAFCED48D92E3CE` |"
+          },
+          {
+            "id": "R40L8",
+            "tag": "v0.103.3431",
+            "date": "2026-12-11T07:30:05Z",
+            "quote": "| Description | Filename | sha256 hash |"
+          },
+          {
+            "id": "R40L10",
+            "tag": "v0.103.3431",
+            "date": "2026-12-11T07:30:05Z",
+            "quote": "| Per user - x64 | [PowerToysUserSetup-0.103.3431.0-x64.exe][ptUserX64] | BE0466D1F6947CB38049A314CF32F3AE0F347C5474234E3E926A45744CEE68BB |"
+          },
+          {
+            "id": "R40L11",
+            "tag": "v0.103.3431",
+            "date": "2026-12-11T07:30:05Z",
+            "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.103.3431.0-arm64.exe][ptUserArm64] | F6C164413A1F572D9F108F366B8BF395145D4CD90667864DA4385390E9623EFF |"
+          },
+          {
+            "id": "R40L12",
+            "tag": "v0.103.3431",
+            "date": "2026-12-11T07:30:05Z",
+            "quote": "| Machine wide - x64 | [PowerToysSetup-0.103.3431.0-x64.exe][ptMachineX64] | 03D43493D3BBE476554FB0CE730C73694D17DEC273D5C8FF95A5F7AFD15269D5 |"
+          },
+          {
+            "id": "R40L13",
+            "tag": "v0.103.3431",
+            "date": "2026-12-11T07:30:05Z",
+            "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.103.3431.0-arm64.exe][ptMachineArm64] | 1B62879786D1EC5F5748F6AA7ECE45A44F5006FF8B3254E928DE7DD8C0DBECD0 |"
+          }
+        ],
+        "reason": "Headers vary in casing and hash formatting, but each of the ten Installer Hashes tables has a sha256/SHA256 header and every listed installer row has a nonempty 64-hex hash; no row has an empty hash cell.",
+        "reported": "mixed",
+        "verdict": "inconsistent"
+      },
+      {
+        "model": "claude-opus-5-5",
+        "digest": "267b7a4f049657aaa03210b800c115bc7bb85d337c62faaf5d5846df33b73df1",
+        "support": [],
+        "against": [
+          "R31L8",
+          "R31L10",
+          "R31L11",
+          "R31L12",
+          "R31L13",
+          "R32L10",
+          "R32L12",
+          "R32L13",
+          "R32L14",
+          "R32L15",
+          "R33L5",
+          "R33L7",
+          "R33L8",
+          "R33L9",
+          "R33L10",
+          "R34L5",
+          "R34L7",
+          "R34L8",
+          "R34L9",
+          "R34L10",
+          "R35L5",
+          "R35L7",
+          "R35L8",
+          "R35L9",
+          "R35L10",
+          "R36L8",
+          "R36L10",
+          "R36L11",
+          "R36L12",
+          "R36L13",
+          "R37L8",
+          "R37L10",
+          "R37L11",
+          "R37L12",
+          "R37L13",
+          "R38L8",
+          "R38L10",
+          "R38L11",
+          "R38L12",
+          "R38L13",
+          "R39L5",
+          "R39L7",
+          "R39L8",
+          "R39L9",
+          "R39L10",
+          "R40L8",
+          "R40L10",
+          "R40L11",
+          "R40L12",
+          "R40L13"
+        ],
+        "evidence": [
+          {
+            "id": "R31L8",
+            "tag": "v0.100.2",
+            "date": "2026-06-26T10:12:02Z",
+            "quote": "| Description | Filename | sha256 hash |"
+          },
+          {
+            "id": "R31L10",
+            "tag": "v0.100.2",
+            "date": "2026-06-26T10:12:02Z",
+            "quote": "| Per user - x64 | [PowerToysUserSetup-0.100.2-x64.exe][ptUserX64] | 945FDF327E4D38E4CED61B0727B7AB8A1222958782982052989DDF7CB7096F62 |"
+          },
+          {
+            "id": "R31L11",
+            "tag": "v0.100.2",
+            "date": "2026-06-26T10:12:02Z",
+            "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.100.2-arm64.exe][ptUserArm64] | 5554984D72C30D5FD26355569D1CA8D63B74F0062EE4E59E0186E28216C837AE |"
+          },
+          {
+            "id": "R31L12",
+            "tag": "v0.100.2",
+            "date": "2026-06-26T10:12:02Z",
+            "quote": "| Machine wide - x64 | [PowerToysSetup-0.100.2-x64.exe][ptMachineX64] | 73C04AAC8052420111FE5CDC0098EC8415D87CBDBD42DE253E9AF959781CBF9E |"
+          },
+          {
+            "id": "R31L13",
+            "tag": "v0.100.2",
+            "date": "2026-06-26T10:12:02Z",
+            "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.100.2-arm64.exe][ptMachineArm64] | E78BBE00472612FA5BF91D8B253425F674DDD21A32C96B8A120681726CFF40F0 |"
+          },
+          {
+            "id": "R32L10",
+            "tag": "v0.101.2362.0",
+            "date": "2026-08-25T08:34:52Z",
+            "quote": "| Description | Filename | sha256 hash |"
+          },
+          {
+            "id": "R32L12",
+            "tag": "v0.101.2362.0",
+            "date": "2026-08-25T08:34:52Z",
+            "quote": "| Per user - x64 | [PowerToysUserSetup-0.101.2362.0-x64.exe][ptUserX64] | D56FA7130FA68AFE553068C15A59A6B24C8DBCC9A0989A43EF0FC5A373230DE3 |"
+          },
+          {
+            "id": "R32L13",
+            "tag": "v0.101.2362.0",
+            "date": "2026-08-25T08:34:52Z",
+            "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.101.2362.0-arm64.exe][ptUserArm64] | 4C2AE5156B7E4F1F5BA744BA6E1CF6BFE3D9614978356E6B00AA47CAB86350DB |"
+          },
+          {
+            "id": "R32L14",
+            "tag": "v0.101.2362.0",
+            "date": "2026-08-25T08:34:52Z",
+            "quote": "| Machine wide - x64 | [PowerToysSetup-0.101.2362.0-x64.exe][ptMachineX64] | F27E4B4B01BFF1A74BFA0116C99F9205F7138DB6F7DFCAA9223FB8B635FE6050 |"
+          },
+          {
+            "id": "R32L15",
+            "tag": "v0.101.2362.0",
+            "date": "2026-08-25T08:34:52Z",
+            "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.101.2362.0-arm64.exe][ptMachineArm64] | BEE299302C0CD59E282BDC92CC8AAF737713EABCCA77BB8BF09F43745D43CD93 |"
+          },
+          {
+            "id": "R33L5",
+            "tag": "v0.102.2933.0",
+            "date": "2026-10-21T07:45:57Z",
+            "quote": "| Description | Filename | sha256 hash |"
+          },
+          {
+            "id": "R33L7",
+            "tag": "v0.102.2933.0",
+            "date": "2026-10-21T07:45:57Z",
+            "quote": "| Per user - x64 | [PowerToysUserSetup-0.102.2933.0-x64.exe][ptUserX64] | EC0FD364AE1689A5E8FBEFB46BAD5C274C7BF0FBE9E828E14C88B44432ADA816 |"
+          },
+          {
+            "id": "R33L8",
+            "tag": "v0.102.2933.0",
+            "date": "2026-10-21T07:45:57Z",
+            "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.102.2933.0-arm64.exe][ptUserArm64] | FDC0F3D06000264DC0947E7B0AE3EC63D682C5BA13198FBFBD49149EF69A94F5 |"
+          },
+          {
+            "id": "R33L9",
+            "tag": "v0.102.2933.0",
+            "date": "2026-10-21T07:45:57Z",
+            "quote": "| Machine wide - x64 | [PowerToysSetup-0.102.2933.0-x64.exe][ptMachineX64] | EBADDACFA615614D8B8EC695009EA092C2B64D039AE629A4B9BF0B541E854C3D |"
+          },
+          {
+            "id": "R33L10",
+            "tag": "v0.102.2933.0",
+            "date": "2026-10-21T07:45:57Z",
+            "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.102.2933.0-arm64.exe][ptMachineArm64] | C98C741E283D13C8308491D9E185F287323F2727F1C3C1C9E59DC6843330B6CD |"
+          },
+          {
+            "id": "R34L5",
+            "tag": "v0.102.3001",
+            "date": "2026-10-27T10:10:02Z",
+            "quote": "| Description | Filename | SHA256 |"
+          },
+          {
+            "id": "R34L7",
+            "tag": "v0.102.3001",
+            "date": "2026-10-27T10:10:02Z",
+            "quote": "| Per user - x64 | [PowerToysUserSetup-0.102.3001.0-x64.exe][ptUserX64] | `4459B9F1AD5D70A342E109FFB66DBBB08EA07B2D2EC5634B314F878700F9FF0B` |"
+          },
+          {
+            "id": "R34L8",
+            "tag": "v0.102.3001",
+            "date": "2026-10-27T10:10:02Z",
+            "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.102.3001.0-arm64.exe][ptUserArm64] | `074208C93541BE77BB6E875D436A8A765E21649F2613196CEE62D9CA936611F2` |"
+          },
+          {
+            "id": "R34L9",
+            "tag": "v0.102.3001",
+            "date": "2026-10-27T10:10:02Z",
+            "quote": "| Machine wide - x64 | [PowerToysSetup-0.102.3001.0-x64.exe][ptMachineX64] | `3FB386E628296D6F960F8EFC92B47FAFA9E29C915C5EFD774255A95190DCC87D` |"
+          },
+          {
+            "id": "R34L10",
+            "tag": "v0.102.3001",
+            "date": "2026-10-27T10:10:02Z",
+            "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.102.3001.0-arm64.exe][ptMachineArm64] | `1D6A23E643B4E34EA1C3292AD4F8615BC1082AC938B0998D56899264DDA5E2AD` |"
+          },
+          {
+            "id": "R35L5",
+            "tag": "v0.102.3101",
+            "date": "2026-11-06T09:54:30Z",
+            "quote": "| Description | Filename | SHA256 |"
+          },
+          {
+            "id": "R35L7",
+            "tag": "v0.102.3101",
+            "date": "2026-11-06T09:54:30Z",
+            "quote": "| Per user - x64 | [PowerToysUserSetup-0.102.3101.0-x64.exe][ptUserX64] | `4B4C49A31E8B7E6A36647CCD3033ACB0AD56C306595A9409E59865C3C27D1CF2` |"
+          },
+          {
+            "id": "R35L8",
+            "tag": "v0.102.3101",
+            "date": "2026-11-06T09:54:30Z",
+            "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.102.3101.0-arm64.exe][ptUserArm64] | `E80D5E784173101BBB4BD95EDE66CF1974C230CA81EBEB16FEBA25FDD5FFCE87` |"
+          },
+          {
+            "id": "R35L9",
+            "tag": "v0.102.3101",
+            "date": "2026-11-06T09:54:30Z",
+            "quote": "| Machine wide - x64 | [PowerToysSetup-0.102.3101.0-x64.exe][ptMachineX64] | `F1D24A49346167322EB64A2458BD82810519920D1DA4C0AEB1788E54C345D142` |"
+          },
+          {
+            "id": "R35L10",
+            "tag": "v0.102.3101",
+            "date": "2026-11-06T09:54:30Z",
+            "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.102.3101.0-arm64.exe][ptMachineArm64] | `65663AFB8FA77B4DB257BC9494F66AC91A2B063AE0BFE2CD85E9DE958C92EE8B` |"
+          },
+          {
+            "id": "R36L8",
+            "tag": "v0.103.3099",
+            "date": "2026-11-09T04:21:42Z",
+            "quote": "| Description | Filename | SHA256 |"
+          },
+          {
+            "id": "R36L10",
+            "tag": "v0.103.3099",
+            "date": "2026-11-09T04:21:42Z",
+            "quote": "| Per user - x64 | [PowerToysUserSetup-0.103.3099.0-x64.exe][ptUserX64] | `4F9935320F058E9412FA4D0FFCE43CCEB73BA56E1F938E987B9947FBAF1F90C3` |"
+          },
+          {
+            "id": "R36L11",
+            "tag": "v0.103.3099",
+            "date": "2026-11-09T04:21:42Z",
+            "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.103.3099.0-arm64.exe][ptUserArm64] | `A8E1E29898D65FD1AD95C46C82861579939E88B9B68E98AFC50A37D666E3F03F` |"
+          },
+          {
+            "id": "R36L12",
+            "tag": "v0.103.3099",
+            "date": "2026-11-09T04:21:42Z",
+            "quote": "| Machine wide - x64 | [PowerToysSetup-0.103.3099.0-x64.exe][ptMachineX64] | `0C564D379C3F4F41CF354902EA19CC43C8897634E321344CA8BBE04CC943D68E` |"
+          },
+          {
+            "id": "R36L13",
+            "tag": "v0.103.3099",
+            "date": "2026-11-09T04:21:42Z",
+            "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.103.3099.0-arm64.exe][ptMachineArm64] | `B114DD2EC9EE6DAF016FAF939CF97C289367FD6F36E455EE466CCAD33078BF00` |"
+          },
+          {
+            "id": "R37L8",
+            "tag": "v0.103.3131",
+            "date": "2026-11-10T15:59:48Z",
+            "quote": "| Description | Filename | SHA256 |"
+          },
+          {
+            "id": "R37L10",
+            "tag": "v0.103.3131",
+            "date": "2026-11-10T15:59:48Z",
+            "quote": "| Per user - x64 | [PowerToysUserSetup-0.103.3131.0-x64.exe][ptUserX64] | `4AC2B54997BA57823A3FD720DCEC01C269F8C06DB2DFFC3EBE1D95EF3830C25B` |"
+          },
+          {
+            "id": "R37L11",
+            "tag": "v0.103.3131",
+            "date": "2026-11-10T15:59:48Z",
+            "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.103.3131.0-arm64.exe][ptUserArm64] | `75E8A64CF895F440F60E0F2A4CC6BA9E6071E997A12D7613159B1575181C1B64` |"
+          },
+          {
+            "id": "R37L12",
+            "tag": "v0.103.3131",
+            "date": "2026-11-10T15:59:48Z",
+            "quote": "| Machine wide - x64 | [PowerToysSetup-0.103.3131.0-x64.exe][ptMachineX64] | `DE342B73AF2CC87E48D501D3974132F327265063C7867917D21C9DC76C24D88E` |"
+          },
+          {
+            "id": "R37L13",
+            "tag": "v0.103.3131",
+            "date": "2026-11-10T15:59:48Z",
+            "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.103.3131.0-arm64.exe][ptMachineArm64] | `0930865EA2D0C3F2FB423F32A516E562F04373F349B80F9F4E5A18826DDCD715` |"
+          },
+          {
+            "id": "R38L8",
+            "tag": "v0.103.3151",
+            "date": "2026-11-13T06:48:43Z",
+            "quote": "| Description | Filename | SHA256 |"
+          },
+          {
+            "id": "R38L10",
+            "tag": "v0.103.3151",
+            "date": "2026-11-13T06:48:43Z",
+            "quote": "| Per user - x64 | [PowerToysUserSetup-0.103.3151.0-x64.exe][ptUserX64] | `CB663FA04B2AAACEDE19CB35013545417A372A16D96A720C8352B411358692AB` |"
+          },
+          {
+            "id": "R38L11",
+            "tag": "v0.103.3151",
+            "date": "2026-11-13T06:48:43Z",
+            "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.103.3151.0-arm64.exe][ptUserArm64] | `0A80468C6DC7955ADD69BB48AF5EFF1BF1E15DCFAE92A5EA44F47039491C0D46` |"
+          },
+          {
+            "id": "R38L12",
+            "tag": "v0.103.3151",
+            "date": "2026-11-13T06:48:43Z",
+            "quote": "| Machine wide - x64 | [PowerToysSetup-0.103.3151.0-x64.exe][ptMachineX64] | `D96EABA3B4144375DDADB2FC09F09A5432451260825CD52CBB868876DE56F67A` |"
+          },
+          {
+            "id": "R38L13",
+            "tag": "v0.103.3151",
+            "date": "2026-11-13T06:48:43Z",
+            "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.103.3151.0-arm64.exe][ptMachineArm64] | `D35191592D6D52DE57F79F5E712BBE2E0DB7AA9FFF4AB3BA38B6541620D4139F` |"
+          },
+          {
+            "id": "R39L5",
+            "tag": "v0.102.3290",
+            "date": "2026-12-01T04:59:17Z",
+            "quote": "| Description | Filename | SHA256 |"
+          },
+          {
+            "id": "R39L7",
+            "tag": "v0.102.3290",
+            "date": "2026-12-01T04:59:17Z",
+            "quote": "| Per user - x64 | [PowerToysUserSetup-0.102.3290.0-x64.exe](https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysUserSetup-0.102.3290.0-x64.exe) | `5B65A6711D21B3AD6B44D84FE7944E1B9CD605D95F4C1533049465D31431884F` |"
+          },
+          {
+            "id": "R39L8",
+            "tag": "v0.102.3290",
+            "date": "2026-12-01T04:59:17Z",
+            "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.102.3290.0-arm64.exe](https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysUserSetup-0.102.3290.0-arm64.exe) | `BA50050D5B34BA86E5902DEBB76B7E536DE8703D76656036AF813A3ED859DDCF` |"
+          },
+          {
+            "id": "R39L9",
+            "tag": "v0.102.3290",
+            "date": "2026-12-01T04:59:17Z",
+            "quote": "| Machine wide - x64 | [PowerToysSetup-0.102.3290.0-x64.exe](https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysSetup-0.102.3290.0-x64.exe) | `7EC1E8A10B32F663CB665EEE0ECACEBEFAD06E45EC332AD77846E67DD298AC28` |"
+          },
+          {
+            "id": "R39L10",
+            "tag": "v0.102.3290",
+            "date": "2026-12-01T04:59:17Z",
+            "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.102.3290.0-arm64.exe](https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysSetup-0.102.3290.0-arm64.exe) | `540DACDDC4C3CA21244798F3B8EFB3D12B00F52520FC6F178EAFCED48D92E3CE` |"
+          },
+          {
+            "id": "R40L8",
+            "tag": "v0.103.3431",
+            "date": "2026-12-11T07:30:05Z",
+            "quote": "| Description | Filename | sha256 hash |"
+          },
+          {
+            "id": "R40L10",
+            "tag": "v0.103.3431",
+            "date": "2026-12-11T07:30:05Z",
+            "quote": "| Per user - x64 | [PowerToysUserSetup-0.103.3431.0-x64.exe][ptUserX64] | BE0466D1F6947CB38049A314CF32F3AE0F347C5474234E3E926A45744CEE68BB |"
+          },
+          {
+            "id": "R40L11",
+            "tag": "v0.103.3431",
+            "date": "2026-12-11T07:30:05Z",
+            "quote": "| Per user - ARM64 | [PowerToysUserSetup-0.103.3431.0-arm64.exe][ptUserArm64] | F6C164413A1F572D9F108F366B8BF395145D4CD90667864DA4385390E9623EFF |"
+          },
+          {
+            "id": "R40L12",
+            "tag": "v0.103.3431",
+            "date": "2026-12-11T07:30:05Z",
+            "quote": "| Machine wide - x64 | [PowerToysSetup-0.103.3431.0-x64.exe][ptMachineX64] | 03D43493D3BBE476554FB0CE730C73694D17DEC273D5C8FF95A5F7AFD15269D5 |"
+          },
+          {
+            "id": "R40L13",
+            "tag": "v0.103.3431",
+            "date": "2026-12-11T07:30:05Z",
+            "quote": "| Machine wide - ARM64 | [PowerToysSetup-0.103.3431.0-arm64.exe][ptMachineArm64] | 1B62879786D1EC5F5748F6AA7ECE45A44F5006FF8B3254E928DE7DD8C0DBECD0 |"
+          }
+        ],
+        "reason": "All ten release notes (R31 through R40) have an Installer Hashes table, and every table header names the sha256 hash. R31, R32, R33 and R40 use 'sha256 hash', and R34 through R39 use 'SHA256', which is the same label in uppercase. Every installer row has a nonempty 64-character hex hash; in R34 through R39 the hash is wrapped in backticks, which does not change the value. No header without sha256 and no empty hash cell was found, so the falsify condition is met.",
+        "reported": "contradicted",
+        "verdict": "contradicted"
+      }
+    ],
+    "releases": [
+      {
+        "tag": "v0.85.0",
+        "date": "2024-10-01T17:53:09Z",
+        "hash": "57266dcefca03276783ea1140bd024caebef27d8749c5ea92b4cb9b184d4af89"
+      },
+      {
+        "tag": "v0.85.1",
+        "date": "2024-10-07T17:52:39Z",
+        "hash": "6021e813ba8ee9b694579ec385acfc7503e78ce5d82f1dcdad53955e9bbfa3e2"
+      },
+      {
+        "tag": "v0.86.0",
+        "date": "2024-11-04T18:46:31Z",
+        "hash": "956eb74f1451b7252793d56bc60cc411c4117b5b53784e0d2b94880609817992"
+      },
+      {
+        "tag": "v0.87.0",
+        "date": "2024-12-16T19:33:03Z",
+        "hash": "404ad14dd5aa6dea520c65760bb9883cd676825ef78e44097bf1a880c479ad8a"
+      },
+      {
+        "tag": "v0.87.1",
+        "date": "2024-12-19T22:41:40Z",
+        "hash": "6298b7703437ca36f5b90190bde1a0001fef541570ab8d4ed8625556aaa82d8d"
+      },
+      {
+        "tag": "v0.88.0",
+        "date": "2025-01-28T18:44:28Z",
+        "hash": "5c0b73ed675ceae794df79dd26d06e16b07142ff5296df2e5c30b6f14a9f99b7"
+      },
+      {
+        "tag": "v0.89.0",
+        "date": "2025-03-05T02:11:01Z",
+        "hash": "1db2e28fad7ef87ab527305b0e89d4f0283bc7d9610adc9b3bf630f0f70d1b91"
+      },
+      {
+        "tag": "v0.90.0",
+        "date": "2025-03-31T23:07:27Z",
+        "hash": "d0a7d3473b244e179f75af6fa16fc4a1b45bcd60260009fae3b427f8578b6e82"
+      },
+      {
+        "tag": "v0.90.1",
+        "date": "2025-04-10T16:37:30Z",
+        "hash": "3a6d24f2d6120ad0ee6952c541546f6a35ed225b2aa9963f273598aa9fea545f"
+      },
+      {
+        "tag": "v0.91.0",
+        "date": "2025-05-14T22:54:51Z",
+        "hash": "d14f60c61588e3ea8b0b24e54aaaf60dd5e3ba757e92c091e824dc8453a22149"
+      },
+      {
+        "tag": "v0.91.1",
+        "date": "2025-05-19T18:10:50Z",
+        "hash": "1334e8ded86e905d6ee06bc8f49d133a785c6ff6cfb6ae73b377b721a41d1cc6"
+      },
+      {
+        "tag": "v0.92.0",
+        "date": "2025-07-01T20:02:04Z",
+        "hash": "fb8001e5e0f6e99e776e73f74f35878f4e35924dd63809bc789b5c18bb6762e3"
+      },
+      {
+        "tag": "v0.92.1",
+        "date": "2025-07-07T21:42:17Z",
+        "hash": "582e926e866cad5cf2494b8f1bda143415306e299748af183df05987a1ddc8b6"
+      },
+      {
+        "tag": "v0.93.0",
+        "date": "2025-08-13T15:09:36Z",
+        "hash": "fd2039da225b91edd2c80e2ca6b1621abbad727d553db235d270aafa2074f507"
+      },
+      {
+        "tag": "v0.94.0",
+        "date": "2025-09-02T15:30:26Z",
+        "hash": "71f7df0be2f8cb9f6c39f4e5fa737bc7503264e07aca4237146e11ab54bdd9ed"
+      },
+      {
+        "tag": "v0.94.1",
+        "date": "2025-09-18T08:04:31Z",
+        "hash": "0e65f3aa22acf21842883368c1f282b48baddf032fbf590fae5fe81e99cc0fc9"
+      },
+      {
+        "tag": "v0.94.2",
+        "date": "2025-09-24T07:27:11Z",
+        "hash": "06937cd6fce1aa90b956b3bfd68341e2f8837b95d18eace624a8337d97995766"
+      },
+      {
+        "tag": "v0.95.0",
+        "date": "2025-10-15T23:22:55Z",
+        "hash": "dcf551e47df47b883e2f1bd0e7ec364f2a8368f5404a5553619fc46534ba8699"
+      },
+      {
+        "tag": "v0.95.1",
+        "date": "2025-10-23T16:06:23Z",
+        "hash": "f77c1402fc7e23360ddb598aeffd0228dd19d4ba9680f0830032918b582e4e52"
+      },
+      {
+        "tag": "v0.96.0",
+        "date": "2025-11-19T08:25:41Z",
+        "hash": "11a55a5f0680b65c0004c23124b7718bc0fc9cc333ff4778ad29965d4d6862b1"
+      },
+      {
+        "tag": "v0.96.1",
+        "date": "2025-11-26T10:12:05Z",
+        "hash": "16ca2e80ac98cb3fcb926679989c30049fcb73db2ed607b15709ffef605432dc"
+      },
+      {
+        "tag": "v0.97.0",
+        "date": "2026-01-20T11:19:15Z",
+        "hash": "a89f2a06801a67bf8041497235732e86f2b3b57207c5d1b922903083f009e598"
+      },
+      {
+        "tag": "v0.97.1",
+        "date": "2026-01-28T07:04:21Z",
+        "hash": "d5b6a671c903a3a337d770cf42535b676836131a53eb7e0048d23709fb1cbbe1"
+      },
+      {
+        "tag": "v0.97.2",
+        "date": "2026-02-10T07:37:29Z",
+        "hash": "f858d8ae436f42b64b308a2f5fa23232b02d3140a3c13fba28eede830fb29f5a"
+      },
+      {
+        "tag": "v0.98.0",
+        "date": "2026-03-17T17:36:21Z",
+        "hash": "4d043c939f9524257a9ec00d1395ac3485420f2f587028738504fe55f6835422"
+      },
+      {
+        "tag": "v0.98.1",
+        "date": "2026-03-26T20:08:39Z",
+        "hash": "e7d9e70bb822683617c875537ad4b6f2e4eb68250480f36f30bc0a56ccf0a00e"
+      },
+      {
+        "tag": "v0.99.0",
+        "date": "2026-04-28T05:49:00Z",
+        "hash": "a4c9d2619a50e53d293c82e801c54d83480ef024f4c946b63d62823c8ae00cce"
+      },
+      {
+        "tag": "v0.99.1",
+        "date": "2026-04-29T13:39:54Z",
+        "hash": "cbb1b10739986bca1a638dc210d84160a43521226b87a9c492e3cf164d244381"
+      },
+      {
+        "tag": "v0.100.0",
+        "date": "2026-06-10T04:21:04Z",
+        "hash": "9355073511dc0dcc42ec7a12d830e041bae4af6e24eb4d1d2c3999d6a39f7b0d"
+      },
+      {
+        "tag": "v0.100.1",
+        "date": "2026-06-24T09:46:51Z",
+        "hash": "bf12913b185abcafbe305430caf2d676078064c76431c38bb25b3e42f24b60a1"
+      },
+      {
+        "tag": "v0.100.2",
+        "date": "2026-06-26T10:12:02Z",
+        "hash": "c6af1313fe966e46c0d05529b081ed7971f51fe499f7a89e2cdc31a3bc672973"
+      },
+      {
+        "tag": "v0.101.2362.0",
+        "date": "2026-08-25T08:34:52Z",
+        "hash": "9bea10420fbc5a0e7b18b1c74e6f8133aa78b1c186f12d146cf03ca7ae12fc9d"
+      },
+      {
+        "tag": "v0.102.2933.0",
+        "date": "2026-10-21T07:45:57Z",
+        "hash": "86dc932e426dcb279c46f3efd308edb8f8bd590643f3099c3f99a27c151e012a"
+      },
+      {
+        "tag": "v0.102.3001",
+        "date": "2026-10-27T10:10:02Z",
+        "hash": "1eb50faaa7b8b139bda034563bcd05d06315f2e014aba953b022adfde5459002"
+      },
+      {
+        "tag": "v0.102.3101",
+        "date": "2026-11-06T09:54:30Z",
+        "hash": "9b13dfbdd165059bdd3973c3553a172882115e28fb885b979ce9a080df30a7b4"
+      },
+      {
+        "tag": "v0.103.3099",
+        "date": "2026-11-09T04:21:42Z",
+        "hash": "993d06a5361b1d7bb35510118ad22daec2db0d764f54a7d81022c3df1882b0ae"
+      },
+      {
+        "tag": "v0.103.3131",
+        "date": "2026-11-10T15:59:48Z",
+        "hash": "f629deaf87c51e622cc9d0848fcccdb541d3ab0c36f5c93f7112273b293f95e6"
+      },
+      {
+        "tag": "v0.103.3151",
+        "date": "2026-11-13T06:48:43Z",
+        "hash": "04238f4bac9a1660574ad3a5bdc96ef6a7eca7c8a006cf410e7cf4277cacd12f"
+      },
+      {
+        "tag": "v0.102.3290",
+        "date": "2026-12-01T04:59:17Z",
+        "hash": "aa997b12b26f57a1029f2634a5ad1f21a14951a7a80afdf566384dd95ab871c3"
+      },
+      {
+        "tag": "v0.103.3431",
+        "date": "2026-12-11T07:30:05Z",
+        "hash": "9950d9e7f1707934d706ec6a96adb292ca79a8111aa4829a2420804d0b927a45"
+      }
+    ]
+  },
+  {
+    "repo": "TypeScript",
+    "audit": {
+      "status": "unresolved",
+      "tag": "v5.9.2",
+      "lines": [
+        {
+          "id": "R31L7",
+          "tag": "v5.9.2",
+          "date": "2025-10-01T20:37:10Z",
+          "quote": "* *No specific changes for TypeScript 5.9.2 (Stable)*"
+        }
+      ]
+    },
+    "proposal": {
+      "claim": "Stable patch releases append their own version to the fixed-issues list as a Stable milestone while retaining earlier Beta, RC, and Stable milestone lines.",
+      "confirm": "In the next stable patch tag among the next ten releases, find a line matching fixed issues query for Typescript <tag-version> (Stable).",
+      "falsify": "In that release, find an explicit fixed-issues line for <tag-version> labeled Beta or RC instead of Stable.",
+      "locations": [
+        "R3L7",
+        "R7L7",
+        "R18L7"
+      ]
+    },
+    "initial": [
+      {
+        "id": "R3L7",
+        "tag": "v5.3.2",
+        "date": "2023-11-20T19:27:10Z",
+        "quote": "* [fixed issues query for Typescript 5.3.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.3.2%22+is%3Aclosed+)."
+      },
+      {
+        "id": "R7L7",
+        "tag": "v5.4.2",
+        "date": "2024-03-06T18:31:56Z",
+        "quote": "* [fixed issues query for Typescript 5.4.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.4.2%22+is%3Aclosed+)."
+      },
+      {
+        "id": "R18L7",
+        "tag": "v5.6.2",
+        "date": "2024-09-09T17:19:35Z",
+        "quote": "* [fixed issues query for Typescript 5.6.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+5.6.2%22+is%3Aclosed+)."
+      }
+    ],
+    "firstDigest": "ae7f7452fdc7bd21258eb8648d91cee9074691ca2b19c1e01b5d1286926f4e80",
+    "packetDigest": "14c0a2c6807b052f5fe5e51c89e8beb3ad3f3b2506150a721d7521968b25ceba",
+    "cost": 0.0029449,
+    "reviews": [
+      {
+        "model": "Savant",
+        "digest": "2f2e550153a1b71f20c48b93b16e7c96681dff7949bf689781fc04cae34b0bdc",
+        "support": [
+          "R34L5",
+          "R34L3",
+          "R34L4",
+          "R35L6",
+          "R35L3",
+          "R35L4",
+          "R35L5"
+        ],
+        "against": [],
+        "evidence": [
+          {
+            "id": "R34L5",
+            "tag": "v6.0.2",
+            "date": "2026-03-23T16:19:11Z",
+            "quote": "* [fixed issues query for TypeScript 6.0.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+6.0.2%22)."
+          },
+          {
+            "id": "R34L3",
+            "tag": "v6.0.2",
+            "date": "2026-03-23T16:19:11Z",
+            "quote": "* [fixed issues query for TypeScript 6.0.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+6.0.0%22)."
+          },
+          {
+            "id": "R34L4",
+            "tag": "v6.0.2",
+            "date": "2026-03-23T16:19:11Z",
+            "quote": "* [fixed issues query for TypeScript 6.0.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+6.0.1%22)."
+          },
+          {
+            "id": "R35L6",
+            "tag": "v6.0.3",
+            "date": "2026-04-16T23:43:08Z",
+            "quote": "* [fixed issues query for TypeScript 6.0.3 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+6.0.3%22)."
+          },
+          {
+            "id": "R35L3",
+            "tag": "v6.0.3",
+            "date": "2026-04-16T23:43:08Z",
+            "quote": "* [fixed issues query for TypeScript 6.0.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+6.0.0%22)."
+          },
+          {
+            "id": "R35L4",
+            "tag": "v6.0.3",
+            "date": "2026-04-16T23:43:08Z",
+            "quote": "* [fixed issues query for TypeScript 6.0.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+6.0.1%22)."
+          },
+          {
+            "id": "R35L5",
+            "tag": "v6.0.3",
+            "date": "2026-04-16T23:43:08Z",
+            "quote": "* [fixed issues query for TypeScript 6.0.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+6.0.2%22)."
+          }
+        ],
+        "reason": "v6.0.2 lists its own Stable milestone (R34L5) while keeping the 6.0.0 Beta (R34L3) and 6.0.1 RC (R34L4) lines, and v6.0.3 does the same with R35L6 while retaining R35L3, R35L4, and R35L5. No record shows a fixed-issues line for the stable patch's own version labeled Beta or RC.",
+        "reported": "supported",
+        "verdict": "supported"
+      },
+      {
+        "model": "claude-opus-5-5",
+        "digest": "12df527542e756a6274f5cc9fbc7c8fbcb222149af802f399d12b6445fd513d1",
+        "support": [
+          "R34L5",
+          "R34L3",
+          "R34L4",
+          "R35L6"
+        ],
+        "against": [],
+        "evidence": [
+          {
+            "id": "R34L5",
+            "tag": "v6.0.2",
+            "date": "2026-03-23T16:19:11Z",
+            "quote": "* [fixed issues query for TypeScript 6.0.2 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+6.0.2%22)."
+          },
+          {
+            "id": "R34L3",
+            "tag": "v6.0.2",
+            "date": "2026-03-23T16:19:11Z",
+            "quote": "* [fixed issues query for TypeScript 6.0.0 (Beta)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+6.0.0%22)."
+          },
+          {
+            "id": "R34L4",
+            "tag": "v6.0.2",
+            "date": "2026-03-23T16:19:11Z",
+            "quote": "* [fixed issues query for TypeScript 6.0.1 (RC)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+6.0.1%22)."
+          },
+          {
+            "id": "R35L6",
+            "tag": "v6.0.3",
+            "date": "2026-04-16T23:43:08Z",
+            "quote": "* [fixed issues query for TypeScript 6.0.3 (Stable)](https://github.com/Microsoft/TypeScript/issues?utf8=%E2%9C%93&q=milestone%3A%22TypeScript+6.0.3%22)."
+          }
+        ],
+        "reason": "v5.9.2 (R31L7) says there were no specific changes and has no fixed-issues query line, so it neither confirms nor falsifies the claim. The next stable patch tag, v6.0.2, has a fixed-issues query line for its own version labeled Stable (R34L5). It also keeps the earlier Beta (R34L3) and RC (R34L4) lines. v6.0.3 follows the same pattern: its own Stable line (R35L6) plus the earlier Beta, RC and Stable lines (R35L3-R35L5). No line labels a tag's own version as Beta or RC. v7.0.2's notes are incomplete, so they are not counted against the claim.",
+        "reported": "supported",
+        "verdict": "supported"
+      }
+    ],
+    "releases": [
+      {
+        "tag": "v5.3-beta",
+        "date": "2023-10-23T17:04:15Z",
+        "hash": "b633ef32672c7be5fdff953c437500b543b1fed4e3329d26c660b4eafb994138"
+      },
+      {
+        "tag": "v5.3-rc",
+        "date": "2023-11-03T17:41:03Z",
+        "hash": "99d30755743383bae1769f28e4b4bc6d700e5ef1c5bb904244b3f17fc0d3aa21"
+      },
+      {
+        "tag": "v5.3.2",
+        "date": "2023-11-20T19:27:10Z",
+        "hash": "dce817f0d614d2f799492795992049aae16c7faa82b697b7e6658ea4cbd413aa"
+      },
+      {
+        "tag": "v5.3.3",
+        "date": "2023-12-06T19:08:52Z",
+        "hash": "a8fc09af68eac062cf0881afb4e9aedea062c93d5e80be5aa9da33dbdd56490f"
+      },
+      {
+        "tag": "v5.4-beta",
+        "date": "2024-01-29T17:43:16Z",
+        "hash": "db52b10fe7a973563668d16508a75b6be659d029d6741d5d2fa3f4ef882ecd6c"
+      },
+      {
+        "tag": "v5.4-rc",
+        "date": "2024-02-22T18:39:31Z",
+        "hash": "058475c108af516778cbfd60994f68761a1715366d1bec36ae56fb69ea71563c"
+      },
+      {
+        "tag": "v5.4.2",
+        "date": "2024-03-06T18:31:56Z",
+        "hash": "6be37010ad1b8a6e4fab072da12c6ba38822c093928eb5a9acbd7e9bfa4b8782"
+      },
+      {
+        "tag": "v5.4.3",
+        "date": "2024-03-20T19:35:21Z",
+        "hash": "39b0deb8054ecae71da58321c5bae2c4df56655e0c26ed6b6166d3cace0b185e"
+      },
+      {
+        "tag": "v5.4.4",
+        "date": "2024-04-04T18:12:24Z",
+        "hash": "b802b4e24f7b58a88424cf4dc1d15b71bf499defd2dcf230c05b05d76b62486e"
+      },
+      {
+        "tag": "v5.4.5",
+        "date": "2024-04-10T14:29:30Z",
+        "hash": "a0110bae085f88ce985fcb128bfa47be74b844e6e85236ae38de2166f08c814a"
+      },
+      {
+        "tag": "v5.5-beta",
+        "date": "2024-04-25T21:32:02Z",
+        "hash": "4c0c8be78aaea37610f134281770014ab6ae476231b9c6cf161fada4ae521fbb"
+      },
+      {
+        "tag": "v5.5-rc",
+        "date": "2024-06-06T21:37:25Z",
+        "hash": "ac2256056aa2b1d5bc02fcd2060c24160febb472dbc08555cbb574b82e80300b"
+      },
+      {
+        "tag": "v5.5.2",
+        "date": "2024-06-20T18:18:26Z",
+        "hash": "7ac3a68b9165b705c1069ad9f7fb41d00c7c8341a375aabab653ae9a4b15792c"
+      },
+      {
+        "tag": "v5.5.3",
+        "date": "2024-07-01T18:48:55Z",
+        "hash": "97a530e00248ffd2e2faaad9b049d27e594fa0cb2297a5bf3745150d00c4e586"
+      },
+      {
+        "tag": "v5.5.4",
+        "date": "2024-07-22T23:09:26Z",
+        "hash": "0787748e38bcad152ed3d94c26115729d3ff08943348996e7932b9911365e5bb"
+      },
+      {
+        "tag": "v5.6-beta",
+        "date": "2024-07-26T14:29:23Z",
+        "hash": "240594623a19ec2a64107c8d31cf4b8b609be3998e41722281511570d5b2329f"
+      },
+      {
+        "tag": "v5.6-rc",
+        "date": "2024-08-23T16:33:36Z",
+        "hash": "117c2f01056af5bfca84a7df1a78441db6a8422b671d02a6c0da67965274cc38"
+      },
+      {
+        "tag": "v5.6.2",
+        "date": "2024-09-09T17:19:35Z",
+        "hash": "5a10e1a971385af76e234f8b66756c76fc979712eb99e36fc404c655eee2fbce"
+      },
+      {
+        "tag": "v5.6.3",
+        "date": "2024-10-09T01:59:49Z",
+        "hash": "2eb809204e77ceef909e1f9971cdf8d6170a6f497db33fcee9f00f01f39b7d80"
+      },
+      {
+        "tag": "v5.7-beta",
+        "date": "2024-10-09T21:02:17Z",
+        "hash": "7fa6eb79c09435278b0b8fde6e011726d5552764b6f19e4c82da586a5f1b8b2a"
+      },
+      {
+        "tag": "v5.7-rc",
+        "date": "2024-11-08T21:03:33Z",
+        "hash": "14588dc0a02b14f43f1e0c77d0afb165eb432d4dfd2a5d84169d966a292e08e6"
+      },
+      {
+        "tag": "v5.7.2",
+        "date": "2024-11-22T18:27:31Z",
+        "hash": "c5585e6ef1d31b03eea92a2c1f6fee11a596de6809077225e0c652e4a6993621"
+      },
+      {
+        "tag": "v5.7.3",
+        "date": "2025-01-08T21:33:30Z",
+        "hash": "729396a31909d3f9d69283ab0f06257c36f55e3f7376ac8549cdab661be5f1a1"
+      },
+      {
+        "tag": "v5.8-beta",
+        "date": "2025-01-29T18:54:36Z",
+        "hash": "6f9d031c7005404db3183623f99f8513d88cf9e44f4e7032cd9effaafb7b155a"
+      },
+      {
+        "tag": "v5.8-rc",
+        "date": "2025-02-28T19:48:50Z",
+        "hash": "0eea318a776bdada10275145f52e5d20eab80dfea7cf4c8903a7c6091d1434d6"
+      },
+      {
+        "tag": "v5.8.2",
+        "date": "2025-02-28T19:49:17Z",
+        "hash": "8c82ee69cbf51a29d40011052a12aee33905a09da66fb0d9a296b687dac476bb"
+      },
+      {
+        "tag": "v5.9.3",
+        "date": "2025-10-01T19:06:07Z",
+        "hash": "fd412196bba2d6acb65bedafb1b6d232c04b2df5aaaf1043873f3c52a7bb28e5"
+      },
+      {
+        "tag": "v5.8.3",
+        "date": "2025-10-01T20:29:30Z",
+        "hash": "6e23b8bc14d5fdf756e589b20d890a1a3f45dd6057e44a02b6c93fe282ce3b24"
+      },
+      {
+        "tag": "v5.9-beta",
+        "date": "2025-10-01T20:32:50Z",
+        "hash": "eb2aa08c1d726c7782edffaf2e824e9d563b5b5ea085c1e5047f2f301f3fb25e"
+      },
+      {
+        "tag": "v5.9-rc",
+        "date": "2025-10-01T20:35:11Z",
+        "hash": "77aec85b9d3b05490d88ed6d27ff87a799153c7943fc95a61639a94a3d335877"
+      },
+      {
+        "tag": "v5.9.2",
+        "date": "2025-10-01T20:37:10Z",
+        "hash": "71db62cb926d214cfda41f771460a81079b8eb722f97f3a7fd94bd6fbc7efbbc"
+      },
+      {
+        "tag": "v6.0-beta",
+        "date": "2026-02-18T18:11:46Z",
+        "hash": "7446027c2dd6f9c19b76beb240a452a13a85c06722c4dcba45a06a1eb563a1b3"
+      },
+      {
+        "tag": "v6.0-rc",
+        "date": "2026-03-06T17:56:53Z",
+        "hash": "ac9680849af99143aa2151e3052d6a566585498eec83db5cea70d30ce4baeed1"
+      },
+      {
+        "tag": "v6.0.2",
+        "date": "2026-03-23T16:19:11Z",
+        "hash": "1d786d44860e2f4eb4964a301e2bb58922ffe54e0f8e42707d625f12c7fceb00"
+      },
+      {
+        "tag": "v6.0.3",
+        "date": "2026-04-16T23:43:08Z",
+        "hash": "266814c7ed2aa176086c62d5d6f0ef6d168a1ed033c1983dc9765884cbcbdb62"
+      },
+      {
+        "tag": "v7.0.2",
+        "date": "2026-08-20T18:09:49Z",
+        "hash": "65cbce5edbb23050bc56d7e2318657d6cdcc71efe48c37afa67daedef280c46e"
+      },
+      {
+        "tag": "vscode-typescript/v1.0.1",
+        "date": "2026-09-30T19:10:03Z",
+        "hash": "9bd3f0b5e828d22b9b80ac748c8018886e999b8802a1d23c1e226c6723be4ded"
+      },
+      {
+        "tag": "v7.1-beta",
+        "date": "2026-10-20T17:38:20Z",
+        "hash": "c5b2761d59b1c2c72fc756e12ddafbeca01e3463eac8779cde2fe74f81ba5dda"
+      },
+      {
+        "tag": "vscode-typescript/v1.0.2",
+        "date": "2026-11-06T16:43:23Z",
+        "hash": "d73faf03533b3d9aae30468eb798909088671f1138363d8dcd2450fd72091210"
+      },
+      {
+        "tag": "v7.1-rc",
+        "date": "2026-12-04T18:25:42Z",
+        "hash": "e398f8ad4ec2f62afe624b585eede55d0c760da705c6ce9966d4732d6ce793c2"
+      }
+    ]
+  }
+]

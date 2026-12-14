@@ -1,0 +1,51 @@
+/* Keep standalone benchmark exports readable without the workspace runtime. */
+:root[data-theme=light] {color-scheme:light}
+:root[data-theme=dark] {color-scheme:dark}
+html {background:var(--canvas)}
+body {
+  background:transparent;color:var(--ink);font:var(--font);max-width:var(--width);
+  margin:auto;padding:0 var(--gap) var(--xl);overflow-wrap:anywhere;
+}
+body::before {
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:var(--dot-wave);opacity:.3;
+  mask-image:var(--dot-stencil),var(--grid-fade);
+  mask-size:var(--point) var(--point),cover;mask-composite:intersect;
+}
+body > header {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--sm);
+  min-height:var(--bar);margin:0 0 var(--gap);padding-block:var(--sm);border-bottom:var(--rule);
+  font:var(--meta);letter-spacing:normal;
+}
+body > header > :is(strong,b) {font:var(--logo);letter-spacing:var(--tight);color:var(--ink)}
+body > header > :is(strong,b) {margin-right:auto}
+body > header > :is(strong,b) + :is(span,small) {margin-right:auto}
+body > header :is(nav,.btns) {display:flex;flex-wrap:wrap;gap:var(--tiny);align-items:center;margin:0}
+body > header a {font:var(--meta);color:var(--brand);text-decoration:none}
+body > header a:hover {text-decoration:underline}
+a {text-underline-offset:var(--focus-gap)}
+body :is(button,select) {
+  border-radius:var(--circle);font:var(--meta);min-height:var(--touch);
+  padding:var(--tiny) var(--gap);max-width:100%;
+}
+body > header button {background:var(--chrome);border:var(--rule);color:var(--ink)}
+body button:enabled:hover {border-color:var(--brand)}
+body :focus-visible {outline:var(--ring);outline-offset:var(--focus-gap)}
+body h1 {font:var(--page-title);letter-spacing:var(--tight);text-wrap:balance}
+body h1:lang(ja) {letter-spacing:normal;line-height:1.35}
+body h2 {font:var(--heading);text-wrap:balance}
+body h1 + p {font:var(--deck);color:var(--muted);max-width:var(--prose);text-wrap:pretty}
+body main > small:first-child,.kicker {font:var(--meta);letter-spacing:normal;color:var(--brand)}
+@media(max-width:44rem) {
+  body {padding-inline:var(--sm)}
+  body > header {min-height:auto;gap:var(--sm);margin-bottom:var(--sm)}
+  body > header > :is(strong,b) {font-size:var(--gap)}
+  body > header :is(nav,.btns) {flex:auto;justify-content:flex-end}
+  body :is(button,select) {padding-inline:var(--sm)}
+  body h1 + p {font:var(--font)}
+  body::before {opacity:.15}
+}
+body > header .backLink {display:inline-flex;margin-left:auto;align-items:center;min-height:var(--touch)}
+@media(max-width:44rem) {
+  body > header .backLink {order:2;min-height:auto;margin-left:0}
+}

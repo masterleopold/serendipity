@@ -1,0 +1,399 @@
+{
+  "plan": {
+    "dataset": "BEIR ArguAna",
+    "fields": [
+      "law",
+      "politics"
+    ],
+    "pool": "c92ce3bb76f52406fae955eeadb679340cfce79093709300737d8d8fa4f65ea5",
+    "original": 1898,
+    "size": 1883,
+    "sample": [
+      "test-politics-glghssi-pro03a",
+      "test-politics-cdmaggpdgdf-pro01a",
+      "test-politics-dhbanhrnw-con05a",
+      "test-law-sdiflhrdffe-con02a",
+      "test-politics-dhbanhrnw-con01a",
+      "test-politics-ghbgussbsbt-con02a",
+      "test-politics-ypppdghwid-con02a",
+      "test-law-ilppppghb-pro02a",
+      "test-politics-cpecfiepg-pro01a",
+      "test-politics-ghbgussbsbt-con03a",
+      "test-law-tlcplghwfne-pro01a",
+      "test-politics-pgsimhwoia-pro03a",
+      "test-law-sdfclhrppph-con01a",
+      "test-politics-grcrgshwbr-pro03a",
+      "test-politics-dhwem-pro01a",
+      "test-politics-eppghwlrba-con03a"
+    ],
+    "claims": "a63879d3c1868f77c600fd902230d640c435d40f68cb0a3874bfdfb5c22014df",
+    "ranks": "4c3be3fb1c1fd7e163cdaca722f72c5bc132a9a961c1a5a472e563d2de4548be",
+    "selection": "First 16 queries by counter-v1 hash order. Remove exact cleaned copies of any claim globally. Same four claims and archive order in every arm. Full, BM25 top 32, BM25 top 96.",
+    "delivery": "Start with one group of three calls. Stop if none returns usable IDs or if a request errors. One attempt each. Count length failures as missing. No repair of incomplete batches.",
+    "routing": "Combine full and top 32 only. If only one has an in-list ID use it. Keep agreement. Send disagreements in one call, only original claims with the two original documents in numeric ID order. No method labels, no scores. Abstain on invalid decision. Never use top 96 to choose.",
+    "score": "Exact paired ID per claim, including failures, abstentions and absent positives as zero. Compare with full, 32, 96 and full with fallback alone. Open labels after all calls. No oracle selection.",
+    "arbitration": [
+      "7789403f19e5d85c3296ee3742dab4b48c5e5754adbbe8a65fb00d51525be3f2",
+      "376d98b5e39a1300d94a066bad63dfbf01ed7bc1a7357c4f6bbfad2e71c09df2",
+      "50c1184d468ce2c444afed75fc9fab89fd00475f8b73d5105b356c4460cf1392"
+    ],
+    "requests": [
+      [
+        "full0",
+        "048d28eef4e13b54fa7db1cb11c68933458e5e045e373f05fdaa963b830c6da2"
+      ],
+      [
+        "top320",
+        "3fbb32a906b4cbd8806fac1183e91d0275736b001af52148e47f3cafc294d303"
+      ],
+      [
+        "top960",
+        "4bfe4fc425542a65c105d14940a24f0cb3db937fbe2afce0603763985998f76f"
+      ],
+      [
+        "full1",
+        "686a48f97ce296efb0df2b2932db9623a94d9a2de5ea1ec4ea7b31db460fdf06"
+      ],
+      [
+        "top321",
+        "e877b2e878936ac7c8151c92efe00287634aed5efa8d05dd47d531b105b23283"
+      ],
+      [
+        "top961",
+        "b1ef796822492f1603e812889256255627cbd82aa1495605a5fe38be8059188c"
+      ],
+      [
+        "full2",
+        "02609b78e3ba3106a15593c02987ffaa4130c4eb74837d68ab1f4137eab132b5"
+      ],
+      [
+        "top322",
+        "ea2e4b35ce193ba45325b3148aa634ec311ec7b2781293272002c015a21875f5"
+      ],
+      [
+        "top962",
+        "8c734482d20c8476d7fe8ee84bcc9c7a82c49935bf4ee3c5f5ca17721e138b55"
+      ],
+      [
+        "full3",
+        "da4ea737aa41a882778c34cbd8970c59ab933166a8f164f5d4462a3ccca60da6"
+      ],
+      [
+        "top323",
+        "bad7bcef93c79d978ba6bab6e5ddd5636e0c47853d7996f675c719324ba5f711"
+      ],
+      [
+        "top963",
+        "c085edad6e01a361ca68e249224cd595d324b8a073bf2525e27cd7ca18fa4415"
+      ]
+    ]
+  },
+  "runs": {
+    "full0": {
+      "digest": "048d28eef4e13b54fa7db1cb11c68933458e5e045e373f05fdaa963b830c6da2",
+      "status": "answered",
+      "answer": {
+        "claim1": 241,
+        "claim2": 1726,
+        "claim3": 685,
+        "claim4": 130
+      },
+      "usage": {
+        "input": 401961,
+        "output": 6014
+      },
+      "ms": 125989
+    },
+    "top320": {
+      "digest": "3fbb32a906b4cbd8806fac1183e91d0275736b001af52148e47f3cafc294d303",
+      "status": "answered",
+      "answer": {
+        "claim1": 241,
+        "claim2": 1790,
+        "claim3": 834,
+        "claim4": 1550
+      },
+      "usage": {
+        "input": 44535,
+        "output": 1611
+      },
+      "ms": 11896
+    },
+    "top960": {
+      "digest": "4bfe4fc425542a65c105d14940a24f0cb3db937fbe2afce0603763985998f76f",
+      "status": "answered",
+      "answer": {
+        "claim1": 241,
+        "claim2": 1790,
+        "claim3": 1514,
+        "claim4": 130
+      },
+      "usage": {
+        "input": 133570,
+        "output": 6061
+      },
+      "ms": 76742
+    },
+    "full1": {
+      "digest": "686a48f97ce296efb0df2b2932db9623a94d9a2de5ea1ec4ea7b31db460fdf06",
+      "status": "answered",
+      "answer": {
+        "claim5": 1879,
+        "claim6": 168,
+        "claim7": 1093,
+        "claim8": 531
+      },
+      "usage": {
+        "input": 401719,
+        "output": 3227
+      },
+      "ms": 65656
+    },
+    "top321": {
+      "digest": "e877b2e878936ac7c8151c92efe00287634aed5efa8d05dd47d531b105b23283",
+      "status": "answered",
+      "answer": {
+        "claim5": 1302,
+        "claim6": 168,
+        "claim7": 1093,
+        "claim8": 99
+      },
+      "usage": {
+        "input": 42255,
+        "output": 5856
+      },
+      "ms": 39274
+    },
+    "top961": {
+      "digest": "b1ef796822492f1603e812889256255627cbd82aa1495605a5fe38be8059188c",
+      "status": "length",
+      "usage": {
+        "input": 121898,
+        "output": 16000
+      },
+      "ms": 168912
+    },
+    "full2": {
+      "digest": "02609b78e3ba3106a15593c02987ffaa4130c4eb74837d68ab1f4137eab132b5",
+      "status": "answered",
+      "answer": {
+        "claim10": 625,
+        "claim11": 1656,
+        "claim12": 770,
+        "claim9": 222
+      },
+      "usage": {
+        "input": 401894,
+        "output": 7498
+      },
+      "ms": 140110
+    },
+    "top322": {
+      "digest": "ea2e4b35ce193ba45325b3148aa634ec311ec7b2781293272002c015a21875f5",
+      "status": "answered",
+      "answer": {
+        "claim9": 222,
+        "claim10": 1529,
+        "claim11": 1656,
+        "claim12": 770
+      },
+      "usage": {
+        "input": 43017,
+        "output": 4184
+      },
+      "ms": 32283
+    },
+    "top962": {
+      "digest": "8c734482d20c8476d7fe8ee84bcc9c7a82c49935bf4ee3c5f5ca17721e138b55",
+      "status": "answered",
+      "answer": {
+        "claim9": 222,
+        "claim10": 1529,
+        "claim11": 1656,
+        "claim12": 770
+      },
+      "usage": {
+        "input": 129794,
+        "output": 6496
+      },
+      "ms": 49133
+    },
+    "full3": {
+      "digest": "da4ea737aa41a882778c34cbd8970c59ab933166a8f164f5d4462a3ccca60da6",
+      "status": "answered",
+      "answer": {
+        "claim13": 1353,
+        "claim14": 1756,
+        "claim15": 641,
+        "claim16": 512
+      },
+      "usage": {
+        "input": 401238,
+        "output": 2745
+      },
+      "ms": 60236
+    },
+    "top323": {
+      "digest": "bad7bcef93c79d978ba6bab6e5ddd5636e0c47853d7996f675c719324ba5f711",
+      "status": "answered",
+      "answer": {
+        "claim13": 1353,
+        "claim14": 1756,
+        "claim15": 151,
+        "claim16": 512
+      },
+      "usage": {
+        "input": 32938,
+        "output": 5274
+      },
+      "ms": 31962
+    },
+    "top963": {
+      "digest": "c085edad6e01a361ca68e249224cd595d324b8a073bf2525e27cd7ca18fa4415",
+      "status": "answered",
+      "answer": {
+        "claim13": 1353,
+        "claim14": 1756,
+        "claim15": 151,
+        "claim16": 512
+      },
+      "usage": {
+        "input": 112496,
+        "output": 1498
+      },
+      "ms": 11505
+    },
+    "review": {
+      "digest": "9b853745084e3e080330794b748e2887660527a5cf2926b477974e863ba78703",
+      "status": "answered",
+      "answer": {
+        "claim2": 1790,
+        "claim3": 834,
+        "claim4": 1550,
+        "claim5": 1879,
+        "claim8": 99,
+        "claim10": 1529,
+        "claim15": 151
+      },
+      "usage": {
+        "input": 5748,
+        "output": 12602
+      },
+      "ms": 152537
+    }
+  },
+  "cases": [
+    {
+      "target": 241,
+      "rank": 2,
+      "full": 241,
+      "top32": 241,
+      "top96": 241
+    },
+    {
+      "target": 1790,
+      "rank": 11,
+      "full": 1726,
+      "top32": 1790,
+      "top96": 1790
+    },
+    {
+      "target": 1158,
+      "rank": 1,
+      "full": 685,
+      "top32": 834,
+      "top96": 1514
+    },
+    {
+      "target": 1550,
+      "rank": 2,
+      "full": 130,
+      "top32": 1550,
+      "top96": 130
+    },
+    {
+      "target": 1023,
+      "rank": 180,
+      "full": 1879,
+      "top32": 1302,
+      "top96": null
+    },
+    {
+      "target": 168,
+      "rank": 2,
+      "full": 168,
+      "top32": 168,
+      "top96": null
+    },
+    {
+      "target": 1093,
+      "rank": 3,
+      "full": 1093,
+      "top32": 1093,
+      "top96": null
+    },
+    {
+      "target": 99,
+      "rank": 3,
+      "full": 531,
+      "top32": 99,
+      "top96": null
+    },
+    {
+      "target": 222,
+      "rank": 1,
+      "full": 222,
+      "top32": 222,
+      "top96": 222
+    },
+    {
+      "target": 1529,
+      "rank": 6,
+      "full": 625,
+      "top32": 1529,
+      "top96": 1529
+    },
+    {
+      "target": 1656,
+      "rank": 2,
+      "full": 1656,
+      "top32": 1656,
+      "top96": 1656
+    },
+    {
+      "target": 628,
+      "rank": 4,
+      "full": 770,
+      "top32": 770,
+      "top96": 770
+    },
+    {
+      "target": 1353,
+      "rank": 2,
+      "full": 1353,
+      "top32": 1353,
+      "top96": 1353
+    },
+    {
+      "target": 1756,
+      "rank": 2,
+      "full": 1756,
+      "top32": 1756,
+      "top96": 1756
+    },
+    {
+      "target": 184,
+      "rank": 41,
+      "full": 641,
+      "top32": 151,
+      "top96": 151
+    },
+    {
+      "target": 1573,
+      "rank": 12,
+      "full": 512,
+      "top32": 512,
+      "top96": 512
+    }
+  ]
+}

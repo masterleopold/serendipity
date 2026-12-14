@@ -1,0 +1,229 @@
+{
+  "format": "serendipity-archive-1",
+  "records": [
+    {
+      "id": 1,
+      "text": "Museum shift log. The audio guide stops playing at the basement entrance where wireless reception ends. Visitors abandon the tour.",
+      "name": "Museum log"
+    },
+    {
+      "id": 2,
+      "text": "Hardware note. The handsets can store only eight minutes of audio. Each exhibition zone lasts six minutes. The entrance has wireless coverage.",
+      "name": "Hardware note"
+    },
+    {
+      "id": 3,
+      "text": "Railway project. Before entering each tunnel, the train stores the next segment of commentary, then discards it after playback. Interruptions fell in the tunnel.",
+      "name": "Railway project"
+    },
+    {
+      "id": 4,
+      "text": "Cafeteria note. On Tuesdays the staff orders bread from a different bakery.",
+      "name": "Cafeteria"
+    },
+    {
+      "id": 5,
+      "text": "Museum pilot update. In an offline test the handsets deleted all stored audio immediately on losing reception. The vendor confirmed that the firmware cannot play cached content without a live connection.",
+      "name": "Pilot update"
+    }
+  ],
+  "history": [
+    {
+      "mode": "discover",
+      "size": 4,
+      "findings": [
+        {
+          "prior": 0,
+          "claim": "Museum handsets should preload each six-minute zone while in coverage and discard it after playback, as the railway does before tunnels.",
+          "status": "supported",
+          "assessment": "The museum loses audio where reception ends, and its eight-minute handsets can hold one six-minute zone. The railway avoids tunnel interruptions by storing the next segment before entry and discarding it after playback.",
+          "test": "Trial preloading at the last covered point and deletion after playback; continued tour abandonment despite successful playback would disprove the claim.",
+          "evidence": [
+            {
+              "id": 1,
+              "role": "failure evidence",
+              "quote": "The audio guide stops playing at the basement entrance where wireless reception ends."
+            },
+            {
+              "id": 2,
+              "role": "capacity constraint",
+              "quote": "The handsets can store only eight minutes of audio. Each exhibition zone lasts six minutes."
+            },
+            {
+              "id": 3,
+              "role": "analogous practice",
+              "quote": "Before entering each tunnel, the train stores the next segment of commentary, then discards it after playback."
+            }
+          ]
+        }
+      ],
+      "input": 424,
+      "output": 3175
+    },
+    {
+      "mode": "contradict",
+      "index": 0,
+      "size": 4,
+      "findings": [
+        {
+          "prior": 1,
+          "claim": "Museum handsets should preload each six-minute zone while in coverage and discard it after playback, as the railway does before tunnels.",
+          "status": "weakened",
+          "assessment": "Source 3 supports the preload-and-discard mechanism, and source 2 shows an eight-minute buffer can hold one six-minute zone. Source 1 limits it: reception ends at the basement entrance, so after the first zone is discarded the handset may not be able to preload each later zone unless coverage returns.",
+          "test": "Check whether coverage returns between basement zones; if it does not, a multi-zone basement would leave later zones unloadable and disprove the 'each zone' part.",
+          "evidence": [
+            {
+              "id": 1,
+              "role": "limiting evidence",
+              "quote": "The audio guide stops playing at the basement entrance where wireless reception ends."
+            },
+            {
+              "id": 2,
+              "role": "constraint",
+              "quote": "The handsets can store only eight minutes of audio. Each exhibition zone lasts six minutes."
+            },
+            {
+              "id": 3,
+              "role": "supporting analogy",
+              "quote": "Before entering each tunnel, the train stores the next segment of commentary, then discards it after playback."
+            }
+          ]
+        }
+      ],
+      "input": 409,
+      "output": 5251
+    },
+    {
+      "mode": "omit",
+      "index": 0,
+      "omit": 3,
+      "size": 4,
+      "findings": [
+        {
+          "prior": 1,
+          "claim": "Museum handsets should preload each six-minute zone while in coverage and discard it after playback, as the railway does before tunnels.",
+          "status": "weakened",
+          "assessment": "Preloading a six-minute zone is supported: the handsets hold eight minutes and the tour fails when reception ends. The discard step and the railway comparison are not addressed by the records.",
+          "test": "A field test could play a preloaded zone after reception ends and then try to load the next zone without discarding the first.",
+          "evidence": [
+            {
+              "id": 1,
+              "role": "Museum shift log",
+              "quote": "The audio guide stops playing at the basement entrance where wireless reception ends."
+            },
+            {
+              "id": 2,
+              "role": "Hardware note",
+              "quote": "The handsets can store only eight minutes of audio. Each exhibition zone lasts six minutes."
+            }
+          ]
+        }
+      ],
+      "input": 371,
+      "output": 4820
+    },
+    {
+      "mode": "alternative",
+      "index": 0,
+      "size": 4,
+      "findings": [
+        {
+          "prior": 1,
+          "claim": "Museum handsets should preload each six-minute zone while in coverage and discard it after playback, as the railway does before tunnels.",
+          "status": "supported",
+          "assessment": "Records 1-3 support the analogy: reception loss drives abandonment, eight-minute storage can hold one six-minute zone, and the railway preloads then discards before tunnels. A plausible alternative is that extending basement coverage alone would prevent abandonment, fitting record 1's dead zone and record 2's entrance coverage.",
+          "test": "Run a trial comparing preload-and-discard handsets against handsets with extended basement coverage; if abandonment falls only with coverage extension, the claim is weakened.",
+          "evidence": [
+            {
+              "id": 1,
+              "role": "supports",
+              "quote": "The audio guide stops playing at the basement entrance where wireless reception ends."
+            },
+            {
+              "id": 2,
+              "role": "supports",
+              "quote": "The handsets can store only eight minutes of audio."
+            },
+            {
+              "id": 3,
+              "role": "supports",
+              "quote": "Before entering each tunnel, the train stores the next segment of commentary, then discards it after playback."
+            }
+          ]
+        }
+      ],
+      "input": 411,
+      "output": 3396
+    },
+    {
+      "mode": "conditions",
+      "index": 0,
+      "size": 4,
+      "findings": [
+        {
+          "prior": 1,
+          "claim": "Museum handsets should preload each six-minute zone while in coverage and discard it after playback, as the railway does before tunnels.",
+          "status": "weakened",
+          "assessment": "Source 2 shows a six-minute zone fits the eight-minute handset buffer and that entrance coverage exists; source 3 shows the preload-then-discard pattern across a coverage gap; source 1 shows the present failure at the basement boundary. The pattern is supported for one zone, but coverage and buffer release for every zone are not established.",
+          "test": "Instrument one handset: preload a six-minute zone at a coverage point, play it, discard it, then attempt the next preload; the claim survives only if both preloads succeed within the eight-minute limit.",
+          "evidence": [
+            {
+              "id": 1,
+              "role": "museum shift log",
+              "quote": "The audio guide stops playing at the basement entrance where wireless reception ends."
+            },
+            {
+              "id": 2,
+              "role": "hardware note",
+              "quote": "The handsets can store only eight minutes of audio. Each exhibition zone lasts six minutes. The entrance has wireless coverage."
+            },
+            {
+              "id": 3,
+              "role": "railway project",
+              "quote": "Before entering each tunnel, the train stores the next segment of commentary, then discards it after playback."
+            }
+          ]
+        }
+      ],
+      "input": 408,
+      "output": 3785
+    },
+    {
+      "mode": "refresh",
+      "size": 5,
+      "findings": [
+        {
+          "prior": 1,
+          "claim": "Museum handsets should preload each six-minute zone while in coverage and discard it after playback, as the railway does before tunnels.",
+          "status": "contradicted",
+          "assessment": "The capacity and railway analogy are supported: handsets store eight minutes, a zone lasts six, and the railway preloads then discards segments. Added record 5 contradicts the mechanism, because the museum firmware deletes stored audio on reception loss and cannot play cached content without a live connection.",
+          "test": "Preload a six-minute zone on a handset, disable reception, and attempt playback; if it plays offline, the contradiction is disproved.",
+          "evidence": [
+            {
+              "id": 2,
+              "role": "capacity support",
+              "quote": "The handsets can store only eight minutes of audio. Each exhibition zone lasts six minutes."
+            },
+            {
+              "id": 3,
+              "role": "analogy support",
+              "quote": "Before entering each tunnel, the train stores the next segment of commentary, then discards it after playback."
+            },
+            {
+              "id": 1,
+              "role": "constraint",
+              "quote": "The audio guide stops playing at the basement entrance where wireless reception ends."
+            },
+            {
+              "id": 5,
+              "role": "contradiction",
+              "quote": "In an offline test the handsets deleted all stored audio immediately on losing reception. The vendor confirmed that the firmware cannot play cached content without a live connection."
+            }
+          ]
+        }
+      ],
+      "input": 492,
+      "output": 4725
+    }
+  ]
+}

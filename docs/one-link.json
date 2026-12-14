@@ -1,0 +1,489 @@
+{
+  "plan": [
+    {
+      "method": "all",
+      "seed": 17,
+      "digest": "529d340bee8f553947617b5fb14dada124c5a5e8d7eefe3a0eb05e91aa0fc8c4"
+    },
+    {
+      "method": "short",
+      "seed": 17,
+      "digest": "4744aed0e080e23a0a99c2de15019fd9c1d7692d5794680a1ef65030e217c105"
+    },
+    {
+      "method": "bm25",
+      "seed": 17,
+      "digest": "2fcc599caeae54d6ff9274a3f59aa28da0c9c58383953de83b3077ad06abd1e6"
+    },
+    {
+      "method": "neighbors",
+      "seed": 17,
+      "digest": "29033e515dc15a2b6728a713c0e80a87278dfcbf61309321de80f577919161f4"
+    },
+    {
+      "method": "all",
+      "seed": 43,
+      "digest": "ae98ebc3ce8813bc16c904c2d2a3072ee892b958ac6c60cee29fa72c6e06ea64"
+    },
+    {
+      "method": "short",
+      "seed": 43,
+      "digest": "12329c0c279426573dd46b33b1b5c115f370574122f6d3d3f752ef57d6501373"
+    },
+    {
+      "method": "bm25",
+      "seed": 43,
+      "digest": "32377a363b8f2dbd8c2ca1f6cc0b3bbd139b4446b5bde2def1f1f9358f64bdf2"
+    },
+    {
+      "method": "neighbors",
+      "seed": 43,
+      "digest": "454fde97aff1c193231bb6bdf5adb9171906e3ad3e91b7c77d46b5243073a7de"
+    },
+    {
+      "method": "all",
+      "seed": 101,
+      "digest": "c1ee94c4365eb886f8e8a9775a4b3517b4995cdd2c8bb647c3f1cf383ba74b76"
+    },
+    {
+      "method": "short",
+      "seed": 101,
+      "digest": "be8b8088020ee232c767e304fffdd580517daf4a63d27bc1714be0b211d2bafb"
+    },
+    {
+      "method": "bm25",
+      "seed": 101,
+      "digest": "d6971369a06dca6b79faba3b0d9d77bd0763cd308677f52f0f616ec02ce1abec"
+    },
+    {
+      "method": "neighbors",
+      "seed": 101,
+      "digest": "3fff37f35a8c2822cff2a974c3855daf096f2fcb38be9e99cf56b32732f3cfaf"
+    }
+  ],
+  "results": [
+    {
+      "seed": 17,
+      "method": "all",
+      "digest": "529d340bee8f553947617b5fb14dada124c5a5e8d7eefe3a0eb05e91aa0fc8c4",
+      "usage": {
+        "input": 158560,
+        "output": 4997
+      },
+      "ms": 79110,
+      "status": "answered",
+      "answer": {
+        "previous": 16,
+        "replacement": 226
+      }
+    },
+    {
+      "seed": 17,
+      "method": "short",
+      "digest": "4744aed0e080e23a0a99c2de15019fd9c1d7692d5794680a1ef65030e217c105",
+      "usage": {
+        "input": 74373,
+        "output": 1266
+      },
+      "ms": 12628,
+      "status": "answered",
+      "answer": {
+        "replacement": 409,
+        "previous": 700
+      }
+    },
+    {
+      "seed": 17,
+      "method": "bm25",
+      "digest": "2fcc599caeae54d6ff9274a3f59aa28da0c9c58383953de83b3077ad06abd1e6",
+      "usage": {
+        "input": 19805,
+        "output": 514
+      },
+      "ms": 6173,
+      "status": "answered",
+      "answer": {
+        "replacement": 121,
+        "previous": 9
+      }
+    },
+    {
+      "seed": 17,
+      "method": "neighbors",
+      "digest": "29033e515dc15a2b6728a713c0e80a87278dfcbf61309321de80f577919161f4",
+      "usage": {
+        "input": 21909,
+        "output": 2460
+      },
+      "ms": 21973,
+      "status": "answered",
+      "answer": {
+        "replacement": 50,
+        "previous": 389
+      }
+    },
+    {
+      "seed": 43,
+      "method": "all",
+      "digest": "ae98ebc3ce8813bc16c904c2d2a3072ee892b958ac6c60cee29fa72c6e06ea64",
+      "usage": {
+        "input": 158561,
+        "output": 1111
+      },
+      "ms": 22346,
+      "status": "answered",
+      "answer": {
+        "previous": 9,
+        "replacement": 121
+      }
+    },
+    {
+      "seed": 43,
+      "method": "short",
+      "digest": "12329c0c279426573dd46b33b1b5c115f370574122f6d3d3f752ef57d6501373",
+      "usage": {
+        "input": 74373,
+        "output": 577
+      },
+      "ms": 9416,
+      "status": "answered",
+      "answer": {
+        "replacement": 90,
+        "previous": 459
+      }
+    },
+    {
+      "seed": 43,
+      "method": "bm25",
+      "digest": "32377a363b8f2dbd8c2ca1f6cc0b3bbd139b4446b5bde2def1f1f9358f64bdf2",
+      "usage": {
+        "input": 19805,
+        "output": 923
+      },
+      "ms": 8084,
+      "status": "answered",
+      "answer": {
+        "replacement": 121,
+        "previous": 9
+      }
+    },
+    {
+      "seed": 43,
+      "method": "neighbors",
+      "digest": "454fde97aff1c193231bb6bdf5adb9171906e3ad3e91b7c77d46b5243073a7de",
+      "usage": {
+        "input": 21908,
+        "output": 1940
+      },
+      "ms": 20534,
+      "status": "answered",
+      "answer": {
+        "replacement": 50,
+        "previous": 389
+      }
+    },
+    {
+      "seed": 101,
+      "method": "all",
+      "digest": "c1ee94c4365eb886f8e8a9775a4b3517b4995cdd2c8bb647c3f1cf383ba74b76",
+      "usage": {
+        "input": 158561,
+        "output": 5760
+      },
+      "ms": 102245,
+      "status": "answered",
+      "answer": {
+        "previous": 510,
+        "replacement": 703
+      }
+    },
+    {
+      "seed": 101,
+      "method": "short",
+      "digest": "be8b8088020ee232c767e304fffdd580517daf4a63d27bc1714be0b211d2bafb",
+      "usage": {
+        "input": 74373,
+        "output": 3184
+      },
+      "ms": 38295,
+      "status": "answered",
+      "answer": {
+        "replacement": 51,
+        "previous": 557
+      }
+    },
+    {
+      "seed": 101,
+      "method": "bm25",
+      "digest": "d6971369a06dca6b79faba3b0d9d77bd0763cd308677f52f0f616ec02ce1abec",
+      "usage": {
+        "input": 19804,
+        "output": 1760
+      },
+      "ms": 17418,
+      "status": "answered",
+      "answer": {
+        "replacement": 51,
+        "previous": 557
+      }
+    },
+    {
+      "seed": 101,
+      "method": "neighbors",
+      "digest": "3fff37f35a8c2822cff2a974c3855daf096f2fcb38be9e99cf56b32732f3cfaf",
+      "usage": {
+        "input": 21909,
+        "output": 3446
+      },
+      "ms": 25037,
+      "status": "answered",
+      "answer": {
+        "replacement": 121,
+        "previous": 9
+      }
+    }
+  ],
+  "paths": [
+    {
+      "rank": 1,
+      "via": null
+    },
+    {
+      "rank": 1,
+      "via": null
+    },
+    {
+      "rank": 4,
+      "via": 256
+    },
+    {
+      "rank": 14,
+      "via": null
+    },
+    {
+      "rank": 1,
+      "via": null
+    },
+    {
+      "rank": 2,
+      "via": null
+    },
+    {
+      "rank": 497,
+      "via": null
+    },
+    {
+      "rank": 1,
+      "via": null
+    },
+    {
+      "rank": 8,
+      "via": null
+    },
+    {
+      "rank": 1,
+      "via": null
+    },
+    {
+      "rank": 1,
+      "via": null
+    },
+    {
+      "rank": 51,
+      "via": 735
+    },
+    {
+      "rank": 22,
+      "via": 335
+    },
+    {
+      "rank": 202,
+      "via": 335
+    },
+    {
+      "rank": 1,
+      "via": null
+    },
+    {
+      "rank": 1,
+      "via": null
+    },
+    {
+      "rank": 2,
+      "via": null
+    },
+    {
+      "rank": 1,
+      "via": null
+    },
+    {
+      "rank": 3,
+      "via": 449
+    },
+    {
+      "rank": 71,
+      "via": null
+    },
+    {
+      "rank": 1,
+      "via": null
+    },
+    {
+      "rank": 1,
+      "via": null
+    },
+    {
+      "rank": 1,
+      "via": null
+    },
+    {
+      "rank": 3,
+      "via": 513
+    },
+    {
+      "rank": 6,
+      "via": 513
+    },
+    {
+      "rank": 1,
+      "via": null
+    },
+    {
+      "rank": 3,
+      "via": 635
+    },
+    {
+      "rank": 3,
+      "via": 781
+    },
+    {
+      "rank": 2,
+      "via": null
+    },
+    {
+      "rank": 1,
+      "via": null
+    },
+    {
+      "rank": 1,
+      "via": null
+    },
+    {
+      "rank": 2,
+      "via": null
+    },
+    {
+      "rank": 1,
+      "via": null
+    },
+    {
+      "rank": 18,
+      "via": 508
+    },
+    {
+      "rank": 2,
+      "via": null
+    },
+    {
+      "rank": 7,
+      "via": 486
+    },
+    {
+      "rank": 2,
+      "via": null
+    },
+    {
+      "rank": 98,
+      "via": null
+    },
+    {
+      "rank": 337,
+      "via": 443
+    },
+    {
+      "rank": 14,
+      "via": null
+    },
+    {
+      "rank": 1,
+      "via": null
+    }
+  ],
+  "titles": {
+    "101": "Doing Python Releases 101",
+    "102": "Doing Python Micro Releases",
+    "215": "String Interpolation",
+    "216": "Docstring Format",
+    "241": "Metadata for Python Software Packages",
+    "245": "Python Interface Syntax",
+    "246": "Object Adaptation",
+    "247": "API for Cryptographic Hash Functions",
+    "248": "Python Database API Specification v1.0",
+    "249": "Python Database API Specification v2.0",
+    "256": "Docstring Processing System Framework",
+    "287": "reStructuredText Docstring Format",
+    "291": "Backward Compatibility for the Python 2 Standard Library",
+    "292": "Simpler String Substitutions",
+    "314": "Metadata for Python Software Packages 1.1",
+    "333": "Python Web Server Gateway Interface v1.0",
+    "335": "Overloadable Boolean Operators",
+    "345": "Metadata for Python Software Packages 1.2",
+    "354": "Enumerations in Python",
+    "381": "Mirroring infrastructure for PyPI",
+    "382": "Namespace Packages",
+    "386": "Changing the version comparison module in Distutils",
+    "387": "Backwards Compatibility Policy",
+    "397": "Python launcher for Windows",
+    "402": "Simplified Package Layout and Partitioning",
+    "409": "Suppressing exception context",
+    "415": "Implement context suppression with exception attributes",
+    "422": "Simpler customisation of class creation",
+    "426": "Metadata for Python Software Packages 2.0",
+    "431": "Time zone support improvements",
+    "433": "Easier suppression of file descriptor inheritance",
+    "435": "Adding an Enum type to the Python standard library",
+    "438": "Transitioning to release-file hosting on PyPI",
+    "440": "Version Identification and Dependency Specification",
+    "443": "Single-dispatch generic functions",
+    "446": "Make newly created file descriptors non-inheritable",
+    "449": "Removal of the PyPI Mirror Auto Discovery and Naming Scheme",
+    "452": "API for Cryptographic Hash Functions v2.0",
+    "464": "Removal of the PyPI Mirror Authenticity API",
+    "470": "Removing External Hosting Support on PyPI",
+    "486": "Make the Python Launcher aware of virtual environments",
+    "487": "Simpler customisation of class creation",
+    "508": "Dependency specification for Python Software Packages",
+    "509": "Add a private version to dict",
+    "513": "A Platform Tag for Portable Linux Built Distributions",
+    "543": "A Unified TLS API for Python",
+    "554": "Multiple Interpreters in the Stdlib",
+    "563": "Postponed Evaluation of Annotations",
+    "566": "Metadata for Python Software Packages 2.1",
+    "571": "The manylinux2010 Platform Tag",
+    "599": "The manylinux2014 Platform Tag",
+    "600": "Future 'manylinux' Platform Tags for Portable Linux Built Distributions",
+    "601": "Forbid return/break/continue breaking out of finally",
+    "615": "Support for the IANA Time Zone Database in the Standard Library",
+    "622": "Structural Pattern Matching",
+    "634": "Structural Pattern Matching: Specification",
+    "635": "Structural Pattern Matching: Motivation and Rationale",
+    "649": "Deferred Evaluation Of Annotations Using Descriptors",
+    "665": "A file format to list Python dependencies for reproducibility of an application",
+    "699": "Remove private dict version field added in PEP 509",
+    "722": "Dependency specification for single-file scripts",
+    "723": "Inline script metadata",
+    "724": "Stricter Type Guards",
+    "734": "Multiple Interpreters in the Stdlib",
+    "735": "Dependency Groups in pyproject.toml",
+    "742": "Narrowing types with TypeIs",
+    "748": "A Unified TLS API for Python",
+    "751": "A file format to record Python dependencies for installation reproducibility",
+    "765": "Disallow return/break/continue that exit a finally block",
+    "773": "A Python Installation Manager for Windows",
+    "781": "Make ``TYPE_CHECKING`` a built-in constant",
+    "3124": "Overloading, Generic Functions, Interfaces, and Adaptation",
+    "3153": "Asynchronous IO support",
+    "3156": "Asynchronous IO Support Rebooted: the \"asyncio\" Module",
+    "3333": "Python Web Server Gateway Interface v1.0.1"
+  }
+}

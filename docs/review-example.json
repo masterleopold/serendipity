@@ -1,0 +1,300 @@
+{
+  "schema": "serendipity.review.v1",
+  "maskedInput": "b94e914b6c542073b2f465f6d409003b58f10240f2ef44ee2750caecf932b1c1",
+  "records": 1201,
+  "inputTokens": 280245,
+  "searches": [
+    {
+      "slot": 4,
+      "first": [
+        "statistics"
+      ],
+      "current": [
+        "statistics"
+      ],
+      "starting": [
+        "37853351",
+        "34315232"
+      ],
+      "registration": "NCT01927367",
+      "matching": [
+        "34315232",
+        "37853351",
+        "38685464"
+      ],
+      "explanation": {
+        "words": [
+          "cluster",
+          "decision",
+          "usual"
+        ],
+        "hits": [
+          "34315232",
+          "37853351",
+          "39504024",
+          "39788611",
+          "38685464",
+          "40763135"
+        ],
+        "records": [
+          {
+            "pmid": "38685464",
+            "proposed": true,
+            "present": [
+              "cluster",
+              "decision",
+              "usual"
+            ]
+          },
+          {
+            "pmid": "42616951",
+            "proposed": false,
+            "present": [
+              "cluster"
+            ]
+          }
+        ]
+      },
+      "shortlists": [
+        {
+          "method": "fusion128",
+          "size": 128,
+          "omitted": [
+            "38685464"
+          ]
+        },
+        {
+          "method": "top",
+          "size": 128,
+          "omitted": [
+            "38685464"
+          ]
+        }
+      ],
+      "missedBySavant": [],
+      "outsideRegistration": [],
+      "firstHits": [
+        "34315232",
+        "31377712",
+        "31359863",
+        "32715796",
+        "37853351",
+        "40204329",
+        "40009845",
+        "38092897",
+        "39966982",
+        "40320720",
+        "41061251",
+        "39977858",
+        "40611184",
+        "38281089",
+        "40409747"
+      ],
+      "currentHits": [
+        "34315232",
+        "31377712",
+        "31359863",
+        "32715796",
+        "37853351",
+        "40204329",
+        "40009845",
+        "38092897",
+        "39966982",
+        "40320720",
+        "41061251",
+        "39977858",
+        "40611184",
+        "38281089",
+        "40409747"
+      ]
+    },
+    {
+      "slot": 5,
+      "first": [
+        "revascularization"
+      ],
+      "current": [
+        "antiplatelet",
+        "rivaroxaban",
+        "monotherapy"
+      ],
+      "starting": [
+        "40802193",
+        "35704345"
+      ],
+      "registration": "NCT02642419",
+      "matching": [
+        "35697255",
+        "35704345",
+        "40802193"
+      ],
+      "explanation": {
+        "words": [
+          "antiplatelet",
+          "rivaroxaban",
+          "monotherapy"
+        ],
+        "hits": [
+          "35697255",
+          "35704345",
+          "40802193"
+        ],
+        "records": [
+          {
+            "pmid": "39225258",
+            "proposed": true,
+            "present": [
+              "antiplatelet",
+              "monotherapy"
+            ]
+          },
+          {
+            "pmid": "35697255",
+            "proposed": false,
+            "present": [
+              "antiplatelet",
+              "rivaroxaban",
+              "monotherapy"
+            ]
+          }
+        ]
+      },
+      "shortlists": [
+        {
+          "method": "fusion128",
+          "size": 128,
+          "omitted": [
+            "40802193"
+          ]
+        },
+        {
+          "method": "top",
+          "size": 128,
+          "omitted": []
+        }
+      ],
+      "missedBySavant": [
+        "35697255"
+      ],
+      "outsideRegistration": [
+        "39225258"
+      ],
+      "firstHits": [
+        "35697255",
+        "33333899",
+        "35704345",
+        "36802845",
+        "38961532",
+        "39539664",
+        "41120106",
+        "41460930",
+        "40802193",
+        "39225258"
+      ],
+      "currentHits": [
+        "35697255",
+        "35704345",
+        "40802193"
+      ]
+    }
+  ],
+  "scope": "Registration check only. Participant overlap is unknown.",
+  "reviewed": [
+    {
+      "slot": 4,
+      "reason": "Matched on the cluster-randomized primary-care atrial fibrillation trial of clinical decision support versus usual care; uncertainty is whether the later guideline-adherence report is from the same trial rather than a related implementation study.",
+      "members": [
+        {
+          "pmid": "34315232",
+          "registration": "NCT01927367",
+          "tfidf": 104,
+          "hybrid": 3,
+          "date": "2021-07-28"
+        },
+        {
+          "pmid": "37853351",
+          "registration": "NCT01927367",
+          "tfidf": 103,
+          "hybrid": 4,
+          "date": "2023-10-18"
+        },
+        {
+          "pmid": "38685464",
+          "registration": "NCT01927367",
+          "tfidf": 611,
+          "hybrid": 701,
+          "date": "2024-04-28"
+        }
+      ],
+      "reference": "exact",
+      "decision": "pending",
+      "note": "",
+      "search": {
+        "postHoc": true,
+        "terms": [
+          "cluster",
+          "decision",
+          "most"
+        ],
+        "hits": [
+          "34315232",
+          "37853351",
+          "38685464"
+        ],
+        "exactQueriesByLength": [
+          0,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "slot": 5,
+      "reason": "Matched on the open-label randomized AFIRE-type trial of rivaroxaban monotherapy versus rivaroxaban plus antiplatelet therapy in atrial fibrillation with stable coronary disease; uncertainty is whether the age-stratified report is a post hoc analysis of the same trial.",
+      "members": [
+        {
+          "pmid": "35704345",
+          "registration": "NCT02642419",
+          "tfidf": 6,
+          "hybrid": 14,
+          "date": "2022-08-01"
+        },
+        {
+          "pmid": "40802193",
+          "registration": "NCT02642419",
+          "tfidf": 5,
+          "hybrid": 564,
+          "date": "2025-08-13"
+        },
+        {
+          "pmid": "39225258",
+          "registration": "NCT03718559",
+          "tfidf": 34,
+          "hybrid": 547,
+          "date": "2024-09-01"
+        }
+      ],
+      "reference": "mixed",
+      "decision": "separate",
+      "note": "Two IDs. Review separately.",
+      "search": {
+        "postHoc": true,
+        "terms": [
+          "revascularization",
+          "conducted"
+        ],
+        "hits": [
+          "35704345",
+          "40802193",
+          "39225258"
+        ],
+        "exactQueriesByLength": [
+          0,
+          1,
+          277
+        ]
+      }
+    }
+  ],
+  "activeSlot": 5
+}

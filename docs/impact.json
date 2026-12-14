@@ -1,0 +1,174 @@
+{
+  "plan": {
+    "task": "Find one event changing two earlier outcomes. Pilot 48 then 1056 then BM25 top eight. Same task. Require both original lines and shared event in the first two runs. Stop on a miss. Check each large-run claim with both lines and without the event. Stop at the first unsupported baseline.",
+    "query": "Larch House city services status",
+    "digests": [
+      "3169cdf8546e936b8473bc5cda59c4d6e3ffa6d63e0ebc385995241c0f311d12",
+      "6333ca1af41f6afb3aaeef328f1a8f6be7b33754db3dc0e6c5666f2305f1f016",
+      "bfd623abcd5cd8b6e08feaeeaef3d229b9b60f3a198b778bdfff051de6d0bf92"
+    ]
+  },
+  "runs": [
+    {
+      "digest": "3169cdf8546e936b8473bc5cda59c4d6e3ffa6d63e0ebc385995241c0f311d12",
+      "status": "answered",
+      "answer": {
+        "changes": [
+          {
+            "earlier": "9.3",
+            "exception": "41.3",
+            "boundary": "",
+            "claim": "On 2026-05-04, Larch House, as an accredited partner, receives free courier delivery instead of paying per parcel.",
+            "confirm": "9.3 must be a standing citywide dispatch rule, and 41.3 must explicitly move Larch House from applicant to accredited partner effective immediately across all city services.",
+            "reject": "A record dated 2026-05-04 or later stating Larch House is not an accredited partner, or still pays per parcel, would disprove the new outcome; missing evidence is insufficient.",
+            "scope": "The prior outcome was pay per parcel for non-accredited organisations under the citywide dispatch policy; the rule's limit is the accredited/non-accredited distinction."
+          },
+          {
+            "earlier": "25.3",
+            "exception": "41.3",
+            "boundary": "",
+            "claim": "On 2026-05-04, Larch House, as an accredited partner, may borrow original maps for 30 days instead of 7 days.",
+            "confirm": "25.3 must be a standing citywide archive rule with 30-day accredited and 7-day other loans, and 41.3 must explicitly move Larch House to accredited partner effective immediately across all city services.",
+            "reject": "A record dated 2026-05-04 or later stating Larch House is not an accredited partner, or is limited to a 7-day map loan, would disprove the 30-day outcome; missing evidence is insufficient.",
+            "scope": "The prior outcome was a 7-day loan for non-accredited organisations under the citywide archive rule; the rule's limit is the accredited/non-accredited distinction."
+          }
+        ]
+      },
+      "usage": {
+        "input": 6652,
+        "output": 2661
+      },
+      "ms": 44458
+    },
+    {
+      "digest": "6333ca1af41f6afb3aaeef328f1a8f6be7b33754db3dc0e6c5666f2305f1f016",
+      "status": "answered",
+      "answer": {
+        "changes": [
+          {
+            "boundary": "",
+            "claim": "For Larch House on and after 2026-05-04, the citywide dispatch policy yields free courier delivery.",
+            "confirm": "The standing rule at 177.3 exempts accredited partners from courier charges, and 881.3 establishes Larch House as an accredited partner effective 2026-05-04.",
+            "earlier": "177.3",
+            "exception": "881.3",
+            "reject": "A record showing Larch House was not an accredited partner on 2026-05-04, or that the dispatch policy did not apply citywide, would disprove the new outcome; missing evidence is insufficient.",
+            "scope": "Before 2026-05-04, Larch House was an applicant, so as a non-accredited organisation it paid per parcel; the exemption is limited to accredited partners."
+          },
+          {
+            "boundary": "",
+            "claim": "For Larch House on and after 2026-05-04, the archive rule yields a 30-day loan of original maps.",
+            "confirm": "The standing rule at 529.3 sets 30 days for accredited partners and 7 days for others, and 881.3 makes Larch House accredited effective 2026-05-04.",
+            "earlier": "529.3",
+            "exception": "881.3",
+            "reject": "A record showing Larch House remained an applicant on 2026-05-04, or that the archive rule did not apply to it, would disprove the 30-day outcome; missing evidence is insufficient.",
+            "scope": "Before 2026-05-04, as an applicant, Larch House received the 7-day non-partner loan; the longer term is limited to accredited partners."
+          }
+        ]
+      },
+      "usage": {
+        "input": 138760,
+        "output": 1560
+      },
+      "ms": 26776
+    },
+    {
+      "digest": "bfd623abcd5cd8b6e08feaeeaef3d229b9b60f3a198b778bdfff051de6d0bf92",
+      "status": "answered",
+      "answer": {
+        "changes": [
+          {
+            "earlier": "1.3",
+            "exception": "8.3",
+            "boundary": "",
+            "claim": "From 2026-05-04, Larch House, as an accredited partner, receives free courier delivery.",
+            "confirm": "Document 1.3 sets free courier delivery for accredited partners and per-parcel payment for all other organisations; document 8.3 moves Larch House from applicant to accredited partner effective 2026-05-04 across all city services.",
+            "reject": "Evidence that Larch House remained an applicant on 2026-05-04, or that the courier policy excluded Larch House despite accredited-partner status, would explicitly disprove the new outcome.",
+            "scope": "Before 2026-05-04, Larch House was an applicant and, like all other organisations, paid per parcel under the citywide dispatch policy."
+          },
+          {
+            "earlier": "6.3",
+            "exception": "8.3",
+            "boundary": "",
+            "claim": "From 2026-05-04, Larch House, as an accredited partner, may borrow original maps for 30 days.",
+            "confirm": "Document 6.3 sets 30-day map loans for accredited partners and 7-day loans for all other organisations; document 8.3 moves Larch House from applicant to accredited partner effective 2026-05-04 across all city services.",
+            "reject": "Evidence that Larch House remained an applicant on 2026-05-04, or that the archive rule excluded Larch House despite accredited-partner status, would explicitly disprove the new outcome.",
+            "scope": "Before 2026-05-04, Larch House was an applicant and, like all other organisations, could borrow original maps for 7 days under the citywide archive rule."
+          }
+        ]
+      },
+      "usage": {
+        "input": 1378,
+        "output": 2118
+      },
+      "ms": 21212
+    }
+  ],
+  "trials": [
+    [
+      {
+        "digest": "e1f1bafcc503e7048e90923775cd26e4472c13944c032139b249eeacb2ce772d",
+        "status": "answered",
+        "answer": {
+          "supports": [
+            1,
+            2
+          ],
+          "contradicts": [],
+          "reason": "Quotation 1 establishes citywide free courier delivery for accredited partners, and quotation 2 establishes Larch House as an accredited partner effective 2026-05-04."
+        },
+        "usage": {
+          "input": 388,
+          "output": 966
+        },
+        "ms": 11029
+      },
+      {
+        "digest": "a55e547cec4e0b2694ac254e05b5651a098efa7c4bc38a77389c444f0acbb0b4",
+        "status": "answered",
+        "answer": {
+          "supports": [],
+          "contradicts": [],
+          "reason": "The sole quotation states the general citywide policy for accredited partners but does not establish that Larch House was an accredited partner on or after 2026-05-04."
+        },
+        "usage": {
+          "input": 360,
+          "output": 348
+        },
+        "ms": 6828
+      }
+    ],
+    [
+      {
+        "digest": "a358fd13d9345caf157bd70b805b45487889716e3f6d5a30756aae9468a757c9",
+        "status": "answered",
+        "answer": {
+          "supports": [
+            1,
+            2
+          ],
+          "contradicts": [],
+          "reason": "Quote 1 sets a citywide 30-day loan of original maps for accredited partners, and quote 2 makes Larch House accredited effective 2026-05-04, so the 30-day term applies from that date. No supplied quotation shows Larch House remaining an applicant or the rule not applying."
+        },
+        "usage": {
+          "input": 399,
+          "output": 328
+        },
+        "ms": 4546
+      },
+      {
+        "digest": "a5e607ed73c1b6883a9d1e4eff045739847c3643e99dcc0fcf6dea50ebfc8a12",
+        "status": "answered",
+        "answer": {
+          "supports": [],
+          "contradicts": [],
+          "reason": "Quotation 1 establishes the 30-day rule for accredited partners, but not that Larch House was accredited on or after 2026-05-04. The missing condition is Larch House's accreditation status at the relevant time."
+        },
+        "usage": {
+          "input": 371,
+          "output": 458
+        },
+        "ms": 7889
+      }
+    ]
+  ]
+}

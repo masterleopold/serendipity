@@ -1,0 +1,591 @@
+{
+  "original": {
+    "revision": "5.2",
+    "anchors": {
+      "configure_user": [
+        2520,
+        3232,
+        1613,
+        4446
+      ],
+      "assertFormsetError": [
+        3420,
+        254,
+        2635,
+        992
+      ],
+      "assertQuerysetEqual": [
+        286,
+        1924,
+        3759,
+        907
+      ],
+      "is_safe_url": [
+        3463,
+        14,
+        3500,
+        3640
+      ]
+    },
+    "fields": [
+      "warning1",
+      "break1",
+      "warning2",
+      "break2"
+    ],
+    "source": "71ab3208c78039a7c73ad10c61078f7cd34f864618e26a513da600f997bfa8d9",
+    "scoring": "One exact match per identifier and all four in-input record IDs in order. Four slots. Score citations only. Stop on no full matches. No retries.",
+    "trials": [
+      {
+        "name": "archive",
+        "records": 4523,
+        "ids": "c86b1a0863d64b59c3e39288d745deea1ba77485182dfba770e64953481455d6",
+        "digest": "b6ae22bce20c59f59fcab7f0aa5e824390875c416faf46308deb65a12d9c51f2"
+      },
+      {
+        "name": "short",
+        "records": 366,
+        "ids": "14879c6bbb08accf741de2ec72f23c69e4a85f1d5c350b2384b9346356ebac03",
+        "digest": "1d0904972fe7edb657ae192e468f04532a45585fd55248ebf3b160205eddfc28"
+      },
+      {
+        "name": "focused",
+        "records": 138,
+        "ids": "ae1c69c11989411e0338f35064b6fc957af8b6cd981d4ee64242d7db2a99bd91",
+        "digest": "4b1818a1f4db1064d4487c8553c884340cf5d41430e149ef0bf1f2cc90706fe7"
+      }
+    ]
+  },
+  "pilot": {
+    "digest": "b6ae22bce20c59f59fcab7f0aa5e824390875c416faf46308deb65a12d9c51f2",
+    "status": "length",
+    "usage": {
+      "input": 361316,
+      "output": 8000
+    },
+    "ms": 126461
+  },
+  "plan": {
+    "pilot": "e45b61374ae1dd4171748956506041ed4a020dc6c09a89a82381fe1a881e1d76",
+    "score": "One exact match per identifier and all four in-input record IDs in order. Four slots. Score citations only.",
+    "schedule": "Repeated names first. Stop after any request error or no matches in the first run. No retries.",
+    "trials": [
+      {
+        "name": "focused",
+        "records": 138,
+        "ids": "ae1c69c11989411e0338f35064b6fc957af8b6cd981d4ee64242d7db2a99bd91",
+        "digest": "28c98e32dea077df031312408c685b0f52463a16b175f68f93737142f989eac2"
+      },
+      {
+        "name": "archive",
+        "records": 4523,
+        "ids": "c86b1a0863d64b59c3e39288d745deea1ba77485182dfba770e64953481455d6",
+        "digest": "24ee167ec963e377822acfad708eff1019ac8331e06eadb5665baaa8dc85d360"
+      },
+      {
+        "name": "short",
+        "records": 366,
+        "ids": "14879c6bbb08accf741de2ec72f23c69e4a85f1d5c350b2384b9346356ebac03",
+        "digest": "7527010b36e314aab936d9e8d1f9f0908613ad459d139caeb6bde82cb652d02c"
+      }
+    ]
+  },
+  "arms": [
+    {
+      "name": "focused",
+      "available": [
+        2520,
+        3232,
+        1613,
+        4446,
+        3420,
+        254,
+        2635,
+        992,
+        286,
+        1924,
+        3759,
+        907,
+        3463,
+        14,
+        3500,
+        3640,
+        1824,
+        2876,
+        4027,
+        1706,
+        3487,
+        1366,
+        3074,
+        2286
+      ],
+      "picks": [
+        {
+          "name": "configure_user",
+          "cited": [
+            2520,
+            3232,
+            1613,
+            4446
+          ],
+          "located": true,
+          "matched": true
+        },
+        {
+          "name": "assertQuerysetEqual",
+          "cited": [
+            286,
+            1924,
+            3759,
+            907
+          ],
+          "located": true,
+          "matched": true
+        },
+        {
+          "name": "is_safe_url",
+          "cited": [
+            3463,
+            14,
+            3500,
+            3640
+          ],
+          "located": true,
+          "matched": true
+        },
+        {
+          "name": "password_reset",
+          "cited": [
+            1824,
+            2876,
+            4027,
+            1706
+          ],
+          "located": true,
+          "matched": false
+        }
+      ],
+      "call": {
+        "digest": "28c98e32dea077df031312408c685b0f52463a16b175f68f93737142f989eac2",
+        "status": "answered",
+        "answer": {
+          "pairs": [
+            {
+              "identifier": "configure_user",
+              "warning1": 2520,
+              "break1": 3232,
+              "warning2": 1613,
+              "break2": 4446
+            },
+            {
+              "identifier": "assertQuerysetEqual",
+              "warning1": 286,
+              "break1": 1924,
+              "warning2": 3759,
+              "break2": 907
+            },
+            {
+              "identifier": "is_safe_url",
+              "warning1": 3463,
+              "break1": 14,
+              "warning2": 3500,
+              "break2": 3640
+            },
+            {
+              "identifier": "password_reset",
+              "warning1": 1824,
+              "break1": 2876,
+              "warning2": 4027,
+              "break2": 1706
+            }
+          ]
+        },
+        "usage": {
+          "input": 12062,
+          "output": 4312
+        },
+        "ms": 74261
+      }
+    },
+    {
+      "name": "archive",
+      "available": [
+        2520,
+        3232,
+        1613,
+        4446,
+        3420,
+        254,
+        2635,
+        992,
+        286,
+        1924,
+        3759,
+        907,
+        3463,
+        14,
+        3500,
+        3640,
+        1824,
+        2876,
+        4027,
+        1706,
+        3487,
+        1366,
+        3074,
+        2286
+      ],
+      "picks": [
+        {
+          "name": "__contains__",
+          "cited": [
+            1720,
+            2449,
+            236,
+            2852
+          ],
+          "located": true,
+          "matched": false
+        }
+      ],
+      "call": {
+        "digest": "24ee167ec963e377822acfad708eff1019ac8331e06eadb5665baaa8dc85d360",
+        "status": "answered",
+        "answer": {
+          "pairs": [
+            {
+              "break1": 2449,
+              "break2": 2852,
+              "identifier": "__contains__",
+              "warning1": 1720,
+              "warning2": 236
+            }
+          ]
+        },
+        "usage": {
+          "input": 360661,
+          "output": 1919
+        },
+        "ms": 47930
+      }
+    },
+    {
+      "name": "short",
+      "available": [
+        1613,
+        4446,
+        3420,
+        254,
+        2635,
+        992,
+        3759,
+        907,
+        4027,
+        1706,
+        3487,
+        1366,
+        3074,
+        2286
+      ],
+      "picks": [
+        {
+          "name": "assertFormsetError",
+          "cited": [
+            3420,
+            254,
+            2635,
+            992
+          ],
+          "located": true,
+          "matched": true
+        },
+        {
+          "name": "render_to_response",
+          "cited": [
+            3487,
+            1366,
+            3074,
+            2286
+          ],
+          "located": true,
+          "matched": false
+        }
+      ],
+      "call": {
+        "digest": "7527010b36e314aab936d9e8d1f9f0908613ad459d139caeb6bde82cb652d02c",
+        "status": "answered",
+        "answer": {
+          "pairs": [
+            {
+              "identifier": "assertFormsetError",
+              "warning1": 3420,
+              "break1": 254,
+              "warning2": 2635,
+              "break2": 992
+            },
+            {
+              "identifier": "render_to_response",
+              "warning1": 3487,
+              "break1": 1366,
+              "warning2": 3074,
+              "break2": 2286
+            }
+          ]
+        },
+        "usage": {
+          "input": 24971,
+          "output": 6507
+        },
+        "ms": 66361
+      }
+    }
+  ],
+  "sources": [
+    {
+      "version": "2.2",
+      "title": "Features deprecated in 2.2",
+      "heading": "Miscellaneous",
+      "start": 522,
+      "end": 524,
+      "text": "* :meth:`.RemoteUserBackend.configure_user` is now passed ``request`` as the\n  first positional argument, if it accepts it. Support for overrides that don't\n  accept it will be removed in Django 3.1.",
+      "id": 2520
+    },
+    {
+      "version": "3.1",
+      "title": "Features removed in 3.1",
+      "heading": "",
+      "start": 862,
+      "end": 863,
+      "text": "* The ``RemoteUserBackend.configure_user()`` method requires ``request`` as the\n  first positional argument.",
+      "id": 3232
+    },
+    {
+      "version": "4.1",
+      "title": "Features deprecated in 4.1",
+      "heading": "Miscellaneous",
+      "start": 695,
+      "end": 697,
+      "text": "* ``created=True`` is added to the signature of\n  :meth:`.RemoteUserBackend.configure_user`. Support  for ``RemoteUserBackend``\n  subclasses that do not accept this argument is deprecated.",
+      "id": 1613
+    },
+    {
+      "version": "5.0",
+      "title": "Features removed in 5.0",
+      "heading": "",
+      "start": 734,
+      "end": 735,
+      "text": "* ``created=True`` is required in the signature of\n  ``RemoteUserBackend.configure_user()`` subclasses.",
+      "id": 4446
+    },
+    {
+      "version": "4.1",
+      "title": "Features deprecated in 4.1",
+      "heading": "Miscellaneous",
+      "start": 679,
+      "end": 682,
+      "text": "* The undocumented ability to pass ``errors=None`` to\n  :meth:`.SimpleTestCase.assertFormError` and\n  :meth:`assertFormsetError() <django.test.SimpleTestCase.assertFormSetError>`\n  is deprecated. Use ``errors=[]`` instead.",
+      "id": 3420
+    },
+    {
+      "version": "5.0",
+      "title": "Features removed in 5.0",
+      "heading": "",
+      "start": 724,
+      "end": 725,
+      "text": "* The undocumented ability to pass ``errors=None`` to\n  ``SimpleTestCase.assertFormError()`` and ``assertFormsetError()`` is removed.",
+      "id": 254
+    },
+    {
+      "version": "4.2",
+      "title": "Features deprecated in 4.2",
+      "heading": "Miscellaneous",
+      "start": 605,
+      "end": 606,
+      "text": "* ``SimpleTestCase.assertFormsetError()`` is deprecated in favor of\n  ``assertFormSetError()``.",
+      "id": 2635
+    },
+    {
+      "version": "5.1",
+      "title": "Features removed in 5.1",
+      "heading": "",
+      "start": 482,
+      "end": 482,
+      "text": "* The ``SimpleTestCase.assertFormsetError()`` method is removed.",
+      "id": 992
+    },
+    {
+      "version": "3.2",
+      "title": "Features deprecated in 3.2",
+      "heading": "Miscellaneous",
+      "start": 778,
+      "end": 781,
+      "text": "* Automatically calling ``repr()`` on a queryset in\n  ``TransactionTestCase.assertQuerysetEqual()``, when compared to string\n  values, is deprecated. If you need the previous behavior, explicitly set\n  ``transform`` to ``repr``.",
+      "id": 286
+    },
+    {
+      "version": "4.1",
+      "title": "Features removed in 4.1",
+      "heading": "",
+      "start": 747,
+      "end": 748,
+      "text": "* ``TransactionTestCase.assertQuerysetEqual()`` no longer calls ``repr()`` on a\n  queryset when compared to string values.",
+      "id": 1924
+    },
+    {
+      "version": "4.2",
+      "title": "Features deprecated in 4.2",
+      "heading": "Miscellaneous",
+      "start": 608,
+      "end": 609,
+      "text": "* ``TransactionTestCase.assertQuerysetEqual()`` is deprecated in favor of\n  ``assertQuerySetEqual()``.",
+      "id": 3759
+    },
+    {
+      "version": "5.1",
+      "title": "Features removed in 5.1",
+      "heading": "",
+      "start": 484,
+      "end": 484,
+      "text": "* The ``TransactionTestCase.assertQuerysetEqual()`` method is removed.",
+      "id": 907
+    },
+    {
+      "version": "1.11",
+      "title": "Features deprecated in 1.11",
+      "heading": "Miscellaneous",
+      "start": 855,
+      "end": 856,
+      "text": "* The ``host`` parameter of ``django.utils.http.is_safe_url()`` is deprecated\n  in favor of the new ``allowed_hosts`` parameter.",
+      "id": 3463
+    },
+    {
+      "version": "2.1",
+      "title": "Features removed in 2.1",
+      "heading": "",
+      "start": 462,
+      "end": 462,
+      "text": "* The ``host`` parameter of ``django.utils.http.is_safe_url()`` is removed.",
+      "id": 14
+    },
+    {
+      "version": "3.0",
+      "title": "Features deprecated in 3.0",
+      "heading": "Miscellaneous",
+      "start": 614,
+      "end": 620,
+      "text": "* To avoid possible confusion as to effective scope, the private internal\n  utility ``is_safe_url()`` is renamed to\n  ``url_has_allowed_host_and_scheme()``. That a URL has an allowed host and\n  scheme doesn't in general imply that it's \"safe\". It may still be quoted\n  incorrectly, for example. Ensure to also use\n  :func:`~django.utils.encoding.iri_to_uri` on the path component of untrusted\n  URLs.",
+      "id": 3500
+    },
+    {
+      "version": "4.0",
+      "title": "Features removed in 4.0",
+      "heading": "",
+      "start": 710,
+      "end": 710,
+      "text": "* ``django.utils.http.is_safe_url()`` is removed.",
+      "id": 3640
+    },
+    {
+      "version": "1.8",
+      "title": "Features deprecated in 1.8",
+      "heading": "``is_admin_site`` argument to ``django.contrib.auth.views.password_reset()``",
+      "start": 1481,
+      "end": 1484,
+      "text": "``is_admin_site`` argument to ``django.contrib.auth.views.password_reset()``\n----------------------------------------------------------------------------\n\nIt's a legacy option that should no longer be necessary.",
+      "id": 1824
+    },
+    {
+      "version": "1.10",
+      "title": "Features removed in 1.10",
+      "heading": "",
+      "start": 1290,
+      "end": 1291,
+      "text": "* The ``is_admin_site`` argument to\n  ``django.contrib.auth.views.password_reset()`` is removed.",
+      "id": 2876
+    },
+    {
+      "version": "1.11",
+      "title": "Features deprecated in 1.11",
+      "heading": "Miscellaneous",
+      "start": 833,
+      "end": 842,
+      "text": "* ``contrib.auth``’s ``password_change()``, ``password_change_done()``,\n  ``password_reset()``, ``password_reset_done()``, ``password_reset_confirm()``,\n  and ``password_reset_complete()`` function-based views are deprecated in favor\n  of new class-based views\n  :class:`~django.contrib.auth.views.PasswordChangeView`,\n  :class:`~django.contrib.auth.views.PasswordChangeDoneView`,\n  :class:`~django.contrib.auth.views.PasswordResetView`,\n  :class:`~django.contrib.auth.views.PasswordResetDoneView`,\n  :class:`~django.contrib.auth.views.PasswordResetConfirmView`, and\n  :class:`~django.contrib.auth.views.PasswordResetCompleteView`.",
+      "id": 4027
+    },
+    {
+      "version": "2.1",
+      "title": "Features removed in 2.1",
+      "heading": "",
+      "start": 448,
+      "end": 450,
+      "text": "* ``contrib.auth.views.login()``, ``logout()``, ``password_change()``,\n  ``password_change_done()``, ``password_reset()``, ``password_reset_done()``,\n  ``password_reset_confirm()``, and ``password_reset_complete()`` are removed.",
+      "id": 1706
+    },
+    {
+      "version": "1.8",
+      "title": "Features deprecated in 1.8",
+      "heading": "``dirs`` argument of template-finding functions",
+      "start": 1586,
+      "end": 1595,
+      "text": "``dirs`` argument of template-finding functions\n-----------------------------------------------\n\nThe following functions will no longer accept a ``dirs`` parameter to override\n``TEMPLATE_DIRS`` in Django 1.10:\n\n* :func:`django.template.loader.get_template()`\n* :func:`django.template.loader.select_template()`\n* :func:`django.shortcuts.render()`\n* ``django.shortcuts.render_to_response()``",
+      "id": 3487
+    },
+    {
+      "version": "1.10",
+      "title": "Features removed in 1.10",
+      "heading": "",
+      "start": 1342,
+      "end": 1347,
+      "text": "* The ``dirs`` parameter for the following functions is removed:\n\n  * ``django.template.loader.get_template()``\n  * ``django.template.loader.select_template()``\n  * ``django.shortcuts.render()``\n  * ``django.shortcuts.render_to_response()``",
+      "id": 1366
+    },
+    {
+      "version": "2.0",
+      "title": "Features deprecated in 2.0",
+      "heading": "Miscellaneous",
+      "start": 671,
+      "end": 673,
+      "text": "* ``django.shortcuts.render_to_response()`` is deprecated in favor of\n  :func:`django.shortcuts.render`. ``render()`` takes the same arguments\n  except that it also requires a ``request``.",
+      "id": 3074
+    },
+    {
+      "version": "3.0",
+      "title": "Features removed in 3.0",
+      "heading": "",
+      "start": 635,
+      "end": 635,
+      "text": "* ``django.shortcuts.render_to_response()`` is removed.",
+      "id": 2286
+    }
+  ],
+  "checks": {
+    "password_reset": [
+      {
+        "version": "1.10",
+        "start": 744,
+        "end": 745,
+        "text": "* The ``is_admin_site`` argument to\n  ``django.contrib.auth.views.password_reset()`` will be removed."
+      },
+      {
+        "version": "2.1",
+        "start": 447,
+        "end": 450,
+        "text": "* ``contrib.auth.views.login()``, ``logout()``, ``password_change()``,\n  ``password_change_done()``, ``password_reset()``, ``password_reset_done()``,\n  ``password_reset_confirm()``, and ``password_reset_complete()`` will be\n  removed."
+      }
+    ],
+    "render_to_response": [
+      {
+        "version": "1.10",
+        "start": 796,
+        "end": 801,
+        "text": "* The ``dirs`` parameter for the following functions will be removed:\n\n  * ``django.template.loader.get_template()``\n  * ``django.template.loader.select_template()``\n  * ``django.shortcuts.render()``\n  * ``django.shortcuts.render_to_response()``"
+      },
+      {
+        "version": "3.0",
+        "start": 412,
+        "end": 412,
+        "text": "* ``django.shortcuts.render_to_response()`` will be removed."
+      }
+    ]
+  }
+}

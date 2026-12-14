@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Serendipity · Django</title>
+<style>
+:root {
+        --key: light-dark(#5605fe, #6C3BFF);
+        --on-key: #fff;
+        --brand: light-dark(var(--key),#c1adff);
+        --grid: light-dark(#293d7552, #ebf1ff50);
+        --grid-fade: radial-gradient(ellipse 48% 68% at 50% 44%, #0004, #0009 62%, black);
+        --point: 18px;
+        --dot: 0.9px;
+        --feather: 1.35px;
+        --dots: radial-gradient(circle,var(--grid) var(--dot),transparent var(--feather));
+        --paper: light-dark(#f8f9ff, #08080b);
+        --panel: light-dark(#ffffff, #191a1e);
+        --ink: light-dark(#171722, #f6f7fc);
+        --muted: light-dark(#565864, #bfc1cb);
+        --line: light-dark(#d9dae4, #393a42);
+        --warn: light-dark(#923e17, #ffb788);
+}
+html{background:var(--paper)}
+
+:root,:root[data-theme=light]{color-scheme:light;}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;}}
+:root[data-theme=dark]{color-scheme:dark;}
+*{box-sizing:border-box}
+body{margin:auto;padding:1rem 5vw 4rem;max-width:1100px;background:transparent;color:var(--ink);font:17px/1.55 system-ui,sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+header,nav,section{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:1rem}
+h1,h2{font:600 clamp(2rem,5vw,3.6rem)/1.14 Georgia,serif;letter-spacing:-.025em;margin:1rem 0;text-wrap:balance}
+h2{font-size:1.55rem;margin:1.5rem 0 .6rem}
+button,summary,a,small,b{color:var(--brand)}
+button,summary{cursor:pointer;font:inherit;font-weight:550}
+button{padding:.65rem 1rem;border:1px solid var(--line);background:var(--panel);border-radius:.5rem}
+button:hover,button[aria-pressed=true]{background:var(--key);color:var(--on-key)}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--warn);outline-offset:3px}
+header,small,code,pre,em{font:500 .89rem/1.6 ui-monospace,monospace}
+small{display:block;margin-top:1.6rem}
+p{max-width:78ch;margin:.6rem 0 1rem}
+aside,details{margin-top:1.25rem;padding:1rem 0;border-top:1px solid var(--line)}
+aside,p,em{color:var(--muted)}
+article{flex:1 1 12rem;background:var(--panel);padding:1rem;border-radius:.65rem;border-top:4px solid var(--brand)}
+article strong{display:block;font-size:1.25rem}
+article.changed{border-color:var(--warn)}
+.changed strong,i{color:var(--warn);font-style:normal}
+pre{background:var(--panel);padding:1rem;overflow:auto;max-width:100%}
+[lang=en] [lang=ja],[lang=ja] [lang=en],[hidden]{display:none}
+@media(max-width:620px){
+  body{font-size:1rem}
+  nav,section{gap:.45rem}
+  button{padding:.66rem .65rem}
+  #predict button{padding:.65rem .48rem;font-size:.88rem}
+  article{flex-basis:100%;display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.65rem;flex-wrap:wrap}
+  article strong{font-size:1rem}
+  article em{font-size:.78rem}
+}
+
+:root {
+        color-scheme: light dark;
+        --sans: "TT Norms Pro", "Helvetica Neue", "Hiragino Sans", Arial, sans-serif;
+        --desk: 84rem;
+        --key: light-dark(#5605fe, #6C3BFF);
+        --on-key: #fff;
+        --key-hover: #4710c5;
+        --key-edge: light-dark(var(--key),#9975ff);
+        --brand: light-dark(var(--key),#c1adff);
+        --selected-surface: light-dark(#eee9ff,#2a2145);
+        --art-business: light-dark(#066990,#68d8ff);
+        --art-patent: light-dark(#305be4,#88aaff);
+        --art-drug: var(--brand);
+        --canvas: light-dark(#f5f7fc, #111216);
+        --chrome: light-dark(#ffffffdc, #1c1d21dc);
+        --edge: light-dark(#14245332, #e2ebff38);
+        --grid: light-dark(#293d7552, #ebf1ff50);
+        --grid-fade: radial-gradient(ellipse 48% 68% at 50% 44%, #0004, #0009 62%, black);
+        --grid-top: linear-gradient(#0003,black calc(var(--bar) + var(--lg)));
+        --grid-hero: radial-gradient(ellipse 50% 41% at 50% 38%,#0002,black);
+        --grid-work: linear-gradient(#0004,black 20%);
+        --surface: light-dark(#eef2fb, #202124);
+        --glass: light-dark(#ffffffce, #121521cc);
+        --composer-surface: light-dark(#ffffff42,#35344536);
+        --composer-filter: blur(16px) saturate(4);
+        --drop: 0 1.25rem 4rem #06051d24;
+        --circle: 999px;
+        --bar: 4.8rem;
+        --point: 18px;
+        --dot: 0.9px;
+        --feather: 1.35px;
+        --dots: radial-gradient(circle,var(--grid) var(--dot),transparent var(--feather));
+        --dot-stencil: radial-gradient(circle,
+          black 1.2px,light-dark(#0003,#0008) 1.7px,light-dark(#0001,#0004) 2.5px,
+          light-dark(#00000006,#0000001c) 3.8px,light-dark(#00000002,#00000009) 5.6px,transparent 7.8px);
+        --dot-ice: light-dark(#0082a8b8,#35efff);
+        --dot-blue: light-dark(#1e54edb0,#508aff);
+        --dot-violet: light-dark(#5605fea6,#a071ff);
+        --dot-pink: light-dark(#b320a996,#ff78e4);
+        --dot-wave: repeating-linear-gradient(118deg,
+          var(--dot-ice) 0%,var(--dot-blue) 9%,var(--dot-violet) 16%,
+          var(--dot-pink) 23%,var(--dot-violet) 29%,var(--dot-blue) 35%,var(--dot-ice) 43%);
+        --dot-motion: dot-wave 14s -4s ease-in-out infinite alternate;
+        --dot-top: linear-gradient(#0002,#0006 var(--bar),black calc(var(--bar) + var(--xl)));
+        --dot-shade: radial-gradient(ellipse 51% 50% at 50% 36%,#0001 28%,#0004 56%,#000e 86%,black);
+        --dot-narrow: radial-gradient(ellipse 69% 32% at 50% 35%,#0001 38%,#0004 60%,black);
+        --hero-font: 450 clamp(3rem, min(7vw,11svh), 6.5rem)/1.02 var(--sans);
+        --tight: -0.042em;
+        --subhead: 450 clamp(1rem,1.65vw,1.42rem)/1.45 var(--sans);
+        --fade: 180ms ease;
+        --haze: 2rem;
+        --curve: 1.7rem;
+        --control: 2.8rem;
+        --paper: light-dark(#f8f9ff, #08080b);
+        --panel: light-dark(#ffffff, #191a1e);
+        --ink: light-dark(#171722, #f6f7fc);
+        --muted: light-dark(#565864, #bfc1cb);
+        --line: light-dark(#d9dae4, #393a42);
+        --warn: light-dark(#923e17, #ffb788);
+        --rule: 1px solid var(--line);
+        --tiny: 0.4rem;
+        --sm: 0.8rem;
+        --gap: 1.25rem;
+        --lg: 2rem;
+        --xl: 3rem;
+        --width: 72rem;
+        --touch: 2.65rem;
+        --prose: 46rem;
+        --deck: 450 clamp(1.05rem,1.35vw,1.2rem)/1.55 var(--sans);
+        --page-title: 450 clamp(2rem,4.25vw,3.35rem)/1.12 var(--sans);
+        --ring: 2px solid var(--brand);
+        --rad: 1rem;
+        --font: 450 1rem/1.55 var(--sans);
+        --meta: 500 0.875rem/1.45 var(--sans);
+        --display: 450 clamp(2rem, 5vw, 3.8rem)/1.1 var(--sans);
+        --heading: 500 1.55rem/1.2 var(--sans);
+        --logo: 600 1.65rem/1.2 var(--sans);
+        --art: 6rem;
+        --selected: 2px solid var(--brand);
+        --inset: -2px;
+        --scroll: 14rem;
+        --col: 18rem;
+        --field-label: 9rem;
+        --field-height: 2.9rem;
+        --chevron: 0.45rem;
+        --icon-line: 2px;
+        --focus-gap: 3px;
+      }
+
+/* Keep standalone benchmark exports readable without the workspace runtime. */
+:root[data-theme=light] {color-scheme:light}
+:root[data-theme=dark] {color-scheme:dark}
+html {background:var(--canvas)}
+body {
+  background:transparent;color:var(--ink);font:var(--font);max-width:var(--width);
+  margin:auto;padding:0 var(--gap) var(--xl);overflow-wrap:anywhere;
+}
+body::before {
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:var(--dot-wave);opacity:.3;
+  mask-image:var(--dot-stencil),var(--grid-fade);
+  mask-size:var(--point) var(--point),cover;mask-composite:intersect;
+}
+body > header {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--sm);
+  min-height:var(--bar);margin:0 0 var(--gap);padding-block:var(--sm);border-bottom:var(--rule);
+  font:var(--meta);letter-spacing:normal;
+}
+body > header > :is(strong,b) {font:var(--logo);letter-spacing:var(--tight);color:var(--ink)}
+body > header > :is(strong,b) {margin-right:auto}
+body > header > :is(strong,b) + :is(span,small) {margin-right:auto}
+body > header :is(nav,.btns) {display:flex;flex-wrap:wrap;gap:var(--tiny);align-items:center;margin:0}
+body > header a {font:var(--meta);color:var(--brand);text-decoration:none}
+body > header a:hover {text-decoration:underline}
+a {text-underline-offset:var(--focus-gap)}
+body :is(button,select) {
+  border-radius:var(--circle);font:var(--meta);min-height:var(--touch);
+  padding:var(--tiny) var(--gap);max-width:100%;
+}
+body > header button {background:var(--chrome);border:var(--rule);color:var(--ink)}
+body button:enabled:hover {border-color:var(--brand)}
+body :focus-visible {outline:var(--ring);outline-offset:var(--focus-gap)}
+body h1 {font:var(--page-title);letter-spacing:var(--tight);text-wrap:balance}
+body h1:lang(ja) {letter-spacing:normal;line-height:1.35}
+body h2 {font:var(--heading);text-wrap:balance}
+body h1 + p {font:var(--deck);color:var(--muted);max-width:var(--prose);text-wrap:pretty}
+body main > small:first-child,.kicker {font:var(--meta);letter-spacing:normal;color:var(--brand)}
+@media(max-width:44rem) {
+  body {padding-inline:var(--sm)}
+  body > header {min-height:auto;gap:var(--sm);margin-bottom:var(--sm)}
+  body > header > :is(strong,b) {font-size:var(--gap)}
+  body > header :is(nav,.btns) {flex:auto;justify-content:flex-end}
+  body :is(button,select) {padding-inline:var(--sm)}
+  body h1 + p {font:var(--font)}
+  body::before {opacity:.15}
+}
+body > header .backLink {display:inline-flex;margin-left:auto;align-items:center;min-height:var(--touch)}
+@media(max-width:44rem) {
+  body > header .backLink {order:2;min-height:auto;margin-left:0}
+}
+
+#predict {padding:var(--gap);background:var(--panel);border:var(--rule);border-radius:var(--rad);margin-block:var(--gap)}
+#predict button {flex:1;background:var(--surface);color:var(--ink)}
+#predict button:last-child {background:var(--key);color:var(--on-key)}
+#predict button:hover {border-color:var(--brand)}
+#versions article {border-radius:var(--rad)}
+@media(max-width:44rem) {
+  #predict {padding:var(--sm)}
+  #predict button:last-child {flex-basis:100%}
+}
+</style>
+</head>
+<body>
+<header><b>Serendipity</b><span>Django</span><nav><button id="language">Japanese</button><button id="theme">Light / Dark</button></nav><a hidden class="backLink" href="/benchmark">← All benchmarks</a></header>
+<main>
+<small>SUBQ SAVANT 1.4 · 1,464,162 TOKENS · 2026-12-13</small>
+<h1><span lang="en">When does Django stop using the storage you chose?</span><span lang="ja">Djangoの更新で、保存先はいつ変わる？</span></h1>
+<p><span lang="en">You configured in-memory storage with DEFAULT_FILE_STORAGE. Your code still runs after the upgrade. Pick the first release where FileField selects the local filesystem instead.</span><span lang="ja">DEFAULT_FILE_STORAGE で保存先をメモリに指定しました。エラーは出ません。どのバージョンから FileField はディスクへの保存を選ぶでしょうか。</span></p>
+<nav id="predict"><button>4.2.16</button><button>5.0</button><button>5.1</button><button><span lang="en">Show results</span><span lang="ja">結果を見る</span></button></nav>
+<div id="answers" hidden>
+<h2 id="feedback" tabindex="-1"></h2>
+<nav><button id="legacy"><span lang="en">Original setting</span><span lang="ja">旧設定</span></button><button id="modern"><span lang="en">Switch to STORAGES</span><span lang="ja">STORAGES に変更</span></button></nav>
+<p><code id="setting"></code></p>
+<section id="versions" aria-live="polite"></section>
+<p><span lang="en">These are six saved Python runs. The test checked which backend Django selected. It never wrote a file.</span><span lang="ja">Pythonで実行した6条件の記録です。Djangoが選んだ保存先だけを調べ、ファイルは書き込んでいません。</span></p>
+<h2><span lang="en">How we caught a wrong answer</span><span lang="ja">回答の誤りをどう見つけたか</span></h2>
+<p><span lang="en">Savant read 308 Python proposals and 26 Django release notes in one request. We asked for a silent change without naming a feature. It picked storage and predicted 5.0. Two checks failed.</span><span lang="ja">Pythonの設計文書308件とDjangoのリリースノート26件をSavantに一括で渡しました。機能を指定せず、エラーが出ずに結果が変わる例を尋ねると、保存先の変更と5.0を挙げました。検証で2点の誤りが分かりました。</span></p>
+<p><b>01</b> <a href="https://docs.djangoproject.com/en/4.2/releases/4.2/">Django 4.2</a> · <a href="https://docs.djangoproject.com/en/5.1/releases/5.1/">Django 5.1</a></p>
+<p><span lang="en">The cited sentence was missing from the 5.0 notes. Django deprecated the setting in 4.2 and removed it in 5.1.</span><span lang="ja">引用文は5.0の文書にありません。Djangoは4.2で旧設定を非推奨にし、5.1で削除しました。</span></p>
+<p><b>02</b> <a href="https://peps.python.org/pep-0706/">PEP 706</a></p>
+<p><span lang="en">The quote matched exactly. It concerns extracting tar archives and gives no support for the storage claim. We rejected the proposed link. A separate test confirmed the corrected version boundary.</span><span lang="ja">原文と一致した引用はtarファイルの展開に関する記述でした。保存先の根拠には使えないため、この関連付けは却下しました。バージョンの境目は別の実行テストで確認しました。</span></p>
+<h2><span lang="en">Can the wrong answer still give you a useful lead?</span><span lang="ja">誤答から何を調べ直せるか？</span></h2>
+<p><span lang="en">The first identifier in Savant’s explanation was DEFAULT_FILE_STORAGE. Searching the 334 filtered documents for it found three lines in two releases. The top 20 documents contained neither release. The expanded search included both.</span><span lang="ja">Savantの説明に最初に現れた識別子 DEFAULT_FILE_STORAGE で334件を検索すると、2つのリリースにまたがる3行が見つかりました。検索上位20件には両方の資料が含まれず、参照先と全リリースノートを加えた条件には両方が含まれました。</span></p>
+<p><span lang="en">We tested a narrower claim in two new Savant calls. Do the notes document both deprecation and removal of the two storage settings?</span><span lang="ja">検証する主張を絞り、Savantに2回尋ねました。両方の保存先設定について、非推奨と削除の両方を文書で確認できますか？</span></p>
+<small>Django 4.2 · L614 + L617</small>
+<pre>* The ``DEFAULT_FILE_STORAGE`` setting is deprecated in favor of
+* The ``STATICFILES_STORAGE`` setting is deprecated in favor of</pre>
+<button id="add" aria-pressed="false"><span lang="en">Include the removal notice</span><span lang="ja">削除の記録を加える</span></button>
+<div id="extra" hidden><small>Django 5.1 · L492</small><pre>* The ``DEFAULT_FILE_STORAGE`` and ``STATICFILES_STORAGE`` settings is removed.</pre></div>
+<div aria-live="polite"><p id="before"><b><span lang="en">Unresolved · Deprecation alone leaves removal open.</span><span lang="ja">保留 · 非推奨の記録だけでは削除を確認できません。</span></b></p>
+<p id="after" hidden><b><span lang="en">Supported · Savant cited all three lines.</span><span lang="ja">裏付けあり · Savantは3行全てを引用しました。</span></b></p></div>
+<p><span lang="en">We selected the lines after the first run. Version labels appear here for readers. The follow-up requests included only the claim, criteria and quoted lines. The Python test above establishes the version boundary.</span><span lang="ja">最初の回答を読んだ後に、検証用の行を選びました。版番号は表示用です。再判定で渡したのは主張、判定条件、引用だけです。挙動が変わるバージョンは上のPythonテストで確認しました。</span></p>
+<button id="reset"><span lang="en">Try again</span><span lang="ja">もう一度試す</span></button>
+</div>
+<details><summary><span lang="en">Inspect the three recorded requests</span><span lang="ja">3条件の実測を確認</span></summary><p><span lang="en">One nomination per input. Source matching only checks the named text. Each method could pick a different feature. These results cannot establish which method wins.</span><span lang="ja">各条件で候補を1件ずつ求めました。照合では指定された原文に引用があるかだけを調べました。選んだ機能が異なる場合もあり、この比較だけでは優劣を判断できません。</span></p>
+<div id="runs"><h2><span lang="en">Full input</span><span lang="ja">全文一括</span></h2><em>334 docs · 1,464,162 tokens · 190.7 s</em><p><span lang="en">1/2 unique text matches</span><span lang="ja">原文の該当箇所を特定 1 / 2件</span></p><details><summary><span lang="en">Read the unverified response</span><span lang="ja">未検証の回答原文を読む</span></summary><pre>{
+  "after": "Yes: the ordinary default renderer detects the target and unpacks policies to the destination.",
+  "before": "No: the ordinary default renderer leaves the archive as-is.",
+  "django": "Django 5.0",
+  "djangoQuote": "The old DEFAULT_FILE_STORAGE and STATICFILES_STORAGE settings are deprecated.",
+  "input": "A Django 4.2 project that still uses DEFAULT_FILE_STORAGE and STATICFILES_STORAGE, then upgrades to Django 5.0 with no settings changes.",
+  "mechanism": "Django 4.2 introduced STORAGES and deprecated the two old settings; Django 5.0 removed them. In Django 5.0, the old settings no longer select storage, so an unchanged project silently falls back to the new STORAGES defaults.",
+  "pep": "PEP 706",
+  "pepQuote": "After a deprecation period, a strict (but safer) filter will become the default.",
+  "question": "After upgrading that project to Django 5.0, does setting DEFAULT_FILE_STORAGE to a custom storage class still make FileField instances use that class? (ordinary defaults: no explicit STORAGES setting, no code changes)."
+}</pre></details><h2><span lang="en">Hybrid search</span><span lang="ja">キーワードと意味で検索</span></h2><em>20 docs · 150,962 tokens · 120.6 s</em><p><span lang="en">1/2 unique text matches</span><span lang="ja">原文の該当箇所を特定 1 / 2件</span></p><details><summary><span lang="en">Read the unverified response</span><span lang="ja">未検証の回答原文を読む</span></summary><pre>{
+  "after": "",
+  "before": "",
+  "django": "Django 1.3",
+  "djangoQuote": "these warnings will become a ``DeprecationWarning``, which is *not* silent",
+  "input": "",
+  "mechanism": "PEP 565's default filter list puts default::DeprecationWarning:__main__ before ignore::DeprecationWarning, so the module field limits display to __main__.",
+  "pep": "PEP 565",
+  "pepQuote": "ignore::DeprecationWarning",
+  "question": "Under default warning filters on Python 3.7 or later, will a DeprecationWarning emitted from an imported Django app module be printed to stderr? Under ordinary defaults yes or no? Answer: old implied yes, new no. Minimal input: an installed Django app module outside __main__ emits one DeprecationWarning during import, with no -W option and no PYTHONWARNINGS setting. Inference: the Django note predates the modern default filters and does not mention PEP 565; the hiding follows from combining the two texts. Text evidence: Django 1.3 states the warning is not silent, while PEP 565 lists ignore::DeprecationWarning in its default filters."
+}</pre></details><h2><span lang="en">Search with references</span><span lang="ja">参照先と全リリースノートを追加</span></h2><em>42 docs · 276,639 tokens · 43.2 s</em><p><span lang="en">0/2 unique text matches</span><span lang="ja">原文の該当箇所を特定 0 / 2件</span></p><details><summary><span lang="en">Read the unverified response</span><span lang="ja">未検証の回答原文を読む</span></summary><pre>{
+  "after": "",
+  "before": "",
+  "django": "",
+  "djangoQuote": "",
+  "input": "A project running a Django 1.10 release candidate stores its reported version string during deployment and later compares it by equality to the previously stored text 1.10c1.",
+  "mechanism": "Django 1.10 routes its version helper through PEP 440 normalization, and PEP 440 treats the legacy c release-candidate suffix as equivalent to rc. The emitted string therefore changes spelling while an equality check against the old spelling can still run and simply fail to match.",
+  "pep": "",
+  "pepQuote": "",
+  "question": "Does the version string reported by Django on a 1.10 release candidate still use the legacy c suffix, so that an equality check against 1.10c1 succeeds? Old behavior: yes, the reported string is the c spelling and the check matches. New behavior: no, the reported string uses the rc spelling and the same equality check does not match. This is a silent result change because no error is raised. I infer the downstream equality mismatch from the quoted release note and the quoted PEP rule; I am not asserting that such a test actually ran."
+}</pre></details></div></details>
+<details><summary><span lang="en">Reproduce the Python test</span><span lang="ja">Pythonで再現する</span></summary>
+<p><span lang="en">Save this code as storage_probe.py and run the commands below with uv.</span><span lang="ja">コードを storage_probe.py として保存し、下のコマンドをuvで実行してください。</span></p>
+<pre id="code"># storage_probe.py
+"""Check which storage FileField selects without opening files or a database."""
+
+import logging
+import sys
+
+import django
+from django.conf import settings
+from django.core.files.storage import FileSystemStorage, InMemoryStorage
+from django.db.models import FileField
+
+logging.basicConfig(level=logging.INFO)
+backend = "django.core.files.storage.InMemoryStorage"
+legacy = sys.argv[1] == "legacy"
+if legacy:
+    settings.configure(
+        DEFAULT_FILE_STORAGE=backend,
+        STATICFILES_STORAGE="django.contrib.staticfiles.storage.StaticFilesStorage",
+    )
+else:
+    settings.configure(STORAGES={"default": {"BACKEND": backend}})
+django.setup()
+storage = FileField().storage
+logging.getLogger(__name__).info(
+    "%s %s %s", django.get_version(), sys.argv[1], storage.__class__.__name__
+)
+expected = (
+    FileSystemStorage if legacy and django.VERSION[:2] &gt;= (5, 1) else InMemoryStorage
+)
+assert isinstance(storage, expected)
+</pre><pre>for version in 4.2.16 5.0 5.1; do
+  for mode in legacy modern; do
+    uv run --no-project --python 3.12 --with "django==$version" python storage_probe.py "$mode"
+  done
+done</pre>
+</details>
+</main>
+<aside><span lang="en">Local prototype · Saved results · No API key required</span><span lang="ja">ローカル試作版 · 保存済みの結果を表示 · APIキー不要</span></aside>
+<script>
+const $=id=>document.getElementById(id)
+const jp=()=>document.documentElement.lang==='ja'
+let pick=-1,modern=false
+const versions=['4.2.16','5.0','5.1']
+const snapshots={"4.2.16 legacy":"InMemoryStorage","4.2.16 modern":"InMemoryStorage","5.0 legacy":"InMemoryStorage","5.0 modern":"InMemoryStorage","5.1 legacy":"FileSystemStorage","5.1 modern":"InMemoryStorage"}
+function draw(){
+  $('language').textContent=jp()?'English':'Japanese'
+  $('theme').textContent=jp()?'ライト / ダーク':'Light / Dark'
+  $('feedback').textContent=(pick===2?(jp()?'正解です。':'Correct. '):'')+(jp()?'5.1から旧設定は無効です。':'The old setting stops working in 5.1.')
+  $('setting').textContent=modern?'STORAGES["default"]["BACKEND"] = "…InMemoryStorage"':'DEFAULT_FILE_STORAGE = "…InMemoryStorage"'
+  $('legacy').setAttribute('aria-pressed',String(!modern))
+  $('modern').setAttribute('aria-pressed',String(modern))
+  $('versions').replaceChildren(...versions.map(version=>{
+    const el=document.createElement('article')
+    const label=document.createElement('em')
+    label.textContent='DJANGO '+version
+    const outcome=document.createElement('strong')
+    const backend=snapshots[version+' '+(modern?'modern':'legacy')]
+    if(backend==='FileSystemStorage')el.className='changed'
+    outcome.textContent=backend
+    el.append(label,outcome)
+    return el
+  }))
+}
+$('language').onclick=()=>{document.documentElement.lang=jp()?'en':'ja';draw();addLine(!$('extra').hidden)}
+$('theme').onclick=()=>{
+  const root=document.documentElement
+  root.dataset.theme=getComputedStyle(root).colorScheme==='dark'?'light':'dark'
+}
+$('legacy').onclick=()=>{modern=false;draw()}
+$('modern').onclick=()=>{modern=true;draw()}
+const buttons=Array.from($('predict').children)
+function choose(i){
+  pick=i
+  modern=false
+  for(const [key,btn] of buttons.entries()){
+    btn.disabled=i>=0
+    btn.setAttribute('aria-pressed',String(key===i))
+  }
+  $('answers').hidden=i<0
+  draw()
+  if(i>=0)$('feedback').focus({preventScroll:true})
+  else buttons[0].focus()
+}
+buttons.forEach((btn,i)=>btn.onclick=()=>choose(i))
+function addLine(show){
+  $('add').setAttribute('aria-pressed',String(show))
+  $('before').hidden=show
+  $('extra').hidden=$('after').hidden=!show
+  $('add').textContent=show?(jp()?'削除の記録を外す':'Remove the notice'):(jp()?'削除の記録を加える':'Include the removal notice')
+}
+$('add').onclick=()=>addLine($('extra').hidden)
+$('reset').onclick=()=>{addLine(false);choose(-1)}
+draw()
+</script>
+</body>
+</html>

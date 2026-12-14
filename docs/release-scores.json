@@ -1,0 +1,157 @@
+{
+  "digest": "f5eef36698a259898abbbc583e591d29b4ba40f5ff63e41929066267e81ff465",
+  "results": [
+    {
+      "repo": "cli/cli",
+      "rows": [
+        {
+          "tag": "v2.107.0",
+          "expected": "R0L30",
+          "actual": "R0L30",
+          "correct": true,
+          "quote": "https://github.com/cli/cli/pull/15235"
+        },
+        {
+          "tag": "v2.106.1",
+          "expected": "R1L5",
+          "actual": "R1L5",
+          "correct": true,
+          "quote": "https://github.com/cli/cli/pull/15175"
+        },
+        {
+          "tag": "v2.106.0",
+          "expected": "R2L47",
+          "actual": "R2L47",
+          "correct": true,
+          "quote": "https://github.com/cli/cli/pull/15100"
+        },
+        {
+          "tag": "v2.105.0",
+          "expected": "R3L29",
+          "actual": "R3L29",
+          "correct": true,
+          "quote": "https://github.com/cli/cli/pull/15071"
+        },
+        {
+          "tag": "v2.104.0",
+          "expected": "R4L15",
+          "actual": "R4L15",
+          "correct": true,
+          "quote": "https://github.com/cli/cli/pull/14858"
+        },
+        {
+          "tag": "v2.103.3",
+          "expected": "R5L4",
+          "actual": "R5L4",
+          "correct": true,
+          "quote": "https://github.com/cli/cli/pull/14815"
+        },
+        {
+          "tag": "v2.103.2",
+          "expected": "R6L3",
+          "actual": "R6L3",
+          "correct": true,
+          "quote": "https://github.com/cli/cli/pull/14804"
+        },
+        {
+          "tag": "v2.103.1",
+          "expected": "R7L5",
+          "actual": "R7L5",
+          "correct": true,
+          "quote": "https://github.com/cli/cli/pull/14784"
+        },
+        {
+          "tag": "v2.103.0",
+          "expected": "R8L55",
+          "actual": "R8L55",
+          "correct": true,
+          "quote": "https://github.com/cli/cli/pull/14578"
+        },
+        {
+          "tag": "v2.102.1",
+          "expected": "",
+          "actual": "",
+          "correct": true,
+          "quote": ""
+        }
+      ],
+      "cost": 0.0015961
+    },
+    {
+      "repo": "astral-sh/uv",
+      "rows": [
+        {
+          "tag": "0.13.15",
+          "expected": "R0L7",
+          "actual": "R0L7",
+          "correct": true,
+          "quote": "https://github.com/astral-sh/uv/pull/23535"
+        },
+        {
+          "tag": "0.13.14",
+          "expected": "R1L7",
+          "actual": "R1L7",
+          "correct": true,
+          "quote": "https://github.com/astral-sh/uv/pull/23580"
+        },
+        {
+          "tag": "0.13.13",
+          "expected": "R2L7",
+          "actual": "R2L7",
+          "correct": true,
+          "quote": "https://github.com/astral-sh/uv/pull/23504"
+        },
+        {
+          "tag": "0.13.12",
+          "expected": "R3L7",
+          "actual": "R3L7",
+          "correct": true,
+          "quote": "https://github.com/astral-sh/uv/pull/23494"
+        },
+        {
+          "tag": "0.13.11",
+          "expected": "R4L7",
+          "actual": "R4L7",
+          "correct": true,
+          "quote": "https://github.com/astral-sh/uv/pull/23382"
+        },
+        {
+          "tag": "0.13.10",
+          "expected": "R5L9",
+          "actual": "R5L9",
+          "correct": true,
+          "quote": "https://github.com/astral-sh/uv/pull/23238"
+        },
+        {
+          "tag": "0.13.9",
+          "expected": "R6L7",
+          "actual": "R6L7",
+          "correct": true,
+          "quote": "https://github.com/astral-sh/uv/pull/21822"
+        },
+        {
+          "tag": "0.13.8",
+          "expected": "R7L7",
+          "actual": "R7L7",
+          "correct": true,
+          "quote": "https://github.com/astral-sh/uv/pull/23211"
+        },
+        {
+          "tag": "0.13.7",
+          "expected": "R8L7",
+          "actual": "R8L7",
+          "correct": true,
+          "quote": "https://github.com/astral-sh/uv/pull/22958"
+        },
+        {
+          "tag": "0.13.6",
+          "expected": "R9L7",
+          "actual": "R9L7",
+          "correct": true,
+          "quote": "https://github.com/astral-sh/uv/pull/22814"
+        }
+      ],
+      "cost": 0.0037022
+    }
+  ]
+}

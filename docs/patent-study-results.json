@@ -1,0 +1,1183 @@
+{
+  "dateJST": "2026-12-13",
+  "model": "subq-savant-1.4",
+  "notes": "Four selected reference pairs per query, repeated over paraphrases. Claims use document indexes, cycles use publication IDs in element order. Excluded counts include duplicate or invalid outputs. One zero-retrieval condition had no API call. No other model tested.",
+  "runs": [
+    {
+      "suite": "claims",
+      "documents": [
+        "US7469381B2",
+        "US7479949B2",
+        "US7657849B2",
+        "US7663607B2",
+        "US7844915B2",
+        "US7864163B2",
+        "US7917874B2",
+        "US8046721B2",
+        "US8059101B2",
+        "US8120586B2",
+        "US8390583B2",
+        "US8493336B2"
+      ],
+      "queries": [
+        [
+          "dragging an unlock image on a touch screen",
+          "scrolling beyond the edge of an electronic document and bouncing back",
+          "swiping upward on a virtual keyboard"
+        ],
+        [
+          "moving a graphic to release a locked handset",
+          "elastic rebound at content boundaries",
+          "an upward stroke on simulated keys"
+        ],
+        [
+          "スライドでロック解除",
+          "文書の端を越えると跳ね返る",
+          "仮想キーボードの上方向スワイプ"
+        ],
+        [
+          "画面のロックを図形の移動で解除 display",
+          "資料の端を超過した際の復帰 scroll",
+          "仮想キー上で上向きに指を滑らせる touch"
+        ],
+        [
+          "slide to unlock",
+          "rubber band scrolling",
+          "keyboard swipe up"
+        ],
+        [
+          "a movable sign that grants access",
+          "snap back after overscrolling",
+          "flicking towards the top on a soft keypad"
+        ],
+        [
+          "unlock icon",
+          "moving document past an edge then returning",
+          "upward keyboard gesture"
+        ],
+        [
+          "finger moves symbol to unlock",
+          "document edge recovery",
+          "upward virtual key stroke"
+        ],
+        [
+          "changing lock state by dragging a displayed image",
+          "restoring content to hide blank space beyond its edge",
+          "upward swipe on displayed keys"
+        ],
+        [
+          "unlock by moving a graphical object",
+          "bouncing back after showing area beyond document",
+          "vertical upward flick on a virtual keypad"
+        ],
+        [
+          "解錠のための画像移動 screen",
+          "画面外の余白が元に戻る document",
+          "文字盤で上向きのジェスチャー keyboard"
+        ],
+        [
+          "unlock by touch gesture moving graphic",
+          "document scroll rebound",
+          "up swipe on software keyboard"
+        ]
+      ],
+      "anchors": [
+        "0-2",
+        "0-7",
+        "1-0",
+        "2-8"
+      ],
+      "summaries": [
+        {
+          "index": 0,
+          "method": "full",
+          "included": 4,
+          "hits": 4,
+          "returned": 4,
+          "excluded": 0,
+          "tokens": 2707,
+          "ms": 18189,
+          "digest": "5bf792c0e7d77c68bf3cbefdd1de514c97d78254df4793a2b9e99b2cb38bb8f7",
+          "evidence": [
+            "moving an unlock image along a predefined displayed path on the touch-sensitive display in accordance with the contact, wherein the unlock image is a graphical, interactive user-interface object with which a user interacts in order to unlock the device",
+            "continuously moving the unlock image on the touch-sensitive display in accordance with movement of the contact while continuous contact with the touch screen is maintained",
+            "displaying an area beyond the edge of the document, and displaying a third portion of the electronic document, wherein the third portion is smaller than the first portion; and in response to detecting that the object is no longer on or near the touch screen display, translating the electronic document in a second direction until the area beyond the edge of the electronic document is no longer displayed",
+            "an upward swipe gesture invokes at least one of a shift, a caps lock, or an alternate keyboard without regard to an initial touchdown point of the upward swipe gesture on the displayed virtual keyboard."
+          ],
+          "input": [
+            "US7469381B2",
+            "US7479949B2",
+            "US7657849B2",
+            "US7663607B2",
+            "US7844915B2",
+            "US7864163B2",
+            "US7917874B2",
+            "US8046721B2",
+            "US8059101B2",
+            "US8120586B2",
+            "US8390583B2",
+            "US8493336B2"
+          ]
+        },
+        {
+          "index": 0,
+          "method": "tfidf",
+          "included": 4,
+          "hits": 4,
+          "returned": 4,
+          "excluded": 0,
+          "tokens": 1931,
+          "ms": 51928,
+          "digest": "5bf792c0e7d77c68bf3cbefdd1de514c97d78254df4793a2b9e99b2cb38bb8f7",
+          "evidence": [
+            "moving an unlock image along a predefined displayed path on the touch-sensitive display in accordance with the contact",
+            "continuously moving the unlock image on the touch-sensitive display in accordance with movement of the contact while continuous contact with the touch screen is maintained",
+            "displaying an area beyond the edge of the document, and displaying a third portion of the electronic document, wherein the third portion is smaller than the first portion; and in response to detecting that the object is no longer on or near the touch screen display, translating the electronic document in a second direction until the area beyond the edge of the electronic document is no longer displayed",
+            "an upward swipe gesture invokes at least one of a shift, a caps lock, or an alternate keyboard without regard to an initial touchdown point of the upward swipe gesture on the displayed virtual keyboard"
+          ],
+          "input": [
+            "US7469381B2",
+            "US8059101B2",
+            "US8046721B2",
+            "US8390583B2",
+            "US8120586B2",
+            "US7657849B2",
+            "US7864163B2",
+            "US7479949B2"
+          ]
+        },
+        {
+          "index": 1,
+          "method": "full",
+          "included": 4,
+          "hits": 4,
+          "returned": 4,
+          "excluded": 0,
+          "tokens": 2699,
+          "ms": 53271,
+          "digest": "610126abac38ef811904855d206ac503ddad0d136e99dd13265c52e764551ea5",
+          "evidence": [
+            "moving an unlock image along a predefined displayed path on the touch-sensitive display in accordance with the contact, wherein the unlock image is a graphical, interactive user-interface object with which a user interacts in order to unlock the device",
+            "continuously moving the unlock image on the touch-sensitive display in accordance with movement of the contact while continuous contact with the touch screen is maintained",
+            "displaying an area beyond the edge of the document, and displaying a third portion of the electronic document, wherein the third portion is smaller than the first portion; and in response to detecting that the object is no longer on or near the touch screen display, translating the electronic document in a second direction until the area beyond the edge of the electronic document is no longer displayed",
+            "an upward swipe gesture invokes at least one of a shift, a caps lock, or an alternate keyboard without regard to an initial touchdown point of the upward swipe gesture on the displayed virtual keyboard"
+          ],
+          "input": [
+            "US7469381B2",
+            "US7479949B2",
+            "US7657849B2",
+            "US7663607B2",
+            "US7844915B2",
+            "US7864163B2",
+            "US7917874B2",
+            "US8046721B2",
+            "US8059101B2",
+            "US8120586B2",
+            "US8390583B2",
+            "US8493336B2"
+          ]
+        },
+        {
+          "index": 1,
+          "method": "tfidf",
+          "included": 4,
+          "hits": 4,
+          "returned": 4,
+          "excluded": 0,
+          "tokens": 1993,
+          "ms": 16015,
+          "digest": "610126abac38ef811904855d206ac503ddad0d136e99dd13265c52e764551ea5",
+          "evidence": [
+            "moving an unlock image along a predefined displayed path on the touch-sensitive display in accordance with the contact",
+            "continuously moving the unlock image on the touch-sensitive display in accordance with movement of the contact while continuous contact with the touch screen is maintained",
+            "in response to detecting that the object is no longer on or near the touch screen display, translating the electronic document in a second direction until the area beyond the edge of the electronic document is no longer displayed",
+            "an upward swipe gesture invokes at least one of a shift, a caps lock, or an alternate keyboard without regard to an initial touchdown point of the upward swipe gesture on the displayed virtual keyboard."
+          ],
+          "input": [
+            "US8059101B2",
+            "US7479949B2",
+            "US8120586B2",
+            "US8046721B2",
+            "US7657849B2",
+            "US7864163B2",
+            "US7844915B2",
+            "US7469381B2"
+          ]
+        },
+        {
+          "index": 2,
+          "method": "full",
+          "included": 4,
+          "hits": 4,
+          "returned": 4,
+          "excluded": 0,
+          "tokens": 2711,
+          "ms": 24344,
+          "digest": "aa893e008180e39de2513a556f08ce7670e2326f9b73c6ee8db479aa62d13376",
+          "evidence": [
+            "moving an unlock image along a predefined displayed path on the touch-sensitive display in accordance with the contact, wherein the unlock image is a graphical, interactive user-interface object with which a user interacts in order to unlock the device",
+            "continuously moving the unlock image on the touch-sensitive display in accordance with movement of the contact while continuous contact with the touch screen is maintained",
+            "translating the electronic document in a second direction until the area beyond the edge of the electronic document is no longer displayed",
+            "an upward swipe gesture invokes at least one of a shift, a caps lock, or an alternate keyboard without regard to an initial touchdown point of the upward swipe gesture on the displayed virtual keyboard"
+          ],
+          "input": [
+            "US7469381B2",
+            "US7479949B2",
+            "US7657849B2",
+            "US7663607B2",
+            "US7844915B2",
+            "US7864163B2",
+            "US7917874B2",
+            "US8046721B2",
+            "US8059101B2",
+            "US8120586B2",
+            "US8390583B2",
+            "US8493336B2"
+          ]
+        },
+        {
+          "index": 2,
+          "method": "tfidf",
+          "included": 0,
+          "hits": 0,
+          "skipped": "no ranked input",
+          "evidence": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "input": []
+        },
+        {
+          "index": 3,
+          "method": "full",
+          "included": 4,
+          "hits": 4,
+          "returned": 4,
+          "excluded": 0,
+          "tokens": 2718,
+          "ms": 6429,
+          "digest": "624e6d792232f5021cb300eed8b3867adb3aeeb1be13bab578a50bb7b1342a3e",
+          "evidence": [
+            "moving an unlock image along a predefined displayed path on the touch-sensitive display in accordance with the contact",
+            "continuously moving the unlock image on the touch-sensitive display in accordance with movement of the contact while continuous contact with the touch screen is maintained",
+            "in response to detecting that the object is no longer on or near the touch screen display, translating the electronic document in a second direction until the area beyond the edge of the electronic document is no longer displayed",
+            "an upward swipe gesture invokes at least one of a shift, a caps lock, or an alternate keyboard without regard to an initial touchdown point of the upward swipe gesture on the displayed virtual keyboard"
+          ],
+          "input": [
+            "US7469381B2",
+            "US7479949B2",
+            "US7657849B2",
+            "US7663607B2",
+            "US7844915B2",
+            "US7864163B2",
+            "US7917874B2",
+            "US8046721B2",
+            "US8059101B2",
+            "US8120586B2",
+            "US8390583B2",
+            "US8493336B2"
+          ]
+        },
+        {
+          "index": 3,
+          "method": "tfidf",
+          "included": 3,
+          "hits": 3,
+          "returned": 3,
+          "excluded": 0,
+          "tokens": 1862,
+          "ms": 17633,
+          "digest": "624e6d792232f5021cb300eed8b3867adb3aeeb1be13bab578a50bb7b1342a3e",
+          "evidence": [
+            "moving an unlock image along a predefined displayed path on the touch-sensitive display in accordance with the contact",
+            "detecting a contact with the touch-sensitive display at a first predefined location corresponding to an unlock image; continuously moving the unlock image on the touch-sensitive display in accordance with movement of the contact while continuous contact with the touch screen is maintained",
+            "in response to detecting that the object is no longer on or near the touch screen display, translating the electronic document in a second direction until the area beyond the edge of the electronic document is no longer displayed",
+            null
+          ],
+          "input": [
+            "US7844915B2",
+            "US8120586B2",
+            "US8046721B2",
+            "US7469381B2",
+            "US7864163B2",
+            "US8390583B2",
+            "US7657849B2",
+            "US7479949B2"
+          ]
+        },
+        {
+          "index": 4,
+          "method": "full",
+          "included": 4,
+          "hits": 4,
+          "returned": 4,
+          "excluded": 0,
+          "tokens": 2690,
+          "ms": 28678,
+          "digest": "4fcfe6a98db2a81d30cf8e3d1c407226735579e0f94e949223360384f0ec81ba",
+          "evidence": [
+            "moving an unlock image along a predefined displayed path on the touch-sensitive display in accordance with the contact",
+            "unlocking the hand-held electronic device if the moving the unlock image on the touch-sensitive display results in movement of the unlock image from the first predefined location to a predefined unlock region",
+            "displaying an area beyond the edge of the document, and displaying a third portion of the electronic document, wherein the third portion is smaller than the first portion; and in response to detecting that the object is no longer on or near the touch screen display, translating the electronic document in a second direction until the area beyond the edge of the electronic document is no longer displayed",
+            "an upward swipe gesture invokes at least one of a shift, a caps lock, or an alternate keyboard without regard to an initial touchdown point of the upward swipe gesture on the displayed virtual keyboard"
+          ],
+          "input": [
+            "US7469381B2",
+            "US7479949B2",
+            "US7657849B2",
+            "US7663607B2",
+            "US7844915B2",
+            "US7864163B2",
+            "US7917874B2",
+            "US8046721B2",
+            "US8059101B2",
+            "US8120586B2",
+            "US8390583B2",
+            "US8493336B2"
+          ]
+        },
+        {
+          "index": 4,
+          "method": "tfidf",
+          "included": 3,
+          "hits": 2,
+          "returned": 2,
+          "excluded": 1,
+          "tokens": 1993,
+          "ms": 9371,
+          "digest": "4fcfe6a98db2a81d30cf8e3d1c407226735579e0f94e949223360384f0ec81ba",
+          "evidence": [
+            "moving an unlock image along a predefined displayed path on the touch-sensitive display in accordance with the contact",
+            "detecting a contact with the touch-sensitive display at a first predefined location corresponding to an unlock image; continuously moving the unlock image on the touch-sensitive display in accordance with movement of the contact while continuous contact with the touch screen is maintained",
+            null,
+            null
+          ],
+          "input": [
+            "US8059101B2",
+            "US8046721B2",
+            "US7657849B2",
+            "US8120586B2",
+            "US7479949B2",
+            "US7844915B2",
+            "US7663607B2",
+            "US7917874B2"
+          ]
+        },
+        {
+          "index": 5,
+          "method": "full",
+          "included": 4,
+          "hits": 4,
+          "returned": 4,
+          "excluded": 0,
+          "tokens": 2703,
+          "ms": 10662,
+          "digest": "53b3a5247e179858fe4693149ccebc42bb5d0d73d542045e81a7d13a3d1e72a4",
+          "evidence": [
+            "moving an unlock image along a predefined displayed path on the touch-sensitive display in accordance with the contact",
+            "continuously moving the unlock image on the touch-sensitive display in accordance with movement of the contact while continuous contact with the touch screen is maintained",
+            "in response to detecting that the object is no longer on or near the touch screen display, translating the electronic document in a second direction until the area beyond the edge of the electronic document is no longer displayed",
+            "an upward swipe gesture invokes at least one of a shift, a caps lock, or an alternate keyboard without regard to an initial touchdown point of the upward swipe gesture on the displayed virtual keyboard"
+          ],
+          "input": [
+            "US7469381B2",
+            "US7479949B2",
+            "US7657849B2",
+            "US7663607B2",
+            "US7844915B2",
+            "US7864163B2",
+            "US7917874B2",
+            "US8046721B2",
+            "US8059101B2",
+            "US8120586B2",
+            "US8390583B2",
+            "US8493336B2"
+          ]
+        },
+        {
+          "index": 5,
+          "method": "tfidf",
+          "included": 3,
+          "hits": 3,
+          "returned": 3,
+          "excluded": 0,
+          "tokens": 2011,
+          "ms": 8980,
+          "digest": "53b3a5247e179858fe4693149ccebc42bb5d0d73d542045e81a7d13a3d1e72a4",
+          "evidence": [
+            null,
+            "detecting a contact with the touch-sensitive display at a first predefined location corresponding to an unlock image; continuously moving the unlock image on the touch-sensitive display in accordance with movement of the contact",
+            "in response to detecting that the object is no longer on or near the touch screen display, translating the electronic document in a second direction until the area beyond the edge of the electronic document is no longer displayed to display a fourth portion of the electronic document",
+            "an upward swipe gesture invokes at least one of a shift, a caps lock, or an alternate keyboard without regard to an initial touchdown point of the upward swipe gesture on the displayed virtual keyboard"
+          ],
+          "input": [
+            "US8390583B2",
+            "US7864163B2",
+            "US8046721B2",
+            "US7469381B2",
+            "US8120586B2",
+            "US7479949B2",
+            "US8059101B2",
+            "US7844915B2"
+          ]
+        },
+        {
+          "index": 6,
+          "method": "full",
+          "included": 4,
+          "hits": 4,
+          "returned": 4,
+          "excluded": 0,
+          "tokens": 2693,
+          "ms": 25612,
+          "digest": "d899d11ef3b5a1ef1680d1bc88592ba61ee2ef5061269870ceb743ae8b0aa5c1",
+          "evidence": [
+            "moving an unlock image along a predefined displayed path on the touch-sensitive display in accordance with the contact",
+            "detecting a contact with the touch-sensitive display at a first predefined location corresponding to an unlock image",
+            "in response to detecting that the object is no longer on or near the touch screen display, translating the electronic document in a second direction until the area beyond the edge of the electronic document is no longer displayed to display a fourth portion of the electronic document",
+            "an upward swipe gesture invokes at least one of a shift, a caps lock, or an alternate keyboard"
+          ],
+          "input": [
+            "US7469381B2",
+            "US7479949B2",
+            "US7657849B2",
+            "US7663607B2",
+            "US7844915B2",
+            "US7864163B2",
+            "US7917874B2",
+            "US8046721B2",
+            "US8059101B2",
+            "US8120586B2",
+            "US8390583B2",
+            "US8493336B2"
+          ]
+        },
+        {
+          "index": 6,
+          "method": "tfidf",
+          "included": 4,
+          "hits": 4,
+          "returned": 4,
+          "excluded": 0,
+          "tokens": 1983,
+          "ms": 20243,
+          "digest": "d899d11ef3b5a1ef1680d1bc88592ba61ee2ef5061269870ceb743ae8b0aa5c1",
+          "evidence": [
+            "moving an unlock image along a predefined displayed path on the touch-sensitive display in accordance with the contact",
+            "detecting a contact with the touch-sensitive display at a first predefined location corresponding to an unlock image",
+            "displaying an area beyond the edge of the document, and displaying a third portion of the electronic document, wherein the third portion is smaller than the first portion; and in response to detecting that the object is no longer on or near the touch screen display, translating the electronic document in a second direction until the area beyond the edge of the electronic document is no longer displayed",
+            "an upward swipe gesture invokes at least one of a shift, a caps lock, or an alternate keyboard without regard to an initial touchdown point of the upward swipe gesture on the displayed virtual keyboard."
+          ],
+          "input": [
+            "US8059101B2",
+            "US7469381B2",
+            "US8046721B2",
+            "US7917874B2",
+            "US7657849B2",
+            "US7844915B2",
+            "US8120586B2",
+            "US7864163B2"
+          ]
+        },
+        {
+          "index": 7,
+          "method": "full",
+          "included": 4,
+          "hits": 4,
+          "returned": 4,
+          "excluded": 0,
+          "tokens": 2692,
+          "ms": 12025,
+          "digest": "ed4c20e9bceeac03d8b5829961a8b0cb62b474f34f698b8c76e9c1292c7d1964",
+          "evidence": [
+            "moving an unlock image along a predefined displayed path on the touch-sensitive display in accordance with the contact",
+            "continuously moving the unlock image on the touch-sensitive display in accordance with movement of the contact while continuous contact with the touch screen is maintained",
+            "in response to detecting that the object is no longer on or near the touch screen display, translating the electronic document in a second direction until the area beyond the edge of the electronic document is no longer displayed",
+            "an upward swipe gesture invokes at least one of a shift, a caps lock, or an alternate keyboard without regard to an initial touchdown point of the upward swipe gesture on the displayed virtual keyboard"
+          ],
+          "input": [
+            "US7469381B2",
+            "US7479949B2",
+            "US7657849B2",
+            "US7663607B2",
+            "US7844915B2",
+            "US7864163B2",
+            "US7917874B2",
+            "US8046721B2",
+            "US8059101B2",
+            "US8120586B2",
+            "US8390583B2",
+            "US8493336B2"
+          ]
+        },
+        {
+          "index": 7,
+          "method": "tfidf",
+          "included": 4,
+          "hits": 4,
+          "returned": 4,
+          "excluded": 0,
+          "tokens": 1830,
+          "ms": 29845,
+          "digest": "ed4c20e9bceeac03d8b5829961a8b0cb62b474f34f698b8c76e9c1292c7d1964",
+          "evidence": [
+            "moving an unlock image along a predefined displayed path on the touch-sensitive display in accordance with the contact",
+            "continuously moving the unlock image on the touch-sensitive display in accordance with movement of the contact while continuous contact with the touch screen is maintained",
+            "in response to detecting that the object is no longer on or near the touch screen display, translating the electronic document in a second direction until the area beyond the edge of the electronic document is no longer displayed",
+            "an upward swipe gesture invokes at least one of a shift, a caps lock, or an alternate keyboard without regard to an initial touchdown point of the upward swipe gesture on the displayed virtual keyboard"
+          ],
+          "input": [
+            "US7469381B2",
+            "US8059101B2",
+            "US8046721B2",
+            "US7657849B2",
+            "US7479949B2",
+            "US7864163B2",
+            "US8390583B2",
+            "US7844915B2"
+          ]
+        },
+        {
+          "index": 8,
+          "method": "full",
+          "included": 4,
+          "hits": 4,
+          "returned": 4,
+          "excluded": 0,
+          "tokens": 2704,
+          "ms": 45956,
+          "digest": "a4e48edef3ceb4d963644fb90d0cf78e012353f0d07af21c487ba5cbcce07946",
+          "evidence": [
+            "moving an unlock image along a predefined displayed path on the touch-sensitive display in accordance with the contact, wherein the unlock image is a graphical, interactive user-interface object with which a user interacts in order to unlock the device; transitioning the device to a user-interface unlock state if the detected contact corresponds to a predefined gesture",
+            "unlocking the hand-held electronic device if the moving the unlock image on the touch-sensitive display results in movement of the unlock image from the first predefined location to a predefined unlock region on the touch-sensitive display",
+            "in response to detecting that the object is no longer on or near the touch screen display, translating the electronic document in a second direction until the area beyond the edge of the electronic document is no longer displayed to display a fourth portion of the electronic document",
+            "an upward swipe gesture invokes at least one of a shift, a caps lock, or an alternate keyboard without regard to an initial touchdown point of the upward swipe gesture on the displayed virtual keyboard"
+          ],
+          "input": [
+            "US7469381B2",
+            "US7479949B2",
+            "US7657849B2",
+            "US7663607B2",
+            "US7844915B2",
+            "US7864163B2",
+            "US7917874B2",
+            "US8046721B2",
+            "US8059101B2",
+            "US8120586B2",
+            "US8390583B2",
+            "US8493336B2"
+          ]
+        },
+        {
+          "index": 8,
+          "method": "tfidf",
+          "included": 4,
+          "hits": 3,
+          "returned": 3,
+          "excluded": 1,
+          "tokens": 1951,
+          "ms": 15671,
+          "digest": "a4e48edef3ceb4d963644fb90d0cf78e012353f0d07af21c487ba5cbcce07946",
+          "evidence": [
+            "moving an unlock image along a predefined displayed path on the touch-sensitive display in accordance with the contact, wherein the unlock image is a graphical, interactive user-interface object with which a user interacts in order to unlock the device; transitioning the device to a user-interface unlock state if the detected contact corresponds to a predefined gesture",
+            null,
+            "in response to detecting that the object is no longer on or near the touch screen display, translating the electronic document in a second direction until the area beyond the edge of the electronic document is no longer displayed to display a fourth portion of the electronic document",
+            "an upward swipe gesture invokes at least one of a shift, a caps lock, or an alternate keyboard without regard to an initial touchdown point of the upward swipe gesture on the displayed virtual keyboard"
+          ],
+          "input": [
+            "US8059101B2",
+            "US7657849B2",
+            "US8046721B2",
+            "US7469381B2",
+            "US7479949B2",
+            "US7917874B2",
+            "US7864163B2",
+            "US7844915B2"
+          ]
+        },
+        {
+          "index": 9,
+          "method": "full",
+          "included": 4,
+          "hits": 4,
+          "returned": 4,
+          "excluded": 0,
+          "tokens": 2702,
+          "ms": 22423,
+          "digest": "48b7acb30ff3f5e90cdd549116287b2756441da0f7f93681d78045248ad6eca5",
+          "evidence": [
+            "moving an unlock image along a predefined displayed path on the touch-sensitive display in accordance with the contact, wherein the unlock image is a graphical, interactive user-interface object with which a user interacts in order to unlock the device",
+            "continuously moving the unlock image on the touch-sensitive display in accordance with movement of the contact while continuous contact with the touch screen is maintained, wherein the unlock image is a graphical, interactive user-interface object with which a user interacts in order to unlock the device",
+            "displaying an area beyond the edge of the document, and displaying a third portion of the electronic document, wherein the third portion is smaller than the first portion; and in response to detecting that the object is no longer on or near the touch screen display, translating the electronic document in a second direction until the area beyond the edge of the electronic document is no longer displayed",
+            "an upward swipe gesture invokes at least one of a shift, a caps lock, or an alternate keyboard without regard to an initial touchdown point of the upward swipe gesture on the displayed virtual keyboard"
+          ],
+          "input": [
+            "US7469381B2",
+            "US7479949B2",
+            "US7657849B2",
+            "US7663607B2",
+            "US7844915B2",
+            "US7864163B2",
+            "US7917874B2",
+            "US8046721B2",
+            "US8059101B2",
+            "US8120586B2",
+            "US8390583B2",
+            "US8493336B2"
+          ]
+        },
+        {
+          "index": 9,
+          "method": "tfidf",
+          "included": 4,
+          "hits": 4,
+          "returned": 4,
+          "excluded": 0,
+          "tokens": 1875,
+          "ms": 51807,
+          "digest": "48b7acb30ff3f5e90cdd549116287b2756441da0f7f93681d78045248ad6eca5",
+          "evidence": [
+            "moving an unlock image along a predefined displayed path on the touch-sensitive display in accordance with the contact, wherein the unlock image is a graphical, interactive user-interface object with which a user interacts in order to unlock the device",
+            "detecting a contact with the touch-sensitive display at a first predefined location corresponding to an unlock image; continuously moving the unlock image on the touch-sensitive display in accordance with movement of the contact while continuous contact with the touch screen is maintained",
+            "displaying an area beyond the edge of the document, and displaying a third portion of the electronic document, wherein the third portion is smaller than the first portion; and in response to detecting that the object is no longer on or near the touch screen display, translating the electronic document in a second direction until the area beyond the edge of the electronic document is no longer displayed",
+            "an upward swipe gesture invokes at least one of a shift, a caps lock, or an alternate keyboard without regard to an initial touchdown point of the upward swipe gesture on the displayed virtual keyboard"
+          ],
+          "input": [
+            "US7469381B2",
+            "US8046721B2",
+            "US8059101B2",
+            "US7657849B2",
+            "US8390583B2",
+            "US7917874B2",
+            "US7844915B2",
+            "US7479949B2"
+          ]
+        },
+        {
+          "index": 10,
+          "method": "full",
+          "included": 4,
+          "hits": 4,
+          "returned": 4,
+          "excluded": 0,
+          "tokens": 2710,
+          "ms": 63025,
+          "digest": "fcd5c05e33ceb50a2e8fafa4ef8d46714d80703e16101ce936100a604df9011b",
+          "evidence": [
+            "moving an unlock image along a predefined displayed path on the touch-sensitive display in accordance with the contact, wherein the unlock image is a graphical, interactive user-interface object with which a user interacts in order to unlock the device",
+            "continuously moving the unlock image on the touch-sensitive display in accordance with movement of the contact while continuous contact with the touch screen is maintained, wherein the unlock image is a graphical, interactive user-interface object with which a user interacts in order to unlock the device",
+            "translating the electronic document in a second direction until the area beyond the edge of the electronic document is no longer displayed to display a fourth portion of the electronic document",
+            "an upward swipe gesture invokes at least one of a shift, a caps lock, or an alternate keyboard without regard to an initial touchdown point of the upward swipe gesture on the displayed virtual keyboard"
+          ],
+          "input": [
+            "US7469381B2",
+            "US7479949B2",
+            "US7657849B2",
+            "US7663607B2",
+            "US7844915B2",
+            "US7864163B2",
+            "US7917874B2",
+            "US8046721B2",
+            "US8059101B2",
+            "US8120586B2",
+            "US8390583B2",
+            "US8493336B2"
+          ]
+        },
+        {
+          "index": 10,
+          "method": "tfidf",
+          "included": 3,
+          "hits": 3,
+          "returned": 3,
+          "excluded": 0,
+          "tokens": 1502,
+          "ms": 9555,
+          "digest": "fcd5c05e33ceb50a2e8fafa4ef8d46714d80703e16101ce936100a604df9011b",
+          "evidence": [
+            null,
+            "continuously moving the unlock image on the touch-sensitive display in accordance with movement of the contact while continuous contact with the touch screen is maintained",
+            "in response to detecting that the object is no longer on or near the touch screen display, translating the electronic document in a second direction until the area beyond the edge of the electronic document is no longer displayed",
+            "an upward swipe gesture invokes at least one of a shift, a caps lock, or an alternate keyboard without regard to an initial touchdown point of the upward swipe gesture on the displayed virtual keyboard."
+          ],
+          "input": [
+            "US7469381B2",
+            "US8059101B2",
+            "US7479949B2",
+            "US7864163B2",
+            "US8390583B2",
+            "US8046721B2"
+          ]
+        },
+        {
+          "index": 11,
+          "method": "full",
+          "included": 4,
+          "hits": 4,
+          "returned": 4,
+          "excluded": 0,
+          "tokens": 2694,
+          "ms": 26185,
+          "digest": "c73164274bc5856ec6321983d3650c63acc9eb64cf1cb7b9ff35c31fdb5871d1",
+          "evidence": [
+            "moving an unlock image along a predefined displayed path on the touch-sensitive display in accordance with the contact",
+            "continuously moving the unlock image on the touch-sensitive display in accordance with movement of the contact while continuous contact with the touch screen is maintained",
+            "in response to detecting that the object is no longer on or near the touch screen display, translating the electronic document in a second direction until the area beyond the edge of the electronic document is no longer displayed",
+            "an upward swipe gesture invokes at least one of a shift, a caps lock, or an alternate keyboard without regard to an initial touchdown point of the upward swipe gesture on the displayed virtual keyboard"
+          ],
+          "input": [
+            "US7469381B2",
+            "US7479949B2",
+            "US7657849B2",
+            "US7663607B2",
+            "US7844915B2",
+            "US7864163B2",
+            "US7917874B2",
+            "US8046721B2",
+            "US8059101B2",
+            "US8120586B2",
+            "US8390583B2",
+            "US8493336B2"
+          ]
+        },
+        {
+          "index": 11,
+          "method": "tfidf",
+          "included": 4,
+          "hits": 3,
+          "returned": 3,
+          "excluded": 1,
+          "tokens": 1910,
+          "ms": 58372,
+          "digest": "c73164274bc5856ec6321983d3650c63acc9eb64cf1cb7b9ff35c31fdb5871d1",
+          "evidence": [
+            "moving an unlock image along a predefined displayed path on the touch-sensitive display in accordance with the contact, wherein the unlock image is a graphical, interactive user-interface object with which a user interacts in order to unlock the device",
+            "detecting a contact with the touch-sensitive display at a first predefined location corresponding to an unlock image; continuously moving the unlock image on the touch-sensitive display in accordance with movement of the contact while continuous contact with the touch screen is maintained",
+            null,
+            "an upward swipe gesture invokes at least one of a shift, a caps lock, or an alternate keyboard without regard to an initial touchdown point of the upward swipe gesture on the displayed virtual keyboard"
+          ],
+          "input": [
+            "US8059101B2",
+            "US8046721B2",
+            "US7844915B2",
+            "US7469381B2",
+            "US7657849B2",
+            "US8120586B2",
+            "US8390583B2",
+            "US7917874B2"
+          ]
+        }
+      ]
+    },
+    {
+      "suite": "cycles",
+      "documents": [
+        "CN224810845U",
+        "CN224810846U",
+        "CN224797007U",
+        "CN224797105U",
+        "CN224797031U",
+        "CN224782037U",
+        "CN224782217U",
+        "CN224766938U",
+        "CN224752531U",
+        "CN224752668U",
+        "CN224782236U",
+        "CN224752681U",
+        "CN224739563U",
+        "US20260257755A1",
+        "TW202636019A",
+        "CN224676318U",
+        "CN224660987U",
+        "CN122545138A",
+        "CN224617907U",
+        "CN224489232U",
+        "EP4840734A1",
+        "CN224829424U",
+        "CN224829375U",
+        "CN224810828U",
+        "CN224797101U",
+        "CN224766910U",
+        "CN224769995U",
+        "CN224739551U",
+        "CN224727084U",
+        "CN224727089U",
+        "US20260374410A1",
+        "NL2040270B1",
+        "RS20250365A1",
+        "WO2026223956A1",
+        "WO2026218070A1",
+        "EP4825718A1",
+        "US20260316886A1"
+      ],
+      "queries": [
+        [
+          "bottom bracket combining crank support with a folding pivot",
+          "brake pad with regularly spaced grooves",
+          "movable weather canopy for a child seat",
+          "wireless display in a nonconductive insert in a carbon top tube"
+        ],
+        [
+          "one part supports both pedalling axle and fold joint",
+          "evenly separated recesses on a brake component",
+          "retractable roof over a young passenger",
+          "flush radio display housing integrated into the upper frame member"
+        ],
+        [
+          "ペダル軸と折りたたみの支点を一体化",
+          "ブレーキパッドの等間隔の溝",
+          "自転車の子供用シートの可動式雨よけ",
+          "カーボンフレームの非導電性の部材に無線表示器を収納"
+        ],
+        [
+          "pivot crank shaft folding bicycle",
+          "brake seat friction block grooves equal intervals",
+          "Dachabschnitt Fahrradkindersitz Verstaulage Gebrauchslage",
+          "carbon fiber top tube insert antenna display"
+        ]
+      ],
+      "anchors": [
+        "CN224810845U",
+        "CN224782236U",
+        "EP4840734A1",
+        "US20260374410A1"
+      ],
+      "summaries": [
+        {
+          "index": 0,
+          "method": "full",
+          "included": 4,
+          "hits": 4,
+          "returned": 4,
+          "excluded": 0,
+          "tokens": 13905,
+          "ms": 16120,
+          "digest": "527e6ed457b003a01ea7fa6eecc356d4bfd8b59c027a707256e51d84bb56a5fc",
+          "evidence": [
+            "one end of the connecting frame is provided with a mounting cylinder used for supporting a bicycle crank middle shaft, the other end of the connecting frame is provided with a mounting seat used for providing a bicycle folding function fulcrum",
+            "the front end of the assembly block is provided with a plurality of grooves distributed at equal intervals",
+            "Eine Wetterschutzeinrichtung (3) für Fahrradkindersitze (2), umfasst einen Trägerabschnitt (5), welcher an einem Fahrradkindersitz (2) anbindbar oder angebunden ist, und einen Dachabschnitt (8), welcher am Trägerabschnitt (5) so gelagert ist, dass er relativ zum Trägerabschnitt (5) aus einer Verstaulage in eine Gebrauchslage",
+            "A bicycle frame assembly includes a carbon fiber-reinforced plastic top tube with a stepped cutout. A trough-shaped insert made of a non-conductive material such as glass fiber, aramid fiber, or polyamide-carbon composite is bonded into the cutout, with its outer surface is flush with the top tube. A wireless display unit, containing a display, antenna, and user interface, is housed within a receiving space in the insert"
+          ],
+          "input": [
+            "CN224810845U",
+            "CN224810846U",
+            "CN224797007U",
+            "CN224797105U",
+            "CN224797031U",
+            "CN224782037U",
+            "CN224782217U",
+            "CN224766938U",
+            "CN224752531U",
+            "CN224752668U",
+            "CN224782236U",
+            "CN224752681U",
+            "CN224739563U",
+            "US20260257755A1",
+            "TW202636019A",
+            "CN224676318U",
+            "CN224660987U",
+            "CN122545138A",
+            "CN224617907U",
+            "CN224489232U",
+            "EP4840734A1",
+            "CN224829424U",
+            "CN224829375U",
+            "CN224810828U",
+            "CN224797101U",
+            "CN224766910U",
+            "CN224769995U",
+            "CN224739551U",
+            "CN224727084U",
+            "CN224727089U",
+            "US20260374410A1",
+            "NL2040270B1",
+            "RS20250365A1",
+            "WO2026223956A1",
+            "WO2026218070A1",
+            "EP4825718A1",
+            "US20260316886A1"
+          ]
+        },
+        {
+          "index": 0,
+          "method": "tfidf",
+          "included": 2,
+          "hits": 2,
+          "returned": 2,
+          "excluded": 0,
+          "tokens": 3001,
+          "ms": 12526,
+          "digest": "527e6ed457b003a01ea7fa6eecc356d4bfd8b59c027a707256e51d84bb56a5fc",
+          "evidence": [
+            null,
+            "The utility model discloses a bicycle brake pad, which relates to the field of brake pads, and comprises a brake seat and a friction block, the front end of the brake seat is integrally provided with an assembly block, the front end of the assembly block is provided with a plurality of grooves distributed at equal intervals",
+            null,
+            "A bicycle frame assembly includes a carbon fiber-reinforced plastic top tube with a stepped cutout. A trough-shaped insert made of a non-conductive material such as glass fiber, aramid fiber, or polyamide-carbon composite is bonded into the cutout, with its outer surface is flush with the top tube. A wireless display unit, containing a display, antenna, and user interface, is housed within a receiving space in the insert, with the antenna positioned inside the top tube."
+          ],
+          "input": [
+            "US20260374410A1",
+            "US20260316886A1",
+            "CN224782236U",
+            "CN224766910U",
+            "CN224797007U",
+            "CN224739563U",
+            "CN224727084U",
+            "CN224752668U"
+          ]
+        },
+        {
+          "index": 1,
+          "method": "full",
+          "included": 4,
+          "hits": 4,
+          "returned": 4,
+          "excluded": 0,
+          "tokens": 13903,
+          "ms": 52568,
+          "digest": "bc0ab7391c8ed9cc96d363eeb6bab7707ad75916fa929c06e8c2e09a7f1ef146",
+          "evidence": [
+            "one end of the connecting frame is provided with a mounting cylinder used for supporting a bicycle crank middle shaft, the other end of the connecting frame is provided with a mounting seat used for providing a bicycle folding function fulcrum",
+            "the front end of the assembly block is provided with a plurality of grooves distributed at equal intervals",
+            "Eine Wetterschutzeinrichtung (3) für Fahrradkindersitze (2), umfasst einen Trägerabschnitt (5), welcher an einem Fahrradkindersitz (2) anbindbar oder angebunden ist, und einen Dachabschnitt (8), welcher am Trägerabschnitt (5) so gelagert ist, dass er relativ zum Trägerabschnitt (5) aus einer Verstaulage in eine Gebrauchslage verlagerbar, insbesondere verschwenkbar und/oder verschiebbar ist.",
+            "A trough-shaped insert made of a non-conductive material such as glass fiber, aramid fiber, or polyamide-carbon composite is bonded into the cutout, with its outer surface is flush with the top tube. A wireless display unit, containing a display, antenna, and user interface, is housed within a receiving space in the insert"
+          ],
+          "input": [
+            "CN224752668U",
+            "CN224782236U",
+            "CN224752681U",
+            "CN224739563U",
+            "US20260257755A1",
+            "TW202636019A",
+            "CN224676318U",
+            "CN224660987U",
+            "CN122545138A",
+            "CN224617907U",
+            "CN224489232U",
+            "EP4840734A1",
+            "CN224829424U",
+            "CN224829375U",
+            "CN224810828U",
+            "CN224797101U",
+            "CN224766910U",
+            "CN224769995U",
+            "CN224739551U",
+            "CN224727084U",
+            "CN224727089U",
+            "US20260374410A1",
+            "NL2040270B1",
+            "RS20250365A1",
+            "WO2026223956A1",
+            "WO2026218070A1",
+            "EP4825718A1",
+            "US20260316886A1",
+            "CN224810845U",
+            "CN224810846U",
+            "CN224797007U",
+            "CN224797105U",
+            "CN224797031U",
+            "CN224782037U",
+            "CN224782217U",
+            "CN224766938U",
+            "CN224752531U"
+          ]
+        },
+        {
+          "index": 1,
+          "method": "tfidf",
+          "included": 1,
+          "hits": 1,
+          "returned": 1,
+          "excluded": 0,
+          "tokens": 3174,
+          "ms": 15154,
+          "digest": "bc0ab7391c8ed9cc96d363eeb6bab7707ad75916fa929c06e8c2e09a7f1ef146",
+          "evidence": [
+            null,
+            "the front end of the assembly block is provided with a plurality of grooves distributed at equal intervals",
+            null,
+            null
+          ],
+          "input": [
+            "CN224782037U",
+            "CN224810846U",
+            "CN224676318U",
+            "CN224489232U",
+            "CN224752681U",
+            "CN224739563U",
+            "US20260316886A1",
+            "CN224782236U"
+          ]
+        },
+        {
+          "index": 2,
+          "method": "full",
+          "included": 4,
+          "hits": 4,
+          "returned": 4,
+          "excluded": 0,
+          "tokens": 13932,
+          "ms": 65258,
+          "digest": "ddce7b2b8f5023709c979f892ad059d483991cbe2c5c0b760c8b52847c986f05",
+          "evidence": [
+            "one end of the connecting frame is provided with a mounting cylinder used for supporting a bicycle crank middle shaft, the other end of the connecting frame is provided with a mounting seat used for providing a bicycle folding function fulcrum",
+            "the front end of the assembly block is provided with a plurality of grooves distributed at equal intervals",
+            "Eine Wetterschutzeinrichtung (3) für Fahrradkindersitze (2), umfasst einen Trägerabschnitt (5), welcher an einem Fahrradkindersitz (2) anbindbar oder angebunden ist, und einen Dachabschnitt (8), welcher am Trägerabschnitt (5) so gelagert ist, dass er relativ zum Trägerabschnitt (5) aus einer Verstaulage in eine Gebrauchslage verlagerbar",
+            "A bicycle frame assembly includes a carbon fiber-reinforced plastic top tube with a stepped cutout. A trough-shaped insert made of a non-conductive material such as glass fiber, aramid fiber, or polyamide-carbon composite is bonded into the cutout, with its outer surface is flush with the top tube. A wireless display unit, containing a display, antenna, and user interface, is housed within a receiving space in the insert"
+          ],
+          "input": [
+            "CN224617907U",
+            "CN224489232U",
+            "EP4840734A1",
+            "CN224829424U",
+            "CN224829375U",
+            "CN224810828U",
+            "CN224797101U",
+            "CN224766910U",
+            "CN224769995U",
+            "CN224739551U",
+            "CN224727084U",
+            "CN224727089U",
+            "US20260374410A1",
+            "NL2040270B1",
+            "RS20250365A1",
+            "WO2026223956A1",
+            "WO2026218070A1",
+            "EP4825718A1",
+            "US20260316886A1",
+            "CN224810845U",
+            "CN224810846U",
+            "CN224797007U",
+            "CN224797105U",
+            "CN224797031U",
+            "CN224782037U",
+            "CN224782217U",
+            "CN224766938U",
+            "CN224752531U",
+            "CN224752668U",
+            "CN224782236U",
+            "CN224752681U",
+            "CN224739563U",
+            "US20260257755A1",
+            "TW202636019A",
+            "CN224676318U",
+            "CN224660987U",
+            "CN122545138A"
+          ]
+        },
+        {
+          "index": 2,
+          "method": "tfidf",
+          "included": 1,
+          "hits": 1,
+          "returned": 1,
+          "excluded": 0,
+          "tokens": 3491,
+          "ms": 7060,
+          "digest": "ddce7b2b8f5023709c979f892ad059d483991cbe2c5c0b760c8b52847c986f05",
+          "evidence": [
+            "one end of the connecting frame is provided with a mounting cylinder used for supporting a bicycle crank middle shaft, the other end of the connecting frame is provided with a mounting seat used for providing a bicycle folding function fulcrum",
+            null,
+            null,
+            null
+          ],
+          "input": [
+            "CN224797007U",
+            "CN224810845U",
+            "CN224676318U",
+            "CN224739551U",
+            "CN224810828U",
+            "CN224766938U",
+            "CN224766910U",
+            "CN224829424U"
+          ]
+        },
+        {
+          "index": 3,
+          "method": "full",
+          "included": 4,
+          "hits": 3,
+          "returned": 3,
+          "excluded": 1,
+          "tokens": 13906,
+          "ms": 42538,
+          "digest": "80cfa65351c618b015015e4eb28d8431e3e54172018dd75d7fc4b52f02fddcf4",
+          "evidence": [
+            "The utility model discloses a folding bicycle integrated bottom bracket which comprises a connecting frame, one end of the connecting frame is provided with a mounting cylinder used for supporting a bicycle crank middle shaft, the other end of the connecting frame is provided with a mounting seat used for providing a bicycle folding function fulcrum",
+            "The utility model discloses a bicycle brake pad, which relates to the field of brake pads, and comprises a brake seat and a friction block, the front end of the brake seat is integrally provided with an assembly block, the front end of the assembly block is provided with a plurality of grooves distributed at equal intervals",
+            null,
+            "A bicycle frame assembly includes a carbon fiber-reinforced plastic top tube with a stepped cutout. A trough-shaped insert made of a non-conductive material such as glass fiber, aramid fiber, or polyamide-carbon composite is bonded into the cutout, with its outer surface is flush with the top tube. A wireless display unit, containing a display, antenna, and user interface, is housed within a receiving space in the insert, with the antenna positioned inside the top tube."
+          ],
+          "input": [
+            "CN224739551U",
+            "CN224727084U",
+            "CN224727089U",
+            "US20260374410A1",
+            "NL2040270B1",
+            "RS20250365A1",
+            "WO2026223956A1",
+            "WO2026218070A1",
+            "EP4825718A1",
+            "US20260316886A1",
+            "CN224810845U",
+            "CN224810846U",
+            "CN224797007U",
+            "CN224797105U",
+            "CN224797031U",
+            "CN224782037U",
+            "CN224782217U",
+            "CN224766938U",
+            "CN224752531U",
+            "CN224752668U",
+            "CN224782236U",
+            "CN224752681U",
+            "CN224739563U",
+            "US20260257755A1",
+            "TW202636019A",
+            "CN224676318U",
+            "CN224660987U",
+            "CN122545138A",
+            "CN224617907U",
+            "CN224489232U",
+            "EP4840734A1",
+            "CN224829424U",
+            "CN224829375U",
+            "CN224810828U",
+            "CN224797101U",
+            "CN224766910U",
+            "CN224769995U"
+          ]
+        },
+        {
+          "index": 3,
+          "method": "tfidf",
+          "included": 3,
+          "hits": 3,
+          "returned": 3,
+          "excluded": 0,
+          "tokens": 3185,
+          "ms": 53555,
+          "digest": "80cfa65351c618b015015e4eb28d8431e3e54172018dd75d7fc4b52f02fddcf4",
+          "evidence": [
+            null,
+            "The utility model discloses a bicycle brake pad, which relates to the field of brake pads, and comprises a brake seat and a friction block, the front end of the brake seat is integrally provided with an assembly block, the front end of the assembly block is provided with a plurality of grooves distributed at equal intervals",
+            "Eine Wetterschutzeinrichtung (3) für Fahrradkindersitze (2), umfasst einen Trägerabschnitt (5), welcher an einem Fahrradkindersitz (2) anbindbar oder angebunden ist, und einen Dachabschnitt (8), welcher am Trägerabschnitt (5) so gelagert ist, dass er relativ zum Trägerabschnitt (5) aus einer Verstaulage in eine Gebrauchslage verlagerbar, insbesondere verschwenkbar und/oder verschiebbar ist.",
+            "A bicycle frame assembly includes a carbon fiber-reinforced plastic top tube with a stepped cutout. A trough-shaped insert made of a non-conductive material such as glass fiber, aramid fiber, or polyamide-carbon composite is bonded into the cutout, with its outer surface is flush with the top tube. A wireless display unit, containing a display, antenna, and user interface, is housed within a receiving space in the insert, with the antenna positioned inside the top tube."
+          ],
+          "input": [
+            "US20260374410A1",
+            "CN224782236U",
+            "CN224727089U",
+            "CN224766910U",
+            "EP4840734A1",
+            "CN224727084U",
+            "CN224660987U",
+            "CN224782217U"
+          ]
+        }
+      ]
+    }
+  ]
+}

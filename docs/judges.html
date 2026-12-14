@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline'">
+<title>Serendipity</title><style>
+:root{--measure:48rem;--space:1rem;--section:2rem;--line:1px;--font:1rem/1.85 system-ui;--brand:italic 2.5rem Georgia;--meta:.85rem/1.6 monospace;--headline:600 1.32rem/1.7 system-ui}
+:root,:root[data-theme="light"]{--paper:#faf9f4;--ink:#19272c;--positive:#006952;--negative:#a33815;--rule:#cccac1}
+@media(prefers-color-scheme:dark){:root{--paper:#151c20;--ink:#f1eee4;--positive:#80dbc4;--negative:#ffa484;--rule:#4a555a}}
+:root[data-theme="dark"]{--paper:#151c20;--ink:#f1eee4;--positive:#80dbc4;--negative:#ffa484;--rule:#4a555a}
+body{max-width:var(--measure);margin:auto;padding:var(--space);background:var(--paper);color:var(--ink);font:var(--font);overflow-wrap:anywhere}
+h1{font:var(--brand)}h2{font:var(--headline)}small{font:var(--meta);font-variant-numeric:tabular-nums}
+article{margin-top:var(--section);padding-top:var(--section);border-top:var(--line) solid var(--rule)}
+.for,small{color:var(--positive)}.against{color:var(--negative)}summary{cursor:pointer}
+
+button,select,textarea{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--rule);padding:.5rem;border-radius:.5rem}
+button,select{cursor:pointer}button{background:var(--positive);color:var(--paper)}
+textarea{width:100%;box-sizing:border-box}label{display:block;margin:1rem auto}
+</style></head><body><small>GUEST DEMO / OFFLINE</small><h1>Serendipity</h1>
+<p>Check a recorded SubQ Savant hypothesis against synthetic sources. Edit a source and rerun to see which quotes still match. No account, uploads or live API calls.</p>
+<label>Discovery field <select id="field"><option value="business">Business insights</option><option value="patent">Patent ideas</option><option value="drug">Drug targets</option></select></label>
+<div id="sources"></div><button id="run">Check evidence</button> <output id="score"></output><div id="result"></div><template id="business"><label>interviews.txt<textarea rows="3" data-path="interviews.txt">Synthetic buyer interviews. Four of six respondents said they could not submit a budget request until the vendor record was complete. Only returning buyers agreed to interviews.
+</textarea></label><label>sales.txt<textarea rows="3" data-path="sales.txt">Synthetic sales review. Of 40 stalled orders, 22 buyers requested a discount. The team proposes a lower list price.
+</textarea></label><label>operations.txt<textarea rows="3" data-path="operations.txt">Synthetic onboarding log for the same 40 orders. Procurement asked for vendor records on 31 orders. The median wait for a completed record was 18 days.
+</textarea></label><label>losses.txt<textarea rows="3" data-path="losses.txt">Synthetic loss review. Seven buyers had complete records before their first call. Five of those seven still chose a cheaper supplier.
+</textarea></label><article><small>HYPOTHESIS / 01</small><h2>Prevailing assumption: stalled orders are price-driven because 22 of 40 buyers requested a discount. Affected buyer: procurement-constrained buyers whose vendor record is incomplete. Mechanism: missing vendor records block budget approval or purchase orders, so buyers voice price objections while 31 of 40 orders wait a median 18 days; the decision changes from cutting list price to staffing vendor-record completion. Measurable outcome: reducing record-completion time should increase conversion and reduce discount requests among stalled orders, while the loss review warns record completion alone is not sufficient.</h2><details open><summary>Evidence and assessment</summary><p class="for">+ interviews.txt:1  “Four of six respondents said they could not submit a budget request until the vendor record was complete.”</p><p class="for">+ operations.txt:1  “Procurement asked for vendor records on 31 orders. The median wait for a completed record was 18 days.”</p><p class="for">+ sales.txt:1  “Of 40 stalled orders, 22 buyers requested a discount.”</p><p class="against">− losses.txt:1  “Seven buyers had complete records before their first call. Five of those seven still chose a cheaper supplier.”</p><p class="against">− interviews.txt:1  “Only returning buyers agreed to interviews.”</p><h3>Assessment</h3><p>Observed: 31/40 orders needed vendor records, median completion was 18 days, 22/40 buyers asked for discounts, and 5/7 buyers with complete records still chose a cheaper supplier; assumed: discount requests are caused by record delays and faster completion will raise stalled-order conversion and lower discount requests. The interviews already state the blocking mechanism but are selective, sales and operations cover the same 40 orders rather than independent samples, and losses supports a rival price explanation, so the decision owner (VP Sales/Revenue Operations) should test this over 90 days and reject if conversion lift is under 5 points or discount-request reduction is under 25%.</p><h3>How to test it</h3><p>Randomize stalled orders for 90 days across record-completion staffing, price cut, and both, measuring stalled-order conversion and discount-request rate. It is invalidated if the record-completion arm does not beat control on conversion or discount requests, or if price cut alone matches it.</p></details></article></template><template id="patent"><label>disclosure.txt<textarea rows="3" data-path="disclosure.txt">A shelf label shows a static return address.</textarea></label><label>retailer.txt<textarea rows="3" data-path="retailer.txt">Stores want reusable tags that switch between shelf and returns information.</textarea></label><label>catalog.txt<textarea rows="3" data-path="catalog.txt">Dual-mode electronic labels already exist for warehouse picking.</textarea></label><article><small>HYPOTHESIS / 01</small><h2>A reusable dual-mode electronic shelf tag that switches between shelf data and a returns address could replace static return-address shelf labels; this is falsified if stores still print separate return labels. The closest disclosed approach is warehouse-picking dual-mode electronic labels, distinguished by retail shelf-and-returns use, and a likely buyer is a retail chain or returns-logistics operator.</h2><details open><summary>Evidence and assessment</summary><p class="for">+ disclosure.txt:1  “A shelf label shows a static return address.”</p><p class="for">+ retailer.txt:1  “Stores want reusable tags that switch between shelf and returns information.”</p><p class="against">− catalog.txt:1  “Dual-mode electronic labels already exist for warehouse picking.”</p><h3>Assessment</h3><p>Commercial demand is indicated by static return-address shelf labels and retailer interest in reusable shelf/returns tags, but technical differentiation is narrow because dual-mode electronic labels already exist for warehouse picking and only the retail shelf-and-returns context is asserted. No note shows a retail embodiment, buyer commitment, separate return-label printing, or prior-art clearance, and jurisdiction, claim scope, and legal status remain unchecked.</p><h3>How to test it</h3><p>Desk review of patent and product literature plus store returns procedures; an earlier retail shelf-and-returns dual-mode disclosure, an obvious combination with warehouse-picking labels, or stores still printing separate return labels would invalidate the conjecture.</p></details></article></template><template id="drug"><label>registry.txt<textarea rows="3" data-path="registry.txt">In this fictional arthritis cohort, marker Q correlated with symptom burden.</textarea></label><label>review.txt<textarea rows="3" data-path="review.txt">A second report linked marker Q to joint inflammation in the same registry.</textarea></label><label>replication.txt<textarea rows="3" data-path="replication.txt">An independent population showed no association after age adjustment.</textarea></label><article><small>HYPOTHESIS / 01</small><h2>Marker Q is a candidate therapeutic target for arthritis, with registry correlations to symptom burden and joint inflammation as the evidence. The disagreement is an independent population showing no association after age adjustment, making the hypothesis falsifiable by age-adjusted replication.</h2><details open><summary>Evidence and assessment</summary><p class="for">+ registry.txt:1  “In this fictional arthritis cohort, marker Q correlated with symptom burden.”</p><p class="for">+ review.txt:1  “A second report linked marker Q to joint inflammation in the same registry.”</p><p class="against">− replication.txt:1  “An independent population showed no association after age adjustment.”</p><h3>Assessment</h3><p>The human evidence is associational, and the first two notes share one registry, so they are not independent support. Confounding by age or other factors remains plausible, and the independent age-adjusted null is contrary evidence against a robust marker-Q association.</p><h3>How to test it</h3><p>Conduct an independent literature check for age-adjusted human studies of marker Q in arthritis that use non-overlapping cohorts; the idea would be invalidated if independent age-adjusted analyses consistently show no association.</p></details></article></template><script>
+const byId=id=>document.getElementById(id)
+const field=byId('field'),result=byId('result'),sources=byId('sources'),score=byId('score')
+function clear(){score.textContent='';result.replaceChildren()}
+sources.oninput=clear
+field.onchange=()=>{
+ clear()
+ const copy=byId(field.value).content.cloneNode(true)
+ sources.replaceChildren(...copy.querySelectorAll('label'))
+}
+field.onchange()
+byId('run').onclick=()=>{
+ clear()
+ const copy=byId(field.value).content.cloneNode(true)
+ result.append(...copy.querySelectorAll('article'))
+ const notes=new Map(Array.from(sources.querySelectorAll('textarea'),n=>[n.dataset.path,n.value]))
+ const quotes=result.querySelectorAll('.for,.against')
+ let matches=0
+ for(const q of quotes){
+ const match=q.textContent.match(/^[+−] (.*?):(\d+)\s+“([\s\S]*)”$/)
+ const valid=match && notes.get(match[1])?.split('\n')[Number(match[2])-1]?.includes(match[3])
+ if(valid) matches++
+ else q.className='against'
+ q.prepend(valid?'Matched · ':'Missing · ')
+ }
+ score.textContent=matches+' / '+quotes.length+' quotes matched'
+ score.scrollIntoView({block:'center'})
+}
+</script></body></html>

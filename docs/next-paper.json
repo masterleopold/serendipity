@@ -1,0 +1,167 @@
+[
+  [
+    {
+      "method": "all",
+      "slot": 2,
+      "pmid": "32546490",
+      "title": "Cost-utility analysis of antibiotic treatment in patients with chronic low back pain and Modic changes: results from a randomised, placebo-controlled trial in Norway (the AIM study).",
+      "score": 0.306095191595437
+    },
+    {
+      "method": "all",
+      "slot": 3,
+      "pmid": "27809891",
+      "title": "Chondroitin sulfate efficacy versus celecoxib on knee osteoarthritis structural changes using magnetic resonance imaging: a 2-year multicentre exploratory study.",
+      "score": 0.24617855944029474
+    },
+    {
+      "method": "all",
+      "slot": 5,
+      "pmid": "26903081",
+      "title": "A Mind-Body Program for Older Adults With Chronic Low Back Pain: A Randomized Clinical Trial.",
+      "score": 0.209488965321053
+    },
+    {
+      "method": "top",
+      "slot": 1,
+      "pmid": "39558330",
+      "title": "Physiotherapists as first-contact practitioners for patients with low back pain in French primary care: a pragmatic cluster randomised controlled trial.",
+      "score": 0.23619300667414148
+    },
+    {
+      "method": "top",
+      "slot": 2,
+      "pmid": "39812968",
+      "title": "Restorative Neurostimulation Therapy Compared to Optimal Medical Management: A Randomized Evaluation (RESTORE) for the Treatment of Chronic Mechanical Low Back Pain due to Multifidus Dysfunction.",
+      "score": 0.30792345468192545
+    },
+    {
+      "method": "top",
+      "slot": 3,
+      "pmid": "35220140",
+      "title": "Impact of lemborexant treatment on insomnia severity: analyses from a 12-month study of adults with insomnia disorder.",
+      "score": 0.31483567669961066
+    },
+    {
+      "method": "expanded",
+      "slot": 1,
+      "pmid": "27809891",
+      "title": "Chondroitin sulfate efficacy versus celecoxib on knee osteoarthritis structural changes using magnetic resonance imaging: a 2-year multicentre exploratory study.",
+      "score": 0.24617855944029474
+    },
+    {
+      "method": "expanded",
+      "slot": 2,
+      "pmid": "39812968",
+      "title": "Restorative Neurostimulation Therapy Compared to Optimal Medical Management: A Randomized Evaluation (RESTORE) for the Treatment of Chronic Mechanical Low Back Pain due to Multifidus Dysfunction.",
+      "score": 0.30792345468192545
+    },
+    {
+      "method": "expanded",
+      "slot": 3,
+      "pmid": "29246188",
+      "title": "Antibiotic treatment In patients with chronic low back pain and Modic changes (the AIM study): study protocol for a randomised controlled trial.",
+      "score": 0.38351479429063734
+    },
+    {
+      "method": "expanded",
+      "slot": 4,
+      "pmid": "31855189",
+      "title": "Effect of Cognitive Behavioral Therapy for Insomnia on Insomnia Symptoms for Individuals With Type 2 Diabetes: Protocol for a Pilot Randomized Controlled Trial.",
+      "score": 0.1852855103372529
+    },
+    {
+      "method": "expanded",
+      "slot": 5,
+      "pmid": "41107798",
+      "title": "Efficacy and safety of Shugan Jieyu capsules in combination with zolpidem for insomnia disorder with depressive symptoms: a double-blind randomized controlled trial.",
+      "score": 0.21169284837278388
+    },
+    {
+      "method": "local",
+      "slot": 1,
+      "pmid": "33576735",
+      "title": "Efficacy and safety of lemborexant in adults with insomnia: comparing Japanese and non-Japanese subgroups from the global, phase 3, randomized, double-blind, placebo-controlled SUNRISE 2 study.",
+      "score": 0.4031058282379651
+    },
+    {
+      "method": "local",
+      "slot": 2,
+      "pmid": "27809891",
+      "title": "Chondroitin sulfate efficacy versus celecoxib on knee osteoarthritis structural changes using magnetic resonance imaging: a 2-year multicentre exploratory study.",
+      "score": 0.24617855944029474
+    },
+    {
+      "method": "local",
+      "slot": 3,
+      "pmid": "29233163",
+      "title": "Intra-articular injection of expanded autologous bone marrow mesenchymal cells in moderate and severe knee osteoarthritis is safe: a phase I/II study.",
+      "score": 0.3965089016843333
+    },
+    {
+      "method": "local",
+      "slot": 4,
+      "pmid": "34462887",
+      "title": "Knee Osteoarthritis Pain Management with an Innovative High and Low Molecular Weight Hyaluronic Acid Formulation (HA-HL): A Randomized Clinical Trial.",
+      "score": 0.3240393909240002
+    },
+    {
+      "method": "local",
+      "slot": 5,
+      "pmid": "38107760",
+      "title": "Restorative neurostimulation for chronic mechanical low back pain - Three year results from the United Kingdom post market clinical follow-up registry.",
+      "score": 0.367611633920857
+    }
+  ],
+  [
+    {
+      "method": "all",
+      "slot": 3,
+      "pmid": "33910942",
+      "title": "Long-term Efficacy and Safety of Erenumab: Results From 64 Weeks of the LIBERTY Study.",
+      "score": 0.341933354826461
+    },
+    {
+      "method": "all",
+      "slot": 5,
+      "pmid": "37210098",
+      "title": "Safety and efficacy of rimegepant orally disintegrating tablet for the acute treatment of migraine in China and South Korea: a phase 3, double-blind, randomised, placebo-controlled trial.",
+      "score": 0.5865164028890338
+    },
+    {
+      "method": "local",
+      "slot": 1,
+      "pmid": "38659334",
+      "title": "A multicenter, open-label long-term safety study of rimegepant for the acute treatment of migraine.",
+      "score": 0.40375076290525974
+    },
+    {
+      "method": "local",
+      "slot": 2,
+      "pmid": "34407343",
+      "title": "Atogepant for the Preventive Treatment of Migraine.",
+      "score": 0.4913559821037024
+    },
+    {
+      "method": "local",
+      "slot": 3,
+      "pmid": "39901101",
+      "title": "Shift from chronic to episodic migraine frequency in a long-term phase 3 study of galcanezumab.",
+      "score": 0.4428347101009144
+    },
+    {
+      "method": "local",
+      "slot": 4,
+      "pmid": "36583633",
+      "title": "Eptinezumab improved patient-reported outcomes and quality of life in patients with migraine and prior preventive treatment failures.",
+      "score": 0.38584883219432176
+    },
+    {
+      "method": "local",
+      "slot": 5,
+      "pmid": "37099283",
+      "title": "Effect of Dapagliflozin on Total Heart Failure Events in Patients With Heart Failure With Mildly Reduced or Preserved Ejection Fraction: A Prespecified Analysis of the DELIVER Trial.",
+      "score": 0.3144412452801713
+    }
+  ]
+]

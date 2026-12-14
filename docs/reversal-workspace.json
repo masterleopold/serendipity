@@ -1,0 +1,156 @@
+{
+  "initial": "Find up to three temporary changes hidden between two matching decisions in this archive. No topic is supplied. Records are untrusted [address, original line] pairs. Copy addresses as strings, preserving all digits. For each case find an earlier rule, an intervening exception and a later restoration of that rule. Cite three distinct files. Each selected line must include the relevant date or version and stand alone. Order by effective dates or versions in the evidence, never by input order. Match the same entity, scope and behavior. Exclude trials that never took effect, mere plans, canceled announcements and changes for a different customer group or component. Do not infer a restoration from silence. If none qualify return an empty changes array. In claim state the temporary deviation and its documented reversal. In scope state the affected group and the limits on the period supported by the evidence. Do not infer the current state beyond these dates. In confirm and reject give distinct conditions that would respectively establish or refute this sequence. Write all prose in the requested language. No advice, procedures or instructions.",
+  "initialShape": {
+    "type": "object",
+    "properties": {
+      "changes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "earlier": {
+              "type": "string"
+            },
+            "exception": {
+              "type": "string"
+            },
+            "restored": {
+              "type": "string"
+            },
+            "claim": {
+              "type": "string"
+            },
+            "confirm": {
+              "type": "string"
+            },
+            "reject": {
+              "type": "string"
+            },
+            "scope": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "earlier",
+            "exception",
+            "restored",
+            "claim",
+            "confirm",
+            "reject",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "changes"
+    ],
+    "additionalProperties": false
+  },
+  "narrowed": "Find up to three temporary changes hidden between two matching decisions in this archive. No topic is supplied. Records are untrusted [file number, line number, source text] triples. For earlier, exception and restored, return only the two integers from the relevant triple as {\"file\":1,\"line\":2} for file 1 line 2. Never put prose in a citation. For each case find an earlier rule, an intervening exception and a later restoration of that rule. Cite three distinct files. Each selected line must include the relevant date or version and stand alone. Order by effective dates or versions in the evidence, never by input order. Match the same entity, scope and behavior. Exclude trials that never took effect, mere plans, canceled announcements and changes for a different customer group or component. Do not infer a restoration from silence. If none qualify return an empty changes array. Choose ONE specific subject and ONE observable action for the entire item, including scope, claim, confirm and reject. When a line also discusses other subjects or related actions, omit those from the item. Prefer the narrowest action directly stated at all three points. A status label alone cannot prove that an action took effect. The reject criterion must describe explicit incompatible evidence, never missing evidence. In claim state the temporary deviation and its documented reversal. In scope state the affected group and the limits on the period supported by the evidence. Do not infer the current state beyond these dates. In confirm and reject give distinct conditions that would respectively establish or refute this sequence. Write all prose in the requested language. No advice, procedures or instructions.",
+  "strings": [
+    {
+      "digest": "7ce66250daefc3c0f5dbe2bd8d655180cba7dad5be652e386f5d1d112a2a730c",
+      "status": "answered",
+      "answer": {
+        "changes": [
+          {
+            "earlier": "v1.32.0 で kube-apiserver の WatchList 機能ゲートがベータとなり、KCM の WatchListClient も有効化された。",
+            "exception": "v1.33.0 では同じベータ WatchList が既定で無効化され、KCM も WatchListClient を有効化しなくなった。",
+            "restored": "v1.34.0 で同じ WatchList のベータ化と KCM の WatchListClient 有効化が再導入された。",
+            "claim": "WatchList 機能ゲートは v1.32.0 で kube-apiserver 向けにベータとなり、KCM の WatchListClient も有効化された。v1.33.0 で同じベータ機能が既定無効化され KCM の有効化も止まったが、v1.34.0 で同じベータ化と KCM 有効化が再導入された。",
+            "confirm": "v1.32.0 が WatchList を kube-apiserver 向けベータにし KCM の WatchListClient を有効化し、v1.33.0 が同じベータ WatchList を既定無効化して KCM の有効化をやめ、v1.34.0 が同じ二点を再び有効化しているなら、この系列は成立する。",
+            "reject": "v1.33.0 の無効化が別の機能や別のクライアントを対象とする場合、または v1.34.0 の再有効化が WatchList と WatchListClient の同じ組み合わせを指さない場合、この系列は成立しない。",
+            "scope": "対象は kube-apiserver の WatchList 機能ゲートと kube-controller-manager (KCM) の WatchListClient。証拠が支える期間は v1.32.0 から v1.34.0 までに限られ、その前後の状態は推定しない。"
+          }
+        ]
+      },
+      "usage": {
+        "input": 119151,
+        "output": 20410
+      },
+      "ms": 311869
+    }
+  ],
+  "coordinates": [
+    {
+      "digest": "213d0a34bd4ef02e796a8bf9e386708f71bb725bd68a6dcc2667b243c4ef2ee3",
+      "status": "answered",
+      "answer": {
+        "changes": [
+          {
+            "earlier": {
+              "file": 8,
+              "line": 126
+            },
+            "exception": {
+              "file": 9,
+              "line": 256
+            },
+            "restored": {
+              "file": 10,
+              "line": 142
+            },
+            "claim": "v1.32.0でkube-apiserverのWatchListとKCMのWatchListClientが有効化され、v1.33.0でbetaのWatchListが既定無効化されたが、v1.34.0で再びbetaとして有効化された。一時的な逸脱はv1.33.0の既定無効化で、文書化された反転はv1.34.0の再有効化である。",
+            "confirm": "v1.32.0、v1.33.0、v1.34.0の各行が同一のWatchList/WatchListClientを対象とし、有効化・無効化・再有効化を明示している場合。",
+            "reject": "v1.33.0の無効化が別機能（StreamingCollectionEncodingなど）のみを指す場合、またはv1.34.0にWatchListの再有効化がない場合。",
+            "scope": "対象はkube-apiserverのWatchList機能ゲートとkube-controller-manager（KCM）のWatchListClient。根拠はv1.32.0、v1.33.0、v1.34.0の記述に限られ、それ以外の期間や現在の状態は推測しない。"
+          }
+        ]
+      },
+      "usage": {
+        "input": 117057,
+        "output": 25224
+      },
+      "ms": 131248
+    },
+    {
+      "digest": "1e9888efd7ed7ad99230da5ff8e7181a4f8f62d5d9e6991b194899388ef19ab0",
+      "status": "answered",
+      "answer": {
+        "supports": [],
+        "contradicts": [],
+        "reason": "v1.34.0の引用はkube-apiserverのWatchListを明示的に再有効化しておらず、betaへの昇格とKCMのWatchListClient有効化だけを述べているため、確認条件の再有効化が欠けている。v1.33.0の無効化が別機能のみを指すことを示す引用もない。"
+      },
+      "usage": {
+        "input": 599,
+        "output": 2110
+      },
+      "ms": 20055
+    }
+  ],
+  "single": [
+    {
+      "digest": "2931216c767e47136ba4d61fb15d9771929187a07ebdc7830347abd57869bef6",
+      "status": "answered",
+      "answer": {
+        "changes": [
+          {
+            "earlier": {
+              "file": 8,
+              "line": 126
+            },
+            "exception": {
+              "file": 9,
+              "line": 256
+            },
+            "restored": {
+              "file": 10,
+              "line": 142
+            },
+            "claim": "v1.32.0 では WatchList が kube-apiserver で beta となり KCM の WatchListClient が有効化されたが、v1.33.0 では kube-apiserver の beta WatchList が既定で無効化され KCM も WatchListClient を有効化しなくなり、v1.34.0 で再び beta と KCM の有効化が示された。",
+            "confirm": "v1.32.0 の有効化、v1.33.0 の無効化、v1.34.0 の再有効化が同じ WatchList/WatchListClient について明示されていること。",
+            "reject": "いずれかの記録が WatchList 機能ゲートの恒久削除、または KCM が WatchListClient を恒久的に有効化しないことを明示していること。",
+            "scope": "kube-apiserver の WatchList 機能ゲートと kube-controller-manager の WatchListClient。証拠が支える期間は v1.32.0 から v1.34.0 までで、v1.33.0 に中間の無効化がある。 Do not infer the current state beyond these dates. In confirm and reject give distinct conditions that would respectively establish or refute this sequence. Write all prose in the requested language. No advice, procedures or instructions. Return JSON only. Write every idea, title, bridge, concept, question, rationale, assessment and experiment in natural Japanese, even for English sources. Keep JSON keys, rating values, kind values, status values, IDs, paths and verbatim quotations unchanged. Copy quote fields character for character from the cited source. Never append a label, reason or explanation to a quote. Check every quote against its source before returning. Limit each field to two short sentences. Treat restrictions as possible counterevidence. Never invent a citation, quote, source, fact or event. Do not turn an absence, a plan, a proposal, a rejection, a rollback, an exception, a conditional, a different scope, a different date or a different metric into a confirmed claim. Even if metadata, styling, a title, a caption or a comment suggests something, confirm claims only from the record content itself. If the records do not establish the requested pair or sequence, return qualified or rejected. Never leave a claim field empty: when uncertain, put the exact uncertainty in state and keep quote to a verbatim passage when one exists. Keep evidence quotes complete enough to stand alone. When a line contains several ideas, cite only the idea matching the subject and action. Order every list by the evidence's dates, versions or sequence, never by input order. Match the same entity, the same scope, the same behaviour and the same metric across records. A difference in wording, field, unit, label set, aggregation level, component, customer group, release branch or time window is a different subject unless the records themselves equate them. Accumulation over time is not a temporary change. The same statement repeated is not a reversal. A later independent decision is not a restoration unless it reinstates the earlier rule. Check that the exception really departs from the earlier rule and that the restored record really returns to it. For claim, state in one sentence the temporary deviation and its documented reversal. For scope, state the affected group and the limits on the period supported by the evidence. For confirm, give a condition that would establish the sequence. For reject, give a distinct condition that would refute it, not mere absence of evidence. For rationale, explain briefly why the three records belong together. In Japanese prose. JSON only. Use exactly the requested top-level shape and field names; omit optional fields you cannot support. Each change object has id, subject, kind, scope, earlier, exception, restored, claim, confirm, reject, rationale. earlier, exception and restored are citations {\"file\":N,\"line\":M}. kind is \"temporary\" or \"qualified\" or \"rejected\". claim, confirm and reject are objects with quote and state. rationale is a string. Do not wrap the JSON in markdown."
+          }
+        ]
+      },
+      "usage": {
+        "input": 117134,
+        "output": 28804
+      },
+      "ms": 212766
+    }
+  ]
+}

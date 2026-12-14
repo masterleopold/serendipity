@@ -1,0 +1,22 @@
+[
+  ["A ceramic sleeve and a copper winding","A copper winding surrounds the ceramic sleeve.","direct"],
+  ["A spring latch and a manual override","A spring latch holds the lid closed.","related"],
+  ["An optical encoder","The drive contains no optical encoder.","challenge"],
+  ["A belt drive for the spindle","A gear train drives the spindle.","alternative"],
+  ["A double seal on the pump","The pump is housed in a steel cabinet.","missing"],
+  ["A pressure sensor","The book has a cloth cover.","unrelated"],
+  ["A removable tray and drain holes","The removable tray has six drain holes.","direct"],
+  ["A magnetic coupling and a flexible joint","Variant A has a magnetic coupling. Variant B has a flexible joint.","related"],
+  ["A replaceable air filter","The air filter is permanent and cannot be replaced.","challenge"],
+  ["A screw for securing the lid","A clip secures the lid.","alternative"],
+  ["A transparent window on the enclosure","The enclosure weighs four kilograms.","missing"],
+  ["A heated roller","The microphone sends audio to the mixer.","unrelated"],
+  ["可動式の棚板および高さ調整用の溝","可動式の棚板は高さ調整用の溝に差し込む。","direct"],
+  ["防水ケースおよび防振パッド","防水ケースに端子を配置する。","related"],
+  ["着脱式のカバー","カバーは固定され、取り外しはできない。","challenge"],
+  ["ねじによるパネルの固定","パネルを接着剤で固定する。","alternative"],
+  ["容器の断熱層","容器の容量は2リットルである。","missing"],
+  ["折り畳み式の取っ手","照明の明るさを調節する。","unrelated"],
+  ["A glass plate and a conductive film and an insulating rim","The glass plate carries a conductive film and an insulating rim.","direct"],
+  ["A ceramic core and an outer mesh and a rubber gasket","A fine outer mesh encloses the ceramic core.","related"]
+]
