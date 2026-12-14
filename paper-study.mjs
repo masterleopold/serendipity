@@ -763,17 +763,6 @@ summary {font:var(--font)}
 .viewerTools #galleryLink:hover {color:var(--ink)}
 .viewerTools:has(#galleryLink[hidden]) .choice {display:none}
 #decisionExample:has(> .demoGrid) {background:none;border:0;padding:0}
-/* Soften the field behind controls without obscuring its color on the cards. */
-.replayPage #decisionExample.decisionChanges:has(> .tourPanel) {
-  background:light-dark(#ffffff50,#0b102550);
-  -webkit-backdrop-filter:blur(6px) saturate(1.6);
-  backdrop-filter:blur(6px) saturate(1.6);
-}
-@supports (-webkit-nbsp-mode:space) or (not (backdrop-filter:blur(1px))) {
-  .replayPage #decisionExample.decisionChanges:has(> .tourPanel) {
-    background:linear-gradient(light-dark(#ffffffa8,#090c19a8),light-dark(#ffffffa8,#090c19a8)),var(--glass-surface)
-  }
-}
 .replayPage:has(.tourPanel) .dotWave {--dot-shade:radial-gradient(ellipse at 50% 30%,#0002 20%,#0006 63%,#000b)}
 .replayPage #decisionExample :is(.tourCard,.tourRow) {
   background:var(--glass-surface);
