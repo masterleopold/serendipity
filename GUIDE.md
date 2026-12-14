@@ -1390,3 +1390,36 @@ New business, patent and literature reviews request a confirmation rule, a falsi
 In Discovery Atlas, open **Frozen benchmark**. The GitHub CLI and uv release snapshots use an exact, case-sensitive first-line rule. Nineteen bodies have a qualifying URL and one does not. This is a location test, not a discovery or reasoning score. A deterministic search is sufficient. The two model inputs and expected positions were hashed before submission. The archive includes the lock, selected evidence and scores. Full inputs remain local in .lab/locked-release-inputs.json. Pass those inputs as the third argument to verifyScores to check the digest and recompute every grade. Without them the viewer checks the stored results for consistency only.
 
 For a new snapshot in a fresh copy without previous locks or outputs, run `bun release-benchmark.mjs --freeze` to fetch ten releases per repository, then inspect the inputs. Only `bun release-benchmark.mjs --send` sends this snapshot to Savant and may incur costs. New snapshots may cover different releases.
+
+## What reached the last request?
+
+[Take the tour](https://serendipity.modelina.ai/demo#tour) and expand the table after correcting proposal 05. The three columns count papers retained from the three complete full-input matches. Each row is a separate final input. Presence makes a match possible. It does not guarantee one.
+
+| Saved input | 01 of 5 | 02 of 3 | 04 of 3 | Exact groups among all 16 |
+| --- | ---: | ---: | ---: | ---: |
+| Full | 5 | 3 | 3 | 3 |
+| TF-IDF | 4 | 0 | 2 | 0 |
+| BM25 | 0 | 2 | 2 | 0 |
+| Dense | 1 | 0 | 1 | 1 |
+| Hybrid | 0 | 0 | 2 | 0 |
+| Two rounds | 3 | 0 | 0 | 2 |
+| Combined | 1 | 2 | 2 | 1 |
+| Adaptive | 2 | 0 | 0 | 0 |
+| Split and merge | 3 | 0 | 0 | 1 |
+| Answer-aware 214 | 5 | 3 | 3 | 2 |
+
+The eight middle rows recovered three distinct registrations in total. None overlapped the full read's three, for a retrospective union of six. This differs from the [five-collection comparison](#compare-five-collections), which also counts other local methods. With the 214 records selected after seeing the answers, correcting period assignments changes two matches to four.
+
+What if a reviewer can only check five suggestions? Alternate valid proposals in original slot order from the full read and two-round retrieval. Skip identical paper sets. Stop at five. Both starting orders gave four exact and one mixed. Counting every slot instead gives five exact in ten. The two runs together used 315,659 input tokens, 28,468 output tokens and 386.148 summed seconds. The five-slot rule was devised after seeing results. Changing the merge order reuses saved responses and does not test a new inference or equalize costs.
+
+Run this locally to recalculate the counts.
+
+```sh
+bun -e 'import {comparisonStudy} from "./context-study.mjs"; const {coverage,blend}=comparisonStudy(); console.log(coverage,blend)'
+```
+
+### What fits a fixed budget?
+
+For an illustrative input rate of $0.10 and output rate of $0.50 per million tokens, multiply the two recorded token counts by their respective rates, sum and divide by one million. The full run costs $0.03834, two rounds $0.00746, both together $0.04580 and splitting with a merge $0.07895. Under a $0.04 ceiling either single route fits. Combining them or splitting does not. With a 60-second ceiling on summed calls, only two rounds fit among those options. This filters saved runs and does not estimate what another search could find by spending the remaining budget.
+
+For a closer comparison of elapsed times, the [1,002-record runs](#test-another-collection) took 270.0 seconds for full and 270.7 for TF-IDF, with one and zero matches respectively. No run here controlled both time and spend. Output limits matter, especially when a split request stops early.

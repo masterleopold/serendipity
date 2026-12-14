@@ -59,3 +59,33 @@ test('budget guard covers the entire selected set including maximum output', () 
   for (const args of [[1,1,1,1],[2,0,1,1],[2,1,NaN,1],[4,1,1,Infinity]])
     expect(() => quote(arms,...args)).toThrow()
 })
+
+test('the recorded model calls remain bound to the fixed inputs',async()=>{
+  const {replaySavant}=await import('./holdout-study.mjs')
+  const runs=replaySavant()
+  expect(runs.map(r=>r.method)).toEqual(['all','top','expanded','split'])
+  expect(runs.map(r=>r.exact)).toEqual([1,1,1,0])
+  const exact=runs.slice(0,3).map(r=>r.slots.find(s=>s.status==='exact').pmids.slice().sort())
+  expect(exact[0]).toEqual(exact[1])
+  expect(exact[0]).toEqual(exact[2])
+  expect(runs.reduce((sum,r)=>sum+r.usage.input,0)).toBe(161191)
+  expect(runs.reduce((sum,r)=>sum+r.usage.output,0)).toBe(78248)
+  for(const r of runs){
+    if(r.status==='answered')expect(r.exact+r.partial+r.mixed+r.empty+r.excluded).toBe(5)
+    else expect(r.exact).toBeUndefined()
+  }
+  const altered=read('savant')
+  altered[0].answer.group2.earlier=[]
+  expect(()=>replaySavant(altered)).toThrow()
+})
+
+test('reranking checks pair order separately and rejects altered rankings',async()=>{
+  const {replayNeighbors}=await import('./holdout-study.mjs')
+  const rows=await replayNeighbors()
+  expect(rows.map(r=>r.method)).toEqual(['bm25','dense','hybrid','forward','reverse'])
+  expect(rows.map(r=>r.depth.count)).toEqual([37,47,43,24,24])
+  expect(rows.every(r=>r.mixed===5 && !r.depth.exact.length && !r.available)).toBe(true)
+  const graph=read('neighbors')
+  graph.forward[0].reverse()
+  await expect(replayNeighbors(graph)).rejects.toThrow()
+})

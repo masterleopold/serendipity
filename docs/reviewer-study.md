@@ -13,3 +13,9 @@ Record completed and abandoned sessions separately. For first-time participants 
 ## Status
 
 Browser automation has verified the two-task flow, score calculation and JSON download. No human completion times or time savings are claimed.
+
+## Collect a small pilot
+
+Recruit 3–5 new reviewers. Explain that participation is optional, they can stop at any time, and only aggregate summaries will be shared. Obtain consent before collecting a file. Use a fresh session for each person. Record abandonments separately and avoid names in file names. Keep one JSON per participant in a private folder outside the repository. Agree on a deletion date.
+
+On the opening screen of [Timed Review](https://serendipity.modelina.ai/review-test), expand the summary panel, select all consenting participants’ files together and enter the number who stopped. The browser processes the files locally. Identical response records and malformed pairs block the summary. Check for repeat participants separately. Only a “No” to prior exposure counts as first-time. A dash means no qualifying pairs. The time difference is the median of each fully correct pair’s manual seconds minus assisted seconds. Individual arm medians include mistakes. Use **Save summary JSON** for separate case and order breakdowns, including selection changes. Keep small subgroups private when they could identify someone. Report order and case imbalance with the results. A small pilot cannot establish general time savings.

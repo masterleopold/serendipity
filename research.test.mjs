@@ -6099,6 +6099,10 @@ test('proposal 05 keeps the incorrect suggestion and validates each correction',
   const csv=replayReviewCsv(study,notes)
   expect(csv).toMatch(/39225258[^\r\n]*"separate","2"/)
   expect(csv).toMatch(/35697255[^\r\n]*"included","2"/)
+  expect(csv).toContain('registration_check')
+  expect(csv).toContain('reference_set_matched')
+  notes.get(5).edits.pop()
+  expect(replayReviewCsv(study,notes)).toContain('reference_set_differs')
   saved.reviewed.find(r=>r.slot===5).edits[0].push('unknown')
   expect(()=>restoreReplayReview(study,saved)).toThrow()
 })
@@ -6261,7 +6265,11 @@ test('the 22 paired shortlists really cover all eleven papers and replay the pil
 
 test('the comparison counts auxiliary calls and checks registrations against the full index',async()=>{
   const {comparisonStudy,contextStudy}=await import('./context-study.mjs')
-  const {rows,eligible,weights}=comparisonStudy()
+  const {rows,eligible,weights,coverage,blend}=comparisonStudy()
+  const alternatives=coverage.filter(r=>!['all','pilot'].includes(r.name))
+  expect(alternatives).toHaveLength(8)
+  expect(alternatives.every(r=>r.counts.every((n,i)=>n<[5,3,3][i]))).toBe(true)
+  expect(blend).toEqual(Array(2).fill({slots:5,exact:4,mixed:1}))
   const row=name=>rows.find(r=>r.name===name)
   const exact=name=>row(name).result.picks.filter(p=>p.status==='exact').map(p=>p.members[0].code)
   expect(eligible).toBe(16)

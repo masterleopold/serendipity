@@ -28,8 +28,8 @@
     "end": 26,
     "mode": 0,
     "title": "What did search leave out?",
-    "body": "In the top 128 TF-IDF results, Group 04 lost its primary care paper. That paper ranked 611th.",
-    "foot": "Crosses mark excluded papers"
+    "body": "Two reports rank 103 and 104. Watch the third join them when the cutoff moves from 610 to 611.",
+    "foot": "Only the shortlist changes"
   },
   {
     "start": 26,
@@ -44,7 +44,7 @@
     "end": 41,
     "mode": 0,
     "title": "One pass or four chunks?",
-    "body": "With similar total input, one long read found three complete groups. Splitting and merging found one.",
+    "body": "The full read found three groups. Splitting found one. One chunk hit its output limit.",
     "foot": "Five final slots per method"
   },
   {
@@ -52,8 +52,8 @@
     "end": 48,
     "mode": 0,
     "title": "Search helped, too.",
-    "body": "Two rounds of search found two different groups. The full read missed both.",
-    "foot": "One recorded run per method"
+    "body": "Two rounds found two other groups. None of eight saved alternatives recovered the full read’s three.",
+    "foot": "Excludes the later 214-record test"
   },
   {
     "start": 48,
@@ -84,7 +84,7 @@
     "end": 73,
     "mode": 0,
     "title": "Keep the audit trail.",
-    "body": "Export the review as CSV. Compare the original proposal with the corrected group.",
+    "body": "The CSV keeps both versions. The IDs now match. A reviewer still decides how to count them.",
     "foot": "Original and corrected membership"
   },
   {
@@ -139,9 +139,9 @@
     "start": 100,
     "end": 106,
     "mode": 0,
-    "title": "What if search knows the answer?",
-    "body": "We picked 214 papers after seeing the answers. Four groups matched after we corrected period labels.",
-    "foot": "Two exact before period correction"
+    "title": "What if you know the answer?",
+    "body": "We used the answer to pick 214 records. Two groups matched, or four if we ignore period errors.",
+    "foot": "Selected after seeing the answer"
   },
   {
     "start": 106,

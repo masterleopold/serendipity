@@ -1,5 +1,5 @@
 import {test,expect} from 'bun:test'
-import {filmPage,reviewPage,reviewTasks} from './public-review.mjs'
+import {filmPage,reviewPage,reviewTasks,summarizeReviews} from './public-review.mjs'
 import chapters from './docs/film.json'
 import {comparisonStudy} from './context-study.mjs'
 
@@ -63,4 +63,33 @@ test('offline report script hashes still match after styling changes',async()=>{
     }
   }
   expect(checked).toBeGreaterThan(0)
+})
+
+
+test('pair correct first-time sessions only and retain mistakes in accuracy',()=>{
+  const row={version:1,prior:'No',reuse:'Yes',results:[4,5].map((slot,i)=>({
+    slot,assisted:i===1,seconds:12-i*3,clicks:3,missed:0,extra:0,exact:true
+  }))}
+  const wrong=structuredClone(row)
+  Object.assign(wrong.results[1],{seconds:1,extra:1,exact:false})
+  wrong.results.reverse()
+  const data=summarizeReviews([row,wrong,{...row,prior:'Unsure'},{...row,prior:'Yes'}],1)
+  expect(data).toMatchObject({completed:4,abandoned:1,firstTime:2,bothCorrect:1,
+    assistedFirst:1,assisted:{exact:1,extra:1,medianSeconds:5},medianManualMinusAssistedSeconds:3})
+  expect(summarizeReviews([wrong]).medianManualMinusAssistedSeconds).toBeNull()
+  expect(summarizeReviews([]).manual.medianSeconds).toBeNull()
+  expect(()=>summarizeReviews([row,row])).toThrow()
+  expect(()=>summarizeReviews([{...row,results:[row.results[0],row.results[0]]}])).toThrow()
+  expect(()=>summarizeReviews([row],-1)).toThrow()
+})
+
+test('the review summary can be saved without a network request',()=>{
+  const page=reviewPage('')
+  expect(page).toContain('id="saveSummary"')
+  expect(page).toContain('review-summary.json')
+  expect(page).not.toContain('fetch(')
+  const empty=summarizeReviews([],2)
+  expect(empty.abandoned).toBe(2)
+  expect(empty.byCase.map(row=>row.assisted.count)).toEqual([0,0])
+  expect(empty.byOrder.map(row=>row.manual.medianSeconds)).toEqual([null,null])
 })

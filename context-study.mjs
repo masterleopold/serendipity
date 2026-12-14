@@ -117,5 +117,28 @@ export function comparisonStudy(){
     const result=run.status==='answered'?groupScore(index,ids,run.answer):null
     return {name,count:ids.length,input:total('input'),output:total('output'),ms:total('ms'),steps,result}
   })
-  return {size:index.length,eligible:familyCount(index),rows,weights:data.weights}
+  const full=rows.find(r=>r.name==='all'), hops=rows.find(r=>r.name==='hops')
+  const targets=full.result.picks.filter(p=>p.status==='exact')
+  const coverage=rows.map(({name})=>{
+    const selected=new Set(plans[name].map(i=>index[i].pmid))
+    return {name,counts:targets.map(p=>p.members.filter(m=>selected.has(m.pmid)).length)}
+  })
+  const queues=[full,hops].map(r=>r.result.picks)
+  const blend=[queues,queues.slice().reverse()].map(mixFive)
+  return {size:index.length,eligible:familyCount(index),rows,weights:data.weights,coverage,blend}
+}
+
+// Alternate structurally valid proposals before scoring. Membership is the only deduplication key.
+export function mixFive(queues) {
+  const seen=new Set(), picks=[]
+  for(let i=0;i<5;i++)for(const queue of queues){
+    const pick=queue[i]
+    if(!pick||picks.length===5)continue
+    const key=pick.members.map(m=>m.pmid).sort().join(',')
+    if(seen.has(key))continue
+    seen.add(key)
+    picks.push(pick)
+  }
+  return {slots:picks.length,exact:picks.filter(p=>p.status==='exact').length,
+    mixed:picks.filter(p=>p.status==='mixed').length}
 }
