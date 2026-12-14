@@ -3787,5 +3787,7 @@ test('legacy structured assessments and named plans render as readable escaped t
   const html = render('Claim\nAssessment · ' + assessment + '\nTest · ' + plan, 1)
   expect(html).toContain('Check &lt;img&gt;')
   expect(html).toContain('Compare &lt;script&gt;')
+  expect(html).not.toContain('Check <img>')
+  expect(html).not.toContain('Compare <script>')
   expect(html).not.toContain('"rationale"')
 })
