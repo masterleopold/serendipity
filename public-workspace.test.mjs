@@ -59,7 +59,7 @@ test('hosted app retains the local controls and points to public routes',()=>{
   expect(html).toContain("!accepted || !(await requestKey())")
   expect(html).toContain("window.addEventListener('beforeunload', warn)")
   expect(html).toContain('Notification.requestPermission()')
-  expect(html).toContain("const workspaceUrl = routes ? routes.workspace : online ? '/app' : null")
+  expect(html).toContain("const workspaceUrl = routes ? routes.workspace : online ? '/' : null")
   expect(html).toContain("const homeUrl = routes ? routes.home : online && '/'")
   expect(html).not.toContain("home.href = '/app'")
   expect(hostedRoute('/?demo=business')).toBe('/app?demo=business')
