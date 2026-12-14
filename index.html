@@ -2512,6 +2512,10 @@
       .sourceMatrix {max-width:100%;overflow:auto;max-height:45vh;border:var(--rule);border-radius:var(--rad)}
       .sourceMatrix thead th:not(:first-child) {min-width:7rem;max-width:18rem}
       .sourceMatrix thead button {white-space:normal;overflow-wrap:anywhere}
+      .sourceMatrix td button small {display:block;font:var(--meta);color:var(--ink);white-space:normal}
+      .sourceMatrix td.against button small {color:var(--warn)}
+      .sourceBreakdown {scroll-margin-top:9rem}
+      .reportLead .quoteCounts {display:flex;gap:var(--sm);flex-wrap:wrap;margin-block:var(--sm)}
       .sourceMatrix td.for {background:var(--accent-wash)}
       .sourceMatrix td.against {background:color-mix(in srgb,var(--warn) 12%,transparent)}
       .sourceMatrix td:is(.for,.against) button {font-size:1.1rem;background:transparent}
@@ -2519,6 +2523,7 @@
       @media (max-width:44rem) {
         .matrixLegend {display:grid;gap:.35rem;margin-bottom:var(--sm)}
         .matrixLegend small {font:var(--meta);color:var(--muted)}
+        .sourceMatrix td button small {display:none}
         .sourceMatrix thead button span {display:none}
         .sourceMatrix thead th:not(:first-child) {min-width:3rem}
         .sourceMatrix table :is(th,td) button {padding:.35rem;min-width:2.4rem}
@@ -7566,10 +7571,13 @@
             '保存済みの資料を端末内で集計した図です。この集計にモデルの呼び出しは不要です。')))
           body.append(node('b',t('Download source files','元ファイルを保存')))
           for(const file of files){
-            const {sha256,data}=periods.visualFiles[file]
+            const {sha256,data,href}=periods.visualFiles[file]
             const row=node('div',''),button=node('button','↓ '+file)
             button.type='button'
-            button.onclick=()=>saveFile(file,Uint8Array.from(atob(data),c=>c.charCodeAt(0)),'application/octet-stream')
+            button.onclick=()=>{
+              if(href) Object.assign(document.createElement('a'),{href,download:file}).click()
+              else saveFile(file,Uint8Array.from(atob(data),c=>c.charCodeAt(0)),'application/octet-stream')
+            }
             row.className='sourceFile'
             row.append(button,node('small','SHA-256 · '+sha256))
             body.append(row)

@@ -6719,11 +6719,18 @@ export function exploreFindings(
           Number(!!b.mixed) - Number(!!a.mixed) || b.roles.size - a.roles.size,
       )
   }
-  function inspectSource(file) {
+  function inspectSource(file, origin) {
     selectedFile = file.path
     for (const b of mapTable.querySelectorAll('tbody th button'))
       b.setAttribute('aria-pressed', String(b.dataset.path === file.path))
     mapDetail.replaceChildren(sourceText('h3', file.path))
+    if (origin) {
+      const back = button(copy('Back to matrix','対応表に戻る'), () => {
+        origin.scrollIntoView({block:'center', inline:'nearest'})
+        origin.focus({preventScroll:true})
+      })
+      mapDetail.prepend(back)
+    }
     if (file.pairs.length) {
       const pairs = el('details')
       pairs.open = mapFilter.value === 'pair'
@@ -6810,7 +6817,7 @@ export function exploreFindings(
       const th = el('th')
       th.scope = 'row'
       const pick = button(file.path, () => {
-        inspectSource(file)
+        inspectSource(file, pick)
         moveTo(mapDetail)
       })
       pick.dataset.path = file.path
@@ -6827,23 +6834,22 @@ export function exploreFindings(
         const cell = tr.insertCell()
         if (roles.size) {
           const signs = [...roles].sort().join('')
+          const role = roles.size > 1 ? copy('Both','両方') : roles.has('−')
+            ? copy('Opposing','反証') : copy('Supporting','支持')
           const inspect = button(signs, () => {
-            inspectSource(file)
+            inspectSource(file, inspect)
             for (const item of mapDetail.querySelectorAll('blockquote')) {
               item.hidden = !item.querySelector(
                 '[data-owner="' + c.index + '"]',
               )
             }
             mapDetail.prepend(sourceText('strong', name(c.index)))
-            mapDetail.tabIndex = -1
-            mapDetail.focus()
+            moveTo(mapDetail)
           })
-          inspect.setAttribute(
-            'aria-label',
-            file.path + ' · ' + name(c.index) + ' · ' + signs,
-          )
+          inspect.append(el('small',role))
+          inspect.setAttribute('aria-label',file.path + ' · ' + name(c.index) + ' · ' + role(document.documentElement.lang))
           cell.append(inspect)
-        } else cell.textContent = '·'
+        } else cell.append(el('small',copy('None','なし')))
         if (roles.size) cell.className = roles.has('−') ? 'against' : 'for'
         cell.title = c.title
       }
@@ -10018,6 +10024,7 @@ export function exploreFindings(
   const titleBlock = el('div')
   titleBlock.append(el('small', copy('Hypothesis','仮説', ' ' + String(featured.index+1).padStart(2,'0'))),
     sourceText('h3',featured.title))
+  if (featured.citations.length) titleBlock.append(quoteCounts(featured))
   if (featured.claim !== featured.title) titleBlock.append(sourceText('p',featured.claim))
   if (savedCard) titleBlock.append(el('small',copy('Selected when you saved this report','保存時に選択していた仮説です')))
   else if (cards.length > 1 && featured.sources.length) titleBlock.append(el('small',
@@ -10082,7 +10089,15 @@ export function exploreFindings(
   const selectVisual = tabSet(visualsPage,local('Visualizations','可視化'),visualSections,'resultViews')
   reviewPage.append(reviewStart,story,reviewList,planner,log)
   if (context?.notes?.length && allQuotes.length) reviewPage.append(beyondSearch())
-  exportPage.append(el('h3',copy('Keep your review','レビューを保存')),saveGroup)
+  const exportScope = el('p',lang => {
+    const count = notes.filter(n => n.trim()).length
+    const reviewed = decisions.filter(Boolean).length
+    return lang === 'ja'
+      ? '完全版HTMLには仮説'+cards.length+'件、判断'+reviewed+'件、メモ'+count+'件、お気に入り'+favorites.size+'件が含まれます。再開時は保存したHTMLをブラウザで開いてください。'
+      : 'Full HTML includes all hypotheses ('+cards.length+'), decisions ('+reviewed+'), notes ('+count+') and favorites ('+favorites.size+'). Open the saved HTML in a browser to resume.'
+  })
+  exportPage.onShow = () => exportScope.updateReportCopy(document.documentElement.lang)
+  exportPage.append(el('h3',copy('Keep your review','レビューを保存')),exportScope,saveGroup)
   if (root.id === 'results' && root.closest('#output')) {
     const formats = reportRow()
     for (const id of ['save','interactive']) {

@@ -223,6 +223,8 @@ BM25 uses length-normalized term counts. Reranking rewards term coverage and adj
 
 ## Credits
 
+[The short review walkthrough](review-tour.mp4) is a captioned recording of the saved 1,201-record comparison. The recording enlarges the controls and highlights the pointer. The closing table shows selected columns from the exported review CSV. It illustrates an automated walkthrough and does not contribute participant observations. [Read the captions](review-tour.txt).
+
 [Watch the 113-second competition film](serendipity-tour.mp4) or read [the on-screen text](film.json). The literature segment uses saved SubQ Savant 1.4 responses and public PubMed identifiers retrieved through Europe PMC. Registration checks refer to ClinicalTrials.gov. The three field walkthroughs use synthetic examples. The film is silent. The hosted interface uses TT Norms. Font files are excluded from the repository.
 
 The [393-record comparison](holdout-results.md) includes a separate local experiment with MiniLM and BGE reranking. The release contains neighbor indices and model file hashes. Model weights and source abstracts are excluded.

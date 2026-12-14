@@ -13,7 +13,7 @@ function labels() {
   byId('keyTitle').textContent = tr('SubQ API key','SubQのAPIキー')
   byId('keyInfo').textContent = tr('For live analysis only. Your key stays in this tab and goes directly to SubQ.','ライブ分析でのみ使用します。キーはこのタブで保持し、SubQに直接送信します。')
   byId('clearPersonalKey').textContent = tr('Clear key','キーを消去')
-  byId('moreTitle').textContent = tr('More examples','その他の実例')
+  byId('moreTitle').textContent = tr('More tools & examples','ツールとその他の実例')
   byId('startWorkspace').textContent = tr('Open workspace','ワークスペースを開く')
   byId('hostedReports').textContent = tr('Open saved results','保存した結果を開く')
   byId('hostedInvite').textContent = tr('Try Live · Invite code','ライブ体験 · 招待コード')

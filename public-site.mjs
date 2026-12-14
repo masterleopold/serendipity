@@ -1156,19 +1156,23 @@ if (import.meta.main) {
   }
   write('film.html',filmPage(fonts))
   write('review-test.html',reviewPage(fonts))
-  for (const file of ['tour.jpg','serendipity-tour.mp4']) copyFileSync(import.meta.dir+'/docs/'+file,out+'/'+file)
+  for (const file of ['tour.jpg','serendipity-tour.mp4','review-tour.mp4']) copyFileSync(import.meta.dir+'/docs/'+file,out+'/'+file)
   write('quick.html',workspaceHTML(fonts))
   const reportStyle = readFileSync(import.meta.dir+'/index.html','utf8').split('<style>')[1].split('</style>')[0]
   write('sample.html',await sampleReport(reportStyle,'en'))
   write('sample-ja.html',await sampleReport(reportStyle,'ja'))
-  write('demo.html',trialHTML({site:true,fonts,workspacePath:'/'}))
+  mkdirSync(out+'/evidence')
+  write('demo.html',trialHTML({site:true,fonts,workspacePath:'/',writeSource:write}))
   write('trial-links.html',trialHTML())
   copyFileSync(import.meta.dir+'/docs/search-replay.mp4',out+'/search-replay.mp4')
   mkdirSync(out+'/api')
   write('api/live.mjs',serverSource())
   write('package.json',JSON.stringify({private:true,type:'module',dependencies:{'@vercel/blob':'2.9.0'}}))
   const routes = await writeWorkspace(out,fonts,write)
-  write('vercel.json',JSON.stringify({functions:{'api/live.mjs':{maxDuration:120},'api/providers.mjs':{maxDuration:120}},rewrites:[{source:'/film',destination:'/film.html'},{source:'/review-test',destination:'/review-test.html'},{source:'/demo',destination:'/demo.html'},...routes],headers:[{source:'/(.*)',headers:[
+  write('vercel.json',JSON.stringify({functions:{'api/live.mjs':{maxDuration:120},'api/providers.mjs':{maxDuration:120}},rewrites:[{source:'/film',destination:'/film.html'},{source:'/review-test',destination:'/review-test.html'},{source:'/demo',destination:'/demo.html'},...routes],headers:[{source:'/evidence/(.*)',headers:[
+    {key:'Content-Disposition',value:'attachment'},
+    {key:'Content-Security-Policy',value:"sandbox; default-src 'none'"}
+  ]},{source:'/(.*)',headers:[
     {key:'X-Content-Type-Options',value:'nosniff'},
     {key:'X-Frame-Options',value:'DENY'}
   ]}]}))

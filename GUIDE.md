@@ -4,9 +4,13 @@
 
 ### Review a saved result
 
-[Try the guided tour](https://serendipity.modelina.ai/demo#tour). Select **Top 610**, then **Top 611**. Reveal the IDs. In proposal 05 remove PMID 39225258 and include PMID 35697255. Choose a next step and export the review. **Compare saved runs** shows the original scores even after your correction.
+[Try the guided tour](https://serendipity.modelina.ai/demo#tour). Select **Top 610**, then **Top 611**. Reveal the IDs. Open **2,073 shortlists** and choose **Keep 02** to inspect all three groups under the same budget. **Explore search methods** carries the selected example into the challenge. In **2 Check**, for proposal 05 remove PMID 39225258 and include PMID 35697255. Choose a next step and export the review. **Compare saved runs** shows the original scores even after your correction.
 
 Open the fictional café report in [English](https://serendipity.modelina.ai/sample.html) or [Japanese](https://serendipity.modelina.ai/sample-ja.html). In **Evidence**, switch between the citations and their files. Under **Visualizations**, select **Evidence matrix** to see which files support or challenge each hypothesis.
+
+The tour is a saved study. It uses masked records and withheld answers. To analyze your own files, open [the workspace](https://serendipity.modelina.ai/app), select the task, inspect the input and cost before approving any live call, and check each result against the sources. The workspace can process larger collections in multiple calls. The [284 MB example](docs/reliability.md) used 78 requests on an earlier build. The 1,201-record full-input comparison used one.
+
+In **Visualizations → Evidence matrix**, choose a cell to read its passages, then **Back to matrix** to return to the same cell. The export page previews your decisions, notes and favorites. Full HTML includes hidden findings and cited excerpts. Inspect the contents before sharing it. Open the saved file in a browser to resume.
 
 ### Try the shortlist challenge
 
