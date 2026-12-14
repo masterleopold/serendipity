@@ -4,7 +4,7 @@
 
 **Would you count three papers as three trials?** A reviewer who misses a connection between reports could count the same people twice. Serendipity proposes groups to check, shows the original registrations and records corrections. A shared registration is a reason to check for overlap.
 
-[Take the 60-second tour](https://serendipity.modelina.ai/demo#tour) · [Watch the recorded walkthrough](https://serendipity.modelina.ai/review-tour.mp4) · [Open a fictional sample report](https://serendipity.modelina.ai/sample.html)
+[Take the 60-second tour](https://serendipity.modelina.ai/demo#tour) · [Watch the 1:53 film](https://serendipity.modelina.ai/film) · [Watch the 73-second review walkthrough](https://serendipity.modelina.ai/review-tour.mp4) · [Open a fictional sample report](https://serendipity.modelina.ai/sample.html)
 
 **What Savant found.** With no starting paper, SubQ Savant 1.4 read 1,201 masked PubMed records in one API request (280,245 input tokens). Three of its five proposals exactly matched groups that two rounds of retrieval missed. Two proposals mixed trials. Retrieval found two different matches. The inputs used words from titles and abstracts, with registration IDs withheld.
 
@@ -65,7 +65,9 @@ bun test --timeout 20000
 bun public-site.mjs public-build
 ```
 
-For a live test use an invitation in **Try Live**, or configure your own key locally. Live requests can incur charges. If a request stalls, check the usage monitor before starting another. For saved reviews, [reopen the review file](GUIDE.md#start-with-two-records) instead of repeating inference.
+**Live access.** The competition guest link opens a separate example with four fictional sales records. Opening the link costs nothing. Starting the sample uses one sponsored attempt, even if the request fails. The browser remembers the attempt locally. If the shared allowance runs out, the [saved PubMed study](https://serendipity.modelina.ai/demo#tour) remains available.
+
+For other live tests, use an invitation in **Try Live** or configure your own key locally. Live requests can incur charges. If a request stalls, check the usage monitor before starting another. For saved reviews, [reopen the review file](GUIDE.md#start-with-two-records) instead of repeating inference.
 
 The hosted build uses a browser worker for analysis and isolated server endpoints for invitation and provider flows. The optional licensed webfonts and production credentials are excluded. See [the guide](GUIDE.md) for live runs, privacy controls and data dependencies. Re-scoring stored responses does not recreate the original API calls.
 
