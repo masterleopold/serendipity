@@ -334,7 +334,7 @@ export async function renderReplay(data) {
   #replay .challengeBox .query {display:flex;gap:var(--sm)}
   #replay .challengeBox input {min-width:0;flex:1}
   #replay .challengeBox .primary {border-radius:var(--circle)}
-  #replay .challengeBox > button {justify-self:center;color:var(--brand);background:var(--surface)}
+  #replay .challengeBox > button {justify-self:center;color:var(--control-ink);background:var(--surface)}
   #replay .challengeBox details {margin-top:var(--sm)}
   #replay .challengeBox small {color:var(--muted)}
   #replay .forecast blockquote {font:var(--deck);padding:var(--gap);background:var(--surface);border-radius:var(--rad);color:var(--ink)}

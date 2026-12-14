@@ -14,24 +14,28 @@ function frame(fonts,title,body,script='') {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · Serendipity</title>
   <meta name="referrer" content="no-referrer">
   <style>${fonts}${css}
-  body.reviewPage {--reading-grid-opacity:.13}
+  body.reviewPage {
+    --reading-grid-opacity:.13;
+    --section-gap:clamp(1.5rem,3.5vw,3.5rem);
+    --content-gap:clamp(1rem,1.8vw,1.75rem);
+  }
   .reviewPage .dotWave {--dot-shade:radial-gradient(ellipse at 50% 30%,#0002 20%,#0006 63%,#000b)}
   .reviewPage :is(main,footer) {max-width:72rem;margin-inline:auto}
-  .reviewPage main {border-top:var(--rule);padding-top:var(--gap)}
-  .reviewPage h1 {font:var(--display);font-size:clamp(2rem,4vw,3.25rem);letter-spacing:var(--tight);text-wrap:balance;margin:0 0 var(--sm)}
+  .reviewPage main {border-top:var(--rule);padding-top:var(--section-gap)}
+  .reviewPage h1 {font:var(--display);font-size:clamp(2rem,4vw,3.25rem);letter-spacing:var(--tight);text-wrap:balance;margin:0 0 var(--content-gap)}
   .reviewPage h1:lang(ja) {letter-spacing:normal;line-height:1.35}
   .reviewPage h2 {margin:var(--lg) 0 var(--sm)}
   .reviewPage h3 {font-size:1.3rem;line-height:1.25;margin:var(--sm) 0}
   .reviewPage p {max-width:72ch;color:var(--muted);margin:var(--sm) 0}
   .reviewPage main strong {font:var(--font);font-weight:600}
   .reviewPage main small {color:var(--muted)}
-  .reviewPage .row {justify-content:flex-start;gap:var(--tiny)}
+  .reviewPage .row {justify-content:flex-start;gap:var(--sm)}
   .reviewPage :is(main,footer) :is(a,button,article,section,details) {
     background:var(--glass-surface);border:var(--rule);border-radius:var(--rad);
     -webkit-backdrop-filter:var(--composer-filter);backdrop-filter:var(--composer-filter)
   }
   .reviewPage :is(main,footer) :is(a,button) {
-    display:inline-flex;align-items:center;justify-content:center;color:var(--brand);
+    display:inline-flex;align-items:center;justify-content:center;color:var(--control-ink);
     font:var(--meta);text-decoration:none;min-height:var(--touch);max-width:100%;margin:0;
     border-radius:var(--circle);padding:var(--tiny) var(--sm);cursor:pointer
   }
@@ -43,7 +47,7 @@ function frame(fonts,title,body,script='') {
   .reviewPage article > :last-child {margin-top:auto}
   .reviewPage article details {background:none;border:0;padding:0;backdrop-filter:none;margin-bottom:var(--sm)}
   .reviewPage video {width:100%;aspect-ratio:16/9;background:var(--canvas);border-radius:var(--rad);display:block;margin:var(--gap) auto}
-  .reviewPage summary {cursor:pointer;color:var(--brand)}
+  .reviewPage summary {cursor:pointer;color:var(--control-ink)}
   .reviewPage details p {border-top:var(--rule);padding-top:var(--sm)}
   .reviewPage details button {margin-right:var(--sm)}
   .reviewPage label {display:flex;align-items:center;gap:var(--sm);flex-wrap:wrap;padding:var(--sm) 0;border-bottom:var(--rule);cursor:pointer}
@@ -52,14 +56,13 @@ function frame(fonts,title,body,script='') {
   .reviewPage .choice {flex:0 1 13rem}
   .reviewPage .choice select {border-radius:var(--sm);background:var(--glass-surface)}
   .reviewPage label:has(select) {border:0;margin-block:var(--gap);padding:0}
-  .reviewPage main section > p:first-child {margin-top:0}
-  .reviewPage main section {display:block}
-  .reviewPage #items {margin-top:var(--gap)}
+  .reviewPage main section {display:grid;justify-items:start;gap:var(--content-gap);padding:clamp(1.25rem,3vw,2.5rem)}
+  .reviewPage main section > :is(p,label:has(select),#items,#status) {margin:0}
+  .reviewPage main section > :is(label,#items) {width:100%}
   .reviewPage #items label {padding-inline:var(--sm)}
   .reviewPage #items input {flex:none}
-  .reviewPage #status {margin-block:var(--gap)}
   .reviewPage #save {margin-top:var(--tiny)}
-  .reviewPage footer {margin-block:var(--lg);padding-block:var(--gap);border-top:var(--rule)}
+  .reviewPage footer {margin-block:var(--section-gap);padding-block:var(--content-gap);border-top:var(--rule)}
   .reviewPage main > .row small {margin-right:auto}
   @media(max-width:46rem){.reviewPage main > .row small {flex-basis:100%}}
   </style></head>
