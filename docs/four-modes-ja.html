@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-EARrZGWxSKYbsL3I9/KRvU38XjkujRG9eC/L36iHwko='; base-uri 'none'; form-action 'none'"><title>Serendipity · Evidence explorer</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-6m287vmVz6q2trpxTPRd7x/8eu6uH+uoSiA5nNSRjJ0='; base-uri 'none'; form-action 'none'"><title>Serendipity · Evidence explorer</title><style>
       :root {
         color-scheme: light dark;
         --paper: light-dark(#f7f6f0, #121a1b);
@@ -1066,7 +1066,7 @@
       .actionPlanner .accent {color:var(--brand)}
       .actionPlanner details {margin-block:var(--gap)}
       .timeline select {width:100%;min-width:0}
-      .timeline blockquote {margin:var(--gap) 0;padding:var(--sm);border-inline-start:var(--selected)}
+      .timeline blockquote {margin:var(--gap) 0;padding:var(--sm);border:var(--rule)}
       .timeline blockquote div {font:var(--meta);margin-block:var(--sm)}
       .crossMap {min-width:0;max-width:100%}
       #results:has(> .firstReview) > :not(.firstReview),
@@ -1078,7 +1078,7 @@
       .firstReview .step {color:var(--brand);font:var(--meta)}
       .firstSources {display:grid;gap:var(--gap);grid-template-columns:repeat(auto-fit,minmax(min(var(--col),100%),1fr))}
       .firstSources section {display:grid;gap:var(--sm);min-width:0;align-content:start}
-      .firstReview .more {border-inline-start:var(--selected);padding-inline-start:var(--gap)}
+      .firstReview .more {border:var(--rule);padding-inline-start:var(--gap)}
       .firstReview small {display:block}
       .firstReview :is(p,blockquote,h3) {margin:0}
       .firstReview [aria-pressed=true] {background:var(--brand);color:var(--paper)}
@@ -1093,7 +1093,7 @@
       .decisionLog strong {color:var(--brand)}
       .decisionLog .row,.beyondSearch .row {margin-block:var(--sm);justify-content:flex-start}
       .beyondSearch input {flex:1;min-width:min(100%,var(--col))}
-      .decisionReview {margin-block:var(--gap);padding:var(--gap);border-inline-start:var(--selected);background:var(--paper);overflow-wrap:anywhere}
+      .decisionReview {margin-block:var(--gap);padding:var(--gap);border:var(--rule);background:var(--paper);overflow-wrap:anywhere}
       .decisionReview small,.decisionReview strong {display:block;margin-block:var(--sm)}
       .firstReview mark, .decisionReview mark {color:var(--paper);background:var(--brand)}
       .beyondSearch select {min-width:0;max-width:100%;width:auto}
@@ -1109,7 +1109,7 @@
       .citationTrail .row,.citationTrail > button {margin-bottom:var(--gap)}
       .citationTrail .evidenceMap > div {min-width:0}
       .citationTrail > div:last-child > button {background:var(--panel);border:var(--selected)}
-      .trailSegment {border-left:var(--selected);margin-block:var(--sm);margin-inline-start:var(--gap);display:grid;gap:var(--sm);padding:var(--gap)}
+      .trailSegment {border:var(--rule);margin-block:var(--sm);margin-inline-start:var(--gap);display:grid;gap:var(--sm);padding:var(--gap)}
       .trailSegment > * {min-width:0}
       .trailSegment > button {width:fit-content}
       .routeImpact:not(:empty) {margin-block:var(--gap);overflow-wrap:anywhere}
@@ -1138,7 +1138,7 @@
       .sourceMatrix tr:has([aria-pressed="true"]) td {border-bottom-color:var(--brand)}
       .sourceBreakdown .row {margin-top:var(--sm);justify-content:flex-start}
       .sourceBreakdown button {max-width:100%;text-align:left;overflow-wrap:anywhere}
-      .sourceBreakdown blockquote {margin:var(--sm) 0;padding:var(--sm);border-inline-start:var(--selected)}
+      .sourceBreakdown blockquote {margin:var(--sm) 0;padding:var(--sm);border:var(--rule)}
       .findingStory > .row {margin-block:var(--sm)}
       .storyBody,.storyEntry,.storyQuotes {display:grid;gap:var(--sm);min-width:0;grid-template-columns:minmax(0,1fr)}
       .storyBody,.storyEntry {padding-block:var(--gap)}
@@ -8377,7 +8377,7 @@ B \xB7 ` + b;
       viewport.name = "viewport";
       viewport.content = "width=device-width,initial-scale=1";
       doc.head.prepend(meta, viewport);
-      doc.head.append(el("style", ":root{color-scheme:light dark}body{max-width:46rem;margin:auto;padding:2rem;font:1rem/1.6 system-ui;overflow-wrap:anywhere}blockquote{margin:1rem 0;padding-inline-start:1rem;border-inline-start:2px solid currentColor}h1{line-height:1.2}"));
+      doc.head.append(el("style", ":root{color-scheme:light dark}body{max-width:46rem;margin:auto;padding:2rem;font:1rem/1.6 system-ui;overflow-wrap:anywhere}blockquote{margin:1rem 0;padding-inline-start:1rem;border:1px solid #8886}h1{line-height:1.2}"));
       doc.body.append(el("h1", title), el("p", claim));
       for (const [en, ja, value] of [
         ["Connection", "\u8CC7\u6599\u306E\u3064\u306A\u304C\u308A", p.bridge],

@@ -1,4 +1,5 @@
 import { writeFileSync } from 'node:fs'
+import { demoTemplate } from './replay.mjs'
 import { examples } from './app.mjs'
 import { replayInbox, replayOrders, replayDelta, replayMirror } from './inbox-study.mjs'
 import { replayPapers, replayLinks, trialStudies } from './paper-study.mjs'
@@ -64,6 +65,28 @@ function publicReplay(html, fonts) {
   if (!html.includes('http-equiv="Content-Security-Policy"')) {
     const policy = "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
     html = html.replace('<meta charset="utf-8">', `$&<meta http-equiv="Content-Security-Policy" content="${policy}">`)
+  }
+  // Preserve each benchmark's own navigation and the signed offline script.
+  if (/<body>\s*<header>/.test(html)) {
+    const {css}=demoTemplate()
+    const tokens=css.match(/:root\s*\{[^}]+\}/)[0]
+    const field=css.slice(css.indexOf('.dotWave {'),css.indexOf('#welcome h1 {',css.indexOf('.dotWave {')))
+    const badge=css.match(/:is\(\.landing,\.replayPage\) header strong::after\s*\{[^}]+\}/)[0]
+    const theme=`${tokens}
+      html {background:var(--canvas)}
+      body {background:transparent;color:var(--ink);min-height:100svh;padding-top:0}
+      body::before {display:none}
+      ${field}
+      .dotWave {--dot-shade:radial-gradient(ellipse at 50% 30%,#0002 20%,#0006 63%,#000b)}
+      @media(prefers-reduced-motion:no-preference){.dotWave::before{animation:var(--dot-motion)}}
+      body > header {display:flex;align-items:center;flex-wrap:wrap;gap:var(--sm);padding-block:var(--sm);border:0}
+      body > header .wordmark {margin-right:auto;padding:0;border:0;background:none;box-shadow:none;backdrop-filter:none;color:var(--ink);text-decoration:none}
+      body > header .wordmark strong {font:var(--logo);letter-spacing:var(--tight)}
+      ${badge.replace(':is(.landing,.replayPage) header','body > header .wordmark')}
+      @media(max-width:36rem){body > header .wordmark strong {font-size:var(--gap)}body > header .wordmark strong::after{display:none}}
+    `
+    html=html.replace(/<header><(strong|b)>Serendipity<\/\1>/,'<div class="dotWave" aria-hidden="true"></div><header><a class="wordmark" href="/"><strong>Serendipity</strong></a>')
+      .replace('</style>',theme+'</style>')
   }
   if (!fonts) return html
   const legacy = html.includes('--sans:') ? '' :

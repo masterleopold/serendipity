@@ -39,3 +39,28 @@ test('review tasks preserve original proposals and the three reference members',
   expect(tasks[1].rows.filter(r=>r.code===tasks[1].code).map(r=>r.pmid)).toContain('35697255')
   expect(page).not.toContain('fetch(')
 })
+
+test('film and timed review use the demo header, background and preferences',()=>{
+  for(const page of [filmPage(''),reviewPage('')]){
+    expect(page).toContain('<header class="demoHeader"></header>')
+    expect(page).toContain('<div class="dotWave" aria-hidden="true"></div>')
+    expect(page).toContain('serendipity-theme')
+    expect(page).toContain('serendipity-language')
+    expect(page).toContain('backdrop-filter:var(--composer-filter)')
+    expect(page).toContain('.reviewPage label:has(input:checked)')
+  }
+})
+
+test('offline report script hashes still match after styling changes',async()=>{
+  let checked=0
+  for(const name of new Bun.Glob('*.html').scanSync(import.meta.dir+'/docs')){
+    const html=await Bun.file(import.meta.dir+'/docs/'+name).text()
+    if(!html.includes("script-src 'sha256-"))continue
+    for(const [,script] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)){
+      const hash=new Bun.CryptoHasher('sha256').update(script).digest('base64')
+      expect(html.includes("script-src 'sha256-"+hash+"'"),name).toBe(true)
+      checked++
+    }
+  }
+  expect(checked).toBeGreaterThan(0)
+})

@@ -1,3 +1,4 @@
+import {demoTemplate} from './replay.mjs'
 import chapters from './docs/film.json'
 import {comparisonStudy} from './context-study.mjs'
 import {evaluatePatentRuns} from './patent-evaluation.mjs'
@@ -9,45 +10,106 @@ const time = s => Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
 const filing = 'https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm'
 
 function frame(fonts,title,body,script='') {
-  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · Serendipity</title>
-  <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0e1121">
-  <style>${fonts}
-  *{box-sizing:border-box}body{margin:auto;padding:1.25rem;max-width:73rem;background:radial-gradient(circle at 5% 12%,#30346688,transparent 50%),radial-gradient(#384268 1px,transparent 1.5px) 0 0/19px 19px,#0d1020;color:#f5f6ff;font:500 1.07rem/1.52 "TT Norms Pro",system-ui,sans-serif;color-scheme:dark}
-  h1,h2,h3{line-height:1.12;text-wrap:balance}h1{font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.035em;margin:1.6rem 0 1rem}h2{margin-top:2rem}h3{font-size:1.55rem;margin:.7rem 0}
-  nav,.row{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}nav b{margin-right:auto;font-size:1.4rem}
-  a,button,article,section,details{background:linear-gradient(130deg,#52689a40,#26264c55),#11152cb0;border:1px solid #a7b9ff52;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
-  button,a{display:inline-flex;align-items:center;color:#eeeaff;min-height:44px;text-decoration:none;border-radius:40px;padding:.6rem 1rem;font:600 1rem/1.35 "TT Norms Pro",system-ui,sans-serif;cursor:pointer}
-  a:hover,button:hover{border-color:#bdb5ff;background:#363964}:focus-visible{outline:3px solid #95e4ff;outline-offset:3px}
-  .primary{background:#613bec;color:white}p{max-width:72ch;color:#d4d9f0}strong,small{color:#94e1ff}small{font-size:.94rem}
-  .cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}article,section,details{padding:1.2rem;border-radius:20px;min-width:0}
-  video{width:100%;border-radius:20px;aspect-ratio:16/9;background:#10111c;display:block;margin:1rem auto}summary{cursor:pointer;font-weight:700}
-  details{margin:1rem 0}details p{margin:1em 0}details button{margin-right:.6rem}label{display:flex;align-items:center;padding:.5rem;gap:.55rem;flex-wrap:wrap;border-bottom:1px solid #93adff33;min-height:50px}
-  input{width:1.4rem;height:1.4rem;accent-color:#a593ff}input[type=search]{width:min(100%,26rem);height:3rem;padding:.5rem;font:inherit;border:1px solid #8197ce;border-radius:.7rem}label:has(:checked){background:#96a8ff1c}select{font:inherit;max-width:100%;padding:.5rem}footer{margin:2rem 0}
-  </style><nav><b>Serendipity</b><a href="/demo#tour" class="primary">60-second tour</a><a href="/demo">18 demos</a><a href="/">Workspace</a></nav>
-  <main>${body}</main><footer class="row"><a href="/film">Film &amp; evidence</a><a href="/review-test">Timed review</a><a href="${repo}">Source on GitHub ↗</a></footer>
-  ${script?'<script type="module">'+script+'</script>':''}</html>`
+  const {css,navigation}=demoTemplate()
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · Serendipity</title>
+  <meta name="referrer" content="no-referrer">
+  <style>${fonts}${css}
+  body.reviewPage {--reading-grid-opacity:.13}
+  .reviewPage .dotWave {--dot-shade:radial-gradient(ellipse at 50% 30%,#0002 20%,#0006 63%,#000b)}
+  .reviewPage :is(main,footer) {max-width:72rem;margin-inline:auto}
+  .reviewPage main {border-top:var(--rule);padding-top:var(--gap)}
+  .reviewPage h1 {font:var(--display);font-size:clamp(2rem,4vw,3.25rem);letter-spacing:var(--tight);text-wrap:balance;margin:0 0 var(--sm)}
+  .reviewPage h1:lang(ja) {letter-spacing:normal;line-height:1.35}
+  .reviewPage h2 {margin:var(--lg) 0 var(--sm)}
+  .reviewPage h3 {font-size:1.3rem;line-height:1.25;margin:var(--sm) 0}
+  .reviewPage p {max-width:72ch;color:var(--muted);margin:var(--sm) 0}
+  .reviewPage main strong {font:var(--font);font-weight:600}
+  .reviewPage main small {color:var(--muted)}
+  .reviewPage .row {justify-content:flex-start;gap:var(--tiny)}
+  .reviewPage :is(main,footer) :is(a,button,article,section,details) {
+    background:var(--glass-surface);border:var(--rule);border-radius:var(--rad);
+    -webkit-backdrop-filter:var(--composer-filter);backdrop-filter:var(--composer-filter)
+  }
+  .reviewPage :is(main,footer) :is(a,button) {
+    display:inline-flex;align-items:center;justify-content:center;color:var(--brand);
+    font:var(--meta);text-decoration:none;min-height:var(--touch);max-width:100%;margin:0;
+    border-radius:var(--circle);padding:var(--tiny) var(--sm);cursor:pointer
+  }
+  .reviewPage :is(main,footer) :is(a,button):hover {border-color:var(--brand)}
+  .reviewPage main .primary {background:var(--key);color:var(--on-key);padding-inline:var(--gap)}
+  .reviewPage .cards {display:grid;gap:var(--gap);grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));margin-block:var(--gap)}
+  .reviewPage main :is(article,section,details) {padding:var(--gap);min-width:0}
+  .reviewPage article {display:flex;flex-direction:column;align-items:start}
+  .reviewPage article > :last-child {margin-top:auto}
+  .reviewPage article details {background:none;border:0;padding:0;backdrop-filter:none;margin-bottom:var(--sm)}
+  .reviewPage video {width:100%;aspect-ratio:16/9;background:var(--canvas);border-radius:var(--rad);display:block;margin:var(--gap) auto}
+  .reviewPage summary {cursor:pointer;color:var(--brand)}
+  .reviewPage details p {border-top:var(--rule);padding-top:var(--sm)}
+  .reviewPage details button {margin-right:var(--sm)}
+  .reviewPage label {display:flex;align-items:center;gap:var(--sm);flex-wrap:wrap;padding:var(--sm) 0;border-bottom:var(--rule);cursor:pointer}
+  .reviewPage label:has(input:checked) {background:var(--selected-surface)}
+  .reviewPage input[type=search] {width:min(100%,26rem)}
+  .reviewPage .choice {flex:0 1 13rem}
+  .reviewPage .choice select {border-radius:var(--sm);background:var(--glass-surface)}
+  .reviewPage label:has(select) {border:0;margin-block:var(--gap);padding:0}
+  .reviewPage main section > p:first-child {margin-top:0}
+  .reviewPage main section {display:block}
+  .reviewPage #items {margin-top:var(--gap)}
+  .reviewPage #items label {padding-inline:var(--sm)}
+  .reviewPage #items input {flex:none}
+  .reviewPage #status {margin-block:var(--gap)}
+  .reviewPage #save {margin-top:var(--tiny)}
+  .reviewPage footer {margin-block:var(--lg);padding-block:var(--gap);border-top:var(--rule)}
+  .reviewPage main > .row small {margin-right:auto}
+  @media(max-width:46rem){.reviewPage main > .row small {flex-basis:100%}}
+  </style></head>
+  <body class="replayPage reviewPage">
+  <div class="dotWave" aria-hidden="true"></div>
+  <header class="demoHeader"></header>
+  <main>${body}</main>
+  <footer class="row"><a href="/film" data-ja="動画と検証資料">Film &amp; evidence</a><a href="/review-test" data-ja="照合時間を測る">Timed review</a><a href="${repo}">GitHub ↗</a></footer>
+  <script type="module">
+  ${navigation}
+  let ja=false
+  try {ja=localStorage.getItem('serendipity-language')==='ja'} catch {}
+  function translate(){
+    for(const el of document.querySelectorAll('[data-ja]')){
+      el.dataset.en??=el.textContent
+      el.textContent=ja?el.dataset.ja:el.dataset.en
+    }
+  }
+  function renderLanguage(next){
+    ja=next
+    document.documentElement.lang=ja?'ja':'en'
+    demoHeader(document.querySelector('header'),'review',ja,renderLanguage,{workspace:'/',demo:'/demo#gallery',samples:'/demo#samples'})
+    translate()
+    document.dispatchEvent(new Event('reviewlanguage'))
+  }
+  renderLanguage(ja)
+  { ${script} }
+  </script></body></html>`
 }
 
 export function filmPage(fonts) {
   const {scores}=evaluatePatentRuns()
-  return frame(fonts,'Watch the evidence',`<h1>Three papers. One trial?</h1>
-  <div class="row"><small>1:53 · English on screen · No audio</small><a href="/demo#reviewLeads">Correct a proposal</a><a href="/demo#lab">Compare saved runs</a><a href="/search-replay.mp4">54s short film</a></div>
+  return frame(fonts,'Watch the evidence',`<h1 data-ja="3本の論文は同じ試験の報告か？">Three papers. One trial?</h1>
+  <div class="row"><small data-ja="1分53秒・英語表示・音声なし">1:53 · English on screen · No audio</small><a class="primary" href="/demo#tour" data-ja="60秒ツアー">60-second tour</a><a href="/demo#reviewLeads" data-ja="候補を修正">Correct a proposal</a><a href="/demo#lab" data-ja="保存済みの結果を比較">Compare saved runs</a><a href="/search-replay.mp4" data-ja="54秒の短縮版">54s short film</a></div>
   <video playsinline controls preload="metadata" poster="/tour.jpg" src="/serendipity-tour.mp4" aria-label="Serendipity discovery and evidence review"></video>
-  <details><summary>Jump to a chapter or read the transcript</summary>${chapters.map(c=>'<p><button data-time="'+c.start+'">'+time(c.start)+' · '+escape(c.title)+'</button>'+escape(c.body)+' <small>'+escape(c.foot)+'</small></p>').join('')}</details>
-  <h2 id="evidence">Check the three workflows against public records</h2>
-  <p>The film uses synthetic workspace examples after the paper review. These additional checks use different, public records. None sends a new model request.</p>
-  <div class="cards"><article><small>Business Discovery · Filing arithmetic</small><h3>Which sales grew?</h3><p>Apple’s FY2024 sales rose $7,750 million. Services alone rose $10,969 million. The other categories together fell $3,219 million. Company growth can hide a decline in product sales.</p>
-  <details><summary>Check the calculation</summary><p>USD millions, FY2024 less FY2023. Total 391,035 − 383,285. Services 96,169 − 85,200. Subtract the second change from the first. This is a local calculation, not a model prediction.</p></details><a href="${filing}">Apple 10-K · Item 7 ↗</a></article>
-  <article><small>Patent Discovery · Saved checks</small><h3>Does a passage support the feature?</h3><p>In a folding bicycle record, a mounting cylinder and the connection between parts require separate checks. Across a 20-item reference set, the two saved classifications scored ${scores[0].correct}/20 and ${scores[1].correct}/20. Both missed item 8.</p><p>Passage labels cannot establish patentability.</p><div class="row"><a href="${repo}/blob/main/docs/patent-locked-comparison.csv">Inspect passages</a><a href="${repo}/blob/main/examples/patent-holdout.json">Labels</a></div></article>
-  <article><small>Drug Discovery · Evidence review</small><h3>Are the reports independent?</h3><p>Proposal 04 linked reports on care, costs and patient experience. One ranked 611th. Check the shared registration, then verify participant overlap before counting outcomes.</p><div class="row"><a href="https://clinicaltrials.gov/study/NCT01927367">Trial record ↗</a><a href="/demo#tour">Review papers</a></div></article></div>
-  <h2>Where the long read fell short</h2><p>On 11,822 other papers neither ordering produced a complete match among 81 eligible groups. In the smaller study a 214-paper input selected after seeing the answers matched two groups, or four with period labels corrected. The full read matched three under both rules.</p>
-  <div class="row"><a href="/demo#lab">Inspect results</a><a href="${repo}/blob/main/docs/holdout-results.md">Fresh collection</a><a href="/review-test">Time your review</a></div>`,
+  <details><summary data-ja="チャプターと英語の全文">Jump to a chapter or read the transcript</summary>${chapters.map(c=>'<p><button data-time="'+c.start+'">'+time(c.start)+' · '+escape(c.title)+'</button>'+escape(c.body)+' <small>'+escape(c.foot)+'</small></p>').join('')}</details>
+  <h2 id="evidence" data-ja="3分野の分析を公開資料で検証">Check the three workflows against public records</h2>
+  <p data-ja="動画後半の操作例には合成データを使用しています。以下は別の公開資料による検証です。新たなモデルの呼び出しはありません。">The film uses synthetic workspace examples after the paper review. These additional checks use different, public records. None sends a new model request.</p>
+  <div class="cards"><article><small data-ja="Business Discovery・財務資料">Business Discovery · Filing arithmetic</small><h3 data-ja="伸びたのはどの売上か？">Which sales grew?</h3><p data-ja="Appleの2024年度の売上高は77億5,000万ドル増加。サービス部門は109億6,900万ドル増えましたが、残りの部門は合計32億1,900万ドル減少しました。">Apple’s FY2024 sales rose $7,750 million. Services alone rose $10,969 million. The other categories together fell $3,219 million. Company growth can hide a decline in product sales.</p>
+  <details><summary data-ja="計算を確認">Check the calculation</summary><p data-ja="単位は百万ドル。2024年度から2023年度を引くと、全体は391,035 − 383,285、サービスは96,169 − 85,200です。両者の差は公開値から求めました。">USD millions, FY2024 less FY2023. Total 391,035 − 383,285. Services 96,169 − 85,200. Subtract the second change from the first. This is a local calculation, not a model prediction.</p></details><a href="${filing}">Apple 10-K · Item 7 ↗</a></article>
+  <article><small data-ja="Patent Discovery・判定記録">Patent Discovery · Saved checks</small><h3 data-ja="記述は機能の裏付けになるか？">Does a passage support the feature?</h3><p data-ja="折りたたみ自転車の記録では、取付筒と部品間の接続を個別に確認します。20件の参照例での正解数は${scores[0].correct}件と${scores[1].correct}件。どちらも8番を誤りました。">In a folding bicycle record, a mounting cylinder and the connection between parts require separate checks. Across a 20-item reference set, the two saved classifications scored ${scores[0].correct}/20 and ${scores[1].correct}/20. Both missed item 8.</p><p data-ja="記述の分類だけでは特許性を判断できません。">Passage labels cannot establish patentability.</p><div class="row"><a href="${repo}/blob/main/docs/patent-locked-comparison.csv" data-ja="本文を確認">Inspect passages</a><a href="${repo}/blob/main/examples/patent-holdout.json" data-ja="参照ラベル">Labels</a></div></article>
+  <article><small data-ja="Drug Discovery・根拠の照合">Drug Discovery · Evidence review</small><h3 data-ja="各報告の参加者は重複していないか？">Are the reports independent?</h3><p data-ja="候補04は診療、費用、患者体験の報告を関連付けました。うち1本は検索順位611位。集計前に登録番号と参加者の重複を確認してください。">Proposal 04 linked reports on care, costs and patient experience. One ranked 611th. Check the shared registration, then verify participant overlap before counting outcomes.</p><div class="row"><a href="https://clinicaltrials.gov/study/NCT01927367" data-ja="試験登録 ↗">Trial record ↗</a><a href="/demo#tour" data-ja="論文を照合">Review papers</a></div></article></div>
+  <h2 data-ja="長文入力の限界">Where the long read fell short</h2><p data-ja="別の11,822本ではどちらの並び順でも対象81組の完全一致はゼロでした。小規模な検証では、正解を見て選んだ214本で2組、期間ラベルの修正後は4組が一致しました。全件入力は修正前後とも3組です。">On 11,822 other papers neither ordering produced a complete match among 81 eligible groups. In the smaller study a 214-paper input selected after seeing the answers matched two groups, or four with period labels corrected. The full read matched three under both rules.</p>
+  <div class="row"><a href="/demo#lab" data-ja="結果を見る">Inspect results</a><a href="${repo}/blob/main/docs/holdout-results.md" data-ja="新しい論文群">Fresh collection</a><a href="/review-test" data-ja="照合時間を測る">Time your review</a></div>`,
   `const film=document.querySelector('video')
   document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>{film.currentTime=Number(b.dataset.time);film.scrollIntoView({block:'center'});film.play().catch(()=>{})})`)
 }
 
 // Keep both tasks the same size and randomize assistance independently of task order.
-function timedReview(tasks) {
+function timedReview(tasks,t,translate) {
   const host=document.querySelector('main')
   const results=[]
   const [order,first]=crypto.getRandomValues(new Uint8Array(2))
@@ -60,10 +122,19 @@ function timedReview(tasks) {
     const index=results.length, assisted=index===0?assistedFirst:!assistedFirst
     const task=tasks[index]
     const selected=new Set(assisted?task.suggested:[])
-    host.innerHTML='<h1>Review '+(index+1)+' of 2</h1><section><strong>'+(assisted?'Saved Savant suggestion · check the preselected papers':'Manual review · start with no selections')+'</strong><p>Select all papers sharing the registration of PMID '+task.anchor+'. Include the starting paper. You can search any displayed number.</p><input type="search" placeholder="Filter by PMID or registry ID" aria-label="Filter papers"><div id="items"></div><p id="status" role="status"></p><button class="primary" id="finish">Submit selection</button></section>'
+    host.innerHTML='<h1></h1><section><strong></strong><p></p><input type="search"><div id="items"></div><p id="status" role="status"></p><button class="primary" id="finish"></button></section>'
     const items=get('items'), search=host.querySelector('input[type=search]')
     let clicks=0
-    const status=()=>{get('status').textContent=selected.size+' selected across all rows'}
+    const status=()=>{get('status').textContent=selected.size+t(' selected across all rows','件を選択中')}
+    function labels(){
+      host.querySelector('h1').textContent=t('Review '+(index+1)+' of 2','照合 '+(index+1)+' / 2')
+      host.querySelector('strong').textContent=assisted?t('Saved Savant suggestion · check the preselected papers','Savantの候補を確認してください'):t('Manual review · start with no selections','手動で論文を選択してください')
+      host.querySelector('p').textContent=t('Select all papers sharing the registration of PMID '+task.anchor+'. Include the starting paper. You can search any displayed number.','PMID '+task.anchor+' と同じ登録番号の論文を、起点の論文を含めてすべて選んでください。番号で検索できます。')
+      search.placeholder=t('Filter by PMID or registry ID','PMIDまたは登録番号を検索')
+      search.setAttribute('aria-label',search.placeholder)
+      get('finish').textContent=t('Submit selection','回答を確定')
+      show()
+    }
     function show(){
       items.replaceChildren()
       for(const r of task.rows){
@@ -72,24 +143,27 @@ function timedReview(tasks) {
         check.type='checkbox'
         check.checked=selected.has(r.pmid)
         check.onchange=()=>{clicks++;if(check.checked)selected.add(r.pmid);else selected.delete(r.pmid);status()}
-        label.append(check,'PMID '+r.pmid+' · '+r.code+(task.anchor===r.pmid?' · Starting paper':''))
+        label.append(check,'PMID '+r.pmid+' · '+r.code+(task.anchor===r.pmid?t(' · Starting paper','・起点の論文'):''))
         items.append(label)
       }
-      if(!items.children.length)items.textContent='No matching papers. Clear the filter to return.'
+      if(!items.children.length)items.textContent=t('No matching papers. Clear the filter to return.','該当なし。検索欄を空にすると一覧に戻ります。')
       status()
     }
     search.oninput=show
-    show()
+    document.addEventListener('reviewlanguage',labels)
+    labels()
     focus()
     const start=performance.now()
     get('finish').onclick=()=>{
+      document.removeEventListener('reviewlanguage',labels)
       const seconds=Number(((performance.now()-start)/1000).toFixed(1))
       const truth=task.rows.filter(r=>r.code===task.code).map(r=>r.pmid)
       const missed=truth.filter(id=>!selected.has(id)).length
       const extra=[...selected].filter(id=>!truth.includes(id)).length
       results.push({slot:task.slot,assisted,seconds,clicks,missed,extra,exact:!missed&&!extra})
       if(!index)return run()
-      host.innerHTML='<h1>Review complete</h1><div class="cards">'+results.map(r=>'<article><strong>'+(r.assisted?'Assisted':'Manual')+'</strong><h3>'+r.seconds+' seconds</h3>'+r.missed+' missed · '+r.extra+' extra · '+r.clicks+' selection changes</article>').join('')+'</div><p>These two tasks differ. This single session cannot establish time savings. The download includes only task metrics, familiarity and your reuse preference.</p><label>Would you use it again? <select id="reuse"><option>Unsure</option><option>Yes</option><option>No</option></select></label><button id="save">Download my results</button>'
+      host.innerHTML='<h1 data-ja="照合完了">Review complete</h1><div class="cards">'+results.map(r=>'<article><strong>'+(r.assisted?'<span data-ja="候補あり">Assisted</span>':'<span data-ja="手動">Manual</span>')+'</strong><h3>'+r.seconds+'<span data-ja="秒"> seconds</span></h3>'+r.missed+'<span data-ja="件の漏れ・"> missed · </span>'+r.extra+'<span data-ja="件の余分な選択・"> extra · </span>'+r.clicks+'<span data-ja="回の選択変更"> selection changes</span></article>').join('')+'</div><p data-ja="課題は異なるため、今回の結果だけでは時間短縮の効果を判断できません。保存するのは作業記録、事前に事例を見たか、再利用の希望です。">These two tasks differ. This single session cannot establish time savings. The download includes only task metrics, familiarity and your reuse preference.</p><label><span data-ja="また使いますか？">Would you use it again?</span> <span class="choice"><select id="reuse"><option value="Unsure" data-ja="わからない">Unsure</option><option value="Yes" data-ja="はい">Yes</option><option value="No" data-ja="いいえ">No</option></select></span></label><button id="save" data-ja="結果を保存">Download my results</button>'
+      translate()
       get('save').onclick=()=>{
         const url=URL.createObjectURL(new Blob([JSON.stringify({version:1,prior,reuse:get('reuse').value,results},null,2)],{type:'application/json'}))
         const a=document.createElement('a')
@@ -120,6 +194,6 @@ export function reviewTasks(){
 
 export function reviewPage(fonts){
   const tasks=reviewTasks()
-  return frame(fonts,'Timed review',`<h1>Does a suggested group help?</h1><section><p>Two 12-paper tasks in random order. Match registration IDs by hand on one and check a saved Savant suggestion on the other. A suggestion can be wrong. This tests review effort, not blind discovery.</p><p>Each timer runs until submission, even if you leave the tab. Starting over clears this session. Nothing is uploaded.</p><label>Have you seen these cases? <select id="prior"><option>Unsure</option><option>No</option><option>Yes</option></select></label><button class="primary" id="begin">Begin timed review</button></section>`,
-    '('+timedReview.toString()+')('+JSON.stringify(tasks)+')')
+  return frame(fonts,'Timed review',`<h1 data-ja="候補の提示で照合は速くなるか？">Does a suggested group help?</h1><section><p data-ja="12本ずつの論文を使って、登録番号を手動で照合する課題と、Savantの候補を確認する課題にランダムな順番で取り組みます。候補には誤りが含まれる場合があります。測るのは照合作業の負担です。">Two 12-paper tasks in random order. Match registration IDs by hand on one and check a saved Savant suggestion on the other. A suggestion can be wrong. This tests review effort, not blind discovery.</p><p data-ja="タブを切り替えても回答が確定するまで計測は続きます。再読み込みで記録は消えます。データは送信されません。">Each timer runs until submission, even if you leave the tab. Starting over clears this session. Nothing is uploaded.</p><label><span data-ja="この事例を見たことがありますか？">Have you seen these cases?</span> <span class="choice"><select id="prior"><option value="Unsure" data-ja="わからない">Unsure</option><option value="No" data-ja="いいえ">No</option><option value="Yes" data-ja="はい">Yes</option></select></span></label><button class="primary" id="begin" data-ja="計測を始める">Begin timed review</button></section>`,
+    '('+timedReview.toString()+')('+JSON.stringify(tasks)+', (en,jp)=>ja?jp:en, translate)')
 }

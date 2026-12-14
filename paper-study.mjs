@@ -478,9 +478,10 @@ function guidedTour(periods,state){
     window.scrollTo(0,0)
   }
   const steps=bar(),panel=box('tourPanel'),footer=bar()
+  steps.classList.add('tourSteps')
   const labels=[t('Find','発見'),t('Check','照合'),t('Compare','比較')]
   labels.forEach((label,i)=>{
-    const tab=button('0'+(i+1)+' · '+label,()=>jump(i))
+    const tab=button(label,()=>jump(i))
     if(i===state.step)tab.setAttribute('aria-current','step')
     steps.append(tab)
   })
@@ -760,7 +761,37 @@ summary {font:var(--font)}
 .viewerTools #galleryLink:hover {color:var(--ink)}
 .viewerTools:has(#galleryLink[hidden]) .choice {display:none}
 #decisionExample:has(> .demoGrid) {background:none;border:0;padding:0}
-#decisionExample:has(> .tourPanel) {background:var(--glass)}
+/* Soften the field behind controls without obscuring its color on the cards. */
+.replayPage #decisionExample.decisionChanges:has(> .tourPanel) {
+  background:light-dark(#ffffff50,#0b102550);
+  -webkit-backdrop-filter:blur(6px) saturate(1.6);
+  backdrop-filter:blur(6px) saturate(1.6);
+}
+@supports (-webkit-nbsp-mode:space) or (not (backdrop-filter:blur(1px))) {
+  .replayPage #decisionExample.decisionChanges:has(> .tourPanel) {
+    background:linear-gradient(light-dark(#ffffffa8,#090c19a8),light-dark(#ffffffa8,#090c19a8)),var(--glass-surface)
+  }
+}
+.replayPage:has(.tourPanel) .dotWave {--dot-shade:radial-gradient(ellipse at 50% 30%,#0002 20%,#0006 63%,#000b)}
+.replayPage #decisionExample :is(.tourCard,.tourRow) {
+  background:var(--glass-surface);
+  -webkit-backdrop-filter:var(--composer-filter);
+  backdrop-filter:var(--composer-filter);
+}
+.replayPage #decisionExample .tourSteps {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-bottom:var(--rule)
+}
+.replayPage #decisionExample .tourSteps button[type=button] {
+  background:none;box-shadow:none;border:0;border-radius:0;padding:.6rem .15rem;
+  color:var(--muted);font:var(--meta);min-height:var(--touch);-webkit-backdrop-filter:none;backdrop-filter:none
+}
+.replayPage #decisionExample .tourSteps button[type=button]:is(:hover,[aria-current]) {
+  color:var(--ink);box-shadow:inset 0 -2px var(--brand)
+}
+.replayPage #decisionExample .tourCard[data-in] {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.tourCard[data-in] span {flex-basis:100%;color:var(--muted)}
+.replayPage #decisionExample > .tourBar:last-child a[href] {background:transparent;color:var(--brand);margin-inline-start:auto}
+#decisionExample > .tourBar:last-child {border-top:var(--rule);padding-top:var(--sm)}
 .viewer #decisionExample .tourBar button[type=button],.viewer #decisionExample .tourRow button[type=button] {margin:0}
 .tourBar,#tourLinks:not([hidden]) {display:flex;align-items:center;gap:var(--sm);flex-wrap:wrap}
 #tourLinks:not([hidden]) {margin-top:var(--sm)}
@@ -768,22 +799,22 @@ summary {font:var(--font)}
 .tourBar button[aria-current],.tourBar button[aria-pressed=true] {border-color:var(--brand);color:var(--brand);background:var(--panel)}
 .tourPanel {display:grid;gap:var(--sm);margin-block:var(--gap);font-variant-numeric:tabular-nums}
 .tourPanel input[type=range] {width:100%;accent-color:var(--brand)}
-.tourPanel strong {font-size:1.25rem;color:var(--brand)}
+.tourPanel strong {font-size:1.125rem;color:var(--ink)}
 .tourCards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sm)}
-.tourCard,.tourRow {padding:var(--gap);background:var(--panel);border:var(--rule);border-radius:var(--sm);display:grid;align-content:start;gap:var(--tiny)}
-.tourCard[data-in=true],.tourRow[data-in=true] {border-inline-start:.25rem solid var(--brand)}
+.tourCard,.tourRow {padding:var(--gap);border:var(--rule);border-radius:var(--sm);display:grid;align-content:start;gap:var(--tiny)}
+.tourRow[data-in=false] small {color:var(--muted)}
 .tourCard[data-in=false] b {color:var(--warn)}
 .tourRow {align-items:center;grid-template-columns:1.5fr 1fr 1fr 7rem;padding:var(--tiny) var(--sm)}
 .tourRows {display:grid;gap:var(--tiny)}
 @media(max-width:46rem){
   .tourCards {grid-template-columns:1fr}
   .tourCard {padding:var(--sm)}
-  .tourCard[data-in],.tourRow {grid-template-columns:1fr auto;font-size:.9rem}
-  .tourCard[data-in] span {grid-column:1/-1}
+  .tourRow {grid-template-columns:1fr auto;font-size:.9rem}
+  .replayPage #decisionExample .tourCard[data-in] {font-size:.9rem}
   .viewer #decisionExample .tourRow a {padding:0;border:0;background:none}
   .viewer #decisionExample .tourRow button[type=button] {padding:.3rem}
   .tourRow {padding:var(--tiny)}
-  .viewer #decisionExample .tourBar button[type=button] {font:var(--meta);padding-inline:var(--sm)}
+  .viewer #decisionExample .tourBar:not(.tourSteps) button[type=button] {font:var(--meta);padding-inline:var(--sm)}
   .tourBar {gap:var(--tiny)}
 }
 .demoFilters {display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:var(--gap)}

@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-Pd1IU+AGd6u6o94JPhPVDWCHj0IzjYUGum0ct6uB11I='; base-uri 'none'; form-action 'none'"><title>Serendipity · Evidence explorer</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-80n2t3shoKR3ShCTz7NPfIRWBnf2RFwW2nBGIJmDLso='; base-uri 'none'; form-action 'none'"><title>Serendipity · Evidence explorer</title><style>
       :root {
         color-scheme: light dark;
         --paper: light-dark(#f7f6f0, #121a1b);
@@ -1064,7 +1064,7 @@
       .actionPlanner .accent {color:var(--brand)}
       .actionPlanner details {margin-block:var(--gap)}
       .timeline select {width:100%;min-width:0}
-      .timeline blockquote {margin:var(--gap) 0;padding:var(--sm);border-inline-start:var(--selected)}
+      .timeline blockquote {margin:var(--gap) 0;padding:var(--sm);border:var(--rule)}
       .timeline blockquote div {font:var(--meta);margin-block:var(--sm)}
       .crossMap {min-width:0;max-width:100%}
       .crossMap > .row {margin-block:var(--sm)}
@@ -1091,7 +1091,7 @@
       .sourceMatrix tr:has([aria-pressed="true"]) td {border-bottom-color:var(--brand)}
       .sourceBreakdown .row {margin-top:var(--sm);justify-content:flex-start}
       .sourceBreakdown button {max-width:100%;text-align:left;overflow-wrap:anywhere}
-      .sourceBreakdown blockquote {margin:var(--sm) 0;padding:var(--sm);border-inline-start:var(--selected)}
+      .sourceBreakdown blockquote {margin:var(--sm) 0;padding:var(--sm);border:var(--rule)}
       .findingStory > .row {margin-block:var(--sm)}
       .storyBody,.storyEntry,.storyQuotes {display:grid;gap:var(--sm);min-width:0;grid-template-columns:minmax(0,1fr)}
       .storyBody,.storyEntry {padding-block:var(--gap)}
@@ -6046,7 +6046,7 @@ B \xB7 ` + b;
       viewport.name = "viewport";
       viewport.content = "width=device-width,initial-scale=1";
       doc.head.prepend(meta, viewport);
-      doc.head.append(el("style", ":root{color-scheme:light dark}body{max-width:46rem;margin:auto;padding:2rem;font:1rem/1.6 system-ui;overflow-wrap:anywhere}blockquote{margin:1rem 0;padding-inline-start:1rem;border-inline-start:2px solid currentColor}h1{line-height:1.2}"));
+      doc.head.append(el("style", ":root{color-scheme:light dark}body{max-width:46rem;margin:auto;padding:2rem;font:1rem/1.6 system-ui;overflow-wrap:anywhere}blockquote{margin:1rem 0;padding-inline-start:1rem;border:1px solid #8886}h1{line-height:1.2}"));
       doc.body.append(el("h1", title), el("p", claim));
       for (const [en, ja, value] of [
         ["Connection", "\u8CC7\u6599\u306E\u3064\u306A\u304C\u308A", p.bridge],
