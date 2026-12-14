@@ -18,7 +18,7 @@ We masked registration IDs in 1,201 PubMed records. Savant 1.4 proposed five gro
 
 The full read and two-round retrieval found **different groups**. The split route had a similar input total but used more output and one part hit its length limit. Each method ran once. Times sum individual calls, including concurrent ones. The comparisons are exploratory. The 214-paper counterexample and the [11,822-paper failure](GUIDE.md#inspect-the-larger-collection) show where a long read alone falls short.
 
-[Fresh 393-paper test](docs/holdout-results.md) · [Browser recovery and 280 MB stress test](docs/reliability.md) · [Usability protocol](docs/reviewer-study.md) · [Download the film](docs/serendipity-tour.mp4)
+[Fresh 393-paper test](docs/holdout-results.md) · [284 MB live run and offline recovery tests](docs/reliability.md) · [Usability protocol](docs/reviewer-study.md) · [Download the film](docs/serendipity-tour.mp4)
 
 ## Run and inspect
 

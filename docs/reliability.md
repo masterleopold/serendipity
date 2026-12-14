@@ -1,5 +1,15 @@
 # Browser reliability checks
 
+## Live SubQ run on an earlier build
+
+On December 14, 2026 (UTC), a Chrome session started with 23,264 synthetic files totaling 284.28 MB. The reviewer excluded 89 flagged files before sending. The 23,175 remaining selections included a blank file. No personal collection was used.
+
+The browser recorded 78 POST requests to SubQ and 78 HTTP 200 responses. Business Discovery completed 38 batches in two passes, followed by planning and review. The app reported 78 of 78 steps complete in 1 h 4 min 42 s. The report included one finding. **Batch 2 contributed no verified evidence.** Ten batches first yielded evidence on the second pass. Batch 28 yielded evidence only on the first pass.
+
+These are observations from one instrumented session with a request cap. HTTP success measures transport. It cannot establish quotation accuracy, complete coverage or consistent runtime. The current build has a different worker bundle. Its repeatable checks below use simulated responses.
+
+## Offline regression checks
+
 Local run on December 14, 2026 with Bun 1.4.5 and headless Chromium 159. The provider was replaced by an offline fixture. No paid requests were made.
 
 Run `bun test public-live.test.mjs public-pool.test.mjs public-workspace.test.mjs` (38 passed) and `bun reliability-stress.mjs` with Playwright and Chromium installed. Set `CHROMIUM` to an existing executable if needed. The `--small` flag skips only the 280 MB run.
