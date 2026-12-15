@@ -32,6 +32,18 @@ export async function searchCatalog(items, query, progress, cancelled) {
     return -1
   }
   let skipped = 0
+  // Safari reports every file read to its main process while extensions are enabled. A 23,262-file
+  // vault read at about 1,600 files per second exhausted that process (2026-12-16), so reads stay
+  // few at a time, paced, and kept for later searches within a fixed budget.
+  const parallel = 4, readsPerSecond = 300, cacheBudget = 128e6, chunk = 262144
+  let next = 0, cached = 0
+  for (const item of items) if (item.cachedText !== undefined) cached += item.bytes
+  // Spacing from the previous slot, not from the start, so a slow stretch is never repaid in a burst.
+  async function pace() {
+    const now = performance.now(), slot = Math.max(next, now)
+    next = slot + 1000 / readsPerSecond
+    if (slot > now) await new Promise(resolve=>setTimeout(resolve,slot-now))
+  }
   async function read(item, index) {
     let best = 0, excerpt = ''
     const score = (source, path = false) => {
@@ -54,13 +66,25 @@ export async function searchCatalog(items, query, progress, cancelled) {
     score(item.name,true)
     try {
       if (!item.file) score(item.text)
-      else if (item.bytes <= 262144) score(await item.file.text())
-      else {
+      else if (item.cachedText !== undefined) score(item.cachedText)
+      else if (item.bytes <= chunk) {
+        await pace()
+        if (cancelled()) return
+        const text = await item.file.text()
+        if (cached + item.bytes <= cacheBudget) {
+          // Non-enumerable so exports and copies of the catalog never carry the cached text.
+          Object.defineProperty(item,'cachedText',{value:text,configurable:true})
+          cached += item.bytes
+        }
+        score(text)
+      } else {
         const decoder = new TextDecoder()
         let tail = ''
-        for (let i=0;i<item.bytes;i+=262144) {
+        for (let i=0;i<item.bytes;i+=chunk) {
           if (cancelled()) return
-          const end = i+262144
+          await pace()
+          if (cancelled()) return
+          const end = i+chunk
           const part = tail+decoder.decode(await item.file.slice(i,end).arrayBuffer(),{stream:end<item.bytes})
           score(part)
           tail = part.slice(-Math.max(256,phrase.length))
@@ -74,12 +98,12 @@ export async function searchCatalog(items, query, progress, cancelled) {
   }
   if (!phrase) return {hits,skipped}
   let last = performance.now()
-  for (let i=0;i<items.length;i+=32) {
+  for (let i=0;i<items.length;i+=parallel) {
     if (cancelled()) return
-    await Promise.all(items.slice(i,i+32).map((item,j)=>read(item,i+j)))
+    await Promise.all(items.slice(i,i+parallel).map((item,j)=>read(item,i+j)))
     if (cancelled()) return
-    if (performance.now()-last > 100 || i+32>=items.length) {
-      progress(Math.min(i+32,items.length))
+    if (performance.now()-last > 100 || i+parallel>=items.length) {
+      progress(Math.min(i+parallel,items.length))
       await new Promise(resolve=>setTimeout(resolve,0))
       last = performance.now()
     }
@@ -497,8 +521,11 @@ function publicWorkspace(modes, art, prompts) {
     reading = true
     syncCounts()
     const skipped = []
-    for (let i=0;i<chosen.length;i+=24) {
-      const batch = chosen.slice(i,i+24)
+    // Small catalogs only, but still at most about 300 reads per second (see searchCatalog).
+    for (let i=0;i<chosen.length;i+=4) {
+      if (i) await new Promise(resolve=>setTimeout(resolve,4000/300))
+      if (id !== revision) return
+      const batch = chosen.slice(i,i+4)
       const texts = await Promise.all(batch.map(async item=>{
         try { return item.file ? await item.file.text() : item.text }
         catch { return '' }

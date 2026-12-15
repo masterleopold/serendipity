@@ -192,6 +192,24 @@ test('the one GB boundary is enforced before any file reads', async () => {
     ).next(),
   ).rejects.toThrow('1 GB')
 })
+test('browsers read files for batches at no more than 300 parts per second', async () => {
+  globalThis.WorkerGlobalScope = class {}
+  try {
+    const items = Array.from({ length: 61 }, (_, i) => ({
+      path: i + '.md',
+      file: new Blob(['note ' + i]),
+    }))
+    const started = performance.now()
+    let notes = 0
+    for await (const batch of batches(items, new AbortController().signal))
+      notes += batch.length
+    expect(notes).toBe(61)
+    // 61 reads need 60 gaps of 3.3 ms.
+    expect(performance.now() - started).toBeGreaterThanOrEqual(195)
+  } finally {
+    delete globalThis.WorkerGlobalScope
+  }
+})
 test('a split note retains Unicode, byte limits and original line numbers', async () => {
   const text = '日本語🙂\n'.repeat(500) + 'Last sentence in this file.'
   const items = [
