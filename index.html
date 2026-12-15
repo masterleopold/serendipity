@@ -11303,14 +11303,23 @@
           if (err.name !== 'AbortError') $('monitorStatus').textContent = err.message
         }
       }
-      let previousFiles
+      let previousFiles, readSlot=0
+      // Same 300 reads per second as batches() in vault.mjs: a faster burst crashed Safari with extensions on.
+      async function paceRead(signal) {
+        const now=performance.now(), start=Math.max(readSlot,now)
+        readSlot=start+1000/300
+        if(start>now)await new Promise(resolve=>setTimeout(resolve,start-now))
+        signal.throwIfAborted()
+      }
       async function scanEntry(file,signal) {
         const hashes=[]
         for(let start=0;start<file.size;start+=safeBytes){
           signal.throwIfAborted()
+          await paceRead(signal)
           const chunk=await file.slice(start,start+safeBytes).arrayBuffer()
           hashes.push(Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',chunk))).join('.'))
         }
+        await paceRead(signal)
         return {hash:hashes.join('/'),year:recordYear(await file.slice(0,8192).text())}
       }
       $('saveRadar').onclick=()=>{

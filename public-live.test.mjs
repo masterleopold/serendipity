@@ -109,6 +109,44 @@ test('cancelling a scan discards partial hits before opening the next batch', as
   expect(opened).toBe(false)
 })
 
+test('catalog search reads few files at a time, paced, and reuses their text on the next search', async () => {
+  let open = 0, peak = 0, reads = 0
+  const file = text => ({size:text.length,async text(){
+    reads++
+    peak = Math.max(peak,++open)
+    await new Promise(resolve=>setTimeout(resolve,1))
+    open--
+    return text
+  }})
+  const items = Array.from({length:60},(_,i)=>{
+    const text = i===59 ? 'needle here' : 'hay '+i
+    return {name:'n'+i+'.md',file:file(text),bytes:text.length}
+  })
+  const started = performance.now()
+  const first = await searchCatalog(items,'needle',()=>{},()=>false)
+  // 60 reads at 300 per second need at least 59 gaps of 3.3 ms.
+  expect(performance.now()-started).toBeGreaterThanOrEqual(190)
+  expect(peak).toBeLessThanOrEqual(4)
+  expect(reads).toBe(60)
+  expect(first.hits.map(hit=>hit.index)).toEqual([59])
+  const second = await searchCatalog(items,'hay 3',()=>{},()=>false)
+  expect(reads).toBe(60)
+  expect(second.hits[0].index).toBe(3)
+  expect(Object.keys(items[0])).not.toContain('cachedText')
+  expect(JSON.stringify(items[0])).not.toContain('hay')
+})
+
+test('catalog search stops caching text at its memory budget', async () => {
+  let reads = 0
+  const big = 200000
+  const items = Array.from({length:700},(_,i)=>({name:'n'+i+'.md',bytes:big,file:{async text(){ reads++; return 'x' }}}))
+  await searchCatalog(items,'x',()=>{},()=>false)
+  expect(reads).toBe(700)
+  expect(items.filter(item=>item.cachedText!==undefined).length).toBe(640)
+  await searchCatalog(items,'x',()=>{},()=>false)
+  expect(reads).toBe(760)
+})
+
 test('the public workspace allows only its own generated script and keeps the API key server-side', () => {
   const html = workspaceHTML()
   const code = html.split('<script type="module">')[1].split('</script>')[0]

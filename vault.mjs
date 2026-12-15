@@ -1671,6 +1671,12 @@ export async function* batches(
   let batch = [],
     bytes = 2
   let checked = 0
+  // Safari reports every file read to its main process while extensions are enabled, and a vault
+  // read at about 1,600 files per second exhausted that process (2026-12-16). Browsers therefore
+  // read at most 300 file parts per second; command-line runs are not throttled.
+  const browser =
+    typeof window !== 'undefined' || typeof WorkerGlobalScope !== 'undefined'
+  let slot = 0
   files: for (const { file, path } of items) {
     signal.throwIfAborted()
     onProgress?.(checked++, items.length)
@@ -1682,6 +1688,14 @@ export async function* batches(
       signal.throwIfAborted()
       const end = Math.min(pos + step, file.size)
       let chunk, text
+      if (browser) {
+        const now = performance.now()
+        const start = Math.max(slot, now)
+        slot = start + 1000 / 300
+        if (start > now)
+          await new Promise((resolve) => setTimeout(resolve, start - now))
+        signal.throwIfAborted()
+      }
       try {
         chunk = await file.slice(pos, end).arrayBuffer()
         if (chunk.byteLength !== end - pos) throw Error('Incomplete read')
