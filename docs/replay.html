@@ -24,7 +24,8 @@
         --surface: light-dark(#eef2fb, #202124);
         --glass: light-dark(#ffffffce, #121521cc);
         --composer-surface: light-dark(#ffffff42,#10122842);
-        --glass-surface: linear-gradient(125deg,light-dark(#daeaffd9,#414a9a22),light-dark(#f5efffc7,#1e244b42)),var(--composer-surface);
+        --glass-tint: linear-gradient(125deg,light-dark(#daeaffd9,#414a9a22),light-dark(#f5efffc7,#1e244b42));
+        --glass-surface: var(--glass-tint),var(--composer-surface);
         --composer-filter: blur(16px) saturate(4);
         --drop: 0 1.25rem 4rem #06051d24;
         --circle: 999px;
@@ -2947,12 +2948,13 @@
       }
       .replayPage::before {opacity:var(--reading-grid-opacity)}
       .replayPage .dotWave {--dot-shade:var(--reading-dots)}
-      /* WebKit can accept backdrop-filter yet leave fixed masked dots sharp.
-         Reuse the same viewport-wide color field under a translucent veil. */
+      /* WebKit can accept backdrop-filter yet leave fixed masked dots sharp, so glass sits on an
+         opaque veil there. The tint matches other browsers; the unmasked dot colors would show
+         under every card, even where the dots themselves are grey. */
       @supports (-webkit-nbsp-mode:space) or (not (backdrop-filter:blur(1px))) {
         :is(.replayPage,.landing,.setup) {
           --veil:light-dark(#f9faffdc,#070a14e8);
-          --glass-surface:linear-gradient(var(--veil),var(--veil)),var(--dot-wave) center / 200vw 100vh fixed;
+          --glass-surface:var(--glass-tint),var(--veil);
         }
       }
 
