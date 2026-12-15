@@ -782,6 +782,24 @@
       #budgetDialog details {
         padding-block: var(--tiny);
       }
+      /* The page-wide strong rule is sized for the logo; inside the review it labels a list. */
+      #budgetDialog strong {
+        font: inherit;
+        font-weight: 650;
+      }
+      #reuseRows {
+        padding-inline-start: var(--gap);
+      }
+      #reuseRows ul {
+        padding-inline-start: var(--sm);
+      }
+      #budgetDialog #facts {
+        margin-block: var(--sm);
+      }
+      /* Terms and assumptions read as notes under the figures, not as part of the plan. */
+      #budgetDialog > p:not(#planInfo, #deadline) {
+        color: var(--muted);
+      }
       #budgetDialog form {
         border-top: var(--rule);
         margin-top: var(--sm);
@@ -3588,6 +3606,14 @@
               access. Estimates are not billing limits.
             </p>
             <label
+              ><input type="checkbox" id="splitLong" checked /> Split and resend
+              a batch that reaches the output limit</label
+            >
+            <p>
+              Each half is sent separately, up to three times per batch. Each
+              resend is a new call and may incur charges.
+            </p>
+            <label
               ><input type="checkbox" id="retryEmpty" /> Retry saved batches
               with no verified excerpts</label
             >
@@ -4363,12 +4389,15 @@
           Date.now() + estimate.minutes * 60000 >= offerEnd
             ? 'The free offer may expire during this run.'
             : '')
-        $('retries').textContent = managed
+        $('retries').textContent = (managed
           ? 'Time assumes sequential calls. Estimates exclude retries. Rate-limited requests retry up to four times.' +
             ($('retry').checked
               ? ' One extra server-error retry per call is enabled and may be billed.'
               : '')
-          : ''
+          : '') +
+          (!first && $('splitLong').checked
+            ? (managed ? ' ' : '') + 'A batch that reaches the output limit is split and resent, adding up to 14 calls for that batch. Each call may be billed.'
+            : '')
         dialog.returnValue = 'back'
         return new Promise((resolve) => {
           dialog.onclose = () => resolve(dialog.returnValue === 'send')
@@ -4639,6 +4668,7 @@
         'inspectPlan',
         'parallel',
         'retryEmpty',
+        'splitLong',
         'retry',
         'free',
         'budget',
@@ -13755,6 +13785,32 @@
             return
           return value
         }
+        // A batch whose output limit was spent on reasoning fails the same way when resent unchanged.
+        // Halving its notes, up to three times, keeps the other batches and the settings as they are.
+        async function extractParts(key, notes, leads, label, depth = 0) {
+          try {
+            return await request(key, '/extract', { notes, lens, consent: true, leads }, signal, label)
+          } catch (error) {
+            const stop = error.lengthStop
+            if (signal.aborted || !$('splitLong').checked || !stop || stop.output < stop.limit ||
+                notes.length < 2 || depth >= 3) throw error
+            const half = Math.ceil(notes.length / 2)
+            const results = []
+            for (const [j, part] of [notes.slice(0, half), notes.slice(half)].entries()) {
+              const partKey = await fingerprint(['split', key, j])
+              let saved = await savedBatch(partKey)
+              if (!saved) {
+                saved = await extractParts(partKey, part, leads,
+                  label + ' · ' + localReview('part ','分割 ') + (j + 1) + ' / 2', depth + 1)
+                await save(partKey, saved)
+                await clearPending(partKey)
+              }
+              if (!Array.isArray(saved)) throw Error('Unverified checkpoint. Clear saved progress and retry.')
+              results.push(...saved)
+            }
+            return results
+          }
+        }
         const groups = []
         const revisitKeys = []
         if (!first) {
@@ -14087,13 +14143,7 @@
               const reused = !!result
               if (!result) {
                 try {
-                  result = await request(
-                    key,
-                    '/extract',
-                    { notes: batch, lens, consent: true, leads: hints },
-                    signal,
-                    label,
-                  )
+                  result = await extractParts(key, batch, hints, label)
                 } catch (error) {
                   if (!signal.aborted) stats.failedBatches.add(i + 1)
                   throw error
