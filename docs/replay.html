@@ -776,6 +776,24 @@
       #budgetDialog details {
         padding-block: var(--tiny);
       }
+      /* The page-wide strong rule is sized for the logo; inside the review it labels a list. */
+      #budgetDialog strong {
+        font: inherit;
+        font-weight: 650;
+      }
+      #reuseRows {
+        padding-inline-start: var(--gap);
+      }
+      #reuseRows ul {
+        padding-inline-start: var(--sm);
+      }
+      #budgetDialog #facts {
+        margin-block: var(--sm);
+      }
+      /* Terms and assumptions read as notes under the figures, not as part of the plan. */
+      #budgetDialog > p:not(#planInfo, #deadline) {
+        color: var(--muted);
+      }
       #budgetDialog form {
         border-top: var(--rule);
         margin-top: var(--sm);
