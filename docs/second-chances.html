@@ -28,7 +28,8 @@
         --composer-surface: light-dark(#ffffff42,transparent);
         --glass-tint: linear-gradient(125deg,light-dark(#daeaffd9,transparent),light-dark(#f5efffc7,transparent));
         --glass-surface: var(--glass-tint),var(--composer-surface);
-        --composer-filter: blur(16px) saturate(4);
+        /* Blur alone: saturating the near-black canvas turns its faint blue into a navy panel. */
+        --composer-filter: blur(16px);
         --drop: 0 1.25rem 4rem #06051d24;
         --circle: 999px;
         --bar: 4.8rem;
