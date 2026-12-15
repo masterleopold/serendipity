@@ -2946,8 +2946,9 @@
       .replayPage {
         --reading-grid-opacity:.24;
         --reading-dots:linear-gradient(90deg,#000a,#0007 24%,#0007 76%,#000a);
-        --glass-surface:linear-gradient(135deg,light-dark(#ffffff93,#779aff0b),light-dark(#e1ebff68,#070a1624)),light-dark(#f8faff55,#070c2038);
-        --composer-filter:blur(10px) saturate(5);
+        /* Dark glass is blur alone here too, as on the home page. */
+        --glass-surface:linear-gradient(135deg,light-dark(#ffffff93,transparent),light-dark(#e1ebff68,transparent)),light-dark(#f8faff55,transparent);
+        --composer-filter:blur(10px);
       }
       .replayPage::before {opacity:var(--reading-grid-opacity)}
       .replayPage .dotWave {--dot-shade:var(--reading-dots)}
@@ -3085,14 +3086,9 @@
       .replayPage #decisionExample.decisionChanges:not(:empty) {background:transparent}
       /* Soften the field behind controls without obscuring its color on the cards. */
       .replayPage #decisionExample.decisionChanges:has(> .tourPanel, > #comparisonLab, > #discoveryChallenge) {
-        background:light-dark(#ffffff50,#0b102550);
-        -webkit-backdrop-filter:blur(6px) saturate(1.6);
-        backdrop-filter:blur(6px) saturate(1.6);
-      }
-      @supports (-webkit-nbsp-mode:space) or (not (backdrop-filter:blur(1px))) {
-        .replayPage #decisionExample.decisionChanges:has(> .tourPanel, > #comparisonLab, > #discoveryChallenge) {
-          background:linear-gradient(light-dark(#ffffffa8,#090c19a8),light-dark(#ffffffa8,#090c19a8)),var(--glass-surface)
-        }
+        background:light-dark(#ffffff50,transparent);
+        -webkit-backdrop-filter:blur(6px);
+        backdrop-filter:blur(6px);
       }
       .replayPage #fiveChoices .groups .wordResults > a[href] {justify-self:start;min-height:var(--touch)}
       @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)) {
