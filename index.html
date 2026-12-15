@@ -2963,7 +2963,6 @@
       header .wordmark:hover {background:transparent}
       .demoHeader nav {margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--tiny)}
       .demoHeader nav a {color:var(--control-ink)}
-      .demoHeader nav [aria-current] {color:var(--control-ink);background:var(--chrome)}
       .demoHeader nav button {display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:var(--tiny);min-height:var(--touch);padding:var(--tiny) var(--sm);font:var(--meta)}
       .benchGroup {display:contents}
       .benchGroup h2 {display:none}
@@ -3002,7 +3001,6 @@
       :is(.replayPage,.guided) {padding-bottom:var(--xl)}
       .demoHeader nav a:not(#demoLink):hover {background:var(--accent-wash);color:var(--ink)}
       .demoHeader .menuToggle {display:none}
-      .demoHeader nav [aria-current] {box-shadow:inset 0 0 0 var(--icon-line) var(--selected-surface)}
       .demoHeader nav :is(#demoLink,#watch):hover {background:var(--key-hover)}
       @media(max-width:60rem) {
         header.demoHeader {
@@ -3130,7 +3128,6 @@
           border-color:var(--tint);
           background-color:color-mix(in srgb,var(--tint) 12%,transparent);
         }
-        .replayPage .demoHeader nav a[aria-current],
         .replayPage #decisionExample .choices label:has(:checked) {
           --demo-fill:linear-gradient(#7441e42b,#7441e42b),var(--glass-surface);border-color:var(--brand);color:var(--ink)
         }
