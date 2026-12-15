@@ -2963,7 +2963,10 @@
       header .wordmark:hover {background:transparent}
       .demoHeader nav {margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--tiny)}
       .demoHeader nav a {color:var(--control-ink)}
-      .demoHeader nav button {display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:var(--tiny);min-height:var(--touch);padding:var(--tiny) var(--sm);font:var(--meta)}
+      /* Page links share the outline and width of the theme and language buttons. */
+      .demoHeader nav a:where(:not(#demoLink)) {border:var(--rule);padding-inline:var(--gap)}
+      .demoHeader nav #theme {padding-inline:var(--gap)}
+      .demoHeader nav button {display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:var(--tiny);min-height:var(--touch);padding:var(--tiny) var(--gap);font:var(--meta)}
       .benchGroup {display:contents}
       .benchGroup h2 {display:none}
       .benchmarkPage > h1 {text-align:center}
