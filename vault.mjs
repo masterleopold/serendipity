@@ -2429,6 +2429,12 @@ export function hypothesisPlan(count) {
         ...(page ? { previousIdeas: [...ideas].map(s=>s.slice(0,200)) } : {}),
       }
     },
+    // A later page that spends the whole output on reasoning has run out of new ideas.
+    // Saved as an empty page, it closes planning the same way after a reload.
+    exhausted(stop, page) {
+      return page > 0 && ideas.size > 0 && stop?.output >= stop?.limit
+        ? { checkpoint: { ideas: [] }, exhausted: 'length' } : null
+    },
     collect(data, page) {
       const next = data.checkpoint?.ideas
       if (!Array.isArray(next) && !data.report) throw Error('Invalid planning checkpoint.')

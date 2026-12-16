@@ -5075,7 +5075,15 @@
           const reused = !!data
           if (!data) {
             const page = planning && grouped ? plan.request(body.notes, i) : {}
-            data = await request(key, '/run', { ...body, ...page, step:true, prior }, signal)
+            try {
+              data = await request(key, '/run', { ...body, ...page, step:true, prior }, signal)
+            } catch (error) {
+              data = planning && grouped && !signal.aborted && plan.exhausted(error.lengthStop, i)
+              if (!data) throw error
+              $('history').prepend(node('li', localReview(
+                'Planning closed at group ' + (i+1) + ' · ' + plan.ideas.size + ' hypotheses go to review',
+                '仮説づくりを' + (i+1) + '組目で終了 · ' + plan.ideas.size + '件を検証へ')))
+            }
             await save(key, data)
             await clearPending(key)
           }

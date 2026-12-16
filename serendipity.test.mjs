@@ -3689,6 +3689,24 @@ test('replayed pages preserve earlier ideas and stop on an exhausted page',()=>{
   expect(()=>hypothesisPlan(10).collect({checkpoint:{}},0)).toThrow('Invalid planning')
 })
 
+test('a later plan page stopped by reasoning closes planning with the ideas so far',()=>{
+  const plan=hypothesisPlan(200)
+  const stop={limit:32768,output:32768,reasoning:32766}
+  expect(plan.exhausted(stop,0)).toBe(null)
+  plan.collect({checkpoint:{ideas:['A','B','C','D','E']}},0)
+  expect(plan.exhausted({...stop,output:20000},1)).toBe(null)
+  expect(plan.exhausted(undefined,1)).toBe(null)
+  const saved=plan.exhausted(stop,1)
+  plan.collect(saved,1)
+  expect(plan.rounds).toBe(2)
+  expect(plan.reviews).toBe(5)
+  // A reload replays the saved empty page and reaches the same review order.
+  const replay=hypothesisPlan(200)
+  replay.collect({checkpoint:{ideas:['A','B','C','D','E']}},0)
+  replay.collect(JSON.parse(JSON.stringify(saved)),1)
+  expect([replay.rounds,replay.reviews]).toEqual([2,5])
+})
+
 test('large plans conserve reasoning space without changing source checks or removing evidence', () => {
   const corpus = JSON.stringify(notes)
   for (const count of [5, 50, 200]) {
