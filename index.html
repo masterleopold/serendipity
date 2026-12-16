@@ -5043,8 +5043,9 @@
             : trace.status
               ? 'Local server returned HTTP ' +
                 trace.status +
+                // The status alone cannot tell a SubQ error from a dropped stream.
                 (trace.parsed || trace.status === 413
-                  ? ' · Error response'
+                  ? ' · ' + (message || 'Error response')
                   : ' · Response body unavailable or invalid')
               : 'No response headers received from the local server'
           $('failedCalls').append(
