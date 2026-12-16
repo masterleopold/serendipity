@@ -3605,6 +3605,15 @@
               resend is a new call and may incur charges.
             </p>
             <label
+              ><input type="checkbox" id="resendFailed" checked /> Resend a
+              failed call once after one minute</label
+            >
+            <p>
+              Covers server errors and interrupted connections. Timeouts,
+              length stops and settings errors are not resent. The failed
+              attempt may still be billed.
+            </p>
+            <label
               ><input type="checkbox" id="retryEmpty" /> Retry saved batches
               with no verified excerpts</label
             >
@@ -3889,6 +3898,7 @@
         validateRevisits,
         pollRetained,
         processBatches,
+        resendable,
         maxBytes,
         contextBytes,
         safeBytes,
@@ -4388,6 +4398,9 @@
           : '') +
           (!first && $('splitLong').checked
             ? (managed ? ' ' : '') + 'A batch that reaches the output limit is split and resent, adding up to 14 calls for that batch. Each call may be billed.'
+            : '') +
+          ($('resendFailed').checked
+            ? ' A failed call is resent once after one minute and may be billed twice.'
             : '')
         dialog.returnValue = 'back'
         return new Promise((resolve) => {
@@ -4660,6 +4673,7 @@
         'parallel',
         'retryEmpty',
         'splitLong',
+        'resendFailed',
         'retry',
         'free',
         'budget',
@@ -4938,7 +4952,22 @@
             t('Try Conservative context or narrow the selection.','文脈の設定を控えめにするか、資料を絞ってください。')) +
           t(' No automatic retry. This attempt may still be billed.','自動再送はしません。今回の処理には料金が発生する場合があります。')
       }
+      // A run takes hours, so one transient failure should not end it.
+      // Resend once; a second failure stops the run as before.
       async function request(key, path, body, signal, label = phase) {
+        try {
+          return await sendOnce(key, path, body, signal, label)
+        } catch (error) {
+          if (signal.aborted || !$('resendFailed').checked || !resendable(error)) throw error
+          $('history').prepend(node('li', label + localReview(' · Resending in 1 min', ' · 1分後に再送')))
+          await new Promise((resolve, reject) => {
+            const timer = setTimeout(resolve, 60000)
+            signal.addEventListener('abort', () => { clearTimeout(timer); reject(signal.reason) }, { once: true })
+          })
+          return await sendOnce(key, path, body, signal, label + localReview(' · resend', ' · 再送'))
+        }
+      }
+      async function sendOnce(key, path, body, signal, label) {
         if (stats.preview) throw Error('Local preview cannot send data.')
         checkRates()
         const started = Date.now(),
@@ -5038,7 +5067,7 @@
               message,
             )
           if (!uncertain && !alreadyPending) await clearPending(key)
-          throw Object.assign(new Error(message), { stage: label, lengthStop:length })
+          throw Object.assign(new Error(message), { stage: label, lengthStop:length, status:trace.status })
         } finally {
           const elapsed = duration((Date.now() - started) / 1000)
           $('noCalls').hidden = true

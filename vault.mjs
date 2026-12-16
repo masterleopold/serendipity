@@ -982,6 +982,9 @@ export function installLanguage(reportLanguage) {
     'Empty batches are recorded and skipped. A second pass can still recover evidence. Retrying can change later reviews and may incur charges.':
       '空のバッチは記録してスキップします。2回目の処理で根拠が見つかる場合があります。再試行で以降の結果が変わり、料金が発生することがあります。',
     'Schedule independent batches concurrently': '独立したバッチを並行処理',
+    'Resend a failed call once after one minute': '失敗した呼び出しを1分後に1回だけ再送',
+    'Covers server errors and interrupted connections. Timeouts, length stops and settings errors are not resent. The failed attempt may still be billed.':
+      'サーバーのエラーと通信の切断が対象です。応答期限切れ、長さの上限、設定の誤りは再送しません。失敗した回にも料金が発生する場合があります。',
     'Retry temporary server errors once per call. Additional charges may apply.':
       '一時的なサーバーエラー時に各呼び出しを1回再試行します。追加料金が発生する場合があります。',
     'Check model access': 'モデルへのアクセスを確認',
@@ -2592,6 +2595,15 @@ export function combine(groups, limit = contextBytes) {
 }
 
 // Stop scheduling after a failure, but let submitted work settle and save its checkpoints.
+// A resend can only help when the failure came from the server or the connection.
+// Timeouts already waited the full deadline; length stops have their own split;
+// settings and input errors fail the same way every time.
+export function resendable(error) {
+  if (error?.lengthStop || [413, 504].includes(error?.status)) return false
+  return !/^Timed out\. |api key|too large|declined|preview|sources changed|storage unavailable|invalid response timeout|SubQ HTTP 4(0[0-4]|22)\b/i
+    .test(error?.message ?? '')
+}
+
 export async function processBatches(source, width, visit) {
   const jobs = new Set()
   let index = 0,
