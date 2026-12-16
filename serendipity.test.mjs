@@ -327,7 +327,30 @@ import {
   parseReply,
   outputBudget,
 } from './subq.mjs'
-import { processBatches } from './vault.mjs'
+import { processBatches, resendable } from './vault.mjs'
+
+test('a failed call is resent only when the server or connection failed', () => {
+  const err = (message, extra = {}) => Object.assign(new Error(message), extra)
+  for (const e of [
+    err('SubQ HTTP 500. Review your settings and resume from saved progress.', { status: 400 }),
+    err('Connection interrupted. Submission status unknown. Resume from the last checkpoint.', { status: 400 }),
+    err('Savant returned an incomplete answer.', { status: 400 }),
+    err('Invalid JSON from Savant. Retry from saved progress.', { status: 400 }),
+    err('SubQ HTTP 429. Still rate-limited after four retries. Wait at least one minute and resume.'),
+    err('Timed out waiting for capacity. This attempt was not sent.'),
+  ]) expect([e.message, resendable(e)]).toEqual([e.message, true])
+  for (const e of [
+    err('Savant ran out of output or context space.', { lengthStop: { limit: 32768, output: 32768 } }),
+    err('Response deadline reached', { status: 504 }),
+    err('Timed out. Submission status unknown. A submitted call may still be billed.'),
+    err('Request too large. Select fewer files.', { status: 413 }),
+    err('Remove the API key from the submitted text. Nothing was sent.', { status: 400 }),
+    err('Estimated context too large. Choose Conservative context or fewer files.', { status: 400 }),
+    err('SubQ HTTP 401. Review your settings and resume from saved progress.', { status: 400 }),
+    err('Savant declined this request. Review the source selection.', { status: 400 }),
+    err('Sources changed. Reopen the folder.'),
+  ]) expect([e.message, resendable(e)]).toEqual([e.message, false])
+})
 
 test('in-flight reservations survive the minute reset, then reconcile against actual usage', () => {
   let now = 120000
