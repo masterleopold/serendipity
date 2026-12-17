@@ -1008,6 +1008,12 @@ To move a multi-batch run to another port, open a new tab at the original addres
 
 Keep the tab open to retry in memory. For persistence, enable **Save progress in this browser** before the first run and enable it again after reopening the same field, files and settings. Use **Check saved progress locally** to inspect matching steps and remaining calls before consenting to send files. Use the same browser and port. Click **Run analysis** to check sources again and reuse matching extractions, cross-batch checks, plans, individual reviews and completed reports. Review the remaining call count before confirming. Interrupted calls without a saved response may repeat.
 
+After an interruption the browser remembers the folder. Choose the same folder again and the workspace checks it locally and opens the estimate. Nothing is sent until you confirm. A cancelled or completed run, or **Clear saved progress**, removes the reminder.
+
+The local check excludes files with invalid UTF-8, files that change while being read and possible credentials, then reads the selection again. The run history lists the count for each reason. If the second read flags more files, the check stops for review.
+
+**Resend a failed call once after one minute** covers server errors and interrupted connections. Timeouts, length stops and settings errors are not resent, and a failed attempt may still be billed. Planning ends early when a later group spends its whole output on reasoning or returns only repeated ideas, so a run can review fewer hypotheses than requested. A hypothesis review that reaches the output limit is listed under unverified ideas and the remaining reviews continue.
+
 Browser Cache Storage can contain sensitive paths, quotes, hypotheses and reports. It does not store the complete input collection as a separate copy. Only enable saving on a trusted device. Browser eviction or clearing site data can remove checkpoints. **Clear saved progress** removes the workspace cache for all fields on this origin. Download reports you need to keep.
 
 ### External sources
