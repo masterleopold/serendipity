@@ -4756,6 +4756,7 @@
         $('recovery').hidden = true
         $('failureInfo').hidden = true
         $('failedCalls').replaceChildren()
+        forgetResume()
         cache.clear()
         try {
           if (window.caches && await caches.has(storeName)) {
@@ -13295,14 +13296,17 @@
           n.search.includes($('filter').value.trim().toLowerCase()),
         )
       const selected = () => library.filter((n) => n.checked)
-      function update() {
-        $('externalResearch').dispatchEvent(new Event('researchreset'))
+      // running: an exclusion made by the run itself updates the counts but keeps the run's state.
+      function update(running = false) {
+        if (!running) $('externalResearch').dispatchEvent(new Event('researchreset'))
         const picked = selected(),
           bytes = picked.reduce((a, n) => a + n.file.size, 0)
         storageDefault(bytes, picked.length)
-        clearDecisionChanges()
-        $('constraintOutput').replaceChildren()
-        $('comparisonLog').replaceChildren()
+        if (!running) {
+          clearDecisionChanges()
+          $('constraintOutput').replaceChildren()
+          $('comparisonLog').replaceChildren()
+        }
         $('total').textContent =
           picked.length + ' / ' + library.length + ' FILES'
         $('selectedCount').textContent =
@@ -13323,6 +13327,7 @@
         $('size').className = bytes > maxBytes ? 'warn' : ''
         $('cost').textContent =
           'Review the estimate before sending. Only selected files are included.'
+        if (running) return
         $('consent').checked = false
         clearReport()
       }
@@ -13345,9 +13350,9 @@
             text + (n.file.size > 64000 ? '\n[Preview limited to 64 KB]' : ''),
         }
       }
-      function draw(changed = true) {
+      function draw(changed = true, running = false) {
         if (!$('selection').open) {
-          if (changed) update()
+          if (changed) update(running)
           return
         }
         const filtered = matches()
@@ -13400,7 +13405,7 @@
           }
           list.append(more)
         }
-        if (changed) update()
+        if (changed) update(running)
       }
       $('selection').ontoggle = () => {
         if (library && $('selection').open) draw(false)
@@ -13442,6 +13447,22 @@
         waiting()
         job.timer = setInterval(waiting, 1000)
         return job
+      }
+      // Only choosing the folder again needs the person: the check, exclusions and estimate follow.
+      // The estimate dialog still asks before anything is sent.
+      const resumeKey = 'serendipity-resume'
+      let sourceKey = ''
+      function forgetResume() {
+        try { localStorage.removeItem(resumeKey) } catch {}
+      }
+      function autoResume() {
+        let saved = null
+        try { saved = localStorage.getItem(resumeKey) } catch {}
+        if (!saved || saved !== sourceKey || !library || !fields[lens] || controller || scan || demoPage) return
+        $('consent').checked = true
+        $('progress').textContent = localReview('Resuming the interrupted analysis. Checking files locally…',
+          '中断した分析を再開します。ファイルをローカルで確認しています…')
+        startAnalysis(false)
       }
       function finishScan(job) {
         if (!job || scan !== job) return
@@ -13628,6 +13649,8 @@
             library = next.sort((a, b) => a.path.localeCompare(b.path))
             shown = 100
             const root = files[0].webkitRelativePath?.split('/')[0]
+            sourceKey = archived || adding || !root ? '' : button + ':' + root
+            job.resume = !!sourceKey
             sourceLabel = archived?($('language').value==='ja'?'保存時点の資料':'Saved snapshot')+' · '+archived.length:adding?group+($('language').value==='ja'?'資料群':' archives')+' · Archive-1 … Archive-'+group:
               (button === 'vault'
                 ? 'Vault · '
@@ -13654,6 +13677,7 @@
               picker.value = ''
               finishScan(job)
               if (job.showSetup) $('continueSetup').click()
+              if (job.resume) setTimeout(autoResume)
             }
           }
         }
@@ -13684,6 +13708,7 @@
       async function prepare(
         signal,
         limit,
+        excluded = 0,
       ) {
         disk = null
         for (const id of ['inputRate', 'outputRate', 'reply', 'seconds']) {
@@ -13732,7 +13757,7 @@
           const estimate = estimateTokens(serialized)
           if (estimate > 3600000 && limit > safeBytes) {
             snapshots.length = 0
-            return prepare(signal, safeBytes)
+            return prepare(signal, safeBytes, excluded)
           }
           snapshots.push(new Blob([serialized]))
           if(first)methods.push(previewCatalog(first))
@@ -13742,6 +13767,18 @@
           first = hashes.length === 1 ? batch : null
         }
         signal.throwIfAborted()
+        // A file is flagged before or while it is packed, so the batches are read again without it.
+        // A second read that flags more files stops for review, as a changing folder would.
+        if (flagged.size && library && !excluded && selected().length - flagged.size >= 2) {
+          for (const n of picked) if (flagged.has(n.path)) n.checked = false
+          draw(true, true)
+          const reasons = new Map()
+          for (const reason of flagged.values()) reasons.set(reason, (reasons.get(reason) || 0) + 1)
+          $('history').prepend(node('li', localReview('Excluded ', '除外 ') + flagged.size +
+            localReview(' flagged files automatically · ', '件の要確認ファイルを自動で除外 · ') +
+            [...reasons].map(([reason, n]) => reason + ' ' + n).join(' · ')))
+          return prepare(signal, undefined, flagged.size)
+        }
         if (flagged.size) {
           $('progress').textContent = ''
           $('issue').textContent =
@@ -14674,6 +14711,7 @@
             },
             controller.signal,
           )
+          if (!demo) forgetResume()
           if(!demo && stats.trialKey){
             if(library)recordDecision(stats,data)
             $('freshReview').checked=false
@@ -14926,6 +14964,9 @@
               : 'Keep this tab open. New progress is available in this tab only.'
             $('recovery').hidden = false
           }
+          if (!demo && !preview && stats?.total && e.stage && !controller.signal.aborted && sourceKey)
+            try { localStorage.setItem(resumeKey, sourceKey) } catch {}
+          else if (controller.signal.aborted) forgetResume()
           paintMeter(e.name === 'AbortError' ? 'Cancelled' : 'Stopped')
           $('progress').textContent = ''
           $('error').textContent =
