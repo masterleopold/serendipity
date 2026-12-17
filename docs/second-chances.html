@@ -1693,6 +1693,9 @@
       #comparisonLog {overflow:auto}
       #comparisonLog table {min-width:36rem;width:100%;text-align:left}
       #comparisonLog :is(th,td){padding:var(--tiny);border-bottom:var(--rule)}
+      /* The page wraps anywhere, which shrank short columns to one letter; words stay whole here. */
+      #comparisonLog :is(th,td){overflow-wrap:normal;vertical-align:top}
+      #comparisonLog td:is(:nth-child(7),:nth-child(8)){min-width:var(--column)}
       .timeline {min-width:0;overflow-wrap:anywhere}
       .timeline .row {margin-block:var(--gap);gap:var(--sm);justify-content:flex-start}
       .timeline .mapPair label {min-width:0;display:grid;gap:var(--sm)}
