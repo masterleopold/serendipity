@@ -988,11 +988,11 @@ Open [the local benchmark](http://127.0.0.1:4399/?benchmark) or append `?benchma
 
 **Choose folder** scans Markdown and plain text. **Open Obsidian vault** scans Markdown only. Select the vault root in the browser picker. Hidden paths, node_modules, zero-byte files and attachments are skipped. Relative paths distinguish notes with identical names. The root folder name stays local.
 
-All eligible notes start selected. For a subset, click **Clear matches** with an empty filter, type a path and click **Select matches**. Filtering alone does not change selection. Open a note to preview it. The app reads selected notes in batches when you run the analysis. It never follows wiki links outside the selection. Reload the folder to see changes on disk.
+All eligible notes start selected. For a subset, click **Clear matches** with an empty filter, type a path and click **Select matches**. Filtering alone does not change selection. Open a note to preview it. The app reads selected notes in batches when you run the analysis. Browsers read at most 300 file parts per second, because a faster read of a large vault exhausted Safari's main process. Checking 23,000 notes therefore takes more than a minute. It never follows wiki links outside the selection. Reload the folder to see changes on disk.
 
 ### Large collections
 
-The local check accepts up to 1,000,000,000 selected bytes. It splits oversized notes on Unicode boundaries. Review and exclude files flagged by the credential check before sending anything. This heuristic can miss secrets.
+The local check accepts up to 1,000,000,000 selected bytes. It splits oversized notes on Unicode boundaries. Files with invalid UTF-8, files that change while being read and possible credentials are excluded automatically. The run history lists the count for each reason, and the selection is read once more without them. This heuristic can miss secrets.
 
 Open **Analysis settings & estimates** before running. Adaptive mode packs up to 7.6 MB of serialized evidence and retries the local check at 3.8 MB if a batch exceeds 3.6 million estimated tokens. The heuristic assumes 3.5 ASCII characters per token and 1.2 tokens per non-ASCII UTF-16 unit. It cannot guarantee a fit in the [Savant context window](https://docs.subq.ai/using-the-api/models/). Choose **Conservative** if the provider rejects the context.
 
