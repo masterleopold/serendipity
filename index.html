@@ -5108,11 +5108,18 @@
             try {
               data = await request(key, '/run', { ...body, ...page, step:true, prior }, signal)
             } catch (error) {
-              data = planning && grouped && !signal.aborted && plan.exhausted(error.lengthStop, i)
+              const stop = error.lengthStop
+              const full = !signal.aborted && stop?.output >= stop?.limit
+              data = planning ? grouped && !signal.aborted && plan.exhausted(stop, i)
+                // One long review is recorded as unverified instead of ending the remaining reviews.
+                : full && { checkpoint: { lengthStop: true } }
               if (!data) throw error
-              $('history').prepend(node('li', localReview(
+              const n = i + 1 - plan.rounds
+              $('history').prepend(node('li', planning ? localReview(
                 'Planning closed at group ' + (i+1) + ' · ' + plan.ideas.size + ' hypotheses go to review',
-                '仮説づくりを' + (i+1) + '組目で終了 · ' + plan.ideas.size + '件を検証へ')))
+                '仮説づくりを' + (i+1) + '組目で終了 · ' + plan.ideas.size + '件を検証へ') : localReview(
+                'Hypothesis ' + n + ' reached the output limit · marked unverified, review continues',
+                '仮説' + n + 'は出力の上限に到達 · 要確認として記録し、検証を続けます')))
             }
             await save(key, data)
             await clearPending(key)
@@ -5140,6 +5147,16 @@
             return data
           }
           if (!data.checkpoint) throw Error('Invalid checkpoint. Clear saved progress and retry.')
+        }
+        // A recorded last review leaves the report unbuilt; replaying the checkpoints builds it without a model call.
+        if (prior.at(-1)?.lengthStop) {
+          const key = runKey + '-' + (plan.rounds + plan.reviews)
+          const data = await recoverStep(key, signal) ||
+            await request(key, '/run', { ...body, step:true, prior }, signal)
+          if (data.report) {
+            await save(key, data)
+            return data
+          }
         }
         throw Error('Incomplete review.')
       }

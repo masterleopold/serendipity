@@ -309,6 +309,19 @@ test('a bad opposing citation is dropped and its assessment withheld', async () 
   expect(report).not.toContain('not in file')
   expect(rejected).toEqual([])
 })
+test('a review that ran out of output is marked unverified and the next review continues', async () => {
+  const rejected = []
+  const unverified = []
+  const replies = [
+    { ideas: ['long idea', 'valid idea'] },
+    { lengthStop: true },
+    result,
+  ]
+  const report = await discover(notes, 2, () => replies.shift(), 'business', rejected, [], [], unverified)
+  expect(report).toContain('valid idea')
+  expect(rejected).toEqual(['Review stopped at the output limit'])
+  expect(unverified.map((u) => [u.idea, u.reason])).toEqual([['long idea', 'Review stopped at the output limit']])
+})
 test('decomposed file names resolve to the original path without accepting paraphrases', async () => {
   const source = [{ path: 'e\u0301', text: 'one\r\ntwo' }, notes[1]]
   const replies = [
