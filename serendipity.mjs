@@ -645,6 +645,11 @@ export async function discover(
               ? 'businessReview'
               : lens === 'drug' ? 'drugReview' : 'review',
     )
+    // The browser records a review that ran out of output so one candidate cannot end the run.
+    if (raw?.lengthStop === true) {
+      exclude('Review stopped at the output limit')
+      continue
+    }
     const recovered = new Set()
     function locate(ref) {
       const { path, quote } = ref || {}
