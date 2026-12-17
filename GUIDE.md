@@ -974,7 +974,7 @@ Open a finding in the planner to record an observation and your decision. Check 
 
 The suggestion leaves your decision and ratings untouched. Editing an observation resets your decision and marks the earlier suggestion as stale. A new review replaces it. Full HTML retains the observation, decision and latest review, including the previous observation if stale. Plan CSV includes the observation, current suggestion verdict and decision.
 
-In the app, use a current suggestion’s follow-up question or proposed revision to prepare a focused review. Select files and a supported live mode first. Only the selected text fills the editable question field. This sets full input and one hypothesis, clears consent and makes no request. Check the selected sources before running. Standalone HTML keeps the suggestion for reading.
+In the app, use a current suggestion’s follow-up question or proposed revision to prepare a focused review. Select files and a supported live mode first. Only the selected text fills the editable question field. This sets full input and one hypothesis, clears consent and makes no request. The file selection is kept, so a large vault would be read again in full for one hypothesis. Narrow the selection to the folders that hold the candidate’s cited files before running. Standalone HTML keeps the suggestion for reading.
 
 ### Evidence benchmark
 
@@ -992,7 +992,7 @@ All eligible notes start selected. For a subset, click **Clear matches** with an
 
 ### Large collections
 
-The local check accepts up to 1,000,000,000 selected bytes. It splits oversized notes on Unicode boundaries. Files with invalid UTF-8, files that change while being read and possible credentials are excluded automatically. The run history lists the count for each reason, and the selection is read once more without them. This heuristic can miss secrets.
+The local check accepts up to 1,000,000,000 selected bytes. It splits oversized notes on Unicode boundaries. Files with invalid UTF-8, files that change while being read and possible credentials are excluded automatically. The run history lists the count for each reason, and the selection is read once more without them. A tab opened before this behavior was released keeps stopping for review until it is reloaded. This heuristic can miss secrets.
 
 Open **Analysis settings & estimates** before running. Adaptive mode packs up to 7.6 MB of serialized evidence and retries the local check at 3.8 MB if a batch exceeds 3.6 million estimated tokens. The heuristic assumes 3.5 ASCII characters per token and 1.2 tokens per non-ASCII UTF-16 unit. It cannot guarantee a fit in the [Savant context window](https://docs.subq.ai/using-the-api/models/). Choose **Conservative** if the provider rejects the context.
 
